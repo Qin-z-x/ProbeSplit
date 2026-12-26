@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "probesplit"
+version = "0.1.0"
+description = "Offline, single-open PCB fault isolation and test-point planning for JLCEDA Pro"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+dependencies = ["shapely>=2.1,<3"]
+
+[tool.setuptools]
+packages = ["probesplit"]
+
+[tool.setuptools.package-data]
+probesplit = ["*.js", "static/*"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
