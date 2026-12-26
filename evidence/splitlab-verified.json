@@ -1,0 +1,168 @@
+{
+  "net": "LINK",
+  "comparison": "same_discrete_sites",
+  "fixed_sites": {
+    "schema": "probesplit.sites/1",
+    "net": "LINK",
+    "sites": [
+      {
+        "key": "T01",
+        "kind": "trace",
+        "layer": 1,
+        "xy": [
+          33.782,
+          11.7856
+        ]
+      },
+      {
+        "key": "T02",
+        "kind": "trace",
+        "layer": 1,
+        "xy": [
+          33.782,
+          21.2344
+        ]
+      },
+      {
+        "key": "T03",
+        "kind": "trace",
+        "layer": 1,
+        "xy": [
+          43.7769,
+          16.51
+        ]
+      },
+      {
+        "key": "T04",
+        "kind": "trace",
+        "layer": 2,
+        "xy": [
+          54.102,
+          11.6205
+        ]
+      },
+      {
+        "key": "T05",
+        "kind": "trace",
+        "layer": 2,
+        "xy": [
+          54.102,
+          21.3995
+        ]
+      },
+      {
+        "key": "V01",
+        "kind": "via",
+        "layer": 12,
+        "xy": [
+          54.102,
+          16.51
+        ]
+      }
+    ],
+    "order": [
+      "A2.1",
+      "B2.1",
+      "C2.1",
+      "D2.1"
+    ]
+  },
+  "old_board": "e58ffe7aba1a9f63465e5ccbaba4084bc997be20de934d029446cead6db59df6",
+  "new_board": "b51f72192c28c733e6dca00da1427a69d318fabd80ae0df57838e9a753ffb97c",
+  "original_columns_preserved": 6,
+  "original_pads_preserved": 9,
+  "new_terminals": [
+    "@PS1"
+  ],
+  "before": {
+    "classes": 6,
+    "pairs": 21,
+    "distinguished": 20,
+    "ambiguous": 1
+  },
+  "after": {
+    "classes": 7,
+    "pairs": 21,
+    "distinguished": 21,
+    "ambiguous": 0
+  },
+  "gain": 1,
+  "before_groups": [
+    [
+      "OK"
+    ],
+    [
+      "T01"
+    ],
+    [
+      "T02"
+    ],
+    [
+      "T03",
+      "V01"
+    ],
+    [
+      "T04"
+    ],
+    [
+      "T05"
+    ]
+  ],
+  "after_groups": [
+    [
+      "OK"
+    ],
+    [
+      "T01"
+    ],
+    [
+      "T02"
+    ],
+    [
+      "T03"
+    ],
+    [
+      "T04"
+    ],
+    [
+      "T05"
+    ],
+    [
+      "V01"
+    ]
+  ],
+  "old_checks": {
+    "drc": 0,
+    "schDrc": 0,
+    "ratlines": 0,
+    "pad_observations": 18,
+    "route_paths": 10,
+    "route_segments": 14,
+    "sampled_hausdorff_mm": 0.0001206,
+    "comparison_tolerance_mm": 0.003,
+    "route_pads": 9,
+    "route_vias": 1
+  },
+  "new_checks": {
+    "drc": 0,
+    "schDrc": 0,
+    "ratlines": 0,
+    "pad_observations": 19,
+    "route_paths": 11,
+    "route_segments": 15,
+    "sampled_hausdorff_mm": 0.0001206,
+    "comparison_tolerance_mm": 0.003,
+    "route_pads": 10,
+    "route_vias": 1
+  },
+  "gerber_flash_check": [
+    {
+      "pin": "PS1",
+      "copper_mm": 0.8,
+      "mask_mm": 0.9,
+      "paste_flashes": 0
+    }
+  ],
+  "gerber_sha256": "746392c0dc66428f7443e9ed961220264af838084ddad8e9c8b657c4e078b224",
+  "source_preserved": "effed7eed1f1bea10052fe43693a2da55959563a08105ba9099f80268e6cd73b"
+}

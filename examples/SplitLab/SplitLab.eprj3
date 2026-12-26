@@ -1,0 +1,67 @@
+{
+  "name": "SplitLab",
+  "created_at": "2026-12-26 15:43:44",
+  "updated_at": "2026-12-26 15:43:44",
+  "content": "",
+  "archive": false,
+  "cbb_project": 0,
+  "thumb": "",
+  "ticket": 1,
+  "g_ticket": 1,
+  "boards": [],
+  "block_symbol_attrs_groups": {},
+  "default_sheet": "",
+  "branch_uuid": "",
+  "pcb_count": 1,
+  "format": "folder",
+  "profile": {
+    "boards": {
+      "b0f24c75d8455ac8": {
+        "uuid": "b0f24c75d8455ac8",
+        "title": "Board1",
+        "zIndex": 1
+      }
+    },
+    "schematics": {
+      "5f37714a6df25d0e": {
+        "uuid": "5f37714a6df25d0e",
+        "board": "b0f24c75d8455ac8",
+        "name": "Schematic1",
+        "source": "",
+        "version": "1798271024586",
+        "updateTime": 1798271024586
+      }
+    },
+    "sheets": {
+      "620e5025ee415fd1": {
+        "uuid": "620e5025ee415fd1",
+        "title": "P1",
+        "schematic_uuid": "5f37714a6df25d0e",
+        "zIndex": 1,
+        "source": "",
+        "version": "1798271024586",
+        "updateTime": 1798271024586
+      }
+    },
+    "pcbs": {
+      "237dd6853e1956b9": {
+        "uuid": "237dd6853e1956b9",
+        "title": "PCB1",
+        "board": "b0f24c75d8455ac8",
+        "parent_uuid": "",
+        "source": "",
+        "version": "1798271024586",
+        "updateTime": 1798271024586
+      }
+    },
+    "panels": {},
+    "blockSymbols": {},
+    "owner": {},
+    "simSchematics": {},
+    "simulations": {}
+  },
+  "config": {
+    "defaultSheet": "",
+    "settings": {}
+  }
+}

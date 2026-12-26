@@ -9,7 +9,7 @@ from __future__ import annotations
 
 import math
 from collections import defaultdict
-from dataclasses import asdict, dataclass
+from dataclasses import dataclass
 from itertools import pairwise
 
 from shapely import (
@@ -88,7 +88,7 @@ class Site:
     path: tuple[XY, ...] = ()
 
     def spec(self):
-        return {k: v for k, v in asdict(self).items() if k != "path"}
+        return {"key": self.key, "kind": self.kind, "layer": self.layer, "xy": list(self.xy)}
 
 
 @dataclass
