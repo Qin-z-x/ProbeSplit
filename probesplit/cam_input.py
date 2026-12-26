@@ -108,11 +108,14 @@ def parse_layer(raw: str, *, allow_empty: bool = False):
             no, shape, w, h = tool.groups()
             require(no not in tools and (h is None) == (shape == "C"), "不支持重复光圈或孔洞光圈")
             width, height = float(w), float(h or w)
-            require(0.02 <= min(width, height) and max(width, height) <= 50, "光圈尺寸超出支持范围")
+            # Some 4.1.140 exports declare a tiny spare D-code that is never
+            # selected. Keep the 20 µm floor on every selected aperture.
+            require(0 < min(width, height) and max(width, height) <= 50, "光圈尺寸超出支持范围")
             tools[no] = (shape, width, height)
         elif choice := re.fullmatch(r"G54D(\d+)\*", line):
             require(choice[1] in tools, "引用了未定义的光圈")
             active = tools[choice[1]]
+            require(min(active[1:]) >= 0.02, "选中光圈尺寸超出支持范围")
         elif coord := PLOT.fullmatch(line):
             require(active is not None, "绘制前未选择光圈")
             point = (int(coord[1]) / 100000, int(coord[2]) / 100000)

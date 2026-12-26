@@ -95,6 +95,15 @@ class ManufacturingTests(unittest.TestCase):
         self.assertEqual(r["signature"]["V01"], "100001")
         self.assertEqual(r["checked_bits"], 42)
 
+    def test_spare_code_below_resolution_must_remain_unused(self):
+        raw = (LAB / NAMES[1]).read_text(encoding="utf-8-sig")
+        with_spare = raw.replace("G75*", "%ADD90C,0.0147*%\nG75*")
+        self.assertEqual(parse_layer(raw), parse_layer(with_spare))
+        with self.assertRaisesRegex(ProbeError, "选中光圈"):
+            parse_layer(with_spare.replace("M02*", "G54D90*\nM02*"))
+        with self.assertRaisesRegex(ProbeError, "尺寸"):
+            parse_layer(with_spare.replace("0.0147", "0.0000"))
+
     def test_dialect_limits(self):
         raw = (LAB / NAMES[0]).read_text(encoding="utf-8-sig")
         for command in (
