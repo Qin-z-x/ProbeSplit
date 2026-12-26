@@ -24,7 +24,12 @@ def require(ok: object, message: str) -> None:
 
 
 def number(v: Any) -> bool:
-    return type(v) in (int, float) and math.isfinite(v) and abs(v) < 1_000_000
+    return type(v) in (int, float) and abs(v) < 1_000_000 and math.isfinite(v)
+
+
+def code(value: Any, *valid: int) -> bool:
+    """EDA enumeration values and counts must not be booleans or rounded floats."""
+    return type(value) is int and value in valid
 
 
 def point(v: Any) -> bool:
@@ -35,11 +40,37 @@ def text(v: Any, *, empty: bool = False) -> bool:
     return isinstance(v, str) and (empty or bool(v.strip())) and len(v) <= 160 and v.isprintable()
 
 
+def _unique(pairs):
+    result = {}
+    for name, value in pairs:
+        require(name not in result, "JSON 有重复字段，请移除歧义后再导入")
+        result[name] = value
+    return result
+
+
+def _finite(raw):
+    value = float(raw)
+    require(math.isfinite(value), "JSON 出现非有限数值")
+    return value
+
+
 def read_json(path: Path):
-    require(path.stat().st_size <= MAX_INPUT, "文件超过 16 MiB，请缩小样板")
+    require(path.is_file(), f"找不到 JSON 文件 {path.name}")
+    size = path.stat().st_size
+    require(size <= MAX_INPUT, "需要不超过 16 MiB 的 JSON 文件")
     try:
-        return json.loads(path.read_text(encoding="utf-8-sig"))
-    except (UnicodeError, ValueError) as exc:
+        with path.open("rb") as f:
+            raw = f.read(size + 1)
+        require(len(raw) == size, "读取时文件大小变化，请保存后重试")
+        return json.loads(
+            raw.decode("utf-8-sig"),
+            object_pairs_hook=_unique,
+            parse_float=_finite,
+            parse_constant=_finite,
+        )
+    except ProbeError:
+        raise
+    except (UnicodeError, ValueError, RecursionError) as exc:
         raise ProbeError(f"{path.name} 不是有效的 UTF-8 JSON") from exc
 
 
@@ -64,14 +95,19 @@ def save_json(path: Path, data: Any) -> None:
 def validate_pad(pad: dict) -> None:
     ref = pad["label"]
     require(text(ref) and point(pad["xy"]) and number(pad["angle"]), f"损坏的焊盘 {ref}")
-    require(pad["layer"] in (1, 2, 12), f"{ref} 层不受支持")
+    require(code(pad["layer"], 1, 2, 12), f"{ref} 层不受支持")
+    require(
+        text(pad["ref"], empty=True) and text(pad["pin"], empty=not pad["ref"]),
+        f"{ref} 位号或引脚名无效",
+    )
+    require(type(pad["plated"]) is bool, f"{ref} 金属化标识缺失")
     require(point(pad["offset"]), f"{ref} 缺少孔偏移量")
     shape, w, h = pad["shape"]
     require(
         shape in ("RECT", "ELLIPSE", "OVAL") and all(number(n) and n > 0 for n in [w, h]),
         f"{ref} 焊盘形状不受支持",
     )
-    require(pad["kind"] in (0, 1, 2), f"{ref} 焊盘类型不受支持")
+    require(code(pad["kind"], 0, 1, 2), f"{ref} 焊盘类型不受支持")
     if pad["layer"] == 12:
         hole = pad["hole"]
         require(
@@ -97,9 +133,13 @@ def validate(board: dict) -> dict:
     try:
         require(board["schema"] == SCHEMA and board["unit"] == "mm", "快照版本或单位不匹配")
         require(text(board["name"]) and text(board["pcb"]), "工程名或 PCB 名无效")
-        require(board["layers"] == [1, 2], "仅支持双层普通信号层")
         require(
-            not board["unsupported"], f"存在未建模的铜或约束结构 {str(board['unsupported'])[:130]}"
+            board["layers"] == [1, 2] and all(type(x) is int for x in board["layers"]),
+            "仅支持双层普通信号层",
+        )
+        require(
+            board["unsupported"] == [],
+            f"未支持结构清单无效或存在未建模的铜或约束结构 {str(board['unsupported'])[:130]}",
         )
         outline = board["outline"]
         require(3 <= len(outline) <= 20000 and all(point(p) for p in outline), "缺少有效板框")
@@ -107,9 +147,10 @@ def validate(board: dict) -> dict:
         require(boundary.is_valid and boundary.area > 0, "板框退化或自交")
         require(isinstance(board["checks"], dict), "缺少检查元数据")
         for name in ("drc", "schDrc", "ratlines"):
-            require(board["checks"][name] == 0, f"未通过工程基线 {name}")
+            require(code(board["checks"][name], 0), f"未通过工程基线 {name}")
         seen = set()
         labels = set()
+        drilled = set()
         for kind in ("pads", "traces", "vias"):
             require(isinstance(board[kind], list) and len(board[kind]) < 100000, "图元数或格式超限")
             for obj in board[kind]:
@@ -123,7 +164,7 @@ def validate(board: dict) -> dict:
                     labels.add(obj["label"])
                 elif kind == "traces":
                     require(
-                        obj["layer"] in (1, 2)
+                        code(obj["layer"], 1, 2)
                         and point(obj["a"])
                         and point(obj["b"])
                         and obj["a"] != obj["b"]
@@ -133,15 +174,29 @@ def validate(board: dict) -> dict:
                     )
                 else:
                     require(
-                        obj["kind"] == 0
+                        code(obj["kind"], 0)
                         and point(obj["xy"])
                         and number(obj["drill"])
                         and number(obj["diameter"])
                         and 0 < obj["drill"] < obj["diameter"],
                         f"仅支持有效的普通贯通过孔 {oid}",
                     )
+                    where = tuple(obj["xy"])
+                    require(where not in drilled, f"过孔中心重复 {oid}")
+                    drilled.add(where)
         require(len(board["pads"]) >= 2 and board["traces"], "工程缺少可测焊盘或布线")
         # The set of physical pads may exceed the set of logical pin numbers.
+        require(
+            isinstance(board["pins"], list) and 0 < len(board["pins"]) <= len(board["pads"]),
+            "原理图引脚列表无效",
+        )
+        require(
+            all(
+                text(p["ref"]) and text(p["pin"]) and text(p["net"], empty=True)
+                for p in board["pins"]
+            ),
+            "原理图引脚数据无效",
+        )
         ends = Counter((p["ref"], p["pin"], p["net"]) for p in board["pads"] if p["ref"])
         schematic = [(p["ref"], p["pin"], p["net"]) for p in board["pins"]]
         require(len({(r, p) for r, p, _ in schematic}) == len(schematic), "原理图引脚编号重复")
@@ -149,7 +204,15 @@ def validate(board: dict) -> dict:
         fingerprint(board)
     except ProbeError:
         raise
-    except (KeyError, TypeError, IndexError, AttributeError, ValueError, OverflowError) as exc:
+    except (
+        KeyError,
+        TypeError,
+        IndexError,
+        AttributeError,
+        ValueError,
+        OverflowError,
+        RecursionError,
+    ) as exc:
         raise ProbeError(f"快照字段不完整或不合法 {exc}") from exc
     return board
 

@@ -1,0 +1,73 @@
+{
+  "schema": "probesplit.readback/1",
+  "date": "2026-12-26",
+  "mode": "offline",
+  "scope": "Local copies reopened via JLCEDA Pro, compared with archived snapshots. No physical testing.",
+  "records": [
+    {
+      "board": "splitlab",
+      "editor_version": "4.1.140",
+      "snapshot": "e58ffe7aba1a9f63465e5ccbaba4084bc997be20de934d029446cead6db59df6",
+      "project_before_after": "effed7eed1f1bea10052fe43693a2da55959563a08105ba9099f80268e6cd73b",
+      "route": "1c022f78dbf1e4efecc3a5effce4a0e40d94c4334a6f4e2684a20c3cae2814b7",
+      "pads": 9,
+      "vias": 1,
+      "traces": 14,
+      "drc": 0,
+      "schematic_drc": 0,
+      "ratlines": 0
+    },
+    {
+      "board": "pulse",
+      "editor_version": "4.1.140",
+      "snapshot": "e1e12da33075b702c4f14d3301c9925e368f1ceab63e6c69cbf609b70be55bbe",
+      "project_before_after": "9d916a01eaa724e164a468d667c017cd5a63f10c0a7e0efed61648fc1191f40d",
+      "route": "8fe6c5582729906ec1d19555d7a0a62298073414522f8df6c7fa0c99478e5319",
+      "pads": 60,
+      "vias": 17,
+      "traces": 201,
+      "drc": 0,
+      "schematic_drc": 0,
+      "ratlines": 0
+    },
+    {
+      "board": "pulse-ground",
+      "editor_version": "4.1.140",
+      "snapshot": "f6e6c9c89d9e490ab2390ab2d307bc6ec5e6c96e5754b2e98e7e7d2040428e5f",
+      "project_before_after": "bbce56596ce99bf13dc87112bb0dbd430e36c7bf5d2a14195af43c390c307085",
+      "route": "a4534d580db5321a085928d58bd2865a719d6c357304290e9753fa498c552687",
+      "pads": 63,
+      "vias": 17,
+      "traces": 204,
+      "drc": 0,
+      "schematic_drc": 0,
+      "ratlines": 0
+    },
+    {
+      "board": "splitlab-ps1",
+      "editor_version": "4.1.140",
+      "snapshot": "b51f72192c28c733e6dca00da1427a69d318fabd80ae0df57838e9a753ffb97c",
+      "project_before_after": "888c5eb21e94bb5e4e7cc30b8509b1904cd9ea317ca92a6cabecc45a1f39137e",
+      "route": "44f9c70a373a1125dea2681557b90ed956337cb6a073a77558d9433322106631",
+      "pads": 10,
+      "vias": 1,
+      "traces": 15,
+      "drc": 0,
+      "schematic_drc": 0,
+      "ratlines": 0
+    },
+    {
+      "board": "pulse-ps1",
+      "editor_version": "4.1.140",
+      "snapshot": "89bc3b3653e7831f0107ad2bb280b396e3aa23f6ffe72693fe54d648ab037969",
+      "project_before_after": "b8e83dbfb6d314568cdc1ac35e5726c03c0d6a2a0d71594bb849a0315ca37ee3",
+      "route": "598bb51d17627fce9cc672f2d55d500b7d666ffd6d06468bd7a39634d33de283",
+      "pads": 61,
+      "vias": 17,
+      "traces": 202,
+      "drc": 0,
+      "schematic_drc": 0,
+      "ratlines": 0
+    }
+  ]
+}

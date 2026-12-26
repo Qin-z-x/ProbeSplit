@@ -1936,7 +1936,27 @@ const ProbeEngine = (() => {
     }
     return { analyze, split, valueAt, parse, pairIndex };
   }
-  return { create };
+  function decodeLog(text) {
+    // Validate syntax with the platform parser. Then check object member names
+    // before trusting any value. JSON.parse alone silently keeps the final copy.
+    const log = JSON.parse(text);
+    const nesting = [];
+    for (const match of text.matchAll(/"(?:\\.|[^"\\])*"(?:\s*:)?|[{}\[\]]/g)) {
+      const s = match[0];
+      if (s === "{" || s === "[") {
+        if (nesting.length >= 64) throw Error("记录嵌套过深");
+        nesting.push(s === "{" ? new Set() : null);
+      } else if (s === "}" || s === "]") nesting.pop();
+      else if (s.endsWith(":")) {
+        const key = JSON.parse(s.slice(0, -1));
+        const names = nesting.at(-1);
+        if (names.has(key)) throw Error("记录有重复字段，无法判断应使用哪个值");
+        names.add(key);
+      }
+    }
+    return log;
+  }
+  return { create, decodeLog };
 })();
 if (typeof module !== "undefined") module.exports = ProbeEngine;
 </script>
@@ -3378,7 +3398,8 @@ const ProbeInsights = (() => {
     if (!file) return;
     try {
       if (file.size > 2 * 1024 * 1024) throw Error("记录文件超过 2 MiB");
-      const raw = JSON.parse(await file.text());
+      const text = new TextDecoder("utf-8", { fatal: true }).decode(await file.arrayBuffer());
+      const raw = ProbeEngine.decodeLog(text);
       const dest = data.cases.findIndex((c) => c.model === raw?.model && c.net === raw?.net);
       if (dest < 0) throw Error("当前诊断台没有匹配的板卡、测点或截面清单。");
       const target = data.cases[dest];

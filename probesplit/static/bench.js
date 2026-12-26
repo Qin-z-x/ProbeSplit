@@ -516,7 +516,8 @@
     if (!file) return;
     try {
       if (file.size > 2 * 1024 * 1024) throw Error("记录文件超过 2 MiB");
-      const raw = JSON.parse(await file.text());
+      const text = new TextDecoder("utf-8", { fatal: true }).decode(await file.arrayBuffer());
+      const raw = ProbeEngine.decodeLog(text);
       const dest = data.cases.findIndex((c) => c.model === raw?.model && c.net === raw?.net);
       if (dest < 0) throw Error("当前诊断台没有匹配的板卡、测点或截面清单。");
       const target = data.cases[dest];

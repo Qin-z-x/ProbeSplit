@@ -29,6 +29,8 @@ python -m probesplit report examples/splitlab.json -n STAR --copper -o out/star.
 
 “导出记录”把当前网络的读数和禁测列表另存为 JSON。导入时由诊断台匹配板卡、故障位置和测量顺序，再独立计算结果。浏览器内的会话只在该页面有效。刷新或关页前先保存。记录中的来源字段由输入方填写，无法鉴别伪造或证明真有物理测量。
 
+浏览器只接收 2 MiB 以内的 UTF-8 记录。嵌套超过 64 层、同一对象内字段重名及超过 512 行的读数会被拒绝。可以使用自带的[误读记录](../examples/logs/star-contact.json)试验，导入后应保持一次误读复核开启，并推荐 B1.1 和 C1.1。只导入自己的或有权使用的记录。
+
 ```sh
 python -m probesplit diagnose examples/pulse.json -n BAT --sites examples/bat.sites.json --replay out/two.json
 python -m tools.check_web

@@ -17,13 +17,21 @@ const fs = require("node:fs");
 const engine = require("./probesplit/static/engine.js");
 const data=JSON.parse(fs.readFileSync(0,"utf8"));
 const result=[];
+const sameMember = '{"x":1,"' + String.fromCharCode(92) + 'u0078":2}';
+for(const bad of ['{"x":1,"x":2}', sameMember,'{"readings":[{"pair":[],"pair":[]}]}',"[".repeat(65)+"]".repeat(65)]){
+  let rejected=false;
+  try{engine.decodeLog(bad);}catch{rejected=true;}
+  if(!rejected)throw Error("duplicate or too deeply nested log accepted");
+}
+const quoted=JSON.stringify({note:'} { "x": ["readings"]',values:[{x:1},{x:2}]});
+if(JSON.stringify(engine.decodeLog(quoted))!==quoted)throw Error("valid nested log rejected");
 for(const group of data){
   const runner=engine.create(group.model);
   for(const test of group.trials)result.push(runner.analyze(test.rows,test.blocked,test.recheck));
   const {matrix,model,net}=group.model;
   const readings=[{pair:matrix.tests[0],value:"open",source:"simulation"}];
   const record={schema:"probesplit.log/1",model,net,blocked:[],readings};
-  if(runner.parse(record).rows[0].source!=="simulation")throw Error("lost evidence source");
+  if(runner.parse(engine.decodeLog(JSON.stringify(record))).rows[0].source!=="simulation")throw Error("lost evidence source");
   const guarded={...record,schema:"probesplit.log/2",policy:"one-error",
     readings:[{...readings[0],inverted:true}]};
   if(!runner.parse(guarded).recheck||!runner.parse(guarded).rows[0].inverted)

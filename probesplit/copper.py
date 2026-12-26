@@ -24,7 +24,7 @@ from shapely import (
 )
 
 from . import ProbeError
-from .board import XY, fingerprint, point, require, text, validate
+from .board import XY, code, fingerprint, point, require, text, validate
 
 GRID = 0.000001
 EPS = 0.00001
@@ -199,6 +199,12 @@ class Copper:
         self.metals = {
             l: union_all([covered(plates, l), self.anchors[l]], grid_size=GRID) for l in LAYERS
         }
+        boundary = Polygon(board["outline"]).buffer(EPS)
+        for layer, metal in self.metals.items():
+            require(
+                metal.is_empty or boundary.covers(metal),
+                f"L{layer} 目标网铜超出板框，未建模铣边或板边触点",
+            )
         # Do not infer continuity from a net label in the presence of a short.
         for items, make in [
             (board["traces"], stroke),
@@ -308,12 +314,12 @@ class Copper:
             layer = spec.get("layer")
             if spec["kind"] == "via":
                 require(
-                    layer == 12 and any(math.dist(v["xy"], p) < EPS for v in self.vias),
+                    code(layer, 12) and sum(math.dist(v["xy"], p) < EPS for v in self.vias) == 1,
                     f"找不到指定的过孔 {p}",
                 )
                 sites.append(Site(spec["key"], "via", layer, p))
             else:
-                require(layer in LAYERS, "指定截面层错误")
+                require(code(layer, *LAYERS), "指定截面层错误")
                 hit = [path for path in paths[layer] if LineString(path).distance(Point(p)) < EPS]
                 require(len(hit) == 1, f"指定截面不在唯一的裸露走线上 {p}")
                 sites.append(Site(spec["key"], "trace", layer, p, hit[0]))

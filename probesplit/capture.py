@@ -10,7 +10,7 @@ from pathlib import Path
 from shapely import LineString, union_all
 
 from . import ProbeError
-from .board import SCHEMA, fingerprint, require, validate
+from .board import SCHEMA, code, fingerprint, number, point, require, validate
 from .bridge import Bridge, isolated
 
 MIL_MM = 0.0254
@@ -18,6 +18,7 @@ ROUTE_TOLERANCE = 0.003  # Only for comparing exports. Never used to connect tra
 
 
 def mm(x):
+    require(number(x), "EDA 返回的尺寸或坐标不是有效数值")
     return round(float(x) * MIL_MM, 6)
 
 
@@ -34,6 +35,10 @@ def unique_pads(rows: list[dict]) -> list[dict]:
     # Use ID to join these views, not pin number: a shield may have four pad 7s.
     by_id: dict[str, dict] = {}
     for item in rows:
+        require(
+            number(item["angle"]) and code(item["layer"], 1, 2, 12) and code(item["kind"], 0, 1, 2),
+            "EDA 返回无效的焊盘层、角度或类型",
+        )
         p = {**item, "angle": round(item["angle"], 6) % 360}
         key = p["id"]
         if key in by_id:
@@ -105,7 +110,8 @@ def match_route(pads, traces, vias, route):
             observed[ref, pin, net or ""] += 1
     require(not independent, "独立焊盘未出现在布线快照")
     require(expected == observed, "布线快照与器件焊盘的数量或网名不符")
-    require(sorted(route["layers"]["route"]) == [1, 2], "布线快照的信号层不符")
+    layers = route["layers"]["route"]
+    require(sorted(layers) == [1, 2] and all(code(n, 1, 2) for n in layers), "布线快照的信号层不符")
     remaining = list(route["vias"])
     for v in vias:
         candidates = [
@@ -125,6 +131,14 @@ def match_route(pads, traces, vias, route):
         )
     segments = 0
     for t in route["tracks"]:
+        require(
+            code(t["layer"], 1, 2)
+            and number(t["width"])
+            and t["width"] > 0
+            and len(t["path"]) >= 2
+            and all(point(p) for p in t["path"]),
+            "布线快照中的路径或层不合法",
+        )
         line = LineString(t["path"])
         segments += len(t["path"]) - 1
         observed_lines[t["net"], t["layer"], round(t["width"], 3)].append(line)
@@ -151,9 +165,15 @@ def match_route(pads, traces, vias, route):
 
 def normalize(raw: dict) -> dict:
     try:
-        require(raw["ratlines"] == raw["ratItems"] == 0, "设计有未布通飞线，不能用作完整基线")
+        require(
+            code(raw["ratlines"], 0) and code(raw["ratItems"], 0),
+            "飞线检查缺失或存在未布通飞线，不能用作完整基线",
+        )
         for name in ("drc", "schDrc"):
-            require(raw[name]["count"] == 0, f"设计检查 {name} 未通过 {raw[name]['types']}")
+            require(
+                code(raw[name]["count"], 0) and raw[name]["types"] == [],
+                f"设计检查 {name} 未通过 {raw[name]['types']}",
+            )
         route = raw["route"]
         unsupported = [
             f"{item['kind']} {item['id']}"
