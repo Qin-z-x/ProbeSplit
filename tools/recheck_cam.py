@@ -20,7 +20,7 @@ def run(bundle, verbose=False):
         board = load(EX / (file + ".json"))
         art = read_artwork(EX / "cam" / file)
         require(entry["members"] == art.checksums, "制造文件成员摘要不符")
-        if file.endswith("-ps1"):
+        if file.endswith(("-ps1", "-ground")):
             proof = read_json(ROOT / "evidence" / (file.removesuffix("-ps1") + "-verified.json"))
             require(entry["archive_sha256"] == proof["gerber_sha256"], "改版制造包摘要不符")
         mapping[fingerprint(board)] = (file, art)

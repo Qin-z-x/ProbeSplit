@@ -13,7 +13,7 @@ from probesplit import ProbeError, __version__
 from probesplit.board import load, read_json, require, save_json
 from probesplit.bridge import digest
 from probesplit.report import render
-from tools import check_web, recheck_cam
+from tools import check_web, recheck_cam, recheck_stencil
 from tools.demo import EX, ROOT, build
 
 
@@ -89,7 +89,7 @@ def verify(require_web=False):
     suite = unittest.defaultTestLoader.discover(str(ROOT / "tests"), top_level_dir=str(ROOT))
     result = unittest.TextTestRunner(verbosity=1).run(suite)
     require(result.testsRun > 0 and result.wasSuccessful() and not result.skipped, "测试未完整通过")
-    stage(2, "从四份快照重建演示，核对网页和每步真值")
+    stage(2, "从原厂快照重建演示，核对网页和每步真值")
     bundle = build()
     html = render(bundle)
     require(
@@ -102,8 +102,9 @@ def verify(require_web=False):
     require(
         manufacturing == read_json(ROOT / "evidence/cam-check.json"), "制造文件复算与快照证据不符"
     )
-    stage(4, "核对原生样板摘要、缺铜记录和改版回读结果，不启动 EDA")
+    stage(4, "核对原生样板、缺铜、改版与钢网正反例，不启动 EDA")
     native = native_records(manufacturing["cases"])
+    stencils = recheck_stencil.run()
     stage(5, "用 Node.js 比较网页端与 Python 的每一步决策")
     web = None
     if shutil.which("node"):
@@ -121,6 +122,7 @@ def verify(require_web=False):
         "html_sha256_lf": hashlib.sha256(html.encode()).hexdigest(),
         "manufacturing_bits": manufacturing["total_bits"],
         "recorded_native_omissions": native,
+        "stencil_checks": stencils,
         "web": web,
         "summary": {
             k: sum(r[k] for r in rows)

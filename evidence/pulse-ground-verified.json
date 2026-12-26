@@ -1,0 +1,541 @@
+{
+  "net": "GND",
+  "comparison": "same_discrete_sites",
+  "fixed_sites": {
+    "schema": "probesplit.sites/1",
+    "net": "GND",
+    "sites": [
+      {
+        "key": "T01",
+        "kind": "trace",
+        "layer": 1,
+        "xy": [
+          3.302025,
+          3.42682
+        ]
+      },
+      {
+        "key": "T02",
+        "kind": "trace",
+        "layer": 1,
+        "xy": [
+          3.960577,
+          4.930184
+        ]
+      },
+      {
+        "key": "T03",
+        "kind": "trace",
+        "layer": 1,
+        "xy": [
+          4.402023,
+          10.24422
+        ]
+      },
+      {
+        "key": "T04",
+        "kind": "trace",
+        "layer": 1,
+        "xy": [
+          4.402023,
+          13.874014
+        ]
+      },
+      {
+        "key": "T05",
+        "kind": "trace",
+        "layer": 1,
+        "xy": [
+          4.852022,
+          7.227723
+        ]
+      },
+      {
+        "key": "T06",
+        "kind": "trace",
+        "layer": 1,
+        "xy": [
+          5.202022,
+          17.596701
+        ]
+      },
+      {
+        "key": "T07",
+        "kind": "trace",
+        "layer": 1,
+        "xy": [
+          9.652006,
+          10.805071
+        ]
+      },
+      {
+        "key": "T08",
+        "kind": "trace",
+        "layer": 1,
+        "xy": [
+          10.352011,
+          7.102723
+        ]
+      },
+      {
+        "key": "T09",
+        "kind": "trace",
+        "layer": 1,
+        "xy": [
+          12.0535,
+          9.723114
+        ]
+      },
+      {
+        "key": "T10",
+        "kind": "trace",
+        "layer": 1,
+        "xy": [
+          11.30201,
+          4.821631
+        ]
+      },
+      {
+        "key": "T11",
+        "kind": "trace",
+        "layer": 1,
+        "xy": [
+          11.952008,
+          3.426747
+        ]
+      },
+      {
+        "key": "T12",
+        "kind": "trace",
+        "layer": 1,
+        "xy": [
+          13.552005,
+          12.971615
+        ]
+      },
+      {
+        "key": "T13",
+        "kind": "trace",
+        "layer": 1,
+        "xy": [
+          14.930457,
+          11.071619
+        ]
+      },
+      {
+        "key": "T14",
+        "kind": "trace",
+        "layer": 1,
+        "xy": [
+          16.780504,
+          12.050123
+        ]
+      },
+      {
+        "key": "T15",
+        "kind": "trace",
+        "layer": 1,
+        "xy": [
+          17.351997,
+          17.769192
+        ]
+      },
+      {
+        "key": "T16",
+        "kind": "trace",
+        "layer": 1,
+        "xy": [
+          17.851996,
+          15.821609
+        ]
+      },
+      {
+        "key": "T17",
+        "kind": "trace",
+        "layer": 1,
+        "xy": [
+          19.076994,
+          13.796613
+        ]
+      },
+      {
+        "key": "T18",
+        "kind": "trace",
+        "layer": 1,
+        "xy": [
+          24.371302,
+          20.90228
+        ]
+      },
+      {
+        "key": "T19",
+        "kind": "trace",
+        "layer": 1,
+        "xy": [
+          32.219481,
+          18.304091
+        ]
+      },
+      {
+        "key": "T20",
+        "kind": "trace",
+        "layer": 1,
+        "xy": [
+          32.658196,
+          12.071617
+        ]
+      },
+      {
+        "key": "T21",
+        "kind": "trace",
+        "layer": 1,
+        "xy": [
+          35.251962,
+          13.821613
+        ]
+      },
+      {
+        "key": "T22",
+        "kind": "trace",
+        "layer": 1,
+        "xy": [
+          37.051958,
+          8.846623
+        ]
+      },
+      {
+        "key": "T23",
+        "kind": "trace",
+        "layer": 2,
+        "xy": [
+          4.402023,
+          12.171616
+        ]
+      },
+      {
+        "key": "T24",
+        "kind": "trace",
+        "layer": 2,
+        "xy": [
+          7.252018,
+          9.321622
+        ]
+      },
+      {
+        "key": "T25",
+        "kind": "trace",
+        "layer": 2,
+        "xy": [
+          19.009757,
+          19.779364
+        ]
+      },
+      {
+        "key": "V01",
+        "kind": "via",
+        "layer": 12,
+        "xy": [
+          4.402023,
+          11.321618
+        ]
+      },
+      {
+        "key": "V02",
+        "kind": "via",
+        "layer": 12,
+        "xy": [
+          4.402023,
+          13.021615
+        ]
+      },
+      {
+        "key": "V03",
+        "kind": "via",
+        "layer": 12,
+        "xy": [
+          4.852022,
+          9.321622
+        ]
+      },
+      {
+        "key": "V04",
+        "kind": "via",
+        "layer": 12,
+        "xy": [
+          9.652013,
+          9.321622
+        ]
+      },
+      {
+        "key": "V05",
+        "kind": "via",
+        "layer": 12,
+        "xy": [
+          17.351997,
+          18.121605
+        ]
+      },
+      {
+        "key": "V06",
+        "kind": "via",
+        "layer": 12,
+        "xy": [
+          24.151984,
+          21.221598
+        ]
+      }
+    ],
+    "order": [
+      "C1.2",
+      "C2.2",
+      "C3.2",
+      "C4.2",
+      "C5.2",
+      "C6.2",
+      "D2.1",
+      "J1.7~1",
+      "J1.7~2",
+      "J1.7~3",
+      "J1.7~4",
+      "J1.A12",
+      "J1.B12",
+      "J2.2",
+      "R1.2",
+      "R2.2",
+      "R3.2",
+      "U1.2",
+      "U2.1",
+      "U3.2"
+    ]
+  },
+  "old_board": "e1e12da33075b702c4f14d3301c9925e368f1ceab63e6c69cbf609b70be55bbe",
+  "new_board": "f6e6c9c89d9e490ab2390ab2d307bc6ec5e6c96e5754b2e98e7e7d2040428e5f",
+  "original_columns_preserved": 190,
+  "original_pads_preserved": 60,
+  "new_terminals": [
+    "@PS1",
+    "@PS2",
+    "@PS3"
+  ],
+  "before": {
+    "classes": 22,
+    "pairs": 496,
+    "distinguished": 473,
+    "ambiguous": 23
+  },
+  "after": {
+    "classes": 25,
+    "pairs": 496,
+    "distinguished": 483,
+    "ambiguous": 13
+  },
+  "gain": 10,
+  "before_groups": [
+    [
+      "OK"
+    ],
+    [
+      "T01"
+    ],
+    [
+      "T02"
+    ],
+    [
+      "T03",
+      "T04",
+      "T23",
+      "V01",
+      "V02"
+    ],
+    [
+      "T05"
+    ],
+    [
+      "T06"
+    ],
+    [
+      "T07"
+    ],
+    [
+      "T08"
+    ],
+    [
+      "T09"
+    ],
+    [
+      "T10"
+    ],
+    [
+      "T11"
+    ],
+    [
+      "T12"
+    ],
+    [
+      "T13"
+    ],
+    [
+      "T14"
+    ],
+    [
+      "T15",
+      "T18",
+      "T25",
+      "V05",
+      "V06"
+    ],
+    [
+      "T16"
+    ],
+    [
+      "T17"
+    ],
+    [
+      "T19"
+    ],
+    [
+      "T20"
+    ],
+    [
+      "T21"
+    ],
+    [
+      "T22"
+    ],
+    [
+      "T24",
+      "V03",
+      "V04"
+    ]
+  ],
+  "after_groups": [
+    [
+      "OK"
+    ],
+    [
+      "T01"
+    ],
+    [
+      "T02"
+    ],
+    [
+      "T03",
+      "T04",
+      "T23",
+      "V01",
+      "V02"
+    ],
+    [
+      "T05"
+    ],
+    [
+      "T06"
+    ],
+    [
+      "T07"
+    ],
+    [
+      "T08"
+    ],
+    [
+      "T09"
+    ],
+    [
+      "T10"
+    ],
+    [
+      "T11"
+    ],
+    [
+      "T12"
+    ],
+    [
+      "T13"
+    ],
+    [
+      "T14"
+    ],
+    [
+      "T15",
+      "V05"
+    ],
+    [
+      "T16"
+    ],
+    [
+      "T17"
+    ],
+    [
+      "T18",
+      "V06"
+    ],
+    [
+      "T19"
+    ],
+    [
+      "T20"
+    ],
+    [
+      "T21"
+    ],
+    [
+      "T22"
+    ],
+    [
+      "T24",
+      "V03"
+    ],
+    [
+      "T25"
+    ],
+    [
+      "V04"
+    ]
+  ],
+  "old_checks": {
+    "drc": 0,
+    "schDrc": 0,
+    "ratlines": 0,
+    "pad_observations": 120,
+    "route_paths": 106,
+    "route_segments": 224,
+    "sampled_hausdorff_mm": 7.72e-05,
+    "comparison_tolerance_mm": 0.003,
+    "route_pads": 60,
+    "route_vias": 17
+  },
+  "new_checks": {
+    "drc": 0,
+    "schDrc": 0,
+    "ratlines": 0,
+    "pad_observations": 123,
+    "route_paths": 109,
+    "route_segments": 227,
+    "sampled_hausdorff_mm": 7.72e-05,
+    "comparison_tolerance_mm": 0.003,
+    "route_pads": 63,
+    "route_vias": 17
+  },
+  "gerber_flash_check": [
+    {
+      "pin": "PS1",
+      "copper_mm": 0.8,
+      "mask_mm": 0.9,
+      "paste_flashes": 0
+    },
+    {
+      "pin": "PS2",
+      "copper_mm": 0.8,
+      "mask_mm": 0.9,
+      "paste_flashes": 0
+    },
+    {
+      "pin": "PS3",
+      "copper_mm": 0.8,
+      "mask_mm": 0.9,
+      "paste_flashes": 0
+    }
+  ],
+  "gerber_sha256": "a55709c170a418610206411aff712af6d7b43b9654bff55078ff5dc11ff40743",
+  "source_preserved": "9d916a01eaa724e164a468d667c017cd5a63f10c0a7e0efed61648fc1191f40d"
+}

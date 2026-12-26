@@ -96,8 +96,20 @@ def physical_row(board: dict, net: str, labels: list[str], cut: Site | None) -> 
     voids = []
     for p in pads:
         if p["hole"]:
-            require(p["hole"][0] == "ROUND" and p["offset"] == [0, 0], "参考法仅支持同心圆孔")
-            voids.append(Point(p["xy"]).buffer(p["hole"][1] / 2, quad_segs=24))
+            hole = p["hole"]
+            if hole[0] == "ROUND":
+                require(p["offset"] == [0, 0], "参考法不支持偏心圆孔")
+                voids.append(Point(p["xy"]).buffer(hole[1] / 2, quad_segs=24))
+            else:
+                require(hole[0] == "SLOT" and p["angle"] == 0, "参考法不支持旋转槽孔")
+                x, y = (a + b for a, b in zip(p["xy"], p["offset"], strict=True))
+                w, h = hole[1:]
+                radius = min(w, h) / 2
+                # The rectangle and two end circles form the actual routed void.
+                dx, dy = w / 2 - radius, h / 2 - radius
+                voids.append(
+                    LineString([(x - dx, y - dy), (x + dx, y + dy)]).buffer(radius, quad_segs=24)
+                )
     for via in vias:
         voids.append(Point(via["xy"]).buffer(via["drill"] / 2, quad_segs=24))
     holes = union_all(voids)

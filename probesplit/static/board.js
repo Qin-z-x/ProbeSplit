@@ -31,7 +31,7 @@ const BoardView = (() => {
       whole = false,
       zoom = 1,
       pan = [0, 0],
-      proposed = null,
+      proposed = [],
     } = opts;
     const mini = node.id === "mini-board";
     const uid = mini ? "s" : "m";
@@ -151,9 +151,9 @@ const BoardView = (() => {
             hh = p.hole.at(-1) * s;
           svg +=
             '<rect x="' +
-            -hw / 2 +
+            (p.offset[0] * s - hw / 2) +
             '" y="' +
-            -hh / 2 +
+            (-p.offset[1] * s - hh / 2) +
             '" width="' +
             hw +
             '" height="' +
@@ -366,9 +366,10 @@ const BoardView = (() => {
         "</text>";
       return html;
     }
-    if (proposed && visible(proposed.layer)) {
-      const [x, y] = project(proposed.xy);
-      const radius = Math.max(9, 0.4 * s);
+    for (const point of proposed) {
+      if (!visible(point.layer)) continue;
+      const [x, y] = project(point.xy);
+      const radius = Math.max(9, point.diameter * 0.5 * s);
       svg +=
         '<circle cx="' +
         x +
@@ -384,7 +385,7 @@ const BoardView = (() => {
         '" r="' +
         (radius + 6) +
         '" stroke="#75f2ce" fill="none" stroke-dasharray="4 3"/>';
-      svg += badgeFor([x, y], "PS1", 0, false, true);
+      svg += badgeFor([x, y], point.name, 0, false, true);
     }
     for (const p of activePads) {
       const [x, y] = project(p.xy);

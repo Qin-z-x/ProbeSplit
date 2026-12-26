@@ -17,11 +17,20 @@ class SurveyTests(unittest.TestCase):
         overview = report.inventory[0]
         self.assertEqual(overview["unnamed_pads"], 1)
         self.assertEqual(len(overview["nets"]), 14)
-        self.assertEqual(len(report.cases), 13)
+        self.assertEqual(len(report.cases), 14)
         self.assertEqual(sorted(x["net"] for x in overview["nets"]), named_nets(board))
-        self.assertIn("槽孔", overview["nets"][-1]["error"])
-        for row in overview["nets"][:-1]:
+        for row in overview["nets"]:
             self.assertEqual(report.cases[row["index"]]["model"], row["model"])
+
+    def test_unsupported_rotation_only_excludes_affected_net(self):
+        board = load(EX / "pulse.json")
+        slot = next(p for p in board["pads"] if p["label"] == "J1.7~1")
+        slot["angle"] = 180
+        report = build_inventory(board)
+        rejected = [row for row in report.inventory[0]["nets"] if "error" in row]
+        self.assertEqual([x["net"] for x in rejected], ["GND"])
+        self.assertIn("槽孔", rejected[0]["error"])
+        self.assertEqual(len(report.cases), 13)
 
     def test_whole_board_scan(self):
         with tempfile.TemporaryDirectory() as temp:

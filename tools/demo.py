@@ -6,9 +6,7 @@ from argparse import ArgumentParser
 from copy import deepcopy
 from pathlib import Path
 
-from probesplit import ProbeError
 from probesplit.board import load, read_json, save_json
-from probesplit.copper import Copper
 from probesplit.eco import verify_revision
 from probesplit.planner import Rules
 from probesplit.report import Bundle, write_report
@@ -18,17 +16,27 @@ ROOT = Path(__file__).resolve().parents[1]
 EX = ROOT / "examples"
 
 
-def pair(bundle, name, net, spec, truth, before_title, after_title, aliases):
-    before, after = load(EX / f"{name}.json"), load(EX / f"{name}-ps1.json")
-    evidence = read_json(ROOT / "evidence" / f"{name}-verified.json")
-    verified = verify_revision(before, after, net, spec, Rules())
+def pair(
+    bundle, name, net, spec, truth, before_title, after_title, aliases, *, budget=1, variant=None
+):
+    after_name = variant or (name + "-ps1")
+    evidence_name = variant or name
+    before, after = load(EX / f"{name}.json"), load(EX / f"{after_name}.json")
+    evidence = read_json(ROOT / "evidence" / f"{evidence_name}-verified.json")
+    verified = verify_revision(before, after, net, spec, Rules(budget=budget))
     if not all(evidence.get(k) == v for k, v in verified.items()):
         raise ValueError("Snapshot and comparison evidence disagree")
+    flashes = evidence["gerber_flash_check"]
+    if ["@" + f["pin"] for f in flashes] != verified["new_terminals"] or any(
+        (f["copper_mm"], f["mask_mm"], f["paste_flashes"]) != (0.8, 0.9, 0) for f in flashes
+    ):
+        raise ValueError("Pad flashes must be verified for every selected location")
     link = {
         "base": len(bundle.cases),
         "revised": len(bundle.cases) + 1,
         "proof": verified,
-        "flash": evidence["gerber_flash_check"][0],
+        "flash": flashes[0],
+        "budget": budget,
     }
     a = bundle.add(
         before,
@@ -38,7 +46,11 @@ def pair(bundle, name, net, spec, truth, before_title, after_title, aliases):
         truth=truth,
         verify=True,
         compare=link,
-        guide="先模拟主干开路，再看为什么全部读数也分不开主干和过孔。",
+        guide=(
+            "先模拟主干开路，再看为什么全部读数也分不开主干和过孔。"
+            if budget == 1
+            else "先模拟 T25。比较仅顶层和双面可选，再看三个底层焊盘怎样缩小歧义。"
+        ),
         aliases=aliases,
     )
     b = bundle.add(
@@ -49,11 +61,13 @@ def pair(bundle, name, net, spec, truth, before_title, after_title, aliases):
         truth=truth,
         compare=link,
         verify=True,
-        guide="用与原板相同的截面，观察新增测点怎样消除歧义。",
+        guide="用与原板相同的截面，观察新增测点能打破哪些歧义。",
         aliases=aliases,
     )
     if a["matrix"]["metrics"] != verified["before"] or b["matrix"]["metrics"] != verified["after"]:
         raise ValueError("Comparison is not on identical sites")
+    if a["layouts"]["both"][budget - 1]["predicted"] != verified["after"]:
+        raise ValueError("The displayed configuration and verified ECO disagree")
 
 
 def build(*, attach_cam=True):
@@ -125,6 +139,18 @@ def build(*, attach_cam=True):
             title=f"{net} · 自动取样",
             guide="由铜几何自动选择代表截面，改变读数或禁测条件可重新选测。",
         )
+    pair(
+        bundle,
+        "pulse",
+        "GND",
+        None,
+        "T25",
+        "GND · 20 个原测点",
+        "GND · 增加 3 个底层点",
+        {},
+        budget=4,
+        variant="pulse-ground",
+    )
     if attach_cam:
         proof = read_json(ROOT / "evidence" / "cam-check.json")
         for model, record in zip(bundle.cases, proof["cases"], strict=True):
@@ -136,12 +162,7 @@ def build(*, attach_cam=True):
             ):
                 raise ValueError("Re-run the manufacturing check for these snapshots")
             model["manufacturing"] = {k: record[k] for k in ("pitches_um", "bits_per_pitch")}
-    try:
-        Copper(board, "GND")
-    except ProbeError as exc:
-        summarize(bundle, board, {"GND": str(exc)})
-    else:
-        raise ValueError("GND no longer rejected; include it in the checked cases")
+    summarize(bundle, board, {})
     summarize(bundle, coupon, {})
     return bundle
 

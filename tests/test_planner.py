@@ -4,7 +4,7 @@ from pathlib import Path
 from probesplit import ProbeError
 from probesplit.board import load, read_json
 from probesplit.copper import Copper
-from probesplit.planner import Candidate, Rules, optimize, select
+from probesplit.planner import Candidate, Rules, design_menu, optimize, select
 from probesplit.session import study_for
 from tests.shapes import star
 
@@ -33,6 +33,16 @@ class PlannerTests(unittest.TestCase):
             report = optimize(self.c, self.study, config)
             self.assertEqual(report["gain"], 0)
             self.assertEqual(report["selected"], [])
+
+    def test_offline_choices_match_full_cli_plans(self):
+        for copper, study in [(self.c, self.study), (g := Copper(self.board, "GND"), study_for(g))]:
+            menu = design_menu(copper, study)
+            self.assertEqual(set(menu), {"top", "bottom", "both"})
+            for side, options in menu.items():
+                self.assertEqual(len(options), 4)
+                for k, preview in enumerate(options, 1):
+                    full = optimize(copper, study, Rules(side=side, budget=k))
+                    self.assertEqual({key: full[key] for key in preview}, preview)
 
     def test_already_separable_selects_nothing(self):
         c = Copper(star(), "N")

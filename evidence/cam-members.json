@@ -34,5 +34,14 @@
       "Drill_PTH_Through.DRL": "68353a24e64bf44a479bc5b1781b8bc7600f4b82fae982b8b01217b971c6cddd",
       "FlyingProbeTesting.json": "333ec638c62f28fe2cc4a7f6ebb8be4f1dcaf556b083a2fbb076db5fd73173be"
     }
+  },
+  "pulse-ground": {
+    "archive_sha256": "a55709c170a418610206411aff712af6d7b43b9654bff55078ff5dc11ff40743",
+    "members": {
+      "Gerber_TopLayer.GTL": "8a09b02e3e638c6f9cc8fd8f704b515dbbd5ca7c9b3f55063ab90462e9fe5509",
+      "Gerber_BottomLayer.GBL": "e58280079ac01cc4feb8dd3ed6a7eab046a63306f4d309b405556c93ca77df31",
+      "Drill_PTH_Through.DRL": "06e044df1a2fd693af90f42d547c85267f782fad12436d8ad238d899ab19d8ce",
+      "FlyingProbeTesting.json": "3e22806feed1cc1423cfb262eb46dfc1e894c8be5e5ef18016ef36f86fa7ee04"
+    }
   }
 }

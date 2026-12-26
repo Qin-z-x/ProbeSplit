@@ -1,12 +1,12 @@
 {
   "schema": "probesplit.verification/1",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "method": "saved inputs and simulation",
   "physical_test": false,
   "eda_reopened": false,
-  "unit_tests": 56,
-  "html_sha256_lf": "ee4134c895a4ffbcdb5a1c32fbc5e9f01ab97239ca36bed07a43dabae7d4a886",
-  "manufacturing_bits": 1450,
+  "unit_tests": 75,
+  "html_sha256_lf": "5543e1e89a063f4625d84bbb5e7f5dde91f101bae6d59c4dda549dc395d86be9",
+  "manufacturing_bits": 29802,
   "recorded_native_omissions": [
     {
       "case": "star_b",
@@ -29,14 +29,94 @@
       "expected": "1"
     }
   ],
+  "stencil_checks": [
+    {
+      "variant": "pulse-ps1",
+      "accepted": true,
+      "paste_marks": 34,
+      "paste_regions": 22,
+      "pads": [
+        {
+          "pin": "PS1",
+          "paste_flashes_mm": [],
+          "gap_mm": 3.21036
+        }
+      ]
+    },
+    {
+      "variant": "splitlab-ps1",
+      "accepted": true,
+      "paste_marks": 0,
+      "paste_regions": 0,
+      "pads": [
+        {
+          "pin": "PS1",
+          "paste_flashes_mm": [],
+          "gap_mm": null
+        }
+      ]
+    },
+    {
+      "variant": "pulse-ground",
+      "accepted": true,
+      "paste_marks": 0,
+      "paste_regions": 0,
+      "pads": [
+        {
+          "pin": "PS1",
+          "paste_flashes_mm": [],
+          "gap_mm": null
+        },
+        {
+          "pin": "PS2",
+          "paste_flashes_mm": [],
+          "gap_mm": null
+        },
+        {
+          "pin": "PS3",
+          "paste_flashes_mm": [],
+          "gap_mm": null
+        }
+      ]
+    },
+    {
+      "variant": "pulse-rejected",
+      "accepted": false,
+      "paste_marks": 3,
+      "paste_regions": 0,
+      "pads": [
+        {
+          "pin": "PS1",
+          "paste_flashes_mm": [
+            0.8
+          ],
+          "gap_mm": null
+        },
+        {
+          "pin": "PS2",
+          "paste_flashes_mm": [
+            0.8
+          ],
+          "gap_mm": null
+        },
+        {
+          "pin": "PS3",
+          "paste_flashes_mm": [
+            0.8
+          ],
+          "gap_mm": null
+        }
+      ]
+    }
+  ],
   "web": {
-    "decisions": 1770,
-    "models": 20
+    "decisions": 2209,
+    "models": 22
   },
   "summary": {
-    "trials": 102,
-    "observations": 755,
-    "truth_retained": 755,
+    "trials": 166,
+    "observations": 2442,
+    "truth_retained": 2442,
     "false_unique": 0
   },
   "models": [
@@ -842,6 +922,72 @@
         "adaptive": {
           "mean": 3.2222,
           "worst": 4
+        }
+      }
+    },
+    {
+      "case": "GND · 20 个原测点",
+      "model": "b2b848ac0da502250d858b18df2c4d1d89f244ad2ba7d7a32f7f065bb2ba1e4d",
+      "net": "GND",
+      "method": "simulation",
+      "deletion_match": true,
+      "copper_match": true,
+      "metrics": {
+        "classes": 22,
+        "pairs": 496,
+        "distinguished": 473,
+        "ambiguous": 23
+      },
+      "trials": 32,
+      "observations": 743,
+      "truth_retained": 743,
+      "false_unique": 0,
+      "minimum_fixed_subset": null,
+      "steps": {
+        "fixed": {
+          "mean": 11.9062,
+          "worst": 19
+        },
+        "fixed_effective": {
+          "mean": 7.125,
+          "worst": 11
+        },
+        "adaptive": {
+          "mean": 4.1875,
+          "worst": 5
+        }
+      }
+    },
+    {
+      "case": "GND · 增加 3 个底层点",
+      "model": "8a66346e8a10bcdf7e1d6ad8f6912da9d5d974a8f74d404fbc347e301ff3df3b",
+      "net": "GND",
+      "method": "simulation",
+      "deletion_match": true,
+      "copper_match": true,
+      "metrics": {
+        "classes": 25,
+        "pairs": 496,
+        "distinguished": 483,
+        "ambiguous": 13
+      },
+      "trials": 32,
+      "observations": 944,
+      "truth_retained": 944,
+      "false_unique": 0,
+      "minimum_fixed_subset": null,
+      "steps": {
+        "fixed": {
+          "mean": 17.375,
+          "worst": 25
+        },
+        "fixed_effective": {
+          "mean": 7.6562,
+          "worst": 12
+        },
+        "adaptive": {
+          "mean": 4.4688,
+          "worst": 5
         }
       }
     }

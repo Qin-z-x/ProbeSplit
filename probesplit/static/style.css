@@ -855,6 +855,79 @@ input {
   width: 24px;
   height: 24px;
 }
+.score {
+  flex-wrap: wrap;
+}
+.score b {
+  white-space: nowrap;
+  font-size: clamp(20px, 2vw, 31px);
+}
+.plan-control {
+  margin-block: 17px;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 10px 18px;
+  color: var(--muted);
+  font-size: 13px;
+}
+.choice-line {
+  display: flex;
+  gap: 4px;
+  padding: 3px;
+  background: var(--bg);
+  border-radius: 8px;
+}
+.choice-line button {
+  min-width: 0;
+  flex: 1;
+  padding: 7px 4px;
+  font-weight: 600;
+}
+.choice-line button[aria-pressed="true"] {
+  background: var(--teal);
+  color: white;
+  box-shadow: 0 2px 3px #0e393124;
+}
+.budget button {
+  flex-direction: column;
+  gap: 0;
+}
+.budget small {
+  color: inherit;
+  font: 12px/1.6 var(--mono);
+}
+.cols-summary {
+  margin-top: 16px;
+}
+.cols-summary summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--teal);
+}
+.bit-run {
+  display: block;
+  width: min(30ch, 50vw);
+  white-space: normal;
+  overflow-wrap: anywhere;
+  line-height: 1.45;
+  font: 12px/1.45 var(--mono);
+}
+@media (max-width: 530px) {
+  .plan-control {
+    grid-template-columns: 1fr;
+    gap: 5px;
+  }
+  .score {
+    gap: 8px;
+  }
+  .score b {
+    font-size: clamp(16px, 4.9vw, 21px);
+  }
+  .score .ic {
+    width: 16px;
+  }
+}
 .details-list {
   padding: 12px 0;
   margin-top: 10px;

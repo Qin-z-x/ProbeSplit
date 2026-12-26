@@ -37,138 +37,225 @@ const ProbeInsights = (() => {
       "</tbody></table></div>"
     );
   }
-  function showDesign(node, data, model) {
-    const c = model.compare,
-      base = c ? data.cases[c.base] : model,
-      plan = base.plan;
-    const p = plan.selected[0],
-      next = c ? c.proof.after : plan.predicted;
-    const old = plan.before;
-    const description =
-      old.ambiguous === 0
-        ? "这份故障清单已经全部可分。新增测点无法继续增加可区分的假设对。"
-        : !p
-          ? "在本次采样和几何约束下，没有找到能增加区分度的位置。可调整约束或改用其他方式检测。"
-          : "在" +
-            (p.layer === 1 ? "顶层" : "底层") +
-            "增加一个可接触焊盘 PS1，" +
-            (p.resolves.length
-              ? "可分开 " +
-                esc(
-                  p.resolves
-                    .slice(0, 4)
-                    .map(([a, b]) => a + " 与 " + b)
-                    .join("、"),
-                ) +
-                (p.resolves.length > 4 ? " 等组合" : "") +
-                "。"
-              : "改善现有测量的区分能力。");
-    let s =
-      '<div class="report-grid"><section class="surface"><div class="kicker">TEST POINT · ' +
-      esc(base.net) +
-      "</div>" +
-      "<h1>" +
-      (p ? "一个测试点能多区分什么？" : "本轮保留原设计") +
-      "</h1><p>" +
-      description +
-      "</p>" +
-      '<div class="screen" id="mini-board" aria-label="原版铜图与推荐增设位置"></div>' +
-      '<div class="case-actions">';
-    if (c) {
-      s +=
-        '<button class="primary" data-case="' +
-        c.revised +
-        '">试用加点版</button><button data-case="' +
-        c.base +
-        '">查看原板</button>' +
-        '<button data-transfer="' +
-        c.revised +
-        '" title="仅重放原板上的同名测量，标记为模拟">带入原板读数</button>';
-    } else s += '<button class="primary" data-tab="bench">返回诊断台</button>';
-    s +=
-      '</div></section><section class="surface"><div class="kicker">' +
-      (c ? "EDA · 工程副本已重开" : "PLAN · 几何预测") +
-      "</div>" +
-      '<h2>可区分的假设对数</h2><div class="hero-stats"><div><small>当前设计</small><b>' +
-      fmt(old) +
-      "</b></div>" +
-      '<span><svg class="ic"><use href="#ic-fwd"/></svg></span><div><small>' +
-      (c ? "加点后回读" : "规划后预测") +
-      '</small><b class="green">' +
-      fmt(next) +
-      "</b></div></div>" +
-      "<p>保持 " +
-      base.matrix.hypotheses.length +
-      " 种假设及其位置不变，比较能否从所有可测的通断组合里看出差别。</p>";
-    const fields = [
-      ["可辨类别", old.classes + " → " + next.classes],
-      ["取样 / 通过几何筛选 / 有收益", plan.sampled + " / " + plan.feasible + " / " + plan.positive],
-      [
-        "圆形焊盘直径 / 净距 / 离板边",
-        plan.rules.diameter + " / " + plan.rules.clearance + " / " + plan.rules.edge + " mm",
-      ],
-    ];
-    if (p) fields.push(["PS1 中心", "L" + p.layer + " · " + mm(p.xy)]);
-    if (c) {
-      const v = c.proof;
-      fields.push(
-        ["原测量列保持一致", v.original_columns_preserved + " 列"],
-        ["回读后 PCB 违规 / 飞线", v.new_checks.drc + " / " + v.new_checks.ratlines],
-        ["Gerber 铜 / 阻焊开窗", c.flash.copper_mm + " / " + c.flash.mask_mm + " mm"],
-        ["同位锡膏闪绘", c.flash.paste_flashes + " 个"],
-      );
+  function designProof(data, c) {
+    const revised = data.cases[c.revised],
+      base = data.cases[c.base],
+      a = base.matrix,
+      b = revised.matrix;
+    const rows = [];
+    for (const group of a.equivalence) {
+      for (let l = 0; l < group.length; l++)
+        for (let r = l + 1; r < group.length; r++) {
+          const x = group[l],
+            y = group[r];
+          if (b.signature[x] === b.signature[y]) continue;
+          const j = b.tests.findIndex(
+            (q, i) =>
+              q.some((t) => c.proof.new_terminals.includes(t)) &&
+              b.signature[x][i] !== b.signature[y][i],
+          );
+          if (j < 0) throw Error("新增测量列与改版验证结果不符");
+          const value = (k) => esc(k) + (b.signature[k][j] === "1" ? " 通" : " 断");
+          rows.push([
+            tag(x) + " / " + tag(y),
+            a.tests.length > 24 ? a.tests.length + " 位相同" : tag(a.signature[x]),
+            esc(pair(b.tests[j])),
+            value(x) + "，" + value(y),
+          ]);
+        }
     }
-    s +=
-      lines(fields) +
-      '<div class="notice">' +
-      (c
-        ? "这是设计文件回读与制造文件核对，尚未做实物测试。"
-        : "这是离散采样结果。请用 eco 在原生工程副本中复验，检查可制造性与探针空间。") +
-      " 新增其他位置的裂纹后，区分度可能改变。</div></section></div>";
-    if (c && p) {
-      const revised = data.cases[c.revised],
-        a = base.matrix,
-        b = revised.matrix;
-      const pairs = p.resolves.slice(0, 8);
-      const proofs = pairs.map(([x, y]) => {
-        const j = b.tests.findIndex(
-          (q, i) =>
-            q.some((t) => c.proof.new_terminals.includes(t)) && b.signature[x][i] !== b.signature[y][i],
-        );
-        if (j < 0) throw Error("新增测量列与改版验证结果不符");
-        const value = (k) => esc(k) + (b.signature[k][j] === "1" ? " 通" : " 断");
-        return [
-          tag(x) + " / " + tag(y),
-          tag(a.signature[x]),
-          esc(pair(b.tests[j])),
-          value(x) + "，" + value(y),
-        ];
-      });
-      s +=
-        '<section class="panel"><h2>多一次测量，怎样打破歧义？</h2><p>原板上，两种假设给出完全相同的通断读数。引入 PS1 后，可用表中这一对测点复核。</p>' +
-        table(["原歧义", "共同指纹", "加点后的一种测法", "模型预期"], proofs, 3);
-      const counter = data.cases.findIndex(
-        (item) =>
-          item.board === revised.board &&
-          item.net === revised.net &&
-          !item.compare &&
-          item.matrix.metrics.ambiguous,
-      );
-      if (counter >= 0)
-        s +=
-          '<div class="case-actions"><button class="link" data-case="' +
-          counter +
-          '">换个断点，再看一次反例 →</button></div>';
-      s += "</section>";
-    }
-    node.innerHTML = s;
-    return () =>
-      BoardView.draw(document.getElementById("mini-board"), data.boards[base.board], base, {
-        proposed: p,
-        remaining: base.matrix.hypotheses,
-      });
+    if (rows.length !== c.proof.gain) throw Error("回读新增可分辨对数不符");
+    let html =
+      '<section class="panel"><h2>多一次测量，怎样打破歧义？</h2><p>表中每一行都是原板上读数完全相同的一对假设。最后两列给出加点后能把这两个假设分开的一种测法。不同的行可能需要不同测法。</p>' +
+      table(["原歧义", "共同指纹", "加点后的一种测法", "模型预期"], rows, 3);
+    const counter = data.cases.findIndex(
+      (item) =>
+        item.board === revised.board &&
+        item.net === revised.net &&
+        !item.compare &&
+        item.matrix.metrics.ambiguous,
+    );
+    if (counter >= 0)
+      html +=
+        '<div class="case-actions"><button class="link" data-case="' +
+        counter +
+        '">换个断点，再看一次反例 →</button></div>';
+    return html + "</section>";
   }
 
+  function selectedNames(board, count) {
+    const used = new Set(board.pads.map((p) => p.pin));
+    const names = [];
+    for (let i = 1; names.length < count; i++) if (!used.has("PS" + i)) names.push("PS" + i);
+    return names;
+  }
+
+  function showDesign(node, data, model) {
+    const c = model.compare,
+      base = c ? data.cases[c.base] : model;
+    const board = data.boards[base.board];
+    const comparisonBudget = c?.budget ?? 1;
+    let side = "both",
+      budget = comparisonBudget,
+      proposed = [];
+    const identity = (plan) => JSON.stringify(plan.selected.map((p) => [p.layer, ...p.xy]));
+    const reference = identity(base.layouts.both[comparisonBudget - 1]);
+    const draw = () =>
+      BoardView.draw(document.getElementById("mini-board"), board, base, {
+        proposed,
+        remaining: base.matrix.hypotheses,
+      });
+    const sides = [
+      ["both", "双面可选"],
+      ["top", "仅顶层"],
+      ["bottom", "仅底层"],
+    ];
+    function update() {
+      const limits = base.layouts[side],
+        plan = limits[budget - 1];
+      const matches = Boolean(c) && identity(plan) === reference;
+      const old = plan.before,
+        next = matches ? c.proof.after : plan.predicted;
+      const names = selectedNames(board, plan.selected.length);
+      proposed = plan.selected.map((item, j) => ({
+        ...item,
+        name: names[j],
+        diameter: plan.rules.diameter,
+      }));
+      const count = proposed.length;
+      const sum = proposed.reduce((n, p) => n + p.single_gain, 0);
+      const description =
+        old.ambiguous === 0
+          ? "这份故障清单已经全部可分。"
+          : !count
+            ? "本次采样没有找到能增加区分度的位置。可尝试放宽板面限制。"
+            : count === 1
+              ? "在" +
+                (proposed[0].layer === 1 ? "顶层" : "底层") +
+                "增加一个焊盘 " +
+                names[0] +
+                "，可分开 " +
+                proposed[0].resolves
+                  .slice(0, 3)
+                  .map(([a, b]) => esc(a) + " 与 " + esc(b))
+                  .join("、") +
+                (plan.gain > 3 ? " 等 " + plan.gain + " 对假设。" : "。")
+              : "只需 " +
+                count +
+                " 个点。单独的收益为 " +
+                proposed.map((p) => p.single_gain).join("、") +
+                " 对，" +
+                (sum > plan.gain ? "扣除重复后共新增 " : "合计新增 ") +
+                plan.gain +
+                " 对，仍有 " +
+                next.ambiguous +
+                " 对分不开。";
+      const controls =
+        '<div class="plan-control"><div>新增点板面</div><div class="choice-line" role="group" aria-label="新增点板面">' +
+        sides
+          .map(
+            ([id, t]) =>
+              '<button aria-pressed="' + (id === side) + '" data-side="' + id + '">' + t + "</button>",
+          )
+          .join("") +
+        '</div><div>数量上限</div><div class="choice-line budget" role="group" aria-label="数量上限，第二行是新增可辨假设对">' +
+        limits
+          .map(
+            (q, i) =>
+              '<button aria-pressed="' +
+              (i + 1 === budget) +
+              '" data-limit="' +
+              (i + 1) +
+              '">' +
+              (i + 1) +
+              " 个<small>+" +
+              q.gain +
+              " 对</small></button>",
+          )
+          .join("") +
+        "</div></div>";
+      let s =
+        '<div class="report-grid"><section class="surface"><div class="kicker">TEST POINT · ' +
+        esc(base.net) +
+        "</div><h1>测试点应该加在哪里？</h1>" +
+        controls +
+        '<p aria-live="polite">' +
+        description +
+        '</p><div class="screen" id="mini-board" aria-label="原版铜图与推荐增设位置"></div><div class="case-actions">';
+      if (matches) {
+        s +=
+          '<button class="primary" data-case="' +
+          c.revised +
+          '">试用加点版</button><button data-case="' +
+          c.base +
+          '">查看原板</button>' +
+          '<button data-transfer="' +
+          c.revised +
+          '" title="仅重放原板上的同名测量，标记为模拟">带入原板读数</button>';
+      } else {
+        if (c) s += '<button class="primary" data-verified="true">恢复已验证方案</button>';
+        s += '<button data-tab="bench">返回诊断台</button>';
+      }
+      s +=
+        '</div></section><section class="surface"><div class="kicker">' +
+        (matches ? "EDA · 工程副本已重开" : "PLAN · 几何预测") +
+        '</div><h2>可区分的假设对数</h2><div class="hero-stats score"><div><small>原板</small><b>' +
+        fmt(old) +
+        '</b></div><span><svg class="ic"><use href="#ic-fwd"/></svg></span><div><small>' +
+        (matches ? "加点后回读" : "规划后预测") +
+        '</small><b class="green">' +
+        fmt(next) +
+        "</b></div></div><p>保持 " +
+        base.matrix.hypotheses.length +
+        " 种假设及其位置不变，只改变可用的新测点。上限是可选数量，无额外收益时可以少加。</p>";
+      const fields = [
+        ["可辨类别", old.classes + " → " + next.classes],
+        ["取样 / 几何可行 / 有收益", plan.sampled + " / " + plan.feasible + " / " + plan.positive],
+        [
+          "铜径 / 净距 / 离板边",
+          plan.rules.diameter + " / " + plan.rules.clearance + " / " + plan.rules.edge + " mm",
+        ],
+        ["候选优化", plan.method === "shortlist_greedy" ? "代表点贪心选取" : "代表点子集枚举"],
+      ];
+      for (const p of proposed) fields.push([p.name + " 建议中心", "L" + p.layer + " · " + mm(p.xy)]);
+      if (matches) {
+        const v = c.proof;
+        fields.push(
+          ["原测量列保持一致", v.original_columns_preserved + " 列"],
+          ["回读后 PCB 违规 / 飞线", v.new_checks.drc + " / " + v.new_checks.ratlines],
+          ["每点铜 / 阻焊开窗", c.flash.copper_mm + " / " + c.flash.mask_mm + " mm"],
+          ["同位锡膏闪绘", c.flash.paste_flashes + " 个"],
+        );
+      }
+      s +=
+        lines(fields) +
+        '<div class="notice">' +
+        (matches
+          ? "该组位置已经设计文件回读与制造文件核对，尚未做实物测试。"
+          : "本结果仅是离散采样预测。请用 eco 在原生工程副本中复验，检查可制造性与探针空间。") +
+        " 新增其他位置的裂纹后，区分度可能改变。</div></section></div>";
+      if (matches) s += designProof(data, c);
+      node.innerHTML = s;
+    }
+    node.onclick = (e) => {
+      const b = e.target.closest("button[data-side],button[data-limit],button[data-verified]");
+      if (!b) return;
+      const { side: nextSide, limit } = b.dataset;
+      if (nextSide) side = nextSide;
+      else if (limit) budget = Number(limit);
+      else {
+        side = "both";
+        budget = comparisonBudget;
+      }
+      update();
+      draw();
+      node
+        .querySelector(nextSide ? '[data-side="' + side + '"]' : '[data-limit="' + budget + '"]')
+        .focus({ preventScroll: true });
+    };
+    update();
+    return draw;
+  }
   function showEvidence(node, data, model) {
     const board = data.boards[model.board],
       m = model.matrix,
@@ -189,15 +276,21 @@ const ProbeInsights = (() => {
       return [
         '<button class="link" data-locate="' + esc(k) + '">' + tag(k) + "</button>",
         esc(label(model, k)),
-        tag(m.signature[k]),
+        m.signature[k].length <= 24
+          ? tag(m.signature[k])
+          : '<code class="bit-run">' + esc(m.signature[k]) + "</code>",
         f ? esc(mm(f.xy)) : "—",
       ];
     });
     s +=
       table(["假设", "说明", "指纹", "截面中心"], matrix, 2) +
-      '<h2>指纹列顺序</h2><p class="pair-order">' +
+      '<details class="cols-summary" ' +
+      (m.tests.length <= 24 ? "open" : "") +
+      "><summary>指纹列顺序 · " +
+      m.tests.length +
+      ' 对</summary><p class="pair-order">' +
       m.tests.map((v, i) => "<code>" + (i + 1) + " · " + esc(pair(v)) + "</code>").join("　") +
-      "</p></section>";
+      "</p></details></section>";
     s +=
       '<section class="surface"><div class="kicker">SOURCE · 工程输入</div><h2>' +
       esc(board.name) +

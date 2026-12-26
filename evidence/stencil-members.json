@@ -1,0 +1,123 @@
+{
+  "pulse-ps1": {
+    "archive_sha256": "cf090baa4ad4dc5a17d38e277aa0839bf9eb5003f5d0930078ed827d3953a0c8",
+    "members": {
+      "Gerber_TopLayer.GTL": "2dd7a3a39452a27806fc1be5fb4022d8358d0757a53e0b2ce529f74a0ee2f3d6",
+      "Gerber_TopPasteMaskLayer.GTP": "8b2b53684b943308cab5a3e86940bab41ba8c3353ebd8691f93fc16779ab20c7",
+      "Gerber_TopSolderMaskLayer.GTS": "5b1d83c550eca4f1c0aa0c84b824d735fa666632ccd2c74174767ba4d53d28c8"
+    },
+    "targets": [
+      {
+        "pin": "PS1",
+        "layer": 1,
+        "xy": [
+          11.40206,
+          19.0246
+        ]
+      }
+    ],
+    "test_net": "BAT",
+    "expected_acceptance": true
+  },
+  "splitlab-ps1": {
+    "archive_sha256": "746392c0dc66428f7443e9ed961220264af838084ddad8e9c8b657c4e078b224",
+    "members": {
+      "Gerber_TopLayer.GTL": "6e0a0b06a000e13f5e6e269f9def0461047e5765c3abe49e3659f20dd05f139e",
+      "Gerber_TopPasteMaskLayer.GTP": "eae51a7bed0d484ef17d47e5d32a84104108884a8da2fb120c434ec28ca50953",
+      "Gerber_TopSolderMaskLayer.GTS": "d1edcf055936c5dc28b9c92dda7fc3b15abb2f874a787c1f1bc6e6f2cef8f5f6"
+    },
+    "targets": [
+      {
+        "pin": "PS1",
+        "layer": 1,
+        "xy": [
+          48.52416,
+          16.51
+        ]
+      }
+    ],
+    "test_net": "LINK",
+    "expected_acceptance": true
+  },
+  "pulse-ground": {
+    "archive_sha256": "a55709c170a418610206411aff712af6d7b43b9654bff55078ff5dc11ff40743",
+    "members": {
+      "Gerber_BottomLayer.GBL": "e58280079ac01cc4feb8dd3ed6a7eab046a63306f4d309b405556c93ca77df31",
+      "Gerber_BottomPasteMaskLayer.GBP": "f41c9d58dbce5284b53137de553e6b36c4e8d4917d7a7f96889318f319b025bd",
+      "Gerber_BottomSolderMaskLayer.GBS": "e975e7560f3fcbb4867de5e8c899709faaedcf01790b959d00eb45123391dd32"
+    },
+    "targets": [
+      {
+        "pin": "PS1",
+        "layer": 2,
+        "xy": [
+          21.1074,
+          21.2217
+        ]
+      },
+      {
+        "pin": "PS2",
+        "layer": 2,
+        "xy": [
+          18.44802,
+          19.21764
+        ]
+      },
+      {
+        "pin": "PS3",
+        "layer": 2,
+        "xy": [
+          8.6487,
+          9.3218
+        ]
+      }
+    ],
+    "test_net": "GND",
+    "expected_acceptance": true
+  },
+  "pulse-rejected": {
+    "archive_sha256": "835bba9a486932163f59427b550752e081fd73327b7f9666fc5e56b2efe2294e",
+    "members": {
+      "Gerber_BottomLayer.GBL": "a70705589cc4ce92d956a929c73ef952d85dec3f978f48a3ab16319bc08a237d",
+      "Gerber_BottomPasteMaskLayer.GBP": "b3a190e2674ecd7847c679b10f34c4028cb0bd5d1c9ab0215275579859546537",
+      "Gerber_BottomSolderMaskLayer.GBS": "b27896ff1f1aa363c241d899b24f4f71a0cf6d29c21cb590a21d93edd33767d7"
+    },
+    "targets": [
+      {
+        "pin": "PS1",
+        "layer": 2,
+        "xy": [
+          21.1074,
+          21.2217
+        ]
+      },
+      {
+        "pin": "PS2",
+        "layer": 2,
+        "xy": [
+          18.44802,
+          19.21764
+        ]
+      },
+      {
+        "pin": "PS3",
+        "layer": 2,
+        "xy": [
+          8.6487,
+          9.3218
+        ]
+      }
+    ],
+    "test_net": "GND",
+    "expected_acceptance": false,
+    "readback": {
+      "drc": 0,
+      "ratlines": 0,
+      "bottom_paste_expansion_mm": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  }
+}

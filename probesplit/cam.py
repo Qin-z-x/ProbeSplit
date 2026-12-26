@@ -16,7 +16,7 @@ import numpy as np
 
 from .board import require
 from .cam_input import Artwork, Mark
-from .copper import Site
+from .copper import Site, pad_drill
 from .decision import Study
 
 MATCH = 0.003  # mm, for correspondence of exported coordinates only
@@ -205,24 +205,42 @@ def ring_points(hole: Mark):
 
 def contacts(cam, board, study):
     spots = {}
+    used = set()
+    used_drills = set()
     by_label = {p["label"]: p for p in board["pads"]}
     for label in study.labels:
         pad = by_label[label]
-        name = pad["ref"] + "_" + pad["pin"] if pad["ref"] else "TPJLC_" + pad["pin"]
+        # The exported bottom TEST records use TPJLC2, unlike TPJLC for the
+        # top. Require type, face, net and coordinate as well as the full name.
+        ref = pad["ref"] or ("TPJLC2" if pad["layer"] == 2 else "TPJLC")
+        name = ref + "_" + pad["pin"]
         matched = [
             pin
             for pin in cam.pins
             if pin.name == name
             and pin.net == study.topo.net
             and pin.through == (pad["layer"] == 12)
+            and pin.test == (pad["kind"] == 1)
             and (pin.through or pin.face == pad["layer"])
             and close(pin.xy, pad["xy"])
         ]
-        require(len(matched) == 1, f"无法与飞针表一一对齐 {label}")
+        require(len(matched) == 1 and matched[0] not in used, f"无法与飞针表一一对齐 {label}")
         p = matched[0]
+        used.add(p)
         if p.through:
-            through = [q for q in cam.holes if q.a == q.b and close(p.xy, q.a)]
-            require(len(through) == 1, f"制造图中缺少对应的通孔 {label}")
+            a, b, d = pad_drill(pad)
+            through = [
+                q
+                for q in cam.holes
+                if (q.a == q.b) == (a == b)
+                and abs(d - q.width) <= MATCH
+                and ((close(a, q.a) and close(b, q.b)) or (close(a, q.b) and close(b, q.a)))
+            ]
+            require(
+                len(through) == 1 and through[0] not in used_drills,
+                f"制造图通孔或槽孔的位置、方向或直径与快照不符 {label}",
+            )
+            used_drills.add(through[0])
             xy = ring_points(through[0])[0]
         else:
             xy = p.xy

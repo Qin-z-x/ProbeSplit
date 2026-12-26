@@ -4,8 +4,8 @@ from __future__ import annotations
 
 import math
 from collections import Counter
-from dataclasses import asdict, dataclass
-from itertools import combinations
+from dataclasses import asdict, dataclass, replace
+from itertools import combinations, islice
 
 from shapely import LineString, Point, Polygon, get_parts, union_all
 
@@ -157,23 +157,31 @@ def select(candidates: list[Candidate], rules: Rules):
     return chosen, "shortlist_greedy"
 
 
-def optimize(copper: Copper, study: Study, rules: Rules = Rules()):
+def screen_candidates(copper: Copper, study: Study, rules: Rules):
+    """Screen a position once. Side and budget may restrict it further, never relax it."""
     rules.check()
     check = Clearance(copper, study, rules)
     pairs, masks = separation_bits(study)
-    rejects = Counter()
+    rejects = {layer: Counter() for layer in LAYERS}
     valid = []
-    sampled = 0
     for l, xy in samples(copper, rules):
-        sampled += 1
         result = check.screen(l, xy)
         if isinstance(result, str):
-            rejects[result] += 1
+            rejects[l][result] += 1
             continue
         node, margin = result
         delta = masks[node]
         valid.append(Candidate(l, xy, node, margin, delta.bit_count(), delta))
     valid.sort(key=lambda p: (-p.gain, -p.margin, p.layer, p.xy))
+    return pairs, valid, rejects
+
+
+def _rank(study, rules, screened, model, *, preview=False):
+    pairs, points, exclusions = screened
+    sides = {"both": LAYERS, "top": (1,), "bottom": (2,)}[rules.side]
+    valid = [p for p in points if p.layer in sides]
+    rejects = sum((exclusions[l] for l in sides), Counter())
+    sampled = len(valid) + sum(rejects.values())
     # One high-clearance representative for each distinct information gain.
     unique = {}
     for p in valid:
@@ -182,26 +190,24 @@ def optimize(copper: Copper, study: Study, rules: Rules = Rules()):
     selected, method = select(list(unique.values()), rules)
 
     def export(candidate):
+        bits = indices(candidate.splits)
+        if preview:
+            bits = islice(bits, 12)
         return {
             "layer": candidate.layer,
             "xy": list(candidate.xy),
             "margin_mm": candidate.margin,
             "single_gain": candidate.gain,
-            "resolves": [
-                [study.keys[i], study.keys[j]]
-                for i, j in (pairs[k] for k in indices(candidate.splits))
-            ],
+            "resolves": [[study.keys[i], study.keys[j]] for i, j in (pairs[k] for k in bits)],
         }
 
     anchor = study.mask(study.labels[0])
-    columns = list(study.columns.values()) + [study.masks[p.node] ^ anchor for p in selected]
-    result_groups = split_groups(study.all, columns)
+    extra = [study.masks[p.node] ^ anchor for p in selected]
+    result_groups = [part for group in study.groups for part in split_groups(group, extra)]
+    result_groups.sort(key=lambda g: g & -g)
     before = separability(study.groups)
     after = separability(result_groups)
-    return {
-        "schema": "probesplit.plan/1",
-        "net": study.topo.net,
-        "model": session_id(copper.board, study),
+    answer = {
         "rules": asdict(rules),
         "sampled": sampled,
         "feasible": len(valid),
@@ -210,9 +216,38 @@ def optimize(copper: Copper, study: Study, rules: Rules = Rules()):
         "method": method,
         "shortlist": len(unique),
         "selected": [export(p) for p in selected],
-        "ranked": [export(p) for p in valid[:12]],
         "before": before,
         "predicted": after,
         "gain": after["distinguished"] - before["distinguished"],
-        "predicted_groups": [study.names(g) for g in result_groups],
+    }
+    if not preview:
+        answer.update(
+            schema="probesplit.plan/1",
+            net=study.topo.net,
+            model=model,
+            ranked=[export(p) for p in valid[:12]],
+            predicted_groups=[study.names(g) for g in result_groups],
+        )
+    return answer
+
+
+def optimize(copper: Copper, study: Study, rules: Rules = Rules()):
+    screened = screen_candidates(copper, study, rules)
+    return _rank(study, rules, screened, session_id(copper.board, study))
+
+
+def design_menu(copper: Copper, study: Study):
+    """Twelve reproducible, bounded previews for a self-contained HTML file.
+
+    All gains use complete split sets. Only the list of example pairs per
+    land is shortened in the view. CLI and ECO retain the full witness.
+    """
+    defaults = Rules()
+    screened = screen_candidates(copper, study, defaults)
+    return {
+        side: [
+            _rank(study, replace(defaults, side=side, budget=n), screened, None, preview=True)
+            for n in range(1, 5)
+        ]
+        for side in ("both", "top", "bottom")
     }

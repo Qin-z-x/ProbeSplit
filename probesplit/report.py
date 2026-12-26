@@ -10,7 +10,7 @@ from .benchmark import assess
 from .board import canonical, fingerprint, require
 from .copper import Copper
 from .decision import EXACT_CLASSES
-from .planner import Rules, optimize
+from .planner import design_menu
 from .session import session_id, study_for
 
 STATIC = Path(__file__).with_name("static")
@@ -46,7 +46,7 @@ class Bundle:
         key = fingerprint(board)
         self.boards[key] = board
         measure = study.summary()
-        plan = optimize(copper, study, Rules())
+        layouts = design_menu(copper, study)
         trial = None
         if verify:
             result = assess(study, board)
@@ -66,7 +66,8 @@ class Bundle:
             "model": session_id(board, study),
             "matrix": measure,
             "sites": [asdict(s) for s in study.topo.sites],
-            "plan": plan,
+            "plan": layouts["both"][0],
+            "layouts": layouts,
             "trial": trial,
             "manufacturing": manufacturing,
             "truth": truth or study.keys[1 if len(study.keys) > 1 else 0],

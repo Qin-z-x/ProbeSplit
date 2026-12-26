@@ -4,7 +4,7 @@
 
 在小批量 PCB 打样和来料复核中，知道某条网不通后，还要决定下一次把两支表笔放在哪。断点罗盘读取嘉立创 EDA 专业版的双层板设计，推荐下一对焊盘。读数已经无法分辨时，它会保留全部可能，计算下一版在哪个位置增加测试点最有价值。
 
-**[直接试用，无需登录](https://qin-z-x.github.io/ProbeSplit/)　·　[看 2 分 27 秒演示](https://qin-z-x.github.io/ProbeSplit/video.html)　·　[目标验收表](plan/acceptance.md)　·　[原生工程](examples/SplitLab)**
+**[直接试用，无需登录](https://qin-z-x.github.io/ProbeSplit/)　·　[看 2 分 27 秒演示](https://qin-z-x.github.io/ProbeSplit/video.html)　·　[下载离线包](https://github.com/Qin-z-x/ProbeSplit/releases)　·　[目标验收表](plan/acceptance.md)　·　[原生工程](examples/SplitLab)**
 
 [![播放演示视频。用 Pulse555B 的 BAT 线路解释两种故障为何得到相同的读数。](docs/poster.jpg)](https://qin-z-x.github.io/ProbeSplit/video.html)
 
@@ -20,6 +20,10 @@
 4. 选择 **BAT · 新增反例 T2**，点**运行**。现在多考虑一处位于 PS1 和过孔之间的裂纹，T2 与 V 又无法区分。七种假设分成七组的结论有明确的适用范围。
 
 以上是**软件模拟**，界面支持禁测、跳过、撤销、导入和导出。[更多操作和记录回放](plan/workbench.md)
+
+还想试更大的网络？切换到 **GND · 20 个原测点**，模拟 T25 后查看“测试点优化”。限定只能加在顶层，再放宽板面并增加预算。为什么最多能加四个却只选了三个？[核对三点收益和一次被拦下的钢网](plan/ground.md)
+
+视频使用 [v0.1.0 版](https://github.com/Qin-z-x/ProbeSplit/releases/tag/v0.1.0)的工程输入和统计，保留当时的 19 组案例。后续加入 GND 原板、底层三点改版和交互约束选择器，下面列出当前版本的复算结果。
 
 ## 安装
 
@@ -95,6 +99,17 @@ python -m probesplit compare examples/pulse.json examples/pulse-ps1.json -n BAT 
 
 第一条在顶层推荐 PS1，中心约为 (11.4020, 19.0244) mm。第二条限定底面，当前采样无正收益。第三条从实际改版快照复查，原 60 个焊盘和六列通断均保留，七个假设可区分 21/21 对。[改版与制造验证](plan/revision.md)
 
+### 6　同名槽孔与多点收益
+
+```sh
+python -m probesplit plan examples/pulse.json -n GND --budget 4
+python -m probesplit plan examples/pulse.json -n GND --budget 4 --side top
+python -m probesplit compare examples/pulse.json examples/pulse-ground.json -n GND --budget 4
+python -m tools.recheck_stencil
+```
+
+前三条分别应得到 **三个底层点、顶层无正收益、473/496 提升到 483/496**。原板有 20 个可测端点，增加三个点后原有的 190 列读数不变。最后一条检查三个合格改版和一次拒收。被拒的副本虽然 DRC、飞线都是 0，仍然给三处测点留下了锡膏开口。[查看实情与范围](plan/ground.md)
+
 ## 从自己的工程生成报告
 
 ```sh
@@ -124,12 +139,12 @@ Windows 安装好依赖后也能双击 `verify.cmd`。没有 Node.js 时去掉 `
 
 | 问题 | 核对证据 | 本次观察 |
 |---|---|---|
-| 改版是否实际落盘 | [Pulse 读回](evidence/pulse-verified.json) · [SplitLab 读回](evidence/splitlab-verified.json) | 各新增 1 个 TEST 焊盘，DRC 与飞线为 0，铜径 0.8 mm、阻焊开窗 0.9 mm，同位锡膏闪绘 0 |
+| 改版是否实际落盘 | [Pulse](evidence/pulse-verified.json) · [SplitLab](evidence/splitlab-verified.json) · [GND](evidence/pulse-ground-verified.json) | 三次改版共新增 5 个 TEST 焊盘，DRC 与飞线为 0。铜径 0.8 mm、阻焊开窗 0.9 mm，锡膏图形不覆盖测点 |
 | 原厂能否发现缺铜 | [四个原生缺陷副本](evidence/native) | 删去 STAR 一臂、LINK 主干或过孔各出现 1 条飞线。删去 LOOP 下支路仍为 0 |
 | 自适应策略能少测几次 | [七个等权假设，同一改版板卡](plan/revision.md) | 新版 BAT 按名称固定顺序平均 3.5714 次，跳过无信息项 3 次，自适应 2.8571 次，最坏依次为 4、4、3 |
-| 是否错误排除了真实假设 | [独立删边与缩线重算](probesplit/reference.py) | 19 组模型中的 102 项假设，三种策略合计 755 步均保留真值，错误唯一定位 0 次 |
-| 生产数据能否重现指纹 | [双分辨率复算](evidence/cam-check.json) | 725 位分别按 20 与 10 微米重算，1,450 位比对相符 |
-| 两种实现是否一致 | [网页决策互验](tools/check_web.py) | 19 个演示模型和一个合成链图共 1,770 次判断一致 |
+| 是否错误排除了真实假设 | [独立删边与缩线重算](probesplit/reference.py) | 21 组模型中的 166 项假设，三种策略合计 2,442 步均保留真值，错误唯一定位 0 次 |
+| 生产数据能否重现指纹 | [双分辨率复算](evidence/cam-check.json) | 14,901 位分别按 20 与 10 微米重算，29,802 位比对相符 |
+| 两种实现是否一致 | [网页决策互验](tools/check_web.py) | 21 个演示模型和一个合成链图共 2,209 次判断一致 |
 
 这些是固定输入下的模拟和文件验证，未进行实物电测。它们没有给出现场准确率，也不能用来保证任意断点都能定位。更换目标、测点或故障清单后应重新比较。
 
@@ -137,8 +152,8 @@ Windows 安装好依赖后也能双击 `verify.cmd`。没有 Node.js 时去掉 `
 
 - 仅适用于断电、未装件、无外接路径的双层裸板。通断按理想二值处理，假定最多一条走线在指定截面开路，或一个贯通过孔层间失联。短路、高阻、间歇故障和多处同时开路不在定位范围内。
 - 自动采样不覆盖连续空间中的所有位置。探针接触、工艺间距、净距、阻焊与机械可达性需独立检查。测点收益指指定假设下能新增区分的故障对数。工具不能替代生产测试。
-- 不支持的铜结构、孔型或无法核对的网络给出原因。比如 Pulse 的 GND 含偏心槽孔，因此整板 14 个命名网络中 13 个可分析。报告含整板布局，请按工程权限保管。
-- 遇到不同结果，欢迎在 [Issues](https://github.com/Qin-z-x/ProbeSplit/issues) 提交最小可公开样例、版本、操作和预期。不要上传私有板图、密钥或个人联系方式。
+- 不支持的铜结构、孔型或无法核对的网络给出原因。Pulse 上 14 个命名网络都能分析，仍有四段 GND 短线没有找到安全截面。显著偏心孔、旋转槽孔或大面积覆铜不在支持范围。报告含整板布局，请按工程权限保管。
+- 欢迎按[复测任务](CONTRIBUTING.md)试用，在 [Issues](https://github.com/Qin-z-x/ProbeSplit/issues/new?template=reproduction.md) 提交最小可公开样例、版本、操作和预期。不要上传私有板图、密钥或个人联系方式。
 
 [最初立项目标](plan/proposal.md) · [验收表](plan/acceptance.md) · [开发记录](https://github.com/Qin-z-x/ProbeSplit/commits/main/)
 

@@ -4,14 +4,14 @@
 
 | 编号 | 可检验的目标 | 预期与失败条件 | 状态 |
 |---|---|---|---|
-| A1 | EDA 真实工程输入 | 只打开副本，交叉验证 SCH、PCB、布线快照。输入文件前后哈希一致。错误网表、未支持的铜结构给出原因 | [工程读取](capture.md)与[两板试验](survey.md)。确认 3/3 与 13/14 网可分析，GND 偏心孔拒测 |
+| A1 | EDA 真实工程输入 | 只打开副本，交叉验证 SCH、PCB、布线快照。输入文件前后哈希一致。错误网表、未支持的铜结构给出原因 | [工程读取](capture.md)与[两板试验](survey.md)。确认 3/3 与 14/14 个命名网可分析。[GND 四槽孔核对](ground.md)，不支持的旋转槽孔另有拒测测试 |
 | A2 | 分层几何和单开路 | 同层接触和跨层投影的判定不同。拆段、重复段、焊盘内尾段不能制造额外故障 | [分层图及归并](solver.md)和[自动测试](../tests)。[原生副本](../evidence/native)对照去过孔、去线段 |
 | A3 | 自适应诊断 | 三支路星形网的 AB 断、AC 通只剩 B 臂。跳过不会伪造证据，禁测和撤销可恢复 | [STAR 样板](coupon.md)定位 T03。读数、回放和禁测见[操作说明](workbench.md) |
 | A4 | 不可观察与冲突 | 断一臂仍通的回路不能宣告唯一正常。AB 通、BC 通、AC 断要指出冲突读数与复测位置 | LOOP 下支路删线[仍无飞线](../evidence/native/loop_lower.json)。[冲突和复测](solver.md) |
 | A5 | 改版收益 | 以固定位置的七种假设比较。四端点分出六组，增设中间测点后预期能分出七组。增加更靠近过孔的裂纹时仍有盲区 | [BAT 改版](revision.md)可分假设对 20/21 → 21/21。加入 T2 后 27/28，V 与 T2 同组 |
-| A6 | 实际新增测试点 | 在副本中加入 TEST 焊盘，重开后核对网络、层、坐标、阻焊、原端点、DRC、飞线及输入完整性 | 原厂回读 [Pulse](../evidence/pulse-verified.json) 与 [SplitLab](../evidence/splitlab-verified.json)。各新增一个 TEST，铜径 0.8 mm，开窗 0.9 mm，锡膏闪绘 0 |
-| A7 | 独立校验 | 逐故障重算连通性，与快速方法及手算对照。报告真值保留、错误唯一定位、最坏与平均步数及不利样例 | [逐项数据](../evidence/portable.json)。真值保留 755/755 步，错误唯一定位 0 次。[独立生产文件复算](cam.md) 1,450 位 |
-| A8 | 离线复现与交付 | CLI、离线板图与回放、工程样例、一键回归、中文说明、至少三个可执行用例、操作视频 | [在线试用](https://qin-z-x.github.io/ProbeSplit/)、[离线板图](../docs/index.html)、[原生工程](../examples/SplitLab)、[五组命令](../README.md)、[验收](verification.md)、[八章操作视频](https://qin-z-x.github.io/ProbeSplit/video.html) |
+| A6 | 实际新增测试点 | 在副本中加入 TEST 焊盘，重开后核对网络、层、坐标、阻焊、原端点、DRC、飞线及输入完整性 | 原厂回读 [Pulse](../evidence/pulse-verified.json)、[SplitLab](../evidence/splitlab-verified.json) 与 [GND 三点](../evidence/pulse-ground-verified.json)。三组改版共 5 个 TEST，铜径 0.8 mm、开窗 0.9 mm、无锡膏覆盖。另保留[三点被拒的钢网](ground.md) |
+| A7 | 独立校验 | 逐故障重算连通性，与快速方法及手算对照。报告真值保留、错误唯一定位、最坏与平均步数及不利样例 | [逐项数据](../evidence/portable.json)。真值保留 2,442/2,442 步，错误唯一定位 0 次。[独立生产文件复算](cam.md) 29,802 位 |
+| A8 | 离线复现与交付 | CLI、离线板图与回放、工程样例、一键回归、中文说明、至少三个可执行用例、操作视频 | [在线试用](https://qin-z-x.github.io/ProbeSplit/)、[离线板图](../docs/index.html)、[原生工程](../examples/SplitLab)、[六组命令](../README.md)、[验收](verification.md)、[八章操作视频](https://qin-z-x.github.io/ProbeSplit/video.html) |
 
 ## 预先约定的指标
 

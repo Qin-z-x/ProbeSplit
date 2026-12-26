@@ -22,7 +22,7 @@ python -m probesplit desktop
 python -m probesplit scan examples/pulse.json --dest out/scan --copper --artwork examples/cam/pulse
 ```
 
-打开 out/scan/index.html。14 个命名网络中有 13 个可分析，GND 含偏心槽孔，单列为未判定。另一个无网名焊盘不计作网络，参与几何避让。按当前自动截面和几何筛选，有 5 个网络的新增测点带来正收益。点击网络名进入诊断，点击最右列查看加点方案。
+打开 out/scan/index.html。14 个命名网络均可分析。初版因槽孔拒测 GND，现已核对[四个金属化槽孔与飞针记录](ground.md)。四个未找到隔离截面的短段仍单列说明。另一个无网名焊盘不计作网络，参与几何避让。按当前自动截面和几何筛选，有 6 个网络的新增测点带来正收益。点击网络名进入诊断，点击最右列查看加点方案。
 
 ## 嘉立创专业版工程
 

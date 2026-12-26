@@ -56,26 +56,64 @@ def land(v: dict):
     return Point(v["xy"]).buffer(v["diameter"] / 2, quad_segs=48)
 
 
+def pad_drill(p: dict) -> tuple[XY, XY, float]:
+    """Expected PTH centreline and tool diameter for the supported pad subset.
+
+    An unrotated oblong slot's two dimensions are the *finished extents*,
+    whereas Excellon G85 gives centreline endpoints. Refuse other conventions.
+    """
+    x, y = p["xy"]
+    dx, dy = p["offset"]
+    hole = p["hole"]
+    if hole[0] == "ROUND":
+        require(dx == dy == 0, f"{p['label']} 偏心圆孔暂不支持")
+        return (x, y), (x, y), hole[1]
+    w, h = hole[1:]
+    require(
+        hole[0] == "SLOT"
+        and p["angle"] == 0
+        and p["shape"][0] == "OVAL"
+        and math.hypot(dx, dy) <= 0.003
+        and abs(w - h) > 0.01,
+        f"{p['label']} 暂只支持未旋转、偏移不超过 0.003 mm 的长圆焊盘槽孔",
+    )
+    cx, cy = x + dx, y + dy
+    sx, sy = max(0, w - h) / 2, max(0, h - w) / 2
+    return (cx - sx, cy - sy), (cx + sx, cy + sy), min(w, h)
+
+
+def annulus(p: dict) -> float:
+    a, b, diameter = pad_drill(p)
+    w, h = p["shape"][1:]
+    ring = (min(w, h) - diameter) / 2
+    if a == b:
+        return ring
+    # Eroding a capsule by a radius keeps its straight centre segment.
+    # Distance to this segment is convex: its max over a slot is at one end.
+    cx, cy = p["xy"]
+    sx, sy = max(0, w - h) / 2, max(0, h - w) / 2
+
+    def overshoot(x, y):
+        return math.hypot(max(0, abs(x - cx) - sx), max(0, abs(y - cy) - sy))
+
+    return ring - max(overshoot(*a), overshoot(*b))
+
+
 def access_reason(p: dict) -> str:
     if p["kind"] == 2:
         return "基准标记不可探测"
     width = min(p["shape"][1:])
-    if (
-        p["hole"]
-        and min(
-            diam - drill
-            for diam, drill in zip(p["shape"][1:], (p["hole"][1], p["hole"][-1]), strict=True)
-        )
-        < 0.20
-    ):
+    ring = annulus(p) if p["hole"] else None
+    if ring is not None and ring < 0.10:
         return "焊环径向宽度不足 0.10 mm"
     for layer in faces(p):
         key = "topSolderMask" if layer == 1 else "bottomSolderMask"
-        opening = width + 2 * p["mask"].get(key, 0)
-        required = max(0.25, (p["hole"][1] + 0.2) if p["hole"] else 0)
-        if opening >= required:
+        if key not in p["mask"]:
+            continue
+        expansion = p["mask"][key]
+        if width + 2 * expansion >= 0.25 and (ring is None or ring + expansion >= 0.10):
             return ""
-    return "阻焊开窗过小"
+    return "阻焊开窗数据不全或开窗过小"
 
 
 @dataclass(frozen=True)
@@ -148,10 +186,8 @@ class Copper:
         anchors = defaultdict(list)
         plates = defaultdict(list)
         for p in self.pads:
-            require(
-                not p["hole"] or (p["hole"][0] == "ROUND" and p["offset"] == [0, 0]),
-                f"{p['label']} 槽孔或偏心孔暂不能作为被测网络",
-            )
+            if p["hole"]:
+                require(annulus(p) > EPS, f"{p['label']} 不能确认钻孔外存在连续焊环")
             for layer in faces(p):
                 anchors[layer].append(outline(p))
         for v in self.vias:

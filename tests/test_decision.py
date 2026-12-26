@@ -137,10 +137,6 @@ class DecisionTests(unittest.TestCase):
         nets = sorted({t["net"] for t in board["traces"]})
         self.assertEqual(len(nets), 14)
         for name in nets:
-            if name == "GND":
-                with self.assertRaisesRegex(ProbeError, "槽孔"):
-                    Copper(board, name)
-                continue
             with self.subTest(net=name):
                 model = Study(Copper(board, name).build())
                 result = assess(model, board)
