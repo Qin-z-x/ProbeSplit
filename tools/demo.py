@@ -53,7 +53,7 @@ def pair(bundle, name, net, spec, truth, before_title, after_title, aliases):
         raise ValueError("Comparison is not on identical sites")
 
 
-def build():
+def build(*, attach_cam=True):
     bundle = Bundle()
     fixed = read_json(EX / "bat.sites.json")
     bat_names = {
@@ -122,6 +122,17 @@ def build():
             title=f"{net} · 自动取样",
             guide="由铜几何自动选择代表截面，改变读数或禁测条件可重新选测。",
         )
+    if attach_cam:
+        proof = read_json(ROOT / "evidence" / "cam-check.json")
+        for model, record in zip(bundle.cases, proof["cases"], strict=True):
+            if (
+                record["model"] != model["model"]
+                or record["signature"] != model["matrix"]["signature"]
+                or record["pitches_um"] != [20, 10]
+                or record["bits_per_pitch"] != sum(map(len, record["signature"].values()))
+            ):
+                raise ValueError("Re-run the manufacturing check for these snapshots")
+            model["manufacturing"] = {k: record[k] for k in ("pitches_um", "bits_per_pitch")}
     return bundle
 
 

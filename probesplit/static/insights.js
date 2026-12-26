@@ -219,6 +219,15 @@ const ProbeInsights = (() => {
       ["本网络测点", m.terminals.join("、")],
       ["全部测量组合", m.tests.length],
     ]);
+    if (model.manufacturing) {
+      const cam = model.manufacturing;
+      s +=
+        "<h2>从制造文件复算</h2><p>按 " +
+        esc(cam.pitches_um.join(" 和 ")) +
+        " 微米网格分别重建双层光绘，依据钻孔和飞针位置复算。每种间距的 " +
+        esc(cam.bits_per_pitch) +
+        " 个通断值均一致。这里核对的是设计文件，未做实物电测。</p>";
+    }
     s +=
       "<h2>适用范围</h2><p>仅限断电、未装件、完全断开外部连接的双层裸板。输入表示理想通断，无法检测高阻、短路、多个同时开路或位置清单之外的全部缺陷。图中底层按顶面俯视显示。</p>";
     if (Object.keys(m.blocked).length)

@@ -1,0 +1,38 @@
+{
+  "pulse": {
+    "archive_sha256": "82225afde0086fa25058cf57a21520bfc9c31cf46ef393f138efb3a42c0e4d75",
+    "members": {
+      "Gerber_TopLayer.GTL": "39e609e23767b43b241615bacd2ca9c3e95b088a967e406bf494188b6500377f",
+      "Gerber_BottomLayer.GBL": "e3bf9ccf250ba33079a8989f23d6311d376b8ec6ecea92387e30d6261e4b6c8c",
+      "Drill_PTH_Through.DRL": "1a83f7e4e0182d941532865d56a64a97acd2709f9d01892f4d37136b737ba703",
+      "FlyingProbeTesting.json": "0d1f9146d767218b66ddf1c79188dcdf6d5be91740825093271424701f1cd3ed"
+    }
+  },
+  "pulse-ps1": {
+    "archive_sha256": "cf090baa4ad4dc5a17d38e277aa0839bf9eb5003f5d0930078ed827d3953a0c8",
+    "members": {
+      "Gerber_TopLayer.GTL": "2dd7a3a39452a27806fc1be5fb4022d8358d0757a53e0b2ce529f74a0ee2f3d6",
+      "Gerber_BottomLayer.GBL": "5b456a7ceae635ff3b1d53f6d81ef7a8c61df18769f501c502c74edb0b9e1b5e",
+      "Drill_PTH_Through.DRL": "5af5effec4fd145ce750e253ecdd56ac50f1def643cbee8c5429992ccb76aa34",
+      "FlyingProbeTesting.json": "427798c1c975acb4fbc9dbec1708f9c3b8afa0acb44e975741726d10c2bc0e2d"
+    }
+  },
+  "splitlab": {
+    "archive_sha256": "a8ffcd1f7d9acd740a796e4c70409275ee706aabbd10090ace70a9e4aba52bf5",
+    "members": {
+      "Gerber_TopLayer.GTL": "807e0c39f3b27d465713c297f2f5c04d33d2ee3f743e38e7da65e16c882524d1",
+      "Gerber_BottomLayer.GBL": "f271671745b12d16bc084b20e0c96cb56c92c2b3211f6c816ab5adef0ef53f54",
+      "Drill_PTH_Through.DRL": "3db8d874e2daeed2f842141eaa320a6a149a5d67256c7e6eca40e5159cd30922",
+      "FlyingProbeTesting.json": "e9e1dcac24c83ac0decfd2913fd8755028bb3dbc55e907c7a1d2843f991636ab"
+    }
+  },
+  "splitlab-ps1": {
+    "archive_sha256": "746392c0dc66428f7443e9ed961220264af838084ddad8e9c8b657c4e078b224",
+    "members": {
+      "Gerber_TopLayer.GTL": "6e0a0b06a000e13f5e6e269f9def0461047e5765c3abe49e3659f20dd05f139e",
+      "Gerber_BottomLayer.GBL": "b80a3d5591e314a674a95b65d92bf8e95e25f4da801a738b66516282d06a5daa",
+      "Drill_PTH_Through.DRL": "68353a24e64bf44a479bc5b1781b8bc7600f4b82fae982b8b01217b971c6cddd",
+      "FlyingProbeTesting.json": "333ec638c62f28fe2cc4a7f6ebb8be4f1dcaf556b083a2fbb076db5fd73173be"
+    }
+  }
+}

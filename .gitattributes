@@ -3,6 +3,11 @@
 *.webp binary
 *.mp4 binary
 *.zip binary
+examples/cam/** -text
+# Preserve the manufacturer's terminal blank line and exact member checksums.
+examples/cam/**/*.GTL whitespace=-blank-at-eof
+examples/cam/**/*.GBL whitespace=-blank-at-eof
+*.jpg binary
 *.eprj3 -text
 *.epcb2 -text
 *.esch2 -text

@@ -67,6 +67,7 @@ def parser():
     view.add_argument("--sites", type=Path)
     view.add_argument("-o", "--output", type=Path, required=True)
     view.add_argument("--copper", action="store_true", help="加入逐故障铜几何验证与步数对比")
+    view.add_argument("--artwork", type=Path, help="额外用两种栅格间距复算制造文件")
 
     def analysis(name, desc):
         cmd = s.add_parser(name, help=desc)
@@ -99,6 +100,11 @@ def parser():
     design_rules(check)
     bench = analysis("benchmark", "独立删边复算与三种测量策略对比")
     bench.add_argument("--copper", action="store_true", help="另行对铜线缩短与过孔失联做几何复算")
+    witness = analysis("cam", "用光绘铜层、钻孔和飞针表独立复算通断指纹")
+    witness.add_argument(
+        "artwork", type=Path, help="受支持的嘉立创 Gerber 压缩包或四个原始文件的目录"
+    )
+    witness.add_argument("--pitch-um", type=int, default=20, help="栅格间距 10–40 µm")
     return p
 
 
@@ -122,12 +128,15 @@ def execute(args):
     elif args.action == "inspect":
         describe(load(args.board))
     elif args.action == "report":
+        from .cam_input import read_artwork
+
         bundle = Bundle()
         bundle.add(
             load(args.board),
             args.net,
             spec=read_json(args.sites) if args.sites else None,
             verify=args.copper,
+            artwork=read_artwork(args.artwork) if args.artwork else None,
         )
         write_report(args.output, bundle)
         print(f"离线诊断台已写入 {args.output}，含整板铜几何，仅向有权查看者分享。")
@@ -139,6 +148,15 @@ def execute(args):
         message = None
         if args.action == "freeze":
             payload = {**study.topo.freeze(), "order": study.labels}
+        elif args.action == "cam":
+            from .cam import compare_cam
+            from .cam_input import read_artwork
+
+            payload = compare_cam(read_artwork(args.artwork), board, study, args.pitch_um)
+            message = (
+                f"{args.net} · {args.pitch_um} µm 制造图栅格复算 · "
+                f"逐位相符 {payload['checked_bits']} 项 · {payload['registered_holes']} 个孔。仅为文件验证。"
+            )
         elif args.action == "compare":
             payload = verify_revision(board, load(args.after), args.net, spec, rules_from(args))
         elif args.action == "plan":

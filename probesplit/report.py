@@ -31,6 +31,7 @@ class Bundle:
         truth=None,
         compare=None,
         verify=False,
+        artwork=None,
         guide="",
         aliases=None,
     ):
@@ -48,6 +49,14 @@ class Bundle:
         if verify:
             result = assess(study, board)
             trial = {k: v for k, v in result.items() if k != "runs"}
+        manufacturing = None
+        if artwork is not None:
+            from .cam import compare_cam
+
+            pitches = [20, 10]
+            for pitch in pitches:
+                check = compare_cam(artwork, board, study, pitch)
+            manufacturing = {"pitches_um": pitches, "bits_per_pitch": check["checked_bits"]}
         item = {
             "board": key,
             "net": net,
@@ -57,6 +66,7 @@ class Bundle:
             "sites": [asdict(s) for s in study.topo.sites],
             "plan": plan,
             "trial": trial,
+            "manufacturing": manufacturing,
             "truth": truth or study.keys[1 if len(study.keys) > 1 else 0],
             "guide": guide,
             "aliases": aliases or {},
