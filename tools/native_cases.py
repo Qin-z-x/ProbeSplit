@@ -58,16 +58,23 @@ def verify_format(bridge: Bridge, manifest: Path):
 
 
 def omit(template: Path, target: Path, item: str):
+    return omit_set(template, target, (item,))
+
+
+def omit_set(template: Path, target: Path, items: tuple[str, ...]):
+    require(len(items) == len(set(items)), "移除列表有重复项")
     copy = copy_project(template, target)
     pcb = copy.parent / "pcb" / "PCB1.epcb2"
     data = pcb.read_bytes().splitlines(keepends=True)
     retained = []
+    removed = []
     for row in data:
         header = json.loads(row.split(b"||", 1)[0])
-        if header.get("id") == item and header["type"] in ("LINE", "VIA"):
+        if header.get("id") in items and header["type"] in ("LINE", "VIA"):
+            removed.append(header["id"])
             continue
         retained.append(row)
-    require(len(retained) == len(data) - 1, "测试件必须恰好移除一个图元")
+    require(sorted(items) == sorted(removed), "移除图元与测试清单不符")
     pcb.write_bytes(b"".join(retained))
     return copy
 

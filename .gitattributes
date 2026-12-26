@@ -4,6 +4,8 @@
 *.mp4 binary
 *.zip binary
 examples/cam/** -text
+examples/omissions/** -text whitespace=-blank-at-eof
+examples/pairs/** -text whitespace=-blank-at-eof
 examples/stencil/** -text whitespace=-blank-at-eof
 # Preserve the manufacturer's terminal blank line and exact member checksums.
 examples/cam/**/*.GTL whitespace=-blank-at-eof
