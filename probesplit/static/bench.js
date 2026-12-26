@@ -21,6 +21,8 @@
     redrawMini;
   let projection,
     view,
+    tips,
+    shownTips,
     nextProbe = 0,
     toastTimer;
   function toast(t) {
@@ -42,6 +44,7 @@
   function loadCase(i, nextTab = tab) {
     index = i;
     model = data.cases[i];
+    shownTips = "";
     board = data.boards[model.board];
     engine = ProbeEngine.create(model, data.exact);
     if (!sessions.has(i)) sessions.set(i, blank());
@@ -375,8 +378,26 @@
   }
   function draw() {
     if (tab !== "bench") return;
+    view = ProbeTips.follow(view, current.pair);
+    const face = view.layer || (view.flipped ? 2 : 1);
+    tips = ProbeTips.plan(model, current.pair, face);
+    const key = JSON.stringify([current.pair, face, view.layer]);
+    if (shownTips !== key) {
+      shownTips = key;
+      el("tips").hidden = !tips;
+      const hidden = tips && view.layer && tips.points.some((p) => p.side !== view.layer);
+      el("tip-face").textContent = tips ? tips.title + (hidden ? " · 有落点隐藏" : "") : "";
+      el("tip-face").classList.toggle(
+        "mixed",
+        !!tips && (!!hidden || tips.points[0].side !== tips.points[1].side),
+      );
+      el("tip-body").innerHTML = tips ? ProbeTips.controls(board, tips, model.tips_checked) : "";
+    }
+    el("flip").textContent = view.flipped ? "翻回正面" : "翻到背面";
+    el("flip").setAttribute("aria-pressed", String(!!view.flipped));
     projection = BoardView.draw(el("drawing"), board, model, {
       ...view,
+      tips,
       pair: current.pair,
       blocked: current.blocked,
       focus: current.focus,
@@ -496,17 +517,18 @@
       blocked: current.blocked,
       readings: current.rows,
     };
+    download(JSON.stringify(log, null, 2) + "\n", "application/json", ".json");
+  }
+  function download(content, type, suffix) {
     const link = document.createElement("a");
-    const url = URL.createObjectURL(
-      new Blob([JSON.stringify(log, null, 2) + "\n"], { type: "application/json" }),
-    );
+    const url = URL.createObjectURL(new Blob([content], { type }));
     link.href = url;
     link.download =
       "probesplit-" +
       model.net.replace(/[^a-zA-Z0-9_-]+/g, "_") +
       "-" +
       model.model.slice(0, 8) +
-      ".json";
+      suffix;
     link.click();
     setTimeout(() => URL.revokeObjectURL(url), 30000);
   }
@@ -580,6 +602,7 @@
       '<div class="kicker">PROBESPLIT · QUICK START</div><h2>从一块断电裸板开始</h2>' +
       "<p>仅适用于没有装元件、没有外部连接的双层裸板。每次考虑一个指定截面开路或一个过孔失联，也保留无故障的可能。</p><ol>" +
       "<li>选择网络。橙色代表顶层，蓝色代表底层。图中菱形是考虑的断点，圆环是探针。</li>" +
+      "<li>展开“落针位置”看白心标记，通孔要落在焊环上。点击小图定位。板图的顶层和底层按钮只切换显示，点“翻到背面”才会左右镜像。坐标始终沿用原设计。</li>" +
       "<li>按图测量或用下拉框自选。点击“通”或“断”，按钮里的数字是对应结果会留下的假设数。跳过只移除此测量组合。</li>" +
       "<li>没有实物时选一个故障，按“运行”模拟完整过程。切换网络会保留当前记录。关闭页面或刷新前请导出。</li>" +
       "<li>怀疑接触不良时打开“一次误读复核”，允许整轮有一条通断读数记反。不能排除持续接触不良。“首笔故意记反”只影响下一轮模拟，求解器不会利用这个标记。</li>" +
@@ -610,6 +633,21 @@
     if (ds.layer !== undefined) {
       view.layer = Number(ds.layer);
       draw();
+    }
+    if (ds.tip !== undefined && tips) {
+      const loc = tips.points[Number(ds.tip)];
+      view.focusedPair = [...current.pair];
+      view.flipped = loc.side === 2;
+      view.layer = loc.side;
+      view.whole = false;
+      view.pan = [0, 0];
+      view.zoom = 1;
+      draw();
+      view.zoom = Math.max(1.5, Math.min(8, 85 / projection.scale));
+      view.pan = projection.offset(loc.xy).map((v) => v * view.zoom);
+      draw();
+      const map = el("drawing");
+      if (map.getBoundingClientRect().top < 0) map.scrollIntoView({ block: "center" });
     }
     if (ds.remove !== undefined) {
       current.rows.splice(Number(ds.remove), 1);
@@ -691,6 +729,7 @@
     draw();
   }
   function fit(whole) {
+    delete view.focusedPair;
     view.whole = whole;
     view.zoom = 1;
     view.pan = [0, 0];
@@ -699,7 +738,20 @@
   el("zoom-in").onclick = () => zoom(1.32);
   el("zoom-out").onclick = () => zoom(1 / 1.32);
   el("fit").onclick = () => fit(!view.whole);
-  el("reset-map").onclick = () => fit(false);
+  el("reset-map").onclick = () => {
+    view.layer = 0;
+    fit(false);
+  };
+  el("flip").onclick = () => {
+    view.flipped = !view.flipped;
+    view.pan = [-view.pan[0], view.pan[1]];
+    draw();
+  };
+  el("save-tips").onclick = () => {
+    if (!tips) return;
+    download(ProbeTips.card(board, model, tips), "image/svg+xml;charset=utf-8", "-tips.svg");
+    toast("落针卡含板图与坐标，仅向有权查看者分享。");
+  };
   const map = el("drawing");
   let drag;
   map.onpointerdown = (e) => {

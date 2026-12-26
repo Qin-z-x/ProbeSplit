@@ -204,12 +204,19 @@ def ring_points(hole: Mark):
 
 
 def contacts(cam, board, study):
+    by_label = {p["label"]: p for p in board["pads"]}
+    selected = [by_label[label] for label in study.labels]
+    require(all(p["net"] == study.topo.net for p in selected), "焊盘与待核网络不符")
+    return registered_tips(cam, selected)
+
+
+def registered_tips(cam, selected):
+    """Match physical pins and plated drills independent of a fault model."""
     spots = {}
     used = set()
     used_drills = set()
-    by_label = {p["label"]: p for p in board["pads"]}
-    for label in study.labels:
-        pad = by_label[label]
+    for pad in selected:
+        label = pad["label"]
         # The exported bottom TEST records use TPJLC2, unlike TPJLC for the
         # top. Require type, face, net and coordinate as well as the full name.
         ref = pad["ref"] or ("TPJLC2" if pad["layer"] == 2 else "TPJLC")
@@ -218,7 +225,7 @@ def contacts(cam, board, study):
             pin
             for pin in cam.pins
             if pin.name == name
-            and pin.net == study.topo.net
+            and pin.net == pad["net"]
             and pin.through == (pad["layer"] == 12)
             and pin.test == (pad["kind"] == 1)
             and (pin.through or pin.face == pad["layer"])

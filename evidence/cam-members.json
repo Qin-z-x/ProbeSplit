@@ -6,6 +6,10 @@
       "Gerber_BottomLayer.GBL": "e3bf9ccf250ba33079a8989f23d6311d376b8ec6ecea92387e30d6261e4b6c8c",
       "Drill_PTH_Through.DRL": "1a83f7e4e0182d941532865d56a64a97acd2709f9d01892f4d37136b737ba703",
       "FlyingProbeTesting.json": "0d1f9146d767218b66ddf1c79188dcdf6d5be91740825093271424701f1cd3ed"
+    },
+    "openings": {
+      "Gerber_TopSolderMaskLayer.GTS": "d82bd824412065adfcea8207ecc2c786ee0c430e029644a22227dda17adaae98",
+      "Gerber_BottomSolderMaskLayer.GBS": "c06e4625e73aee5aaf4d4d2c6e200765267920b4da146698d93a9668870f2ad9"
     }
   },
   "pulse-ps1": {
@@ -15,6 +19,10 @@
       "Gerber_BottomLayer.GBL": "5b456a7ceae635ff3b1d53f6d81ef7a8c61df18769f501c502c74edb0b9e1b5e",
       "Drill_PTH_Through.DRL": "5af5effec4fd145ce750e253ecdd56ac50f1def643cbee8c5429992ccb76aa34",
       "FlyingProbeTesting.json": "427798c1c975acb4fbc9dbec1708f9c3b8afa0acb44e975741726d10c2bc0e2d"
+    },
+    "openings": {
+      "Gerber_TopSolderMaskLayer.GTS": "5b1d83c550eca4f1c0aa0c84b824d735fa666632ccd2c74174767ba4d53d28c8",
+      "Gerber_BottomSolderMaskLayer.GBS": "b13a9649cee0a70998618f42dd5679393d71c8f616a3a9d786de4c1f55b8b6de"
     }
   },
   "splitlab": {
@@ -24,6 +32,10 @@
       "Gerber_BottomLayer.GBL": "f271671745b12d16bc084b20e0c96cb56c92c2b3211f6c816ab5adef0ef53f54",
       "Drill_PTH_Through.DRL": "3db8d874e2daeed2f842141eaa320a6a149a5d67256c7e6eca40e5159cd30922",
       "FlyingProbeTesting.json": "e9e1dcac24c83ac0decfd2913fd8755028bb3dbc55e907c7a1d2843f991636ab"
+    },
+    "openings": {
+      "Gerber_TopSolderMaskLayer.GTS": "7d2756ecc7916b416c138469746bc306382f43f90216c05f9c5961752e2c1faf",
+      "Gerber_BottomSolderMaskLayer.GBS": "6868b8ced7cf2d56a46ab8e0148d63646e4c8b0bf78a3bc9deaf1073f4b724c7"
     }
   },
   "splitlab-ps1": {
@@ -33,6 +45,10 @@
       "Gerber_BottomLayer.GBL": "b80a3d5591e314a674a95b65d92bf8e95e25f4da801a738b66516282d06a5daa",
       "Drill_PTH_Through.DRL": "68353a24e64bf44a479bc5b1781b8bc7600f4b82fae982b8b01217b971c6cddd",
       "FlyingProbeTesting.json": "333ec638c62f28fe2cc4a7f6ebb8be4f1dcaf556b083a2fbb076db5fd73173be"
+    },
+    "openings": {
+      "Gerber_TopSolderMaskLayer.GTS": "d1edcf055936c5dc28b9c92dda7fc3b15abb2f874a787c1f1bc6e6f2cef8f5f6",
+      "Gerber_BottomSolderMaskLayer.GBS": "01b2ae8adb4f91b01f26b486fc0541c146c6f1406c56d1ac6894ff0ee38f97e8"
     }
   },
   "pulse-ground": {
@@ -42,6 +58,10 @@
       "Gerber_BottomLayer.GBL": "e58280079ac01cc4feb8dd3ed6a7eab046a63306f4d309b405556c93ca77df31",
       "Drill_PTH_Through.DRL": "06e044df1a2fd693af90f42d547c85267f782fad12436d8ad238d899ab19d8ce",
       "FlyingProbeTesting.json": "3e22806feed1cc1423cfb262eb46dfc1e894c8be5e5ef18016ef36f86fa7ee04"
+    },
+    "openings": {
+      "Gerber_TopSolderMaskLayer.GTS": "3d4aee31112c3d75c647d6a7aa92bdeef8efc1f71ffa09a7eb01fd984c918263",
+      "Gerber_BottomSolderMaskLayer.GBS": "e975e7560f3fcbb4867de5e8c899709faaedcf01790b959d00eb45123391dd32"
     }
   }
 }

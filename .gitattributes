@@ -8,6 +8,8 @@ examples/stencil/** -text whitespace=-blank-at-eof
 # Preserve the manufacturer's terminal blank line and exact member checksums.
 examples/cam/**/*.GTL whitespace=-blank-at-eof
 examples/cam/**/*.GBL whitespace=-blank-at-eof
+examples/cam/**/*.GTS whitespace=-blank-at-eof
+examples/cam/**/*.GBS whitespace=-blank-at-eof
 *.jpg binary
 *.eprj3 -text
 *.epcb2 -text

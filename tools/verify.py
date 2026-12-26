@@ -13,7 +13,7 @@ from probesplit import ProbeError, __version__
 from probesplit.board import load, read_json, require, save_json
 from probesplit.bridge import digest
 from probesplit.report import render
-from tools import check_web, recheck_cam, recheck_stencil, recheck_trials
+from tools import check_web, recheck_cam, recheck_landings, recheck_stencil, recheck_trials
 from tools.demo import EX, ROOT, build
 
 
@@ -102,7 +102,9 @@ def verify(require_web=False):
     require(
         manufacturing == read_json(ROOT / "evidence/cam-check.json"), "制造文件复算与快照证据不符"
     )
-    stage(4, "核对原生样板、缺铜、改版与钢网正反例，不启动 EDA")
+    stage(4, "核对落针区、原生样板、缺铜、改版与钢网正反例，不启动 EDA")
+    touches = recheck_landings.run()
+    require(touches == read_json(ROOT / "evidence/landings.json"), "落针复算与记录不一致")
     native = native_records(manufacturing["cases"])
     stencils = recheck_stencil.run()
     stage(5, "翻转一次通断，逐项核对复核候选与追加步数")
@@ -126,6 +128,7 @@ def verify(require_web=False):
         "manufacturing_bits": manufacturing["total_bits"],
         "recorded_native_omissions": native,
         "stencil_checks": stencils,
+        "nominal_landings": touches["summary"],
         "misread_recovery": recovery["summary"],
         "web": web,
         "summary": {

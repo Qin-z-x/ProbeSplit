@@ -153,7 +153,17 @@ def main(bench=None):
         if canonical(a) != canonical(b):
             raise AssertionError(f"JS/Python disagree on trial {idx}: {a!r} != {b!r}")
     print(f"matched {len(expected)} complete decisions across {len(data)} cases")
-    return {"decisions": len(expected), "models": len(data), "rechecks": guarded}
+    drawing = subprocess.run(
+        ["node", "tools/check_tips.cjs"],
+        input=canonical(bench.data()).encode(),
+        stdout=subprocess.PIPE,
+        cwd=ROOT,
+        check=True,
+        timeout=60,
+    )
+    tips = json.loads(drawing.stdout)
+    print(f"checked {tips['pairs']} probe combinations from both sides")
+    return {"decisions": len(expected), "models": len(data), "rechecks": guarded, "tips": tips}
 
 
 if __name__ == "__main__":

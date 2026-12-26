@@ -99,21 +99,69 @@ def annulus(p: dict) -> float:
     return ring - max(overshoot(*a), overshoot(*b))
 
 
-def access_reason(p: dict) -> str:
+def probe_locations(p: dict, other_holes=()) -> dict:
+    """Candidate disks on exposed copper, in unmirrored design coordinates.
+
+    A mask expansion never creates copper. For PTHs, move perpendicular to
+    the bore by its radius plus half the exposed ring thickness. Refuse a
+    disk intersecting another same-net bore, e.g. a via in an SMD pad.
+    """
     if p["kind"] == 2:
-        return "基准标记不可探测"
+        return {}
     width = min(p["shape"][1:])
     ring = annulus(p) if p["hole"] else None
-    if ring is not None and ring < 0.10:
-        return "焊环径向宽度不足 0.10 mm"
+    out = {}
     for layer in faces(p):
         key = "topSolderMask" if layer == 1 else "bottomSolderMask"
         if key not in p["mask"]:
             continue
-        expansion = p["mask"][key]
-        if width + 2 * expansion >= 0.25 and (ring is None or ring + expansion >= 0.10):
-            return ""
-    return "阻焊开窗数据不全或开窗过小"
+        shrink = min(0.0, p["mask"][key])
+        if width + 2 * shrink < 0.25 or (ring is not None and ring + shrink < 0.10):
+            continue
+        if ring is None:
+            x, y = p["xy"]
+            radius = width / 2 + shrink
+        else:
+            a, b, diameter = pad_drill(p)
+            x, y = (a[0] + b[0]) / 2, (a[1] + b[1]) / 2
+            radius = (ring + shrink) / 2
+            if a[0] == b[0]:
+                x += diameter / 2 + radius
+            else:
+                y += diameter / 2 + radius
+        if other_holes:
+            center = Point(x, y)
+            radius = min(radius, *(center.distance(axis) - r for axis, r in other_holes))
+            if radius < 0.05:
+                continue
+        # Leave 5 µm for file/coordinate rounding, not a process tolerance.
+        out[str(layer)] = {
+            "xy": [round(x, 6), round(y, 6)],
+            "radius": math.floor((radius - 0.005) * 1e6) / 1e6,
+        }
+    return out
+
+
+def access_reason(p: dict) -> str:
+    if p["kind"] == 2:
+        return "基准标记不可探测"
+    if p["hole"] and annulus(p) < 0.10:
+        return "焊环径向宽度不足 0.10 mm"
+    return "" if probe_locations(p) else "阻焊开窗数据不全或开窗过小"
+
+
+def contact_map(pads, vias):
+    holes = [(v["id"], Point(v["xy"]), v["drill"] / 2) for v in vias]
+    for p in pads:
+        if p["hole"]:
+            a, b, d = pad_drill(p)
+            holes.append((p["id"], Point(a) if a == b else LineString([a, b]), d / 2))
+    result = {}
+    for p in pads:
+        other = [(axis, r) for oid, axis, r in holes if oid != p["id"]]
+        if options := probe_locations(p, other):
+            result[p["label"]] = options
+    return result
 
 
 @dataclass(frozen=True)
@@ -195,6 +243,7 @@ class Copper:
                 anchors[layer].append(land(v))
         for t in self.traces:
             plates[t["layer"]].append(stroke(t))
+        self.contacts = contact_map(self.pads, self.vias)
         self.anchors = {l: covered(anchors, l) for l in LAYERS}
         self.metals = {
             l: union_all([covered(plates, l), self.anchors[l]], grid_size=GRID) for l in LAYERS
@@ -389,8 +438,8 @@ class Copper:
             if len(nodes) == 2:
                 join(*nodes)
             raw_terminals[p["label"]] = nodes[0]
-            if reason := access_reason(p):
-                blocked[p["label"]] = reason
+            if p["label"] not in self.contacts:
+                blocked[p["label"]] = access_reason(p) or "建议落针区被其他钻孔占用"
         remap = {root: n for n, root in enumerate(sorted({find(i) for i in range(len(parent))}))}
 
         def mapped(i):

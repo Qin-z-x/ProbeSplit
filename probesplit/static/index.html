@@ -58,7 +58,10 @@
           </div>
         </div>
         <div id="drawing" tabindex="0" aria-label="交互式 PCB 板图。可拖动、缩放、点击端点选测"></div>
-        <div class="board-foot"><span id="coords"></span><div><i class="diamond"></i>假设截面 <i class="pin"></i>表笔</div></div>
+        <div class="board-foot">
+          <button id="flip" aria-pressed="false" title="保持上边不动，水平镜像板图">翻到背面</button>
+          <span id="coords"></span><div><i class="diamond"></i>假设截面 <i class="pin"></i>表笔</div>
+        </div>
       </div>
       <aside class="console">
         <div class="summary" id="verdict" aria-live="polite"></div>
@@ -73,6 +76,11 @@
             <span id="between">↔</span>
             <label><span class="probe-number">2</span><select id="second" aria-label="第二支表笔"></select></label>
           </div>
+          <details id="tips">
+            <summary>落针位置 <span id="tip-face"></span></summary>
+            <div id="tip-body"></div>
+            <button id="save-tips" title="含当前板图及坐标，仅供有权查看者使用"><svg class="ic"><use href="#ic-out"/></svg>保存落针卡</button>
+          </details>
           <div class="readings">
             <button id="closed"><svg class="ic"><use href="#ic-connect"/></svg>通<small></small></button>
             <button id="open"><svg class="ic"><use href="#ic-open"/></svg>断<small></small></button>
@@ -103,6 +111,7 @@
 <noscript>请在启用 JavaScript 的浏览器中打开本地文件。</noscript>
 <script type="application/json" id="data"><!--payload--></script>
 <script><!--engine.js--></script>
+<script><!--tips.js--></script>
 <script><!--board.js--></script>
 <script><!--insights.js--></script>
 <script><!--bench.js--></script>

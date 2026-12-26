@@ -4,8 +4,8 @@
   "method": "saved inputs and simulation",
   "physical_test": false,
   "eda_reopened": false,
-  "unit_tests": 89,
-  "html_sha256_lf": "8856008318035953706009ef3b2848772a432ed215a837989245aaba53d7330e",
+  "unit_tests": 99,
+  "html_sha256_lf": "fb9a6145399394da73ab8c57a14682946c40622c83daa41819cfa892c12a8967",
   "manufacturing_bits": 29802,
   "recorded_native_omissions": [
     {
@@ -109,6 +109,12 @@
       ]
     }
   ],
+  "nominal_landings": {
+    "versions": 5,
+    "pads": 200,
+    "faces": 224,
+    "excluded": 3
+  },
   "misread_recovery": {
     "clean_strict_steps": 504,
     "strict_unique": 409,
@@ -126,7 +132,13 @@
   "web": {
     "decisions": 5340,
     "models": 22,
-    "rechecks": 3131
+    "rechecks": 3131,
+    "tips": {
+      "pairs": 535,
+      "mixed": 55,
+      "through": 23,
+      "orientations": 32
+    }
   },
   "summary": {
     "trials": 166,

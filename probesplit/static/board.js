@@ -27,6 +27,8 @@ const BoardView = (() => {
       blocked = [],
       remaining = [],
       layer = 0,
+      flipped = false,
+      tips = null,
       focus = "",
       whole = false,
       zoom = 1,
@@ -46,8 +48,10 @@ const BoardView = (() => {
     const py = whole ? 30 : h < 360 ? 94 : 126;
     const scale =
       Math.min((w - px) / Math.max(extent.w, 3), (h - py) / Math.max(extent.h, 3), 80) * zoom;
-    const X = (x) => round(w / 2 + pan[0] + (x - extent.x) * scale);
-    const Y = (y) => round(h / 2 + pan[1] - (y - extent.y) * scale);
+    const sign = flipped ? -1 : 1;
+    const transform = ProbeTips.transform(w, h, pan, scale, extent, flipped);
+    const X = (x) => round(transform.X(x));
+    const Y = (y) => round(transform.Y(y));
     const project = (xy) => [X(xy[0]), Y(xy[1])];
     const path = (coords) => coords.map((v, i) => (i ? "L" : "M") + project(v).join(" ")).join(" ");
     const visible = (l) => !layer || l === layer || l === 12;
@@ -124,7 +128,7 @@ const BoardView = (() => {
           "," +
           y +
           ") rotate(" +
-          -p.angle +
+          -p.angle * sign +
           ')" fill="' +
           color +
           '" stroke="' +
@@ -151,7 +155,7 @@ const BoardView = (() => {
             hh = p.hole.at(-1) * s;
           svg +=
             '<rect x="' +
-            (p.offset[0] * s - hw / 2) +
+            (sign * p.offset[0] * s - hw / 2) +
             '" y="' +
             (-p.offset[1] * s - hh / 2) +
             '" width="' +
@@ -391,6 +395,9 @@ const BoardView = (() => {
       const [x, y] = project(p.xy);
       if (x < 0 || y < 0 || x > w || y > h) continue;
       const i = pair.indexOf(p.label) + 1;
+      const target = i && tips ? tips.points[i - 1] : null;
+      const showTip = !!target && visible(target.side);
+      const anchor = showTip ? project(target.xy) : [x, y];
       const off = blocked.includes(p.label) || !model.matrix.terminals.includes(p.label);
       const r = Math.max(11, Math.min(36, Math.min(...p.shape.slice(1)) * s * 0.55 + 5));
       const color = i === 2 ? "#ffbe5a" : "#fffceb";
@@ -404,7 +411,7 @@ const BoardView = (() => {
         " mm · " +
         (p.layer === 12 ? "通孔" : "L" + p.layer) +
         "</title>";
-      if (i)
+      if (i && (!target || showTip) && !(p.hole && showTip && target.radius * scale > 5.5))
         svg +=
           '<circle cx="' +
           x +
@@ -433,7 +440,30 @@ const BoardView = (() => {
           ' l18 18m-18 0l18 -18" stroke="#fff" stroke-width="3"/>';
       svg +=
         '<circle cx="' + x + '" cy="' + y + '" r="' + Math.max(12, r - 4) + '" fill="transparent"/>';
-      svg += badgeFor([x, y], p.label, off ? 0 : i, !i);
+      svg += badgeFor(anchor, p.label, off || (target && !showTip) ? 0 : i, !i);
+      if (showTip && !off) {
+        const [tx, ty] = anchor;
+        const radius = target.radius * scale;
+        svg +=
+          '<g transform="translate(' +
+          tx +
+          " " +
+          ty +
+          ')"><title>表笔 ' +
+          i +
+          " · L" +
+          target.side +
+          " · " +
+          target.xy.map((n) => n.toFixed(4)).join(", ") +
+          " mm</title>";
+        if (radius > 5.5)
+          svg +=
+            '<circle r="' +
+            round(radius) +
+            '" stroke="#17635b" stroke-width="1.6" fill="#168571" fill-opacity=".15" stroke-dasharray="3 3"/>';
+        svg +=
+          '<circle r="4" fill="white" stroke="#113338" stroke-width="1.5"/><circle r="1.75" fill="#183e40"/></g>';
+      }
       svg += "</g>";
     }
     for (const f of faultLabels.sort((a, b) => Number(b.name === focus) - Number(a.name === focus))) {
@@ -462,12 +492,17 @@ const BoardView = (() => {
       " / " +
       (layer === 0 ? "TOP + BOT" : layer === 1 ? "TOP" : "BOT") +
       "</text>";
-    if (layer && !mini)
-      svg += '<text x="14" y="19" font-size="11" fill="#ffe5b6">俯视坐标 · 隐藏另一层</text>';
+    if ((flipped || layer) && !mini)
+      svg +=
+        '<rect x="6" y="5" width="139" height="21" rx="4" fill="#0a2428" opacity=".91"/><text x="14" y="19" font-size="11" fill="#ffe5b6">' +
+        (flipped ? "背面 · X 向左" : "正面 · X 向右") +
+        (layer ? " · 单层" : " · 双层") +
+        "</text>";
     node.innerHTML = svg + "</svg>";
     return {
       scale,
-      xy: (x, y) => [(x - w / 2 - pan[0]) / scale + extent.x, extent.y - (y - h / 2 - pan[1]) / scale],
+      xy: transform.xy,
+      offset: (xy) => [w / 2 - transform.X(xy[0]), h / 2 - transform.Y(xy[1])],
     };
   }
   return { draw, escape };

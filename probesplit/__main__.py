@@ -113,6 +113,8 @@ def parser():
         help="要求每条都正确，覆盖回放设置",
     )
     analysis("freeze", "导出固定物理故障清单")
+    tips = analysis("tips", "列出各焊盘的建议落针区，按需对照铜层、金属化钻孔、飞针与阻焊")
+    tips.add_argument("--artwork", type=Path, help="含顶底阻焊的嘉立创制造包或六个原始文件的目录")
     plan = analysis("plan", "按新增可区分假设对数排序可行测试点")
     design_rules(plan)
     eco = s.add_parser("eco", help="在新副本中加测试点，落盘重开并核对制造闪绘")
@@ -208,6 +210,36 @@ def execute(args):
         message = None
         if args.action == "freeze":
             payload = {**study.topo.freeze(), "order": study.labels}
+        elif args.action == "tips":
+            from .cam_input import read_artwork
+            from .landings import check_landings
+
+            payload = {
+                "schema": "probesplit.tips/1",
+                "board": fingerprint(board),
+                "net": args.net,
+                "coordinates": "top view, X right, Y up",
+                "units": "mm",
+                "physical_test": False,
+                "contacts": copper.contacts,
+                "blocked": study.topo.blocked,
+            }
+            lines = [f"{args.net} · 原设计坐标 mm · L1 顶面 / L2 底面 · 断电、无外接的未装配裸板"]
+            if args.artwork:
+                art = read_artwork(args.artwork, masks=True)
+                checks = check_landings(art, board, copper.contacts)
+                payload.update({"checks": checks, "from_members": art.checksums})
+                lines.append(f"{len(checks)} 个落针区通过制造文件核对，未做实测。")
+            else:
+                lines.append("仅按快照预测，开窗、钻孔和实物可达性需另核。")
+            for label in study.labels:
+                for side, loc in copper.contacts[label].items():
+                    x, y = loc["xy"]
+                    lines.append(
+                        f"{label}  L{side}  X {x:.4f}  Y {y:.4f}  建议区半径 {loc['radius']:.4f}"
+                    )
+            lines.extend(f"{p} · 禁用 · {reason}" for p, reason in study.topo.blocked.items())
+            message = "\n".join(lines)
         elif args.action == "cam":
             from .cam import compare_cam
             from .cam_input import read_artwork

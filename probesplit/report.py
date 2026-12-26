@@ -65,6 +65,7 @@ class Bundle:
             "title": title or f"{board['name']} · {net}",
             "model": session_id(board, study),
             "matrix": measure,
+            "contacts": copper.contacts,
             "sites": [asdict(s) for s in study.topo.sites],
             "plan": layouts["both"][0],
             "layouts": layouts,
@@ -94,7 +95,7 @@ class Bundle:
 def render(bundle: Bundle) -> str:
     require(bundle.cases, "报告至少需要一个网络")
     page = (STATIC / "index.html").read_text(encoding="utf8")
-    for asset in ("style.css", "engine.js", "board.js", "insights.js", "bench.js"):
+    for asset in ("style.css", "engine.js", "tips.js", "board.js", "insights.js", "bench.js"):
         token = "<!--" + asset + "-->"
         require(page.count(token) == 1, f"模板插槽错误 {asset}")
         page = page.replace(token, (STATIC / asset).read_text(encoding="utf8"))

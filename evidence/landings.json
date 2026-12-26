@@ -1,0 +1,3196 @@
+{
+  "schema": "probesplit.landings/1",
+  "physical_test": false,
+  "units": "mm",
+  "coordinates": "top view, X right, Y up",
+  "summary": {
+    "versions": 5,
+    "pads": 200,
+    "faces": 224,
+    "excluded": 3
+  },
+  "boards": {
+    "pulse": {
+      "board": "e1e12da33075b702c4f14d3301c9925e368f1ceab63e6c69cbf609b70be55bbe",
+      "excluded": [
+        "U2.7"
+      ],
+      "checked_pads": 59,
+      "checked_faces": 67,
+      "checks": [
+        {
+          "label": "C1.1",
+          "layer": 1,
+          "xy": [
+            12.63396,
+            14.478
+          ],
+          "radius": 0.39505,
+          "limits_mm": {
+            "copper": 0.39898,
+            "opening": 0.44978,
+            "bore": 2.642203
+          }
+        },
+        {
+          "label": "C1.2",
+          "layer": 1,
+          "xy": [
+            14.03604,
+            14.478
+          ],
+          "radius": 0.39505,
+          "limits_mm": {
+            "copper": 0.39898,
+            "opening": 0.44978,
+            "bore": 3.204264
+          }
+        },
+        {
+          "label": "C2.1",
+          "layer": 1,
+          "xy": [
+            12.25296,
+            11.303
+          ],
+          "radius": 0.39505,
+          "limits_mm": {
+            "copper": 0.39898,
+            "opening": 0.44978,
+            "bore": 3.11718
+          }
+        },
+        {
+          "label": "C2.2",
+          "layer": 1,
+          "xy": [
+            13.65504,
+            11.303
+          ],
+          "radius": 0.39505,
+          "limits_mm": {
+            "copper": 0.39898,
+            "opening": 0.44978,
+            "bore": 4.314055
+          }
+        },
+        {
+          "label": "C3.1",
+          "layer": 1,
+          "xy": [
+            15.93596,
+            17.272
+          ],
+          "radius": 0.39505,
+          "limits_mm": {
+            "copper": 0.39898,
+            "opening": 0.44978,
+            "bore": 1.49886
+          }
+        },
+        {
+          "label": "C3.2",
+          "layer": 1,
+          "xy": [
+            17.33804,
+            17.272
+          ],
+          "radius": 0.39505,
+          "limits_mm": {
+            "copper": 0.39898,
+            "opening": 0.44978,
+            "bore": 0.697215
+          }
+        },
+        {
+          "label": "C4.1",
+          "layer": 1,
+          "xy": [
+            23.42896,
+            20.4216
+          ],
+          "radius": 0.39505,
+          "limits_mm": {
+            "copper": 0.39898,
+            "opening": 0.44978,
+            "bore": 0.925813
+          }
+        },
+        {
+          "label": "C4.2",
+          "layer": 1,
+          "xy": [
+            24.83104,
+            20.4216
+          ],
+          "radius": 0.39505,
+          "limits_mm": {
+            "copper": 0.39898,
+            "opening": 0.44978,
+            "bore": 0.896844
+          }
+        },
+        {
+          "label": "C5.1",
+          "layer": 1,
+          "xy": [
+            17.21104,
+            11.049
+          ],
+          "radius": 0.39505,
+          "limits_mm": {
+            "copper": 0.39898,
+            "opening": 0.44978,
+            "bore": 4.625246
+          }
+        },
+        {
+          "label": "C5.2",
+          "layer": 1,
+          "xy": [
+            15.80896,
+            11.049
+          ],
+          "radius": 0.39505,
+          "limits_mm": {
+            "copper": 0.39898,
+            "opening": 0.44978,
+            "bore": 5.822743
+          }
+        },
+        {
+          "label": "C6.1",
+          "layer": 1,
+          "xy": [
+            33.33496,
+            15.748
+          ],
+          "radius": 0.39505,
+          "limits_mm": {
+            "copper": 0.39898,
+            "opening": 0.44978,
+            "bore": 3.603168
+          }
+        },
+        {
+          "label": "C6.2",
+          "layer": 1,
+          "xy": [
+            34.73704,
+            15.748
+          ],
+          "radius": 0.39505,
+          "limits_mm": {
+            "copper": 0.39898,
+            "opening": 0.44978,
+            "bore": 4.675956
+          }
+        },
+        {
+          "label": "D1.1",
+          "layer": 1,
+          "xy": [
+            2.921,
+            10.0457
+          ],
+          "radius": 0.39505,
+          "limits_mm": {
+            "copper": 0.3997,
+            "opening": 0.4505,
+            "bore": 0.681815
+          }
+        },
+        {
+          "label": "D1.2",
+          "layer": 1,
+          "xy": [
+            2.921,
+            11.5443
+          ],
+          "radius": 0.39505,
+          "limits_mm": {
+            "copper": 0.3997,
+            "opening": 0.4505,
+            "bore": 1.345167
+          }
+        },
+        {
+          "label": "D2.1",
+          "layer": 1,
+          "xy": [
+            38.0873,
+            6.35
+          ],
+          "radius": 0.39505,
+          "limits_mm": {
+            "copper": 0.3997,
+            "opening": 0.4505,
+            "bore": 6.534581
+          }
+        },
+        {
+          "label": "D2.2",
+          "layer": 1,
+          "xy": [
+            36.5887,
+            6.35
+          ],
+          "radius": 0.39505,
+          "limits_mm": {
+            "copper": 0.3997,
+            "opening": 0.4505,
+            "bore": 5.572019
+          }
+        },
+        {
+          "label": "J1.7~1",
+          "layer": 1,
+          "xy": [
+            3.67416,
+            1.582572
+          ],
+          "radius": 0.119738,
+          "limits_mm": {
+            "copper": 0.12594,
+            "opening": 0.17674,
+            "bore": 0.12411
+          }
+        },
+        {
+          "label": "J1.7~1",
+          "layer": 2,
+          "xy": [
+            3.67416,
+            1.582572
+          ],
+          "radius": 0.119738,
+          "limits_mm": {
+            "copper": 0.12594,
+            "opening": 0.17674,
+            "bore": 0.12411
+          }
+        },
+        {
+          "label": "J1.7~2",
+          "layer": 1,
+          "xy": [
+            3.67421,
+            5.382311
+          ],
+          "radius": 0.119789,
+          "limits_mm": {
+            "copper": 0.12589,
+            "opening": 0.17669,
+            "bore": 0.12416
+          }
+        },
+        {
+          "label": "J1.7~2",
+          "layer": 2,
+          "xy": [
+            3.67421,
+            5.382311
+          ],
+          "radius": 0.119789,
+          "limits_mm": {
+            "copper": 0.12589,
+            "opening": 0.17669,
+            "bore": 0.12416
+          }
+        },
+        {
+          "label": "J1.7~3",
+          "layer": 1,
+          "xy": [
+            12.315391,
+            1.582572
+          ],
+          "radius": 0.119736,
+          "limits_mm": {
+            "copper": 0.124519,
+            "opening": 0.175319,
+            "bore": 0.125371
+          }
+        },
+        {
+          "label": "J1.7~3",
+          "layer": 2,
+          "xy": [
+            12.315391,
+            1.582572
+          ],
+          "radius": 0.119736,
+          "limits_mm": {
+            "copper": 0.124519,
+            "opening": 0.175319,
+            "bore": 0.125371
+          }
+        },
+        {
+          "label": "J1.7~4",
+          "layer": 1,
+          "xy": [
+            12.315441,
+            5.382311
+          ],
+          "radius": 0.119786,
+          "limits_mm": {
+            "copper": 0.124469,
+            "opening": 0.175269,
+            "bore": 0.125421
+          }
+        },
+        {
+          "label": "J1.7~4",
+          "layer": 2,
+          "xy": [
+            12.315441,
+            5.382311
+          ],
+          "radius": 0.119786,
+          "limits_mm": {
+            "copper": 0.124469,
+            "opening": 0.175269,
+            "bore": 0.125421
+          }
+        },
+        {
+          "label": "J1.A12",
+          "layer": 1,
+          "xy": [
+            10.37082,
+            5.83438
+          ],
+          "radius": 0.39505,
+          "limits_mm": {
+            "copper": 0.39924,
+            "opening": 0.45004,
+            "bore": 1.322423
+          }
+        },
+        {
+          "label": "J1.A5",
+          "layer": 1,
+          "xy": [
+            7.11962,
+            5.83438
+          ],
+          "radius": 0.34552,
+          "limits_mm": {
+            "copper": 0.34962,
+            "opening": 0.40042,
+            "bore": 3.570904
+          }
+        },
+        {
+          "label": "J1.A9",
+          "layer": 1,
+          "xy": [
+            9.13892,
+            5.83438
+          ],
+          "radius": 0.34552,
+          "limits_mm": {
+            "copper": 0.34893,
+            "opening": 0.39973,
+            "bore": 2.552898
+          }
+        },
+        {
+          "label": "J1.B12",
+          "layer": 1,
+          "xy": [
+            4.86918,
+            5.83438
+          ],
+          "radius": 0.39505,
+          "limits_mm": {
+            "copper": 0.39911,
+            "opening": 0.44991,
+            "bore": 1.322373
+          }
+        },
+        {
+          "label": "J1.B5",
+          "layer": 1,
+          "xy": [
+            8.12038,
+            5.83438
+          ],
+          "radius": 0.34552,
+          "limits_mm": {
+            "copper": 0.34962,
+            "opening": 0.40042,
+            "bore": 3.570954
+          }
+        },
+        {
+          "label": "J1.B9",
+          "layer": 1,
+          "xy": [
+            6.10108,
+            5.83438
+          ],
+          "radius": 0.34552,
+          "limits_mm": {
+            "copper": 0.34893,
+            "opening": 0.39973,
+            "bore": 2.552848
+          }
+        },
+        {
+          "label": "J2.1",
+          "layer": 1,
+          "xy": [
+            7.975816,
+            20.574
+          ],
+          "radius": 0.170044,
+          "limits_mm": {
+            "copper": 0.174184,
+            "opening": 0.224984,
+            "bore": 0.175806
+          }
+        },
+        {
+          "label": "J2.1",
+          "layer": 2,
+          "xy": [
+            7.975816,
+            20.574
+          ],
+          "radius": 0.170044,
+          "limits_mm": {
+            "copper": 0.174184,
+            "opening": 0.224984,
+            "bore": 0.175806
+          }
+        },
+        {
+          "label": "J2.2",
+          "layer": 1,
+          "xy": [
+            5.974296,
+            20.574
+          ],
+          "radius": 0.170044,
+          "limits_mm": {
+            "copper": 0.175704,
+            "opening": 0.226504,
+            "bore": 0.174286
+          }
+        },
+        {
+          "label": "J2.2",
+          "layer": 2,
+          "xy": [
+            5.974296,
+            20.574
+          ],
+          "radius": 0.170044,
+          "limits_mm": {
+            "copper": 0.175704,
+            "opening": 0.226504,
+            "bore": 0.174286
+          }
+        },
+        {
+          "label": "JP1.1",
+          "layer": 1,
+          "xy": [
+            13.933221,
+            20.955
+          ],
+          "radius": 0.170209,
+          "limits_mm": {
+            "copper": 0.174779,
+            "opening": 0.225579,
+            "bore": 0.175211
+          }
+        },
+        {
+          "label": "JP1.1",
+          "layer": 2,
+          "xy": [
+            13.933221,
+            20.955
+          ],
+          "radius": 0.170209,
+          "limits_mm": {
+            "copper": 0.174779,
+            "opening": 0.225579,
+            "bore": 0.175211
+          }
+        },
+        {
+          "label": "JP1.2",
+          "layer": 1,
+          "xy": [
+            16.473221,
+            20.955
+          ],
+          "radius": 0.170209,
+          "limits_mm": {
+            "copper": 0.174779,
+            "opening": 0.225579,
+            "bore": 0.175211
+          }
+        },
+        {
+          "label": "JP1.2",
+          "layer": 2,
+          "xy": [
+            16.473221,
+            20.955
+          ],
+          "radius": 0.170209,
+          "limits_mm": {
+            "copper": 0.174779,
+            "opening": 0.225579,
+            "bore": 0.175211
+          }
+        },
+        {
+          "label": "R1.1",
+          "layer": 1,
+          "xy": [
+            6.85038,
+            8.509
+          ],
+          "radius": 0.39886,
+          "limits_mm": {
+            "copper": 0.40222,
+            "opening": 0.45302,
+            "bore": 1.515398
+          }
+        },
+        {
+          "label": "R1.2",
+          "layer": 1,
+          "xy": [
+            5.34162,
+            8.509
+          ],
+          "radius": 0.39886,
+          "limits_mm": {
+            "copper": 0.40222,
+            "opening": 0.45302,
+            "bore": 0.796215
+          }
+        },
+        {
+          "label": "R2.1",
+          "layer": 1,
+          "xy": [
+            8.64362,
+            8.509
+          ],
+          "radius": 0.39886,
+          "limits_mm": {
+            "copper": 0.40222,
+            "opening": 0.45302,
+            "bore": 1.142568
+          }
+        },
+        {
+          "label": "R2.2",
+          "layer": 1,
+          "xy": [
+            10.15238,
+            8.509
+          ],
+          "radius": 0.39886,
+          "limits_mm": {
+            "copper": 0.40222,
+            "opening": 0.45302,
+            "bore": 0.801817
+          }
+        },
+        {
+          "label": "R3.1",
+          "layer": 1,
+          "xy": [
+            6.72338,
+            15.24
+          ],
+          "radius": 0.39886,
+          "limits_mm": {
+            "copper": 0.40222,
+            "opening": 0.45302,
+            "bore": 2.655722
+          }
+        },
+        {
+          "label": "R3.2",
+          "layer": 1,
+          "xy": [
+            5.21462,
+            15.24
+          ],
+          "radius": 0.39886,
+          "limits_mm": {
+            "copper": 0.40222,
+            "opening": 0.45302,
+            "bore": 2.210035
+          }
+        },
+        {
+          "label": "R4.1",
+          "layer": 1,
+          "xy": [
+            5.334,
+            11.05662
+          ],
+          "radius": 0.39886,
+          "limits_mm": {
+            "copper": 0.40222,
+            "opening": 0.45302,
+            "bore": 0.816423
+          }
+        },
+        {
+          "label": "R4.2",
+          "layer": 1,
+          "xy": [
+            5.334,
+            12.56538
+          ],
+          "radius": 0.39886,
+          "limits_mm": {
+            "copper": 0.40222,
+            "opening": 0.45302,
+            "bore": 0.770296
+          }
+        },
+        {
+          "label": "R5.1",
+          "layer": 1,
+          "xy": [
+            22.72538,
+            8.763
+          ],
+          "radius": 0.39886,
+          "limits_mm": {
+            "copper": 0.40222,
+            "opening": 0.45302,
+            "bore": 4.819191
+          }
+        },
+        {
+          "label": "R5.2",
+          "layer": 1,
+          "xy": [
+            21.21662,
+            8.763
+          ],
+          "radius": 0.39886,
+          "limits_mm": {
+            "copper": 0.40222,
+            "opening": 0.45302,
+            "bore": 4.907409
+          }
+        },
+        {
+          "label": "R6.1",
+          "layer": 1,
+          "xy": [
+            34.17062,
+            10.287
+          ],
+          "radius": 0.39886,
+          "limits_mm": {
+            "copper": 0.40222,
+            "opening": 0.45302,
+            "bore": 0.981438
+          }
+        },
+        {
+          "label": "R6.2",
+          "layer": 1,
+          "xy": [
+            35.67938,
+            10.287
+          ],
+          "radius": 0.39886,
+          "limits_mm": {
+            "copper": 0.40222,
+            "opening": 0.45302,
+            "bore": 2.303608
+          }
+        },
+        {
+          "label": "U1.1",
+          "layer": 1,
+          "xy": [
+            8.70204,
+            12.56284
+          ],
+          "radius": 0.24011,
+          "limits_mm": {
+            "copper": 0.244995,
+            "opening": 0.2958,
+            "bore": 2.299218
+          }
+        },
+        {
+          "label": "U1.2",
+          "layer": 1,
+          "xy": [
+            9.652,
+            12.56284
+          ],
+          "radius": 0.24011,
+          "limits_mm": {
+            "copper": 0.244995,
+            "opening": 0.2958,
+            "bore": 3.08872
+          }
+        },
+        {
+          "label": "U1.3",
+          "layer": 1,
+          "xy": [
+            10.60196,
+            12.56284
+          ],
+          "radius": 0.24011,
+          "limits_mm": {
+            "copper": 0.244995,
+            "opening": 0.2958,
+            "bore": 3.22506
+          }
+        },
+        {
+          "label": "U1.4",
+          "layer": 1,
+          "xy": [
+            10.60196,
+            14.86916
+          ],
+          "radius": 0.24011,
+          "limits_mm": {
+            "copper": 0.244995,
+            "opening": 0.2958,
+            "bore": 2.59995
+          }
+        },
+        {
+          "label": "U1.5",
+          "layer": 1,
+          "xy": [
+            8.70204,
+            14.86916
+          ],
+          "radius": 0.24011,
+          "limits_mm": {
+            "copper": 0.244995,
+            "opening": 0.2958,
+            "bore": 3.192028
+          }
+        },
+        {
+          "label": "U2.1",
+          "layer": 1,
+          "xy": [
+            19.812,
+            11.7729
+          ],
+          "radius": 0.27948,
+          "limits_mm": {
+            "copper": 0.2842,
+            "opening": 0.335,
+            "bore": 2.268509
+          }
+        },
+        {
+          "label": "U2.2",
+          "layer": 1,
+          "xy": [
+            21.082,
+            11.7729
+          ],
+          "radius": 0.27948,
+          "limits_mm": {
+            "copper": 0.2842,
+            "opening": 0.335,
+            "bore": 1.896308
+          }
+        },
+        {
+          "label": "U2.3",
+          "layer": 1,
+          "xy": [
+            22.352,
+            11.7729
+          ],
+          "radius": 0.27948,
+          "limits_mm": {
+            "copper": 0.2842,
+            "opening": 0.335,
+            "bore": 2.247445
+          }
+        },
+        {
+          "label": "U2.4",
+          "layer": 1,
+          "xy": [
+            23.622,
+            11.7729
+          ],
+          "radius": 0.27948,
+          "limits_mm": {
+            "copper": 0.2842,
+            "opening": 0.335,
+            "bore": 3.095217
+          }
+        },
+        {
+          "label": "U2.5",
+          "layer": 1,
+          "xy": [
+            23.622,
+            17.1831
+          ],
+          "radius": 0.27948,
+          "limits_mm": {
+            "copper": 0.2842,
+            "opening": 0.335,
+            "bore": 2.311504
+          }
+        },
+        {
+          "label": "U2.6",
+          "layer": 1,
+          "xy": [
+            22.352,
+            17.1831
+          ],
+          "radius": 0.27948,
+          "limits_mm": {
+            "copper": 0.2842,
+            "opening": 0.335,
+            "bore": 1.95899
+          }
+        },
+        {
+          "label": "U2.8",
+          "layer": 1,
+          "xy": [
+            19.812,
+            17.1831
+          ],
+          "radius": 0.27948,
+          "limits_mm": {
+            "copper": 0.2842,
+            "opening": 0.335,
+            "bore": 2.480442
+          }
+        },
+        {
+          "label": "U3.1",
+          "layer": 1,
+          "xy": [
+            29.81452,
+            13.01496
+          ],
+          "radius": 0.29472,
+          "limits_mm": {
+            "copper": 0.3,
+            "opening": 0.3508,
+            "bore": 0.784974
+          }
+        },
+        {
+          "label": "U3.2",
+          "layer": 1,
+          "xy": [
+            29.81452,
+            12.065
+          ],
+          "radius": 0.29472,
+          "limits_mm": {
+            "copper": 0.3,
+            "opening": 0.3508,
+            "bore": 1.186871
+          }
+        },
+        {
+          "label": "U3.3",
+          "layer": 1,
+          "xy": [
+            29.81452,
+            11.11504
+          ],
+          "radius": 0.29472,
+          "limits_mm": {
+            "copper": 0.3,
+            "opening": 0.3508,
+            "bore": 1.972076
+          }
+        },
+        {
+          "label": "U3.4",
+          "layer": 1,
+          "xy": [
+            32.41548,
+            11.11504
+          ],
+          "radius": 0.29472,
+          "limits_mm": {
+            "copper": 0.3,
+            "opening": 0.3508,
+            "bore": 0.784996
+          }
+        },
+        {
+          "label": "U3.5",
+          "layer": 1,
+          "xy": [
+            32.41548,
+            13.01496
+          ],
+          "radius": 0.29472,
+          "limits_mm": {
+            "copper": 0.3,
+            "opening": 0.3508,
+            "bore": 1.511023
+          }
+        }
+      ]
+    },
+    "pulse-ps1": {
+      "board": "89bc3b3653e7831f0107ad2bb280b396e3aa23f6ffe72693fe54d648ab037969",
+      "excluded": [
+        "U2.7"
+      ],
+      "checked_pads": 60,
+      "checked_faces": 68,
+      "checks": [
+        {
+          "label": "@PS1",
+          "layer": 1,
+          "xy": [
+            11.40206,
+            19.0246
+          ],
+          "radius": 0.39505,
+          "limits_mm": {
+            "copper": 0.399804,
+            "opening": 0.449804,
+            "bore": 1.3945
+          }
+        },
+        {
+          "label": "C1.1",
+          "layer": 1,
+          "xy": [
+            12.63396,
+            14.478
+          ],
+          "radius": 0.39505,
+          "limits_mm": {
+            "copper": 0.39898,
+            "opening": 0.44978,
+            "bore": 2.642203
+          }
+        },
+        {
+          "label": "C1.2",
+          "layer": 1,
+          "xy": [
+            14.03604,
+            14.478
+          ],
+          "radius": 0.39505,
+          "limits_mm": {
+            "copper": 0.39898,
+            "opening": 0.44978,
+            "bore": 3.204264
+          }
+        },
+        {
+          "label": "C2.1",
+          "layer": 1,
+          "xy": [
+            12.25296,
+            11.303
+          ],
+          "radius": 0.39505,
+          "limits_mm": {
+            "copper": 0.39898,
+            "opening": 0.44978,
+            "bore": 3.11718
+          }
+        },
+        {
+          "label": "C2.2",
+          "layer": 1,
+          "xy": [
+            13.65504,
+            11.303
+          ],
+          "radius": 0.39505,
+          "limits_mm": {
+            "copper": 0.39898,
+            "opening": 0.44978,
+            "bore": 4.314055
+          }
+        },
+        {
+          "label": "C3.1",
+          "layer": 1,
+          "xy": [
+            15.93596,
+            17.272
+          ],
+          "radius": 0.39505,
+          "limits_mm": {
+            "copper": 0.39898,
+            "opening": 0.44978,
+            "bore": 1.49886
+          }
+        },
+        {
+          "label": "C3.2",
+          "layer": 1,
+          "xy": [
+            17.33804,
+            17.272
+          ],
+          "radius": 0.39505,
+          "limits_mm": {
+            "copper": 0.39898,
+            "opening": 0.44978,
+            "bore": 0.697215
+          }
+        },
+        {
+          "label": "C4.1",
+          "layer": 1,
+          "xy": [
+            23.42896,
+            20.4216
+          ],
+          "radius": 0.39505,
+          "limits_mm": {
+            "copper": 0.39898,
+            "opening": 0.44978,
+            "bore": 0.925813
+          }
+        },
+        {
+          "label": "C4.2",
+          "layer": 1,
+          "xy": [
+            24.83104,
+            20.4216
+          ],
+          "radius": 0.39505,
+          "limits_mm": {
+            "copper": 0.39898,
+            "opening": 0.44978,
+            "bore": 0.896844
+          }
+        },
+        {
+          "label": "C5.1",
+          "layer": 1,
+          "xy": [
+            17.21104,
+            11.049
+          ],
+          "radius": 0.39505,
+          "limits_mm": {
+            "copper": 0.39898,
+            "opening": 0.44978,
+            "bore": 4.625246
+          }
+        },
+        {
+          "label": "C5.2",
+          "layer": 1,
+          "xy": [
+            15.80896,
+            11.049
+          ],
+          "radius": 0.39505,
+          "limits_mm": {
+            "copper": 0.39898,
+            "opening": 0.44978,
+            "bore": 5.822743
+          }
+        },
+        {
+          "label": "C6.1",
+          "layer": 1,
+          "xy": [
+            33.33496,
+            15.748
+          ],
+          "radius": 0.39505,
+          "limits_mm": {
+            "copper": 0.39898,
+            "opening": 0.44978,
+            "bore": 3.603168
+          }
+        },
+        {
+          "label": "C6.2",
+          "layer": 1,
+          "xy": [
+            34.73704,
+            15.748
+          ],
+          "radius": 0.39505,
+          "limits_mm": {
+            "copper": 0.39898,
+            "opening": 0.44978,
+            "bore": 4.675956
+          }
+        },
+        {
+          "label": "D1.1",
+          "layer": 1,
+          "xy": [
+            2.921,
+            10.0457
+          ],
+          "radius": 0.39505,
+          "limits_mm": {
+            "copper": 0.3997,
+            "opening": 0.4505,
+            "bore": 0.681815
+          }
+        },
+        {
+          "label": "D1.2",
+          "layer": 1,
+          "xy": [
+            2.921,
+            11.5443
+          ],
+          "radius": 0.39505,
+          "limits_mm": {
+            "copper": 0.3997,
+            "opening": 0.4505,
+            "bore": 1.345167
+          }
+        },
+        {
+          "label": "D2.1",
+          "layer": 1,
+          "xy": [
+            38.0873,
+            6.35
+          ],
+          "radius": 0.39505,
+          "limits_mm": {
+            "copper": 0.3997,
+            "opening": 0.4505,
+            "bore": 6.534581
+          }
+        },
+        {
+          "label": "D2.2",
+          "layer": 1,
+          "xy": [
+            36.5887,
+            6.35
+          ],
+          "radius": 0.39505,
+          "limits_mm": {
+            "copper": 0.3997,
+            "opening": 0.4505,
+            "bore": 5.572019
+          }
+        },
+        {
+          "label": "J1.7~1",
+          "layer": 1,
+          "xy": [
+            3.67416,
+            1.582572
+          ],
+          "radius": 0.119738,
+          "limits_mm": {
+            "copper": 0.12594,
+            "opening": 0.17674,
+            "bore": 0.12411
+          }
+        },
+        {
+          "label": "J1.7~1",
+          "layer": 2,
+          "xy": [
+            3.67416,
+            1.582572
+          ],
+          "radius": 0.119738,
+          "limits_mm": {
+            "copper": 0.12594,
+            "opening": 0.17674,
+            "bore": 0.12411
+          }
+        },
+        {
+          "label": "J1.7~2",
+          "layer": 1,
+          "xy": [
+            3.67421,
+            5.382311
+          ],
+          "radius": 0.119789,
+          "limits_mm": {
+            "copper": 0.12589,
+            "opening": 0.17669,
+            "bore": 0.12416
+          }
+        },
+        {
+          "label": "J1.7~2",
+          "layer": 2,
+          "xy": [
+            3.67421,
+            5.382311
+          ],
+          "radius": 0.119789,
+          "limits_mm": {
+            "copper": 0.12589,
+            "opening": 0.17669,
+            "bore": 0.12416
+          }
+        },
+        {
+          "label": "J1.7~3",
+          "layer": 1,
+          "xy": [
+            12.315391,
+            1.582572
+          ],
+          "radius": 0.119736,
+          "limits_mm": {
+            "copper": 0.124519,
+            "opening": 0.175319,
+            "bore": 0.125371
+          }
+        },
+        {
+          "label": "J1.7~3",
+          "layer": 2,
+          "xy": [
+            12.315391,
+            1.582572
+          ],
+          "radius": 0.119736,
+          "limits_mm": {
+            "copper": 0.124519,
+            "opening": 0.175319,
+            "bore": 0.125371
+          }
+        },
+        {
+          "label": "J1.7~4",
+          "layer": 1,
+          "xy": [
+            12.315441,
+            5.382311
+          ],
+          "radius": 0.119786,
+          "limits_mm": {
+            "copper": 0.124469,
+            "opening": 0.175269,
+            "bore": 0.125421
+          }
+        },
+        {
+          "label": "J1.7~4",
+          "layer": 2,
+          "xy": [
+            12.315441,
+            5.382311
+          ],
+          "radius": 0.119786,
+          "limits_mm": {
+            "copper": 0.124469,
+            "opening": 0.175269,
+            "bore": 0.125421
+          }
+        },
+        {
+          "label": "J1.A12",
+          "layer": 1,
+          "xy": [
+            10.37082,
+            5.83438
+          ],
+          "radius": 0.39505,
+          "limits_mm": {
+            "copper": 0.39924,
+            "opening": 0.45004,
+            "bore": 1.322423
+          }
+        },
+        {
+          "label": "J1.A5",
+          "layer": 1,
+          "xy": [
+            7.11962,
+            5.83438
+          ],
+          "radius": 0.34552,
+          "limits_mm": {
+            "copper": 0.34962,
+            "opening": 0.40042,
+            "bore": 3.570904
+          }
+        },
+        {
+          "label": "J1.A9",
+          "layer": 1,
+          "xy": [
+            9.13892,
+            5.83438
+          ],
+          "radius": 0.34552,
+          "limits_mm": {
+            "copper": 0.34893,
+            "opening": 0.39973,
+            "bore": 2.552898
+          }
+        },
+        {
+          "label": "J1.B12",
+          "layer": 1,
+          "xy": [
+            4.86918,
+            5.83438
+          ],
+          "radius": 0.39505,
+          "limits_mm": {
+            "copper": 0.39911,
+            "opening": 0.44991,
+            "bore": 1.322373
+          }
+        },
+        {
+          "label": "J1.B5",
+          "layer": 1,
+          "xy": [
+            8.12038,
+            5.83438
+          ],
+          "radius": 0.34552,
+          "limits_mm": {
+            "copper": 0.34962,
+            "opening": 0.40042,
+            "bore": 3.570954
+          }
+        },
+        {
+          "label": "J1.B9",
+          "layer": 1,
+          "xy": [
+            6.10108,
+            5.83438
+          ],
+          "radius": 0.34552,
+          "limits_mm": {
+            "copper": 0.34893,
+            "opening": 0.39973,
+            "bore": 2.552848
+          }
+        },
+        {
+          "label": "J2.1",
+          "layer": 1,
+          "xy": [
+            7.975816,
+            20.574
+          ],
+          "radius": 0.170044,
+          "limits_mm": {
+            "copper": 0.174184,
+            "opening": 0.224984,
+            "bore": 0.175806
+          }
+        },
+        {
+          "label": "J2.1",
+          "layer": 2,
+          "xy": [
+            7.975816,
+            20.574
+          ],
+          "radius": 0.170044,
+          "limits_mm": {
+            "copper": 0.174184,
+            "opening": 0.224984,
+            "bore": 0.175806
+          }
+        },
+        {
+          "label": "J2.2",
+          "layer": 1,
+          "xy": [
+            5.974296,
+            20.574
+          ],
+          "radius": 0.170044,
+          "limits_mm": {
+            "copper": 0.175704,
+            "opening": 0.226504,
+            "bore": 0.174286
+          }
+        },
+        {
+          "label": "J2.2",
+          "layer": 2,
+          "xy": [
+            5.974296,
+            20.574
+          ],
+          "radius": 0.170044,
+          "limits_mm": {
+            "copper": 0.175704,
+            "opening": 0.226504,
+            "bore": 0.174286
+          }
+        },
+        {
+          "label": "JP1.1",
+          "layer": 1,
+          "xy": [
+            13.933221,
+            20.955
+          ],
+          "radius": 0.170209,
+          "limits_mm": {
+            "copper": 0.174779,
+            "opening": 0.225579,
+            "bore": 0.175211
+          }
+        },
+        {
+          "label": "JP1.1",
+          "layer": 2,
+          "xy": [
+            13.933221,
+            20.955
+          ],
+          "radius": 0.170209,
+          "limits_mm": {
+            "copper": 0.174779,
+            "opening": 0.225579,
+            "bore": 0.175211
+          }
+        },
+        {
+          "label": "JP1.2",
+          "layer": 1,
+          "xy": [
+            16.473221,
+            20.955
+          ],
+          "radius": 0.170209,
+          "limits_mm": {
+            "copper": 0.174779,
+            "opening": 0.225579,
+            "bore": 0.175211
+          }
+        },
+        {
+          "label": "JP1.2",
+          "layer": 2,
+          "xy": [
+            16.473221,
+            20.955
+          ],
+          "radius": 0.170209,
+          "limits_mm": {
+            "copper": 0.174779,
+            "opening": 0.225579,
+            "bore": 0.175211
+          }
+        },
+        {
+          "label": "R1.1",
+          "layer": 1,
+          "xy": [
+            6.85038,
+            8.509
+          ],
+          "radius": 0.39886,
+          "limits_mm": {
+            "copper": 0.40222,
+            "opening": 0.45302,
+            "bore": 1.515398
+          }
+        },
+        {
+          "label": "R1.2",
+          "layer": 1,
+          "xy": [
+            5.34162,
+            8.509
+          ],
+          "radius": 0.39886,
+          "limits_mm": {
+            "copper": 0.40222,
+            "opening": 0.45302,
+            "bore": 0.796215
+          }
+        },
+        {
+          "label": "R2.1",
+          "layer": 1,
+          "xy": [
+            8.64362,
+            8.509
+          ],
+          "radius": 0.39886,
+          "limits_mm": {
+            "copper": 0.40222,
+            "opening": 0.45302,
+            "bore": 1.142568
+          }
+        },
+        {
+          "label": "R2.2",
+          "layer": 1,
+          "xy": [
+            10.15238,
+            8.509
+          ],
+          "radius": 0.39886,
+          "limits_mm": {
+            "copper": 0.40222,
+            "opening": 0.45302,
+            "bore": 0.801817
+          }
+        },
+        {
+          "label": "R3.1",
+          "layer": 1,
+          "xy": [
+            6.72338,
+            15.24
+          ],
+          "radius": 0.39886,
+          "limits_mm": {
+            "copper": 0.40222,
+            "opening": 0.45302,
+            "bore": 2.655722
+          }
+        },
+        {
+          "label": "R3.2",
+          "layer": 1,
+          "xy": [
+            5.21462,
+            15.24
+          ],
+          "radius": 0.39886,
+          "limits_mm": {
+            "copper": 0.40222,
+            "opening": 0.45302,
+            "bore": 2.210035
+          }
+        },
+        {
+          "label": "R4.1",
+          "layer": 1,
+          "xy": [
+            5.334,
+            11.05662
+          ],
+          "radius": 0.39886,
+          "limits_mm": {
+            "copper": 0.40222,
+            "opening": 0.45302,
+            "bore": 0.816423
+          }
+        },
+        {
+          "label": "R4.2",
+          "layer": 1,
+          "xy": [
+            5.334,
+            12.56538
+          ],
+          "radius": 0.39886,
+          "limits_mm": {
+            "copper": 0.40222,
+            "opening": 0.45302,
+            "bore": 0.770296
+          }
+        },
+        {
+          "label": "R5.1",
+          "layer": 1,
+          "xy": [
+            22.72538,
+            8.763
+          ],
+          "radius": 0.39886,
+          "limits_mm": {
+            "copper": 0.40222,
+            "opening": 0.45302,
+            "bore": 4.819191
+          }
+        },
+        {
+          "label": "R5.2",
+          "layer": 1,
+          "xy": [
+            21.21662,
+            8.763
+          ],
+          "radius": 0.39886,
+          "limits_mm": {
+            "copper": 0.40222,
+            "opening": 0.45302,
+            "bore": 4.907409
+          }
+        },
+        {
+          "label": "R6.1",
+          "layer": 1,
+          "xy": [
+            34.17062,
+            10.287
+          ],
+          "radius": 0.39886,
+          "limits_mm": {
+            "copper": 0.40222,
+            "opening": 0.45302,
+            "bore": 0.981438
+          }
+        },
+        {
+          "label": "R6.2",
+          "layer": 1,
+          "xy": [
+            35.67938,
+            10.287
+          ],
+          "radius": 0.39886,
+          "limits_mm": {
+            "copper": 0.40222,
+            "opening": 0.45302,
+            "bore": 2.303608
+          }
+        },
+        {
+          "label": "U1.1",
+          "layer": 1,
+          "xy": [
+            8.70204,
+            12.56284
+          ],
+          "radius": 0.24011,
+          "limits_mm": {
+            "copper": 0.244995,
+            "opening": 0.2958,
+            "bore": 2.299218
+          }
+        },
+        {
+          "label": "U1.2",
+          "layer": 1,
+          "xy": [
+            9.652,
+            12.56284
+          ],
+          "radius": 0.24011,
+          "limits_mm": {
+            "copper": 0.244995,
+            "opening": 0.2958,
+            "bore": 3.08872
+          }
+        },
+        {
+          "label": "U1.3",
+          "layer": 1,
+          "xy": [
+            10.60196,
+            12.56284
+          ],
+          "radius": 0.24011,
+          "limits_mm": {
+            "copper": 0.244995,
+            "opening": 0.2958,
+            "bore": 3.22506
+          }
+        },
+        {
+          "label": "U1.4",
+          "layer": 1,
+          "xy": [
+            10.60196,
+            14.86916
+          ],
+          "radius": 0.24011,
+          "limits_mm": {
+            "copper": 0.244995,
+            "opening": 0.2958,
+            "bore": 2.59995
+          }
+        },
+        {
+          "label": "U1.5",
+          "layer": 1,
+          "xy": [
+            8.70204,
+            14.86916
+          ],
+          "radius": 0.24011,
+          "limits_mm": {
+            "copper": 0.244995,
+            "opening": 0.2958,
+            "bore": 3.192028
+          }
+        },
+        {
+          "label": "U2.1",
+          "layer": 1,
+          "xy": [
+            19.812,
+            11.7729
+          ],
+          "radius": 0.27948,
+          "limits_mm": {
+            "copper": 0.2842,
+            "opening": 0.335,
+            "bore": 2.268509
+          }
+        },
+        {
+          "label": "U2.2",
+          "layer": 1,
+          "xy": [
+            21.082,
+            11.7729
+          ],
+          "radius": 0.27948,
+          "limits_mm": {
+            "copper": 0.2842,
+            "opening": 0.335,
+            "bore": 1.896308
+          }
+        },
+        {
+          "label": "U2.3",
+          "layer": 1,
+          "xy": [
+            22.352,
+            11.7729
+          ],
+          "radius": 0.27948,
+          "limits_mm": {
+            "copper": 0.2842,
+            "opening": 0.335,
+            "bore": 2.247445
+          }
+        },
+        {
+          "label": "U2.4",
+          "layer": 1,
+          "xy": [
+            23.622,
+            11.7729
+          ],
+          "radius": 0.27948,
+          "limits_mm": {
+            "copper": 0.2842,
+            "opening": 0.335,
+            "bore": 3.095217
+          }
+        },
+        {
+          "label": "U2.5",
+          "layer": 1,
+          "xy": [
+            23.622,
+            17.1831
+          ],
+          "radius": 0.27948,
+          "limits_mm": {
+            "copper": 0.2842,
+            "opening": 0.335,
+            "bore": 2.311504
+          }
+        },
+        {
+          "label": "U2.6",
+          "layer": 1,
+          "xy": [
+            22.352,
+            17.1831
+          ],
+          "radius": 0.27948,
+          "limits_mm": {
+            "copper": 0.2842,
+            "opening": 0.335,
+            "bore": 1.95899
+          }
+        },
+        {
+          "label": "U2.8",
+          "layer": 1,
+          "xy": [
+            19.812,
+            17.1831
+          ],
+          "radius": 0.27948,
+          "limits_mm": {
+            "copper": 0.2842,
+            "opening": 0.335,
+            "bore": 2.480442
+          }
+        },
+        {
+          "label": "U3.1",
+          "layer": 1,
+          "xy": [
+            29.81452,
+            13.01496
+          ],
+          "radius": 0.29472,
+          "limits_mm": {
+            "copper": 0.3,
+            "opening": 0.3508,
+            "bore": 0.784974
+          }
+        },
+        {
+          "label": "U3.2",
+          "layer": 1,
+          "xy": [
+            29.81452,
+            12.065
+          ],
+          "radius": 0.29472,
+          "limits_mm": {
+            "copper": 0.3,
+            "opening": 0.3508,
+            "bore": 1.186871
+          }
+        },
+        {
+          "label": "U3.3",
+          "layer": 1,
+          "xy": [
+            29.81452,
+            11.11504
+          ],
+          "radius": 0.29472,
+          "limits_mm": {
+            "copper": 0.3,
+            "opening": 0.3508,
+            "bore": 1.972076
+          }
+        },
+        {
+          "label": "U3.4",
+          "layer": 1,
+          "xy": [
+            32.41548,
+            11.11504
+          ],
+          "radius": 0.29472,
+          "limits_mm": {
+            "copper": 0.3,
+            "opening": 0.3508,
+            "bore": 0.784996
+          }
+        },
+        {
+          "label": "U3.5",
+          "layer": 1,
+          "xy": [
+            32.41548,
+            13.01496
+          ],
+          "radius": 0.29472,
+          "limits_mm": {
+            "copper": 0.3,
+            "opening": 0.3508,
+            "bore": 1.511023
+          }
+        }
+      ]
+    },
+    "splitlab": {
+      "board": "e58ffe7aba1a9f63465e5ccbaba4084bc997be20de934d029446cead6db59df6",
+      "excluded": [],
+      "checked_pads": 9,
+      "checked_faces": 9,
+      "checks": [
+        {
+          "label": "A1.1",
+          "layer": 1,
+          "xy": [
+            4.572,
+            22.86
+          ],
+          "radius": 0.7062,
+          "limits_mm": {
+            "copper": 0.7112,
+            "opening": 0.762,
+            "bore": 49.782992
+          }
+        },
+        {
+          "label": "A2.1",
+          "layer": 1,
+          "xy": [
+            33.782,
+            26.67
+          ],
+          "radius": 0.7062,
+          "limits_mm": {
+            "copper": 0.7112,
+            "opening": 0.762,
+            "bore": 22.566051
+          }
+        },
+        {
+          "label": "A3.1",
+          "layer": 1,
+          "xy": [
+            4.572,
+            9.652
+          ],
+          "radius": 0.7062,
+          "limits_mm": {
+            "copper": 0.7112,
+            "opening": 0.762,
+            "bore": 49.850131
+          }
+        },
+        {
+          "label": "B1.1",
+          "layer": 1,
+          "xy": [
+            23.876,
+            22.86
+          ],
+          "radius": 0.7062,
+          "limits_mm": {
+            "copper": 0.7112,
+            "opening": 0.762,
+            "bore": 30.733415
+          }
+        },
+        {
+          "label": "B2.1",
+          "layer": 1,
+          "xy": [
+            33.782,
+            6.35
+          ],
+          "radius": 0.7062,
+          "limits_mm": {
+            "copper": 0.7112,
+            "opening": 0.762,
+            "bore": 22.566051
+          }
+        },
+        {
+          "label": "B3.1",
+          "layer": 1,
+          "xy": [
+            23.876,
+            9.652
+          ],
+          "radius": 0.7062,
+          "limits_mm": {
+            "copper": 0.7112,
+            "opening": 0.762,
+            "bore": 30.841845
+          }
+        },
+        {
+          "label": "C1.1",
+          "layer": 1,
+          "xy": [
+            14.224,
+            29.21
+          ],
+          "radius": 0.7062,
+          "limits_mm": {
+            "copper": 0.7112,
+            "opening": 0.762,
+            "bore": 41.699062
+          }
+        },
+        {
+          "label": "C2.1",
+          "layer": 2,
+          "xy": [
+            54.102,
+            26.67
+          ],
+          "radius": 0.7062,
+          "limits_mm": {
+            "copper": 0.7112,
+            "opening": 0.762,
+            "bore": 10.0076
+          }
+        },
+        {
+          "label": "D2.1",
+          "layer": 2,
+          "xy": [
+            54.102,
+            6.35
+          ],
+          "radius": 0.7062,
+          "limits_mm": {
+            "copper": 0.7112,
+            "opening": 0.762,
+            "bore": 10.0076
+          }
+        }
+      ]
+    },
+    "splitlab-ps1": {
+      "board": "b51f72192c28c733e6dca00da1427a69d318fabd80ae0df57838e9a753ffb97c",
+      "excluded": [],
+      "checked_pads": 10,
+      "checked_faces": 10,
+      "checks": [
+        {
+          "label": "@PS1",
+          "layer": 1,
+          "xy": [
+            48.52416,
+            16.51
+          ],
+          "radius": 0.39505,
+          "limits_mm": {
+            "copper": 0.39968,
+            "opening": 0.44968,
+            "bore": 5.42544
+          }
+        },
+        {
+          "label": "A1.1",
+          "layer": 1,
+          "xy": [
+            4.572,
+            22.86
+          ],
+          "radius": 0.7062,
+          "limits_mm": {
+            "copper": 0.7112,
+            "opening": 0.762,
+            "bore": 49.782992
+          }
+        },
+        {
+          "label": "A2.1",
+          "layer": 1,
+          "xy": [
+            33.782,
+            26.67
+          ],
+          "radius": 0.7062,
+          "limits_mm": {
+            "copper": 0.7112,
+            "opening": 0.762,
+            "bore": 22.566051
+          }
+        },
+        {
+          "label": "A3.1",
+          "layer": 1,
+          "xy": [
+            4.572,
+            9.652
+          ],
+          "radius": 0.7062,
+          "limits_mm": {
+            "copper": 0.7112,
+            "opening": 0.762,
+            "bore": 49.850131
+          }
+        },
+        {
+          "label": "B1.1",
+          "layer": 1,
+          "xy": [
+            23.876,
+            22.86
+          ],
+          "radius": 0.7062,
+          "limits_mm": {
+            "copper": 0.7112,
+            "opening": 0.762,
+            "bore": 30.733415
+          }
+        },
+        {
+          "label": "B2.1",
+          "layer": 1,
+          "xy": [
+            33.782,
+            6.35
+          ],
+          "radius": 0.7062,
+          "limits_mm": {
+            "copper": 0.7112,
+            "opening": 0.762,
+            "bore": 22.566051
+          }
+        },
+        {
+          "label": "B3.1",
+          "layer": 1,
+          "xy": [
+            23.876,
+            9.652
+          ],
+          "radius": 0.7062,
+          "limits_mm": {
+            "copper": 0.7112,
+            "opening": 0.762,
+            "bore": 30.841845
+          }
+        },
+        {
+          "label": "C1.1",
+          "layer": 1,
+          "xy": [
+            14.224,
+            29.21
+          ],
+          "radius": 0.7062,
+          "limits_mm": {
+            "copper": 0.7112,
+            "opening": 0.762,
+            "bore": 41.699062
+          }
+        },
+        {
+          "label": "C2.1",
+          "layer": 2,
+          "xy": [
+            54.102,
+            26.67
+          ],
+          "radius": 0.7062,
+          "limits_mm": {
+            "copper": 0.7112,
+            "opening": 0.762,
+            "bore": 10.0076
+          }
+        },
+        {
+          "label": "D2.1",
+          "layer": 2,
+          "xy": [
+            54.102,
+            6.35
+          ],
+          "radius": 0.7062,
+          "limits_mm": {
+            "copper": 0.7112,
+            "opening": 0.762,
+            "bore": 10.0076
+          }
+        }
+      ]
+    },
+    "pulse-ground": {
+      "board": "f6e6c9c89d9e490ab2390ab2d307bc6ec5e6c96e5754b2e98e7e7d2040428e5f",
+      "excluded": [
+        "U2.7"
+      ],
+      "checked_pads": 62,
+      "checked_faces": 70,
+      "checks": [
+        {
+          "label": "@PS1",
+          "layer": 2,
+          "xy": [
+            21.1074,
+            21.2217
+          ],
+          "radius": 0.39505,
+          "limits_mm": {
+            "copper": 0.399144,
+            "opening": 0.449144,
+            "bore": 2.89208
+          }
+        },
+        {
+          "label": "@PS2",
+          "layer": 2,
+          "xy": [
+            18.44802,
+            19.21764
+          ],
+          "radius": 0.39505,
+          "limits_mm": {
+            "copper": 0.399477,
+            "opening": 0.449477,
+            "bore": 1.39752
+          }
+        },
+        {
+          "label": "@PS3",
+          "layer": 2,
+          "xy": [
+            8.6487,
+            9.3218
+          ],
+          "radius": 0.39505,
+          "limits_mm": {
+            "copper": 0.399789,
+            "opening": 0.449789,
+            "bore": 0.85081
+          }
+        },
+        {
+          "label": "C1.1",
+          "layer": 1,
+          "xy": [
+            12.63396,
+            14.478
+          ],
+          "radius": 0.39505,
+          "limits_mm": {
+            "copper": 0.39898,
+            "opening": 0.44978,
+            "bore": 2.642203
+          }
+        },
+        {
+          "label": "C1.2",
+          "layer": 1,
+          "xy": [
+            14.03604,
+            14.478
+          ],
+          "radius": 0.39505,
+          "limits_mm": {
+            "copper": 0.39898,
+            "opening": 0.44978,
+            "bore": 3.204264
+          }
+        },
+        {
+          "label": "C2.1",
+          "layer": 1,
+          "xy": [
+            12.25296,
+            11.303
+          ],
+          "radius": 0.39505,
+          "limits_mm": {
+            "copper": 0.39898,
+            "opening": 0.44978,
+            "bore": 3.11718
+          }
+        },
+        {
+          "label": "C2.2",
+          "layer": 1,
+          "xy": [
+            13.65504,
+            11.303
+          ],
+          "radius": 0.39505,
+          "limits_mm": {
+            "copper": 0.39898,
+            "opening": 0.44978,
+            "bore": 4.314055
+          }
+        },
+        {
+          "label": "C3.1",
+          "layer": 1,
+          "xy": [
+            15.93596,
+            17.272
+          ],
+          "radius": 0.39505,
+          "limits_mm": {
+            "copper": 0.39898,
+            "opening": 0.44978,
+            "bore": 1.49886
+          }
+        },
+        {
+          "label": "C3.2",
+          "layer": 1,
+          "xy": [
+            17.33804,
+            17.272
+          ],
+          "radius": 0.39505,
+          "limits_mm": {
+            "copper": 0.39898,
+            "opening": 0.44978,
+            "bore": 0.697215
+          }
+        },
+        {
+          "label": "C4.1",
+          "layer": 1,
+          "xy": [
+            23.42896,
+            20.4216
+          ],
+          "radius": 0.39505,
+          "limits_mm": {
+            "copper": 0.39898,
+            "opening": 0.44978,
+            "bore": 0.925813
+          }
+        },
+        {
+          "label": "C4.2",
+          "layer": 1,
+          "xy": [
+            24.83104,
+            20.4216
+          ],
+          "radius": 0.39505,
+          "limits_mm": {
+            "copper": 0.39898,
+            "opening": 0.44978,
+            "bore": 0.896844
+          }
+        },
+        {
+          "label": "C5.1",
+          "layer": 1,
+          "xy": [
+            17.21104,
+            11.049
+          ],
+          "radius": 0.39505,
+          "limits_mm": {
+            "copper": 0.39898,
+            "opening": 0.44978,
+            "bore": 4.625246
+          }
+        },
+        {
+          "label": "C5.2",
+          "layer": 1,
+          "xy": [
+            15.80896,
+            11.049
+          ],
+          "radius": 0.39505,
+          "limits_mm": {
+            "copper": 0.39898,
+            "opening": 0.44978,
+            "bore": 5.822743
+          }
+        },
+        {
+          "label": "C6.1",
+          "layer": 1,
+          "xy": [
+            33.33496,
+            15.748
+          ],
+          "radius": 0.39505,
+          "limits_mm": {
+            "copper": 0.39898,
+            "opening": 0.44978,
+            "bore": 3.603168
+          }
+        },
+        {
+          "label": "C6.2",
+          "layer": 1,
+          "xy": [
+            34.73704,
+            15.748
+          ],
+          "radius": 0.39505,
+          "limits_mm": {
+            "copper": 0.39898,
+            "opening": 0.44978,
+            "bore": 4.675956
+          }
+        },
+        {
+          "label": "D1.1",
+          "layer": 1,
+          "xy": [
+            2.921,
+            10.0457
+          ],
+          "radius": 0.39505,
+          "limits_mm": {
+            "copper": 0.3997,
+            "opening": 0.4505,
+            "bore": 0.681815
+          }
+        },
+        {
+          "label": "D1.2",
+          "layer": 1,
+          "xy": [
+            2.921,
+            11.5443
+          ],
+          "radius": 0.39505,
+          "limits_mm": {
+            "copper": 0.3997,
+            "opening": 0.4505,
+            "bore": 1.345167
+          }
+        },
+        {
+          "label": "D2.1",
+          "layer": 1,
+          "xy": [
+            38.0873,
+            6.35
+          ],
+          "radius": 0.39505,
+          "limits_mm": {
+            "copper": 0.3997,
+            "opening": 0.4505,
+            "bore": 6.534581
+          }
+        },
+        {
+          "label": "D2.2",
+          "layer": 1,
+          "xy": [
+            36.5887,
+            6.35
+          ],
+          "radius": 0.39505,
+          "limits_mm": {
+            "copper": 0.3997,
+            "opening": 0.4505,
+            "bore": 5.572019
+          }
+        },
+        {
+          "label": "J1.7~1",
+          "layer": 1,
+          "xy": [
+            3.67416,
+            1.582572
+          ],
+          "radius": 0.119738,
+          "limits_mm": {
+            "copper": 0.12594,
+            "opening": 0.17674,
+            "bore": 0.12411
+          }
+        },
+        {
+          "label": "J1.7~1",
+          "layer": 2,
+          "xy": [
+            3.67416,
+            1.582572
+          ],
+          "radius": 0.119738,
+          "limits_mm": {
+            "copper": 0.12594,
+            "opening": 0.17674,
+            "bore": 0.12411
+          }
+        },
+        {
+          "label": "J1.7~2",
+          "layer": 1,
+          "xy": [
+            3.67421,
+            5.382311
+          ],
+          "radius": 0.119789,
+          "limits_mm": {
+            "copper": 0.12589,
+            "opening": 0.17669,
+            "bore": 0.12416
+          }
+        },
+        {
+          "label": "J1.7~2",
+          "layer": 2,
+          "xy": [
+            3.67421,
+            5.382311
+          ],
+          "radius": 0.119789,
+          "limits_mm": {
+            "copper": 0.12589,
+            "opening": 0.17669,
+            "bore": 0.12416
+          }
+        },
+        {
+          "label": "J1.7~3",
+          "layer": 1,
+          "xy": [
+            12.315391,
+            1.582572
+          ],
+          "radius": 0.119736,
+          "limits_mm": {
+            "copper": 0.124519,
+            "opening": 0.175319,
+            "bore": 0.125371
+          }
+        },
+        {
+          "label": "J1.7~3",
+          "layer": 2,
+          "xy": [
+            12.315391,
+            1.582572
+          ],
+          "radius": 0.119736,
+          "limits_mm": {
+            "copper": 0.124519,
+            "opening": 0.175319,
+            "bore": 0.125371
+          }
+        },
+        {
+          "label": "J1.7~4",
+          "layer": 1,
+          "xy": [
+            12.315441,
+            5.382311
+          ],
+          "radius": 0.119786,
+          "limits_mm": {
+            "copper": 0.124469,
+            "opening": 0.175269,
+            "bore": 0.125421
+          }
+        },
+        {
+          "label": "J1.7~4",
+          "layer": 2,
+          "xy": [
+            12.315441,
+            5.382311
+          ],
+          "radius": 0.119786,
+          "limits_mm": {
+            "copper": 0.124469,
+            "opening": 0.175269,
+            "bore": 0.125421
+          }
+        },
+        {
+          "label": "J1.A12",
+          "layer": 1,
+          "xy": [
+            10.37082,
+            5.83438
+          ],
+          "radius": 0.39505,
+          "limits_mm": {
+            "copper": 0.39924,
+            "opening": 0.45004,
+            "bore": 1.322423
+          }
+        },
+        {
+          "label": "J1.A5",
+          "layer": 1,
+          "xy": [
+            7.11962,
+            5.83438
+          ],
+          "radius": 0.34552,
+          "limits_mm": {
+            "copper": 0.34962,
+            "opening": 0.40042,
+            "bore": 3.570904
+          }
+        },
+        {
+          "label": "J1.A9",
+          "layer": 1,
+          "xy": [
+            9.13892,
+            5.83438
+          ],
+          "radius": 0.34552,
+          "limits_mm": {
+            "copper": 0.34893,
+            "opening": 0.39973,
+            "bore": 2.552898
+          }
+        },
+        {
+          "label": "J1.B12",
+          "layer": 1,
+          "xy": [
+            4.86918,
+            5.83438
+          ],
+          "radius": 0.39505,
+          "limits_mm": {
+            "copper": 0.39911,
+            "opening": 0.44991,
+            "bore": 1.322373
+          }
+        },
+        {
+          "label": "J1.B5",
+          "layer": 1,
+          "xy": [
+            8.12038,
+            5.83438
+          ],
+          "radius": 0.34552,
+          "limits_mm": {
+            "copper": 0.34962,
+            "opening": 0.40042,
+            "bore": 3.570954
+          }
+        },
+        {
+          "label": "J1.B9",
+          "layer": 1,
+          "xy": [
+            6.10108,
+            5.83438
+          ],
+          "radius": 0.34552,
+          "limits_mm": {
+            "copper": 0.34893,
+            "opening": 0.39973,
+            "bore": 2.552848
+          }
+        },
+        {
+          "label": "J2.1",
+          "layer": 1,
+          "xy": [
+            7.975816,
+            20.574
+          ],
+          "radius": 0.170044,
+          "limits_mm": {
+            "copper": 0.174184,
+            "opening": 0.224984,
+            "bore": 0.175806
+          }
+        },
+        {
+          "label": "J2.1",
+          "layer": 2,
+          "xy": [
+            7.975816,
+            20.574
+          ],
+          "radius": 0.170044,
+          "limits_mm": {
+            "copper": 0.174184,
+            "opening": 0.224984,
+            "bore": 0.175806
+          }
+        },
+        {
+          "label": "J2.2",
+          "layer": 1,
+          "xy": [
+            5.974296,
+            20.574
+          ],
+          "radius": 0.170044,
+          "limits_mm": {
+            "copper": 0.175704,
+            "opening": 0.226504,
+            "bore": 0.174286
+          }
+        },
+        {
+          "label": "J2.2",
+          "layer": 2,
+          "xy": [
+            5.974296,
+            20.574
+          ],
+          "radius": 0.170044,
+          "limits_mm": {
+            "copper": 0.175704,
+            "opening": 0.226504,
+            "bore": 0.174286
+          }
+        },
+        {
+          "label": "JP1.1",
+          "layer": 1,
+          "xy": [
+            13.933221,
+            20.955
+          ],
+          "radius": 0.170209,
+          "limits_mm": {
+            "copper": 0.174779,
+            "opening": 0.225579,
+            "bore": 0.175211
+          }
+        },
+        {
+          "label": "JP1.1",
+          "layer": 2,
+          "xy": [
+            13.933221,
+            20.955
+          ],
+          "radius": 0.170209,
+          "limits_mm": {
+            "copper": 0.174779,
+            "opening": 0.225579,
+            "bore": 0.175211
+          }
+        },
+        {
+          "label": "JP1.2",
+          "layer": 1,
+          "xy": [
+            16.473221,
+            20.955
+          ],
+          "radius": 0.170209,
+          "limits_mm": {
+            "copper": 0.174779,
+            "opening": 0.225579,
+            "bore": 0.175211
+          }
+        },
+        {
+          "label": "JP1.2",
+          "layer": 2,
+          "xy": [
+            16.473221,
+            20.955
+          ],
+          "radius": 0.170209,
+          "limits_mm": {
+            "copper": 0.174779,
+            "opening": 0.225579,
+            "bore": 0.175211
+          }
+        },
+        {
+          "label": "R1.1",
+          "layer": 1,
+          "xy": [
+            6.85038,
+            8.509
+          ],
+          "radius": 0.39886,
+          "limits_mm": {
+            "copper": 0.40222,
+            "opening": 0.45302,
+            "bore": 1.515398
+          }
+        },
+        {
+          "label": "R1.2",
+          "layer": 1,
+          "xy": [
+            5.34162,
+            8.509
+          ],
+          "radius": 0.39886,
+          "limits_mm": {
+            "copper": 0.40222,
+            "opening": 0.45302,
+            "bore": 0.796215
+          }
+        },
+        {
+          "label": "R2.1",
+          "layer": 1,
+          "xy": [
+            8.64362,
+            8.509
+          ],
+          "radius": 0.39886,
+          "limits_mm": {
+            "copper": 0.40222,
+            "opening": 0.45302,
+            "bore": 1.142568
+          }
+        },
+        {
+          "label": "R2.2",
+          "layer": 1,
+          "xy": [
+            10.15238,
+            8.509
+          ],
+          "radius": 0.39886,
+          "limits_mm": {
+            "copper": 0.40222,
+            "opening": 0.45302,
+            "bore": 0.801817
+          }
+        },
+        {
+          "label": "R3.1",
+          "layer": 1,
+          "xy": [
+            6.72338,
+            15.24
+          ],
+          "radius": 0.39886,
+          "limits_mm": {
+            "copper": 0.40222,
+            "opening": 0.45302,
+            "bore": 2.655722
+          }
+        },
+        {
+          "label": "R3.2",
+          "layer": 1,
+          "xy": [
+            5.21462,
+            15.24
+          ],
+          "radius": 0.39886,
+          "limits_mm": {
+            "copper": 0.40222,
+            "opening": 0.45302,
+            "bore": 2.210035
+          }
+        },
+        {
+          "label": "R4.1",
+          "layer": 1,
+          "xy": [
+            5.334,
+            11.05662
+          ],
+          "radius": 0.39886,
+          "limits_mm": {
+            "copper": 0.40222,
+            "opening": 0.45302,
+            "bore": 0.816423
+          }
+        },
+        {
+          "label": "R4.2",
+          "layer": 1,
+          "xy": [
+            5.334,
+            12.56538
+          ],
+          "radius": 0.39886,
+          "limits_mm": {
+            "copper": 0.40222,
+            "opening": 0.45302,
+            "bore": 0.770296
+          }
+        },
+        {
+          "label": "R5.1",
+          "layer": 1,
+          "xy": [
+            22.72538,
+            8.763
+          ],
+          "radius": 0.39886,
+          "limits_mm": {
+            "copper": 0.40222,
+            "opening": 0.45302,
+            "bore": 4.819191
+          }
+        },
+        {
+          "label": "R5.2",
+          "layer": 1,
+          "xy": [
+            21.21662,
+            8.763
+          ],
+          "radius": 0.39886,
+          "limits_mm": {
+            "copper": 0.40222,
+            "opening": 0.45302,
+            "bore": 4.907409
+          }
+        },
+        {
+          "label": "R6.1",
+          "layer": 1,
+          "xy": [
+            34.17062,
+            10.287
+          ],
+          "radius": 0.39886,
+          "limits_mm": {
+            "copper": 0.40222,
+            "opening": 0.45302,
+            "bore": 0.981438
+          }
+        },
+        {
+          "label": "R6.2",
+          "layer": 1,
+          "xy": [
+            35.67938,
+            10.287
+          ],
+          "radius": 0.39886,
+          "limits_mm": {
+            "copper": 0.40222,
+            "opening": 0.45302,
+            "bore": 2.303608
+          }
+        },
+        {
+          "label": "U1.1",
+          "layer": 1,
+          "xy": [
+            8.70204,
+            12.56284
+          ],
+          "radius": 0.24011,
+          "limits_mm": {
+            "copper": 0.244995,
+            "opening": 0.2958,
+            "bore": 2.299218
+          }
+        },
+        {
+          "label": "U1.2",
+          "layer": 1,
+          "xy": [
+            9.652,
+            12.56284
+          ],
+          "radius": 0.24011,
+          "limits_mm": {
+            "copper": 0.244995,
+            "opening": 0.2958,
+            "bore": 3.08872
+          }
+        },
+        {
+          "label": "U1.3",
+          "layer": 1,
+          "xy": [
+            10.60196,
+            12.56284
+          ],
+          "radius": 0.24011,
+          "limits_mm": {
+            "copper": 0.244995,
+            "opening": 0.2958,
+            "bore": 3.22506
+          }
+        },
+        {
+          "label": "U1.4",
+          "layer": 1,
+          "xy": [
+            10.60196,
+            14.86916
+          ],
+          "radius": 0.24011,
+          "limits_mm": {
+            "copper": 0.244995,
+            "opening": 0.2958,
+            "bore": 2.59995
+          }
+        },
+        {
+          "label": "U1.5",
+          "layer": 1,
+          "xy": [
+            8.70204,
+            14.86916
+          ],
+          "radius": 0.24011,
+          "limits_mm": {
+            "copper": 0.244995,
+            "opening": 0.2958,
+            "bore": 3.192028
+          }
+        },
+        {
+          "label": "U2.1",
+          "layer": 1,
+          "xy": [
+            19.812,
+            11.7729
+          ],
+          "radius": 0.27948,
+          "limits_mm": {
+            "copper": 0.2842,
+            "opening": 0.335,
+            "bore": 2.268509
+          }
+        },
+        {
+          "label": "U2.2",
+          "layer": 1,
+          "xy": [
+            21.082,
+            11.7729
+          ],
+          "radius": 0.27948,
+          "limits_mm": {
+            "copper": 0.2842,
+            "opening": 0.335,
+            "bore": 1.896308
+          }
+        },
+        {
+          "label": "U2.3",
+          "layer": 1,
+          "xy": [
+            22.352,
+            11.7729
+          ],
+          "radius": 0.27948,
+          "limits_mm": {
+            "copper": 0.2842,
+            "opening": 0.335,
+            "bore": 2.247445
+          }
+        },
+        {
+          "label": "U2.4",
+          "layer": 1,
+          "xy": [
+            23.622,
+            11.7729
+          ],
+          "radius": 0.27948,
+          "limits_mm": {
+            "copper": 0.2842,
+            "opening": 0.335,
+            "bore": 3.095217
+          }
+        },
+        {
+          "label": "U2.5",
+          "layer": 1,
+          "xy": [
+            23.622,
+            17.1831
+          ],
+          "radius": 0.27948,
+          "limits_mm": {
+            "copper": 0.2842,
+            "opening": 0.335,
+            "bore": 2.311504
+          }
+        },
+        {
+          "label": "U2.6",
+          "layer": 1,
+          "xy": [
+            22.352,
+            17.1831
+          ],
+          "radius": 0.27948,
+          "limits_mm": {
+            "copper": 0.2842,
+            "opening": 0.335,
+            "bore": 1.95899
+          }
+        },
+        {
+          "label": "U2.8",
+          "layer": 1,
+          "xy": [
+            19.812,
+            17.1831
+          ],
+          "radius": 0.27948,
+          "limits_mm": {
+            "copper": 0.2842,
+            "opening": 0.335,
+            "bore": 2.480442
+          }
+        },
+        {
+          "label": "U3.1",
+          "layer": 1,
+          "xy": [
+            29.81452,
+            13.01496
+          ],
+          "radius": 0.29472,
+          "limits_mm": {
+            "copper": 0.3,
+            "opening": 0.3508,
+            "bore": 0.784974
+          }
+        },
+        {
+          "label": "U3.2",
+          "layer": 1,
+          "xy": [
+            29.81452,
+            12.065
+          ],
+          "radius": 0.29472,
+          "limits_mm": {
+            "copper": 0.3,
+            "opening": 0.3508,
+            "bore": 1.186871
+          }
+        },
+        {
+          "label": "U3.3",
+          "layer": 1,
+          "xy": [
+            29.81452,
+            11.11504
+          ],
+          "radius": 0.29472,
+          "limits_mm": {
+            "copper": 0.3,
+            "opening": 0.3508,
+            "bore": 1.972076
+          }
+        },
+        {
+          "label": "U3.4",
+          "layer": 1,
+          "xy": [
+            32.41548,
+            11.11504
+          ],
+          "radius": 0.29472,
+          "limits_mm": {
+            "copper": 0.3,
+            "opening": 0.3508,
+            "bore": 0.784996
+          }
+        },
+        {
+          "label": "U3.5",
+          "layer": 1,
+          "xy": [
+            32.41548,
+            13.01496
+          ],
+          "radius": 0.29472,
+          "limits_mm": {
+            "copper": 0.3,
+            "opening": 0.3508,
+            "bore": 1.511023
+          }
+        }
+      ]
+    }
+  }
+}
