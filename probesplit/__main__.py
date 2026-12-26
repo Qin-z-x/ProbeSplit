@@ -1,12 +1,17 @@
 """ProbeSplit command-line application."""
 
+import json
 import sys
 from argparse import ArgumentParser
 from pathlib import Path
 
 from . import ProbeError, __version__
-from .board import fingerprint, load, save_json
+from .benchmark import assess
+from .board import fingerprint, load, read_json, require, save_json
 from .capture import capture
+from .copper import Copper
+from .decision import Reading
+from .session import read_evidence, report_text, save_evidence, study_for
 
 
 def describe(board):
@@ -38,6 +43,27 @@ def parser():
     export.add_argument("-o", "--output", type=Path, required=True, help="新快照路径")
     inspect = s.add_parser("inspect", help="校验并列出快照网络")
     inspect.add_argument("board", type=Path)
+
+    def analysis(name, desc):
+        cmd = s.add_parser(name, help=desc)
+        cmd.add_argument("board", type=Path)
+        cmd.add_argument("--net", "-n", required=True)
+        cmd.add_argument("--sites", type=Path, help="指定故障清单，默认自动生成")
+        cmd.add_argument("--json", action="store_true", help="输出机器可读 JSON")
+        cmd.add_argument("--output", "-o", type=Path, help="另存新的结果 JSON 文件")
+        return cmd
+
+    diag = analysis("diagnose", "输入通、断或跳过并建议下一次测量")
+    diag.add_argument(
+        "--read", nargs=3, metavar=("P", "Q", "open|closed|skip"), action="append", default=[]
+    )
+    diag.add_argument("--block", action="append", default=[])
+    diag.add_argument("--replay", type=Path)
+    diag.add_argument("--save-log", type=Path)
+    diag.add_argument("--undo", action="count", default=0)
+    analysis("freeze", "导出固定物理故障清单")
+    bench = analysis("benchmark", "独立删边复算与三种测量策略对比")
+    bench.add_argument("--copper", action="store_true", help="另行对铜线缩短与过孔失联做几何复算")
     return p
 
 
@@ -53,6 +79,39 @@ def execute(args):
         describe(board)
     elif args.action == "inspect":
         describe(load(args.board))
+    else:
+        board = load(args.board)
+        copper = Copper(board, args.net)
+        spec = read_json(args.sites) if args.sites else None
+        study = study_for(copper, spec)
+        message = None
+        if args.action == "freeze":
+            payload = {**study.topo.freeze(), "order": study.labels}
+        elif args.action == "benchmark":
+            payload = assess(study, board if args.copper else None)
+            message = json.dumps(
+                {k: v for k, v in payload.items() if k != "runs"}, indent=2, ensure_ascii=False
+            )
+        else:
+            rows, disabled = (
+                read_evidence(read_json(args.replay), board, study) if args.replay else ([], [])
+            )
+            rows.extend(Reading((a, b), v) for a, b, v in args.read)
+            require(args.undo <= len(rows) <= 512, "读数超过 512 条或撤销过多")
+            rows = rows[: len(rows) - args.undo]
+            disabled.extend(args.block)
+            status = study.analyze(rows, disabled)
+            payload = {"summary": study.summary(), "result": status}
+            message = report_text(study, status)
+            if args.save_log:
+                save_json(args.save_log, save_evidence(board, study, rows, disabled))
+        if args.output:
+            save_json(args.output, payload)
+        print(
+            json.dumps(payload, indent=2, ensure_ascii=False)
+            if args.json or message is None
+            else message
+        )
 
 
 def main(argv=None):

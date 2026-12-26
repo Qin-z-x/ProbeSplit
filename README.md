@@ -24,7 +24,13 @@ python -m probesplit inspect examples/pulse.json
 python -m unittest discover -v
 ```
 
-预期看到 57 个逻辑引脚、60 个物理焊盘、201 段走线和 17 个过孔。后续将继续加入诊断与测点优化。
+预期看到 57 个逻辑引脚、60 个物理焊盘、201 段走线和 17 个过孔。可直接用下面的命令复现最初的问题。
+
+```sh
+python -m probesplit diagnose examples/pulse.json -n BAT --sites examples/bat.sites.json --read C2.1 J2.1 open --read U1.3 JP1.1 open
+```
+
+预期只剩 T / V 两个候选。查看[六位指纹、回放操作、求解原理与边界](plan/solver.md)。
 
 - 通过嘉立创 EDA 专业版 CLI 在本地工程副本上读出图元和连通数据。交叉检查原理图、焊盘与布线快照。
 - 从分层连接图建立单开路故障指纹。用独立连通性重算核对，按已有证据推荐测量。
