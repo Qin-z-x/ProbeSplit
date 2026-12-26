@@ -12,6 +12,7 @@ import itertools
 import json
 import time
 import uuid
+from dataclasses import dataclass
 from datetime import datetime
 from pathlib import Path
 
@@ -74,6 +75,42 @@ LINE_STYLE = {
     "fillStyle": None,
     "yAxisDirection": "up",
 }
+
+
+@dataclass(frozen=True)
+class Drawing:
+    """Shared editor writer for the original coupon and its passive practice sheet."""
+
+    name: str
+    pads: list
+    tracks: list
+    vias: list
+    nets: list[str]
+    size: tuple[int, int]
+    schematic_xy: dict[str, tuple[int, int]]
+    extras: list
+    mirror_bottom_labels: bool = True
+
+    def key(self, doc):
+        return doc if self.name == NAME else self.name + "/" + doc
+
+    def uid(self, doc):
+        return code(self.key(doc))
+
+
+ORIGINAL = Drawing(
+    NAME,
+    PADS,
+    TRACKS,
+    [("cross", "LINK", 2130, 650)],
+    ["STAR", "LINK", "LOOP"],
+    (2400, 1300),
+    {
+        ref: ({"STAR": 230, "LINK": 480, "LOOP": 730}[net], 520 - 80 * (ord(ref[0]) - 65))
+        for ref, net, *_ in PADS
+    },
+    [],
+)
 
 
 def code(key):
@@ -201,7 +238,7 @@ class Document:
             )
         self.add("ACTIVE_LAYER", "ACTIVE_LAYER", layerId=1)
 
-    def pcb_attr(self, ref, key, value, layer, x, y):
+    def pcb_attr(self, ref, key, value, layer, x, y, mirror_bottom_labels=True):
         visible = key == "Designator"
         self.add(
             "ATTR",
@@ -224,7 +261,7 @@ class Document:
             angle=0,
             reverse=False,
             expansion=0,
-            mirror=layer == 2,
+            mirror=layer == 2 and mirror_bottom_labels,
             locked=False,
             zIndex=-1,
         )
@@ -331,15 +368,14 @@ def library(stamp):
     return s.records + f.records + device.records
 
 
-def schematic(stamp):
-    sch = Document("SCH", "schematic", stamp)
-    sch.add("META", "META", title="Schematic1", board=code("board"), source="", zIndex=None)
-    page = Document("SCH_PAGE", "sheet", stamp)
-    page.add("META", "META", title="P1", schematic=code("schematic"), source="", zIndex=1)
+def schematic(stamp, drawing=ORIGINAL):
+    sch = Document("SCH", drawing.key("schematic"), stamp)
+    sch.add("META", "META", title="Schematic1", board=drawing.uid("board"), source="", zIndex=None)
+    page = Document("SCH_PAGE", drawing.key("sheet"), stamp)
+    page.add("META", "META", title="P1", schematic=drawing.uid("schematic"), source="", zIndex=1)
     page.add("CANVAS", "CANVAS", originX=0, originY=0)
-    for n, (ref, net, _, _, _) in enumerate(PADS, 1):
-        x = {"STAR": 230, "LINK": 480, "LOOP": 730}[net]
-        y = 520 - 80 * (ord(ref[0]) - 65)
+    for n, (ref, net, _, _, _) in enumerate(drawing.pads, 1):
+        x, y = drawing.schematic_xy[ref]
         comp = code("symbol" + ref)
         page.add(
             "COMPONENT",
@@ -383,11 +419,14 @@ def schematic(stamp):
     return sch.records, page.records
 
 
-def layout(stamp):
-    pcb = Document("PCB", "pcb", stamp)
-    pcb.add("META", "META", title="PCB1", board=code("board"), parent="", source="", zIndex=None)
+def layout(stamp, drawing=ORIGINAL):
+    width, height = drawing.size
+    pcb = Document("PCB", drawing.key("pcb"), stamp)
+    pcb.add(
+        "META", "META", title="PCB1", board=drawing.uid("board"), parent="", source="", zIndex=None
+    )
     pcb.layers()
-    for name in ("", "STAR", "LINK", "LOOP"):
+    for name in ("", *drawing.nets):
         pcb.add(
             "NET",
             ["NET", name],
@@ -398,7 +437,7 @@ def layout(stamp):
             isPositiveNet=False,
             equalLengthGroupName=None,
         )
-    for n, (ref, net, layer, x, y) in enumerate(PADS, 1):
+    for n, (ref, net, layer, x, y) in enumerate(drawing.pads, 1):
         uid = code("pad" + ref)
         pcb.add(
             "COMPONENT",
@@ -426,7 +465,7 @@ def layout(stamp):
             ("Footprint", code("footprint")),
             ("Designator", ref),
         ]:
-            pcb.pcb_attr(ref, key, val, layer, x, y)
+            pcb.pcb_attr(ref, key, val, layer, x, y, drawing.mirror_bottom_labels)
         pcb.add("PAD_NET", ["PAD_NET", uid, "1", "e1"], padNet=net, padLen=None, attrsMap={})
     pcb.add(
         "POLY",
@@ -435,12 +474,12 @@ def layout(stamp):
         netName="",
         layerId=11,
         width=4,
-        path=["R", 0, 1300, 2400, 1300, 0, 0],
+        path=["R", 0, height, width, height, 0, 0],
         locked=True,
         zIndex=-1,
         polyType="NORMAL",
     )
-    for i, (net, layer, path) in enumerate(TRACKS):
+    for i, (net, layer, path) in enumerate(drawing.tracks):
         for j, ((x, y), (x2, y2)) in enumerate(itertools.pairwise(path)):
             pcb.add(
                 "LINE",
@@ -456,38 +495,45 @@ def layout(stamp):
                 locked=False,
                 zIndex=-1,
             )
-    pcb.add(
-        "VIA",
-        code("cross"),
-        groupId=0,
-        netName="LINK",
-        centerX=2130,
-        centerY=650,
-        holeDiameter=12,
-        viaDiameter=26,
-        viaType="NORMAL",
-        ruleName="",
-        topSolderExpansion=None,
-        bottomSolderExpansion=None,
-        locked=False,
-        zIndex=-1,
-    )
+    for key, net, x, y in drawing.vias:
+        pcb.add(
+            "VIA",
+            code(key),
+            groupId=0,
+            netName=net,
+            centerX=x,
+            centerY=y,
+            holeDiameter=12,
+            viaDiameter=26,
+            viaType="NORMAL",
+            ruleName="",
+            topSolderExpansion=None,
+            bottomSolderExpansion=None,
+            locked=False,
+            zIndex=-1,
+        )
+    for kind, key, attrs in drawing.extras:
+        pcb.add(kind, code(key), **attrs)
     return pcb.records
 
 
-def create(root: Path):
+def create(root: Path, drawing=ORIGINAL):
+    if not drawing.name.isalnum():
+        raise ValueError("工程名只接受字母或数字")
     stamp = int(time.time() * 1000)
     date = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
 
     def entry(key, **attrs):
-        return {code(key): {"uuid": code(key), **attrs}}
+        return {drawing.uid(key): {"uuid": drawing.uid(key), **attrs}}
 
     common = {"source": "", "version": str(stamp), "updateTime": stamp}
     profile = {
         "boards": entry("board", title="Board1", zIndex=1),
-        "schematics": entry("schematic", board=code("board"), name="Schematic1", **common),
-        "sheets": entry("sheet", title="P1", schematic_uuid=code("schematic"), zIndex=1, **common),
-        "pcbs": entry("pcb", title="PCB1", board=code("board"), parent_uuid="", **common),
+        "schematics": entry("schematic", board=drawing.uid("board"), name="Schematic1", **common),
+        "sheets": entry(
+            "sheet", title="P1", schematic_uuid=drawing.uid("schematic"), zIndex=1, **common
+        ),
+        "pcbs": entry("pcb", title="PCB1", board=drawing.uid("board"), parent_uuid="", **common),
         "panels": {},
         "blockSymbols": {},
         "owner": {},
@@ -495,7 +541,7 @@ def create(root: Path):
         "simulations": {},
     }
     index = {
-        "name": NAME,
+        "name": drawing.name,
         "created_at": date,
         "updated_at": date,
         "content": "",
@@ -513,18 +559,18 @@ def create(root: Path):
         "profile": profile,
         "config": {"defaultSheet": "", "settings": {}},
     }
-    sch, page = schematic(stamp)
+    sch, page = schematic(stamp, drawing)
     parts = library(stamp)
     root.mkdir(parents=True, exist_ok=False)
     for rel, rows in [
         ("sch/Schematic1/Schematic1.ecfg", sch),
         ("sch/Schematic1/P1.esch2", parts + page),
-        ("pcb/PCB1.epcb2", parts + layout(stamp)),
+        ("pcb/PCB1.epcb2", parts + layout(stamp, drawing)),
     ]:
         dest = root / rel
         dest.parent.mkdir(parents=True, exist_ok=True)
         dest.write_text("".join(rows), encoding="utf8", newline="\n")
-    manifest = root / f"{NAME}.eprj3"
+    manifest = root / f"{drawing.name}.eprj3"
     manifest.write_text(json.dumps(index, indent=2) + "\n", encoding="utf8", newline="\n")
     return manifest
 

@@ -14,6 +14,7 @@ from probesplit.board import load, read_json, require, save_json
 from probesplit.bridge import digest
 from probesplit.report import render
 from tools import (
+    check_practice,
     check_web,
     omission_score,
     pair_score,
@@ -111,11 +112,13 @@ def verify(require_web=False):
     require(
         manufacturing == read_json(ROOT / "evidence/cam-check.json"), "制造文件复算与快照证据不符"
     )
-    stage(4, "核对落针区、原生样板、缺铜、改版与钢网正反例，不启动 EDA")
+    stage(4, "核对落针区、原生样板、缺铜、改版、钢网和十六区练习板，不启动 EDA")
     touches = recheck_landings.run()
     require(touches == read_json(ROOT / "evidence/landings.json"), "落针复算与记录不一致")
     native = native_records(manufacturing["cases"])
     stencils = recheck_stencil.run()
+    sheet = check_practice.run()
+    require(sheet == read_json(ROOT / "evidence/practice.json"), "练习板核对结果变化")
     stage(5, "翻转一次通断，逐项核对复核候选与追加步数")
     recovery = recheck_trials.run(bundle)
     require(recovery == read_json(ROOT / "evidence/rechecks.json"), "单次误读复核结果不符")
@@ -142,6 +145,7 @@ def verify(require_web=False):
         "manufacturing_bits": manufacturing["total_bits"],
         "recorded_native_omissions": native,
         "stencil_checks": stencils,
+        "practice": sheet["summary"],
         "nominal_landings": touches["summary"],
         "misread_recovery": recovery["summary"],
         "partition_checks": confirmations["summary"],

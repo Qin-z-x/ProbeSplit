@@ -14,6 +14,8 @@
 
 **[三次读数，找出一个反例 →](https://qin-z-x.github.io/ProbeSplit/#lab-M17)**　点三次“读取通断”，留意第二笔和第三笔之间的变化，再揭晓制造图。也可先看 [17 秒互动题《第三笔》](https://qin-z-x.github.io/ProbeSplit/video.html#third)。28 份样本取自嘉立创 EDA 逐份重新导出的工程副本。程序每次只接收所选一对的读数。读数来自文件几何复算，未做实物电测。
 
+想把这些题放到工位上？[十六区练习板](plan/practice.md)提供一套可重建的原理图、PCB 和两面光绘。76 个接触点、2,850 对组合已按文件核对，未制板或电测。
+
 ## 用一分钟做一次反证
 
 1. 打开[诊断台](https://qin-z-x.github.io/ProbeSplit/)，选择 **BAT · 四点原板**。保持推荐探针，先后点两次**断**。如果不能联网，可下载本仓库后双击 `docs/index.html`。视频在 `docs/ProbeSplit.mp4`。

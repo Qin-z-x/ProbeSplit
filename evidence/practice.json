@@ -1,0 +1,322 @@
+{
+  "schema": "splitlab.practice/1",
+  "physical_test": false,
+  "method": [
+    "polygon",
+    "20um",
+    "25um"
+  ],
+  "outline_mm": [
+    98.552,
+    89.916
+  ],
+  "paste_openings": [
+    0,
+    0
+  ],
+  "silk": [
+    {
+      "strokes": 2504,
+      "edge_mm": 0.635,
+      "opening_mm": 0.5334
+    },
+    {
+      "strokes": 1868,
+      "edge_mm": 0.635,
+      "opening_mm": 0.6096
+    }
+  ],
+  "checksums": {
+    "Gerber_TopLayer.GTL": "e9be33022afcd6425ee768cddd7bde53ae61d862103a68d5aa28f0fb022c7e76",
+    "Gerber_BottomLayer.GBL": "3d05511bf6dcdb27e6d3f4531edc914075267238a623057dbe653e8c5f1ce995",
+    "Drill_PTH_Through.DRL": "5fa5c572f964d81f2ecfc2e2727e50519bd739f515b597bc37cc3d8eaa332505",
+    "FlyingProbeTesting.json": "4c0aa4a9af4fb37b5495a15d7708186595d1318bdd9ac6847983ddd1240bbfdb",
+    "Gerber_TopSolderMaskLayer.GTS": "a79ea4b9f98f080cd6e2ce379d1d0cbc2a66dd32f3e13b363282cd963cd62baa",
+    "Gerber_BottomSolderMaskLayer.GBS": "36dbdd6d7d4ce6c5d6956ac939dc888e9870d0026e0d4cf3ea050ca320961c98",
+    "Gerber_TopSilkscreenLayer.GTO": "573f0614475cff2ade7297cc80be89c3d89517f975f06c03c679cebdbbad0b8f",
+    "Gerber_BottomSilkscreenLayer.GBO": "2a3e12e07702f75c4c286c708adba65c30e8f686badc39a9531d3821c0f89329",
+    "Gerber_TopPasteMaskLayer.GTP": "2a670ea234b9c4ecbb18e2ef2c9420f28f414773e67f803364a686210ccd2857",
+    "Gerber_BottomPasteMaskLayer.GBP": "27e6913dcf03fcb9b0408c7c285a147156dd331e9cb6146819ae49c08c8113ae",
+    "Gerber_BoardOutlineLayer.GKO": "403b75329d9dfc774af22fd19c488d59893f32df772f5debcfd8a74bacb8a45d"
+  },
+  "summary": {
+    "contacts": 76,
+    "groups": 27,
+    "diagnostic_contacts": 56,
+    "all_pairs": 2850,
+    "closed": 86,
+    "between_zones_open": 2702,
+    "diagnostic_pairs": 80,
+    "contact_checks": 20
+  },
+  "zones": [
+    {
+      "zone": 1,
+      "reference": "M01",
+      "net": "STAR",
+      "letters": "ABC",
+      "pairs": [
+        "AB",
+        "AC",
+        "BC"
+      ],
+      "vector": "111",
+      "check_pairs": [
+        "AX",
+        "BY",
+        "CZ"
+      ]
+    },
+    {
+      "zone": 2,
+      "reference": "M03",
+      "net": "STAR",
+      "letters": "ABC",
+      "pairs": [
+        "AB",
+        "AC",
+        "BC"
+      ],
+      "vector": "010",
+      "check_pairs": [
+        "AX",
+        "BY",
+        "CZ"
+      ]
+    },
+    {
+      "zone": 3,
+      "reference": "M17",
+      "net": "STAR",
+      "letters": "ABC",
+      "pairs": [
+        "AB",
+        "AC",
+        "BC"
+      ],
+      "vector": "000",
+      "check_pairs": [
+        "AX",
+        "BY",
+        "CZ"
+      ]
+    },
+    {
+      "zone": 4,
+      "reference": "M02",
+      "net": "STAR",
+      "letters": "ABC",
+      "pairs": [
+        "AB",
+        "AC",
+        "BC"
+      ],
+      "vector": "001",
+      "check_pairs": [
+        "AX",
+        "BY",
+        "CZ"
+      ]
+    },
+    {
+      "zone": 5,
+      "reference": "M01",
+      "net": "LOOP",
+      "letters": "AB",
+      "pairs": [
+        "AB"
+      ],
+      "vector": "1",
+      "check_pairs": [
+        "AX",
+        "BY"
+      ]
+    },
+    {
+      "zone": 6,
+      "reference": "M11",
+      "net": "LOOP",
+      "letters": "AB",
+      "pairs": [
+        "AB"
+      ],
+      "vector": "1",
+      "check_pairs": [
+        "AX",
+        "BY"
+      ]
+    },
+    {
+      "zone": 7,
+      "reference": "M14",
+      "net": "LOOP",
+      "letters": "AB",
+      "pairs": [
+        "AB"
+      ],
+      "vector": "1",
+      "check_pairs": [
+        "AX",
+        "BY"
+      ]
+    },
+    {
+      "zone": 8,
+      "reference": "M19",
+      "net": "LOOP",
+      "letters": "AB",
+      "pairs": [
+        "AB"
+      ],
+      "vector": "0",
+      "check_pairs": [
+        "AX",
+        "BY"
+      ]
+    },
+    {
+      "zone": 9,
+      "reference": "P01",
+      "net": "LINK",
+      "letters": "ABCD",
+      "pairs": [
+        "AB",
+        "AC",
+        "AD",
+        "BC",
+        "BD",
+        "CD"
+      ],
+      "vector": "111111",
+      "check_pairs": []
+    },
+    {
+      "zone": 10,
+      "reference": "P02",
+      "net": "LINK",
+      "letters": "ABCD",
+      "pairs": [
+        "AB",
+        "AC",
+        "AD",
+        "BC",
+        "BD",
+        "CD"
+      ],
+      "vector": "100001",
+      "check_pairs": []
+    },
+    {
+      "zone": 11,
+      "reference": "P03",
+      "net": "LINK",
+      "letters": "ABCD",
+      "pairs": [
+        "AB",
+        "AC",
+        "AD",
+        "BC",
+        "BD",
+        "CD"
+      ],
+      "vector": "100001",
+      "check_pairs": []
+    },
+    {
+      "zone": 12,
+      "reference": "P04",
+      "net": "LINK",
+      "letters": "ABCD",
+      "pairs": [
+        "AB",
+        "AC",
+        "AD",
+        "BC",
+        "BD",
+        "CD"
+      ],
+      "vector": "100001",
+      "check_pairs": []
+    },
+    {
+      "zone": 13,
+      "reference": "P05",
+      "net": "LINK",
+      "letters": "ABCDE",
+      "pairs": [
+        "AB",
+        "AC",
+        "AD",
+        "AE",
+        "BC",
+        "BD",
+        "BE",
+        "CD",
+        "CE",
+        "DE"
+      ],
+      "vector": "1111111111",
+      "check_pairs": []
+    },
+    {
+      "zone": 14,
+      "reference": "P06",
+      "net": "LINK",
+      "letters": "ABCDE",
+      "pairs": [
+        "AB",
+        "AC",
+        "AD",
+        "AE",
+        "BC",
+        "BD",
+        "BE",
+        "CD",
+        "CE",
+        "DE"
+      ],
+      "vector": "1000000111",
+      "check_pairs": []
+    },
+    {
+      "zone": 15,
+      "reference": "P07",
+      "net": "LINK",
+      "letters": "ABCDE",
+      "pairs": [
+        "AB",
+        "AC",
+        "AD",
+        "AE",
+        "BC",
+        "BD",
+        "BE",
+        "CD",
+        "CE",
+        "DE"
+      ],
+      "vector": "1001001100",
+      "check_pairs": []
+    },
+    {
+      "zone": 16,
+      "reference": "P08",
+      "net": "LINK",
+      "letters": "ABCDE",
+      "pairs": [
+        "AB",
+        "AC",
+        "AD",
+        "AE",
+        "BC",
+        "BD",
+        "BE",
+        "CD",
+        "CE",
+        "DE"
+      ],
+      "vector": "1001001100",
+      "check_pairs": []
+    }
+  ]
+}

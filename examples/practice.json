@@ -1,0 +1,4185 @@
+{
+  "schema": "probesplit.board/1",
+  "name": "SplitLab16",
+  "pcb": "PCB1",
+  "unit": "mm",
+  "source": {
+    "tool": "lceda-pro",
+    "version": "4.1.140",
+    "project_sha256": "2efa8febfb3d33f5e67bd2156c7b4107d6621f0bbbab322296e5204349363f16",
+    "route_sha256": "db7e31b4e57eca5ff91abe99dbc330f7a240ffdb8ca951b4344619f8c9da1be7"
+  },
+  "layers": [
+    1,
+    2
+  ],
+  "outline": [
+    [
+      0,
+      0
+    ],
+    [
+      0,
+      89.91617983235967
+    ],
+    [
+      98.55219710439422,
+      89.91617983235967
+    ],
+    [
+      98.55219710439422,
+      0
+    ],
+    [
+      0,
+      0
+    ]
+  ],
+  "pins": [
+    {
+      "ref": "A1",
+      "pin": "1",
+      "net": "R01A"
+    },
+    {
+      "ref": "A10",
+      "pin": "1",
+      "net": "R10A"
+    },
+    {
+      "ref": "A11",
+      "pin": "1",
+      "net": "R11A"
+    },
+    {
+      "ref": "A12",
+      "pin": "1",
+      "net": "R12A"
+    },
+    {
+      "ref": "A13",
+      "pin": "1",
+      "net": "R13A"
+    },
+    {
+      "ref": "A14",
+      "pin": "1",
+      "net": "R14A"
+    },
+    {
+      "ref": "A15",
+      "pin": "1",
+      "net": "R15A"
+    },
+    {
+      "ref": "A16",
+      "pin": "1",
+      "net": "R16A"
+    },
+    {
+      "ref": "A2",
+      "pin": "1",
+      "net": "R02A"
+    },
+    {
+      "ref": "A3",
+      "pin": "1",
+      "net": "R03A"
+    },
+    {
+      "ref": "A4",
+      "pin": "1",
+      "net": "R04A"
+    },
+    {
+      "ref": "A5",
+      "pin": "1",
+      "net": "R05A"
+    },
+    {
+      "ref": "A6",
+      "pin": "1",
+      "net": "R06A"
+    },
+    {
+      "ref": "A7",
+      "pin": "1",
+      "net": "R07A"
+    },
+    {
+      "ref": "A8",
+      "pin": "1",
+      "net": "R08A"
+    },
+    {
+      "ref": "A9",
+      "pin": "1",
+      "net": "R09A"
+    },
+    {
+      "ref": "B1",
+      "pin": "1",
+      "net": "R01A"
+    },
+    {
+      "ref": "B10",
+      "pin": "1",
+      "net": "R10A"
+    },
+    {
+      "ref": "B11",
+      "pin": "1",
+      "net": "R11A"
+    },
+    {
+      "ref": "B12",
+      "pin": "1",
+      "net": "R12A"
+    },
+    {
+      "ref": "B13",
+      "pin": "1",
+      "net": "R13A"
+    },
+    {
+      "ref": "B14",
+      "pin": "1",
+      "net": "R14A"
+    },
+    {
+      "ref": "B15",
+      "pin": "1",
+      "net": "R15A"
+    },
+    {
+      "ref": "B16",
+      "pin": "1",
+      "net": "R16A"
+    },
+    {
+      "ref": "B2",
+      "pin": "1",
+      "net": "R02B"
+    },
+    {
+      "ref": "B3",
+      "pin": "1",
+      "net": "R03B"
+    },
+    {
+      "ref": "B4",
+      "pin": "1",
+      "net": "R04B"
+    },
+    {
+      "ref": "B5",
+      "pin": "1",
+      "net": "R05A"
+    },
+    {
+      "ref": "B6",
+      "pin": "1",
+      "net": "R06A"
+    },
+    {
+      "ref": "B7",
+      "pin": "1",
+      "net": "R07A"
+    },
+    {
+      "ref": "B8",
+      "pin": "1",
+      "net": "R08B"
+    },
+    {
+      "ref": "B9",
+      "pin": "1",
+      "net": "R09A"
+    },
+    {
+      "ref": "C1",
+      "pin": "1",
+      "net": "R01A"
+    },
+    {
+      "ref": "C10",
+      "pin": "1",
+      "net": "R10C"
+    },
+    {
+      "ref": "C11",
+      "pin": "1",
+      "net": "R11C"
+    },
+    {
+      "ref": "C12",
+      "pin": "1",
+      "net": "R12C"
+    },
+    {
+      "ref": "C13",
+      "pin": "1",
+      "net": "R13A"
+    },
+    {
+      "ref": "C14",
+      "pin": "1",
+      "net": "R14C"
+    },
+    {
+      "ref": "C15",
+      "pin": "1",
+      "net": "R15C"
+    },
+    {
+      "ref": "C16",
+      "pin": "1",
+      "net": "R16C"
+    },
+    {
+      "ref": "C2",
+      "pin": "1",
+      "net": "R02A"
+    },
+    {
+      "ref": "C3",
+      "pin": "1",
+      "net": "R03C"
+    },
+    {
+      "ref": "C4",
+      "pin": "1",
+      "net": "R04B"
+    },
+    {
+      "ref": "C9",
+      "pin": "1",
+      "net": "R09A"
+    },
+    {
+      "ref": "D10",
+      "pin": "1",
+      "net": "R10C"
+    },
+    {
+      "ref": "D11",
+      "pin": "1",
+      "net": "R11C"
+    },
+    {
+      "ref": "D12",
+      "pin": "1",
+      "net": "R12C"
+    },
+    {
+      "ref": "D13",
+      "pin": "1",
+      "net": "R13A"
+    },
+    {
+      "ref": "D14",
+      "pin": "1",
+      "net": "R14C"
+    },
+    {
+      "ref": "D15",
+      "pin": "1",
+      "net": "R15C"
+    },
+    {
+      "ref": "D16",
+      "pin": "1",
+      "net": "R16C"
+    },
+    {
+      "ref": "D9",
+      "pin": "1",
+      "net": "R09A"
+    },
+    {
+      "ref": "X1",
+      "pin": "1",
+      "net": "R01A"
+    },
+    {
+      "ref": "X2",
+      "pin": "1",
+      "net": "R02A"
+    },
+    {
+      "ref": "X3",
+      "pin": "1",
+      "net": "R03A"
+    },
+    {
+      "ref": "X4",
+      "pin": "1",
+      "net": "R04A"
+    },
+    {
+      "ref": "X5",
+      "pin": "1",
+      "net": "R05A"
+    },
+    {
+      "ref": "X6",
+      "pin": "1",
+      "net": "R06A"
+    },
+    {
+      "ref": "X7",
+      "pin": "1",
+      "net": "R07A"
+    },
+    {
+      "ref": "X8",
+      "pin": "1",
+      "net": "R08A"
+    },
+    {
+      "ref": "Y1",
+      "pin": "1",
+      "net": "R01A"
+    },
+    {
+      "ref": "Y2",
+      "pin": "1",
+      "net": "R02B"
+    },
+    {
+      "ref": "Y3",
+      "pin": "1",
+      "net": "R03B"
+    },
+    {
+      "ref": "Y4",
+      "pin": "1",
+      "net": "R04B"
+    },
+    {
+      "ref": "Y5",
+      "pin": "1",
+      "net": "R05A"
+    },
+    {
+      "ref": "Y6",
+      "pin": "1",
+      "net": "R06A"
+    },
+    {
+      "ref": "Y7",
+      "pin": "1",
+      "net": "R07A"
+    },
+    {
+      "ref": "Y8",
+      "pin": "1",
+      "net": "R08B"
+    },
+    {
+      "ref": "Z1",
+      "pin": "1",
+      "net": "R01A"
+    },
+    {
+      "ref": "Z2",
+      "pin": "1",
+      "net": "R02A"
+    },
+    {
+      "ref": "Z3",
+      "pin": "1",
+      "net": "R03C"
+    },
+    {
+      "ref": "Z4",
+      "pin": "1",
+      "net": "R04B"
+    }
+  ],
+  "pads": [
+    {
+      "id": "ded07614708855e8",
+      "label": "@E13",
+      "ref": "",
+      "pin": "E13",
+      "net": "R13A",
+      "xy": [
+        16.90116,
+        14.986
+      ],
+      "layer": 1,
+      "shape": [
+        "ELLIPSE",
+        0.8001,
+        0.8001
+      ],
+      "hole": null,
+      "plated": false,
+      "angle": 0,
+      "kind": 1,
+      "offset": [
+        0.0,
+        0.0
+      ],
+      "mask": {
+        "topSolderMask": 0.0508,
+        "bottomSolderMask": 0.0,
+        "topPasteMask": -99.9998,
+        "bottomPasteMask": -99.9998
+      }
+    },
+    {
+      "id": "53bab1832bed5161",
+      "label": "@E14",
+      "ref": "",
+      "pin": "E14",
+      "net": "R14C",
+      "xy": [
+        41.53916,
+        14.986
+      ],
+      "layer": 1,
+      "shape": [
+        "ELLIPSE",
+        0.8001,
+        0.8001
+      ],
+      "hole": null,
+      "plated": false,
+      "angle": 0,
+      "kind": 1,
+      "offset": [
+        0.0,
+        0.0
+      ],
+      "mask": {
+        "topSolderMask": 0.0508,
+        "bottomSolderMask": 0.0,
+        "topPasteMask": -99.9998,
+        "bottomPasteMask": -99.9998
+      }
+    },
+    {
+      "id": "fd750f3e830b5de1",
+      "label": "@E15",
+      "ref": "",
+      "pin": "E15",
+      "net": "R15A",
+      "xy": [
+        66.17716,
+        14.986
+      ],
+      "layer": 1,
+      "shape": [
+        "ELLIPSE",
+        0.8001,
+        0.8001
+      ],
+      "hole": null,
+      "plated": false,
+      "angle": 0,
+      "kind": 1,
+      "offset": [
+        0.0,
+        0.0
+      ],
+      "mask": {
+        "topSolderMask": 0.0508,
+        "bottomSolderMask": 0.0,
+        "topPasteMask": -99.9998,
+        "bottomPasteMask": -99.9998
+      }
+    },
+    {
+      "id": "8ff8b56b528054eb",
+      "label": "@E16",
+      "ref": "",
+      "pin": "E16",
+      "net": "R16A",
+      "xy": [
+        90.81516,
+        14.986
+      ],
+      "layer": 1,
+      "shape": [
+        "ELLIPSE",
+        0.8001,
+        0.8001
+      ],
+      "hole": null,
+      "plated": false,
+      "angle": 0,
+      "kind": 1,
+      "offset": [
+        0.0,
+        0.0
+      ],
+      "mask": {
+        "topSolderMask": 0.0508,
+        "bottomSolderMask": 0.0,
+        "topPasteMask": -99.9998,
+        "bottomPasteMask": -99.9998
+      }
+    },
+    {
+      "id": "3ddd998ec89e5c1be1",
+      "label": "A1.1",
+      "ref": "A1",
+      "pin": "1",
+      "net": "R01A",
+      "xy": [
+        2.667,
+        75.946
+      ],
+      "layer": 1,
+      "shape": [
+        "ELLIPSE",
+        1.4224,
+        1.4224
+      ],
+      "hole": null,
+      "plated": false,
+      "angle": 0,
+      "kind": 0,
+      "offset": [
+        0.0,
+        0.0
+      ],
+      "mask": {
+        "topSolderMask": 0.0508,
+        "bottomSolderMask": 0.0508,
+        "topPasteMask": -1.016,
+        "bottomPasteMask": -1.016
+      }
+    },
+    {
+      "id": "db7a814127865287e1",
+      "label": "A10.1",
+      "ref": "A10",
+      "pin": "1",
+      "net": "R10A",
+      "xy": [
+        26.797,
+        53.848
+      ],
+      "layer": 1,
+      "shape": [
+        "ELLIPSE",
+        1.4224,
+        1.4224
+      ],
+      "hole": null,
+      "plated": false,
+      "angle": 0,
+      "kind": 0,
+      "offset": [
+        0.0,
+        0.0
+      ],
+      "mask": {
+        "topSolderMask": 0.0508,
+        "bottomSolderMask": 0.0508,
+        "topPasteMask": -1.016,
+        "bottomPasteMask": -1.016
+      }
+    },
+    {
+      "id": "bb3417ae4c695880e1",
+      "label": "A11.1",
+      "ref": "A11",
+      "pin": "1",
+      "net": "R11A",
+      "xy": [
+        51.435,
+        53.848
+      ],
+      "layer": 1,
+      "shape": [
+        "ELLIPSE",
+        1.4224,
+        1.4224
+      ],
+      "hole": null,
+      "plated": false,
+      "angle": 0,
+      "kind": 0,
+      "offset": [
+        0.0,
+        0.0
+      ],
+      "mask": {
+        "topSolderMask": 0.0508,
+        "bottomSolderMask": 0.0508,
+        "topPasteMask": -1.016,
+        "bottomPasteMask": -1.016
+      }
+    },
+    {
+      "id": "a947e41f0fa85019e1",
+      "label": "A12.1",
+      "ref": "A12",
+      "pin": "1",
+      "net": "R12A",
+      "xy": [
+        76.073,
+        53.848
+      ],
+      "layer": 1,
+      "shape": [
+        "ELLIPSE",
+        1.4224,
+        1.4224
+      ],
+      "hole": null,
+      "plated": false,
+      "angle": 0,
+      "kind": 0,
+      "offset": [
+        0.0,
+        0.0
+      ],
+      "mask": {
+        "topSolderMask": 0.0508,
+        "bottomSolderMask": 0.0508,
+        "topPasteMask": -1.016,
+        "bottomPasteMask": -1.016
+      }
+    },
+    {
+      "id": "e86daa941cbe55d6e1",
+      "label": "A13.1",
+      "ref": "A13",
+      "pin": "1",
+      "net": "R13A",
+      "xy": [
+        2.159,
+        25.146
+      ],
+      "layer": 1,
+      "shape": [
+        "ELLIPSE",
+        1.4224,
+        1.4224
+      ],
+      "hole": null,
+      "plated": false,
+      "angle": 0,
+      "kind": 0,
+      "offset": [
+        0.0,
+        0.0
+      ],
+      "mask": {
+        "topSolderMask": 0.0508,
+        "bottomSolderMask": 0.0508,
+        "topPasteMask": -1.016,
+        "bottomPasteMask": -1.016
+      }
+    },
+    {
+      "id": "23efab844e4c571de1",
+      "label": "A14.1",
+      "ref": "A14",
+      "pin": "1",
+      "net": "R14A",
+      "xy": [
+        26.797,
+        25.146
+      ],
+      "layer": 1,
+      "shape": [
+        "ELLIPSE",
+        1.4224,
+        1.4224
+      ],
+      "hole": null,
+      "plated": false,
+      "angle": 0,
+      "kind": 0,
+      "offset": [
+        0.0,
+        0.0
+      ],
+      "mask": {
+        "topSolderMask": 0.0508,
+        "bottomSolderMask": 0.0508,
+        "topPasteMask": -1.016,
+        "bottomPasteMask": -1.016
+      }
+    },
+    {
+      "id": "a04fc413bd1c5f36e1",
+      "label": "A15.1",
+      "ref": "A15",
+      "pin": "1",
+      "net": "R15A",
+      "xy": [
+        51.435,
+        25.146
+      ],
+      "layer": 1,
+      "shape": [
+        "ELLIPSE",
+        1.4224,
+        1.4224
+      ],
+      "hole": null,
+      "plated": false,
+      "angle": 0,
+      "kind": 0,
+      "offset": [
+        0.0,
+        0.0
+      ],
+      "mask": {
+        "topSolderMask": 0.0508,
+        "bottomSolderMask": 0.0508,
+        "topPasteMask": -1.016,
+        "bottomPasteMask": -1.016
+      }
+    },
+    {
+      "id": "f9a4d44fafe05182e1",
+      "label": "A16.1",
+      "ref": "A16",
+      "pin": "1",
+      "net": "R16A",
+      "xy": [
+        76.073,
+        25.146
+      ],
+      "layer": 1,
+      "shape": [
+        "ELLIPSE",
+        1.4224,
+        1.4224
+      ],
+      "hole": null,
+      "plated": false,
+      "angle": 0,
+      "kind": 0,
+      "offset": [
+        0.0,
+        0.0
+      ],
+      "mask": {
+        "topSolderMask": 0.0508,
+        "bottomSolderMask": 0.0508,
+        "topPasteMask": -1.016,
+        "bottomPasteMask": -1.016
+      }
+    },
+    {
+      "id": "1a2ab01a46a456d7e1",
+      "label": "A2.1",
+      "ref": "A2",
+      "pin": "1",
+      "net": "R02A",
+      "xy": [
+        27.305,
+        75.946
+      ],
+      "layer": 1,
+      "shape": [
+        "ELLIPSE",
+        1.4224,
+        1.4224
+      ],
+      "hole": null,
+      "plated": false,
+      "angle": 0,
+      "kind": 0,
+      "offset": [
+        0.0,
+        0.0
+      ],
+      "mask": {
+        "topSolderMask": 0.0508,
+        "bottomSolderMask": 0.0508,
+        "topPasteMask": -1.016,
+        "bottomPasteMask": -1.016
+      }
+    },
+    {
+      "id": "32216e3a1f735936e1",
+      "label": "A3.1",
+      "ref": "A3",
+      "pin": "1",
+      "net": "R03A",
+      "xy": [
+        51.943,
+        75.946
+      ],
+      "layer": 1,
+      "shape": [
+        "ELLIPSE",
+        1.4224,
+        1.4224
+      ],
+      "hole": null,
+      "plated": false,
+      "angle": 0,
+      "kind": 0,
+      "offset": [
+        0.0,
+        0.0
+      ],
+      "mask": {
+        "topSolderMask": 0.0508,
+        "bottomSolderMask": 0.0508,
+        "topPasteMask": -1.016,
+        "bottomPasteMask": -1.016
+      }
+    },
+    {
+      "id": "54120ecae1845d99e1",
+      "label": "A4.1",
+      "ref": "A4",
+      "pin": "1",
+      "net": "R04A",
+      "xy": [
+        76.581,
+        75.946
+      ],
+      "layer": 1,
+      "shape": [
+        "ELLIPSE",
+        1.4224,
+        1.4224
+      ],
+      "hole": null,
+      "plated": false,
+      "angle": 0,
+      "kind": 0,
+      "offset": [
+        0.0,
+        0.0
+      ],
+      "mask": {
+        "topSolderMask": 0.0508,
+        "bottomSolderMask": 0.0508,
+        "topPasteMask": -1.016,
+        "bottomPasteMask": -1.016
+      }
+    },
+    {
+      "id": "c5f074030b86555de1",
+      "label": "A5.1",
+      "ref": "A5",
+      "pin": "1",
+      "net": "R05A",
+      "xy": [
+        2.667,
+        65.278
+      ],
+      "layer": 1,
+      "shape": [
+        "ELLIPSE",
+        1.4224,
+        1.4224
+      ],
+      "hole": null,
+      "plated": false,
+      "angle": 0,
+      "kind": 0,
+      "offset": [
+        0.0,
+        0.0
+      ],
+      "mask": {
+        "topSolderMask": 0.0508,
+        "bottomSolderMask": 0.0508,
+        "topPasteMask": -1.016,
+        "bottomPasteMask": -1.016
+      }
+    },
+    {
+      "id": "11b848149fac5377e1",
+      "label": "A6.1",
+      "ref": "A6",
+      "pin": "1",
+      "net": "R06A",
+      "xy": [
+        27.305,
+        65.278
+      ],
+      "layer": 1,
+      "shape": [
+        "ELLIPSE",
+        1.4224,
+        1.4224
+      ],
+      "hole": null,
+      "plated": false,
+      "angle": 0,
+      "kind": 0,
+      "offset": [
+        0.0,
+        0.0
+      ],
+      "mask": {
+        "topSolderMask": 0.0508,
+        "bottomSolderMask": 0.0508,
+        "topPasteMask": -1.016,
+        "bottomPasteMask": -1.016
+      }
+    },
+    {
+      "id": "9f59964112b85289e1",
+      "label": "A7.1",
+      "ref": "A7",
+      "pin": "1",
+      "net": "R07A",
+      "xy": [
+        51.943,
+        65.278
+      ],
+      "layer": 1,
+      "shape": [
+        "ELLIPSE",
+        1.4224,
+        1.4224
+      ],
+      "hole": null,
+      "plated": false,
+      "angle": 0,
+      "kind": 0,
+      "offset": [
+        0.0,
+        0.0
+      ],
+      "mask": {
+        "topSolderMask": 0.0508,
+        "bottomSolderMask": 0.0508,
+        "topPasteMask": -1.016,
+        "bottomPasteMask": -1.016
+      }
+    },
+    {
+      "id": "4fb47d7c0cec50f4e1",
+      "label": "A8.1",
+      "ref": "A8",
+      "pin": "1",
+      "net": "R08A",
+      "xy": [
+        76.581,
+        65.278
+      ],
+      "layer": 1,
+      "shape": [
+        "ELLIPSE",
+        1.4224,
+        1.4224
+      ],
+      "hole": null,
+      "plated": false,
+      "angle": 0,
+      "kind": 0,
+      "offset": [
+        0.0,
+        0.0
+      ],
+      "mask": {
+        "topSolderMask": 0.0508,
+        "bottomSolderMask": 0.0508,
+        "topPasteMask": -1.016,
+        "bottomPasteMask": -1.016
+      }
+    },
+    {
+      "id": "02328d69c7e851cce1",
+      "label": "A9.1",
+      "ref": "A9",
+      "pin": "1",
+      "net": "R09A",
+      "xy": [
+        2.159,
+        53.848
+      ],
+      "layer": 1,
+      "shape": [
+        "ELLIPSE",
+        1.4224,
+        1.4224
+      ],
+      "hole": null,
+      "plated": false,
+      "angle": 0,
+      "kind": 0,
+      "offset": [
+        0.0,
+        0.0
+      ],
+      "mask": {
+        "topSolderMask": 0.0508,
+        "bottomSolderMask": 0.0508,
+        "topPasteMask": -1.016,
+        "bottomPasteMask": -1.016
+      }
+    },
+    {
+      "id": "d66372ea96ca56eee1",
+      "label": "B1.1",
+      "ref": "B1",
+      "pin": "1",
+      "net": "R01A",
+      "xy": [
+        21.971,
+        75.946
+      ],
+      "layer": 1,
+      "shape": [
+        "ELLIPSE",
+        1.4224,
+        1.4224
+      ],
+      "hole": null,
+      "plated": false,
+      "angle": 0,
+      "kind": 0,
+      "offset": [
+        0.0,
+        0.0
+      ],
+      "mask": {
+        "topSolderMask": 0.0508,
+        "bottomSolderMask": 0.0508,
+        "topPasteMask": -1.016,
+        "bottomPasteMask": -1.016
+      }
+    },
+    {
+      "id": "5541233c1ab250bde1",
+      "label": "B10.1",
+      "ref": "B10",
+      "pin": "1",
+      "net": "R10A",
+      "xy": [
+        26.797,
+        33.528
+      ],
+      "layer": 1,
+      "shape": [
+        "ELLIPSE",
+        1.4224,
+        1.4224
+      ],
+      "hole": null,
+      "plated": false,
+      "angle": 0,
+      "kind": 0,
+      "offset": [
+        0.0,
+        0.0
+      ],
+      "mask": {
+        "topSolderMask": 0.0508,
+        "bottomSolderMask": 0.0508,
+        "topPasteMask": -1.016,
+        "bottomPasteMask": -1.016
+      }
+    },
+    {
+      "id": "a448959833c75a5ce1",
+      "label": "B11.1",
+      "ref": "B11",
+      "pin": "1",
+      "net": "R11A",
+      "xy": [
+        51.435,
+        33.528
+      ],
+      "layer": 1,
+      "shape": [
+        "ELLIPSE",
+        1.4224,
+        1.4224
+      ],
+      "hole": null,
+      "plated": false,
+      "angle": 0,
+      "kind": 0,
+      "offset": [
+        0.0,
+        0.0
+      ],
+      "mask": {
+        "topSolderMask": 0.0508,
+        "bottomSolderMask": 0.0508,
+        "topPasteMask": -1.016,
+        "bottomPasteMask": -1.016
+      }
+    },
+    {
+      "id": "f3fc651726da5e84e1",
+      "label": "B12.1",
+      "ref": "B12",
+      "pin": "1",
+      "net": "R12A",
+      "xy": [
+        76.073,
+        33.528
+      ],
+      "layer": 1,
+      "shape": [
+        "ELLIPSE",
+        1.4224,
+        1.4224
+      ],
+      "hole": null,
+      "plated": false,
+      "angle": 0,
+      "kind": 0,
+      "offset": [
+        0.0,
+        0.0
+      ],
+      "mask": {
+        "topSolderMask": 0.0508,
+        "bottomSolderMask": 0.0508,
+        "topPasteMask": -1.016,
+        "bottomPasteMask": -1.016
+      }
+    },
+    {
+      "id": "378e9deea6ef5ad2e1",
+      "label": "B13.1",
+      "ref": "B13",
+      "pin": "1",
+      "net": "R13A",
+      "xy": [
+        2.159,
+        4.826
+      ],
+      "layer": 1,
+      "shape": [
+        "ELLIPSE",
+        1.4224,
+        1.4224
+      ],
+      "hole": null,
+      "plated": false,
+      "angle": 0,
+      "kind": 0,
+      "offset": [
+        0.0,
+        0.0
+      ],
+      "mask": {
+        "topSolderMask": 0.0508,
+        "bottomSolderMask": 0.0508,
+        "topPasteMask": -1.016,
+        "bottomPasteMask": -1.016
+      }
+    },
+    {
+      "id": "877ab748d0985428e1",
+      "label": "B14.1",
+      "ref": "B14",
+      "pin": "1",
+      "net": "R14A",
+      "xy": [
+        26.797,
+        4.826
+      ],
+      "layer": 1,
+      "shape": [
+        "ELLIPSE",
+        1.4224,
+        1.4224
+      ],
+      "hole": null,
+      "plated": false,
+      "angle": 0,
+      "kind": 0,
+      "offset": [
+        0.0,
+        0.0
+      ],
+      "mask": {
+        "topSolderMask": 0.0508,
+        "bottomSolderMask": 0.0508,
+        "topPasteMask": -1.016,
+        "bottomPasteMask": -1.016
+      }
+    },
+    {
+      "id": "3f193a55a605550ae1",
+      "label": "B15.1",
+      "ref": "B15",
+      "pin": "1",
+      "net": "R15A",
+      "xy": [
+        51.435,
+        4.826
+      ],
+      "layer": 1,
+      "shape": [
+        "ELLIPSE",
+        1.4224,
+        1.4224
+      ],
+      "hole": null,
+      "plated": false,
+      "angle": 0,
+      "kind": 0,
+      "offset": [
+        0.0,
+        0.0
+      ],
+      "mask": {
+        "topSolderMask": 0.0508,
+        "bottomSolderMask": 0.0508,
+        "topPasteMask": -1.016,
+        "bottomPasteMask": -1.016
+      }
+    },
+    {
+      "id": "763e1debc15453c0e1",
+      "label": "B16.1",
+      "ref": "B16",
+      "pin": "1",
+      "net": "R16A",
+      "xy": [
+        76.073,
+        4.826
+      ],
+      "layer": 1,
+      "shape": [
+        "ELLIPSE",
+        1.4224,
+        1.4224
+      ],
+      "hole": null,
+      "plated": false,
+      "angle": 0,
+      "kind": 0,
+      "offset": [
+        0.0,
+        0.0
+      ],
+      "mask": {
+        "topSolderMask": 0.0508,
+        "bottomSolderMask": 0.0508,
+        "topPasteMask": -1.016,
+        "bottomPasteMask": -1.016
+      }
+    },
+    {
+      "id": "26d246023ee65dc1e1",
+      "label": "B2.1",
+      "ref": "B2",
+      "pin": "1",
+      "net": "R02B",
+      "xy": [
+        46.609,
+        75.946
+      ],
+      "layer": 1,
+      "shape": [
+        "ELLIPSE",
+        1.4224,
+        1.4224
+      ],
+      "hole": null,
+      "plated": false,
+      "angle": 0,
+      "kind": 0,
+      "offset": [
+        0.0,
+        0.0
+      ],
+      "mask": {
+        "topSolderMask": 0.0508,
+        "bottomSolderMask": 0.0508,
+        "topPasteMask": -1.016,
+        "bottomPasteMask": -1.016
+      }
+    },
+    {
+      "id": "ae438cc38c1e5ecee1",
+      "label": "B3.1",
+      "ref": "B3",
+      "pin": "1",
+      "net": "R03B",
+      "xy": [
+        71.247,
+        75.946
+      ],
+      "layer": 1,
+      "shape": [
+        "ELLIPSE",
+        1.4224,
+        1.4224
+      ],
+      "hole": null,
+      "plated": false,
+      "angle": 0,
+      "kind": 0,
+      "offset": [
+        0.0,
+        0.0
+      ],
+      "mask": {
+        "topSolderMask": 0.0508,
+        "bottomSolderMask": 0.0508,
+        "topPasteMask": -1.016,
+        "bottomPasteMask": -1.016
+      }
+    },
+    {
+      "id": "d2121909d3415bace1",
+      "label": "B4.1",
+      "ref": "B4",
+      "pin": "1",
+      "net": "R04B",
+      "xy": [
+        95.885,
+        75.946
+      ],
+      "layer": 1,
+      "shape": [
+        "ELLIPSE",
+        1.4224,
+        1.4224
+      ],
+      "hole": null,
+      "plated": false,
+      "angle": 0,
+      "kind": 0,
+      "offset": [
+        0.0,
+        0.0
+      ],
+      "mask": {
+        "topSolderMask": 0.0508,
+        "bottomSolderMask": 0.0508,
+        "topPasteMask": -1.016,
+        "bottomPasteMask": -1.016
+      }
+    },
+    {
+      "id": "2ac64c389a925bdce1",
+      "label": "B5.1",
+      "ref": "B5",
+      "pin": "1",
+      "net": "R05A",
+      "xy": [
+        21.971,
+        65.278
+      ],
+      "layer": 1,
+      "shape": [
+        "ELLIPSE",
+        1.4224,
+        1.4224
+      ],
+      "hole": null,
+      "plated": false,
+      "angle": 0,
+      "kind": 0,
+      "offset": [
+        0.0,
+        0.0
+      ],
+      "mask": {
+        "topSolderMask": 0.0508,
+        "bottomSolderMask": 0.0508,
+        "topPasteMask": -1.016,
+        "bottomPasteMask": -1.016
+      }
+    },
+    {
+      "id": "2aee857ee98f52fde1",
+      "label": "B6.1",
+      "ref": "B6",
+      "pin": "1",
+      "net": "R06A",
+      "xy": [
+        46.609,
+        65.278
+      ],
+      "layer": 1,
+      "shape": [
+        "ELLIPSE",
+        1.4224,
+        1.4224
+      ],
+      "hole": null,
+      "plated": false,
+      "angle": 0,
+      "kind": 0,
+      "offset": [
+        0.0,
+        0.0
+      ],
+      "mask": {
+        "topSolderMask": 0.0508,
+        "bottomSolderMask": 0.0508,
+        "topPasteMask": -1.016,
+        "bottomPasteMask": -1.016
+      }
+    },
+    {
+      "id": "921265dee59a5725e1",
+      "label": "B7.1",
+      "ref": "B7",
+      "pin": "1",
+      "net": "R07A",
+      "xy": [
+        71.247,
+        65.278
+      ],
+      "layer": 1,
+      "shape": [
+        "ELLIPSE",
+        1.4224,
+        1.4224
+      ],
+      "hole": null,
+      "plated": false,
+      "angle": 0,
+      "kind": 0,
+      "offset": [
+        0.0,
+        0.0
+      ],
+      "mask": {
+        "topSolderMask": 0.0508,
+        "bottomSolderMask": 0.0508,
+        "topPasteMask": -1.016,
+        "bottomPasteMask": -1.016
+      }
+    },
+    {
+      "id": "8a5486cd03895c0ce1",
+      "label": "B8.1",
+      "ref": "B8",
+      "pin": "1",
+      "net": "R08B",
+      "xy": [
+        95.885,
+        65.278
+      ],
+      "layer": 1,
+      "shape": [
+        "ELLIPSE",
+        1.4224,
+        1.4224
+      ],
+      "hole": null,
+      "plated": false,
+      "angle": 0,
+      "kind": 0,
+      "offset": [
+        0.0,
+        0.0
+      ],
+      "mask": {
+        "topSolderMask": 0.0508,
+        "bottomSolderMask": 0.0508,
+        "topPasteMask": -1.016,
+        "bottomPasteMask": -1.016
+      }
+    },
+    {
+      "id": "c6d048a36615531de1",
+      "label": "B9.1",
+      "ref": "B9",
+      "pin": "1",
+      "net": "R09A",
+      "xy": [
+        2.159,
+        33.528
+      ],
+      "layer": 1,
+      "shape": [
+        "ELLIPSE",
+        1.4224,
+        1.4224
+      ],
+      "hole": null,
+      "plated": false,
+      "angle": 0,
+      "kind": 0,
+      "offset": [
+        0.0,
+        0.0
+      ],
+      "mask": {
+        "topSolderMask": 0.0508,
+        "bottomSolderMask": 0.0508,
+        "topPasteMask": -1.016,
+        "bottomPasteMask": -1.016
+      }
+    },
+    {
+      "id": "a9db153aebc155cfe1",
+      "label": "C1.1",
+      "ref": "C1",
+      "pin": "1",
+      "net": "R01A",
+      "xy": [
+        12.319,
+        82.296
+      ],
+      "layer": 1,
+      "shape": [
+        "ELLIPSE",
+        1.4224,
+        1.4224
+      ],
+      "hole": null,
+      "plated": false,
+      "angle": 0,
+      "kind": 0,
+      "offset": [
+        0.0,
+        0.0
+      ],
+      "mask": {
+        "topSolderMask": 0.0508,
+        "bottomSolderMask": 0.0508,
+        "topPasteMask": -1.016,
+        "bottomPasteMask": -1.016
+      }
+    },
+    {
+      "id": "c12e577c531b5896e1",
+      "label": "C10.1",
+      "ref": "C10",
+      "pin": "1",
+      "net": "R10C",
+      "xy": [
+        47.117,
+        53.848
+      ],
+      "layer": 2,
+      "shape": [
+        "ELLIPSE",
+        1.4224,
+        1.4224
+      ],
+      "hole": null,
+      "plated": false,
+      "angle": 0,
+      "kind": 0,
+      "offset": [
+        0.0,
+        0.0
+      ],
+      "mask": {
+        "topSolderMask": 0.0508,
+        "bottomSolderMask": 0.0508,
+        "topPasteMask": -1.016,
+        "bottomPasteMask": -1.016
+      }
+    },
+    {
+      "id": "cd2cacb3d09d5beae1",
+      "label": "C11.1",
+      "ref": "C11",
+      "pin": "1",
+      "net": "R11C",
+      "xy": [
+        71.755,
+        53.848
+      ],
+      "layer": 2,
+      "shape": [
+        "ELLIPSE",
+        1.4224,
+        1.4224
+      ],
+      "hole": null,
+      "plated": false,
+      "angle": 0,
+      "kind": 0,
+      "offset": [
+        0.0,
+        0.0
+      ],
+      "mask": {
+        "topSolderMask": 0.0508,
+        "bottomSolderMask": 0.0508,
+        "topPasteMask": -1.016,
+        "bottomPasteMask": -1.016
+      }
+    },
+    {
+      "id": "11d4cecb1f9f5ad7e1",
+      "label": "C12.1",
+      "ref": "C12",
+      "pin": "1",
+      "net": "R12C",
+      "xy": [
+        96.393,
+        53.848
+      ],
+      "layer": 2,
+      "shape": [
+        "ELLIPSE",
+        1.4224,
+        1.4224
+      ],
+      "hole": null,
+      "plated": false,
+      "angle": 0,
+      "kind": 0,
+      "offset": [
+        0.0,
+        0.0
+      ],
+      "mask": {
+        "topSolderMask": 0.0508,
+        "bottomSolderMask": 0.0508,
+        "topPasteMask": -1.016,
+        "bottomPasteMask": -1.016
+      }
+    },
+    {
+      "id": "bed1a7a77d055332e1",
+      "label": "C13.1",
+      "ref": "C13",
+      "pin": "1",
+      "net": "R13A",
+      "xy": [
+        22.479,
+        25.146
+      ],
+      "layer": 2,
+      "shape": [
+        "ELLIPSE",
+        1.4224,
+        1.4224
+      ],
+      "hole": null,
+      "plated": false,
+      "angle": 0,
+      "kind": 0,
+      "offset": [
+        0.0,
+        0.0
+      ],
+      "mask": {
+        "topSolderMask": 0.0508,
+        "bottomSolderMask": 0.0508,
+        "topPasteMask": -1.016,
+        "bottomPasteMask": -1.016
+      }
+    },
+    {
+      "id": "367e3f9a9a9b5fffe1",
+      "label": "C14.1",
+      "ref": "C14",
+      "pin": "1",
+      "net": "R14C",
+      "xy": [
+        47.117,
+        25.146
+      ],
+      "layer": 2,
+      "shape": [
+        "ELLIPSE",
+        1.4224,
+        1.4224
+      ],
+      "hole": null,
+      "plated": false,
+      "angle": 0,
+      "kind": 0,
+      "offset": [
+        0.0,
+        0.0
+      ],
+      "mask": {
+        "topSolderMask": 0.0508,
+        "bottomSolderMask": 0.0508,
+        "topPasteMask": -1.016,
+        "bottomPasteMask": -1.016
+      }
+    },
+    {
+      "id": "c546ab777dd35e60e1",
+      "label": "C15.1",
+      "ref": "C15",
+      "pin": "1",
+      "net": "R15C",
+      "xy": [
+        71.755,
+        25.146
+      ],
+      "layer": 2,
+      "shape": [
+        "ELLIPSE",
+        1.4224,
+        1.4224
+      ],
+      "hole": null,
+      "plated": false,
+      "angle": 0,
+      "kind": 0,
+      "offset": [
+        0.0,
+        0.0
+      ],
+      "mask": {
+        "topSolderMask": 0.0508,
+        "bottomSolderMask": 0.0508,
+        "topPasteMask": -1.016,
+        "bottomPasteMask": -1.016
+      }
+    },
+    {
+      "id": "f5ca3746c8645c7de1",
+      "label": "C16.1",
+      "ref": "C16",
+      "pin": "1",
+      "net": "R16C",
+      "xy": [
+        96.393,
+        25.146
+      ],
+      "layer": 2,
+      "shape": [
+        "ELLIPSE",
+        1.4224,
+        1.4224
+      ],
+      "hole": null,
+      "plated": false,
+      "angle": 0,
+      "kind": 0,
+      "offset": [
+        0.0,
+        0.0
+      ],
+      "mask": {
+        "topSolderMask": 0.0508,
+        "bottomSolderMask": 0.0508,
+        "topPasteMask": -1.016,
+        "bottomPasteMask": -1.016
+      }
+    },
+    {
+      "id": "cfb16dc0c5fe576ee1",
+      "label": "C2.1",
+      "ref": "C2",
+      "pin": "1",
+      "net": "R02A",
+      "xy": [
+        36.957,
+        82.296
+      ],
+      "layer": 1,
+      "shape": [
+        "ELLIPSE",
+        1.4224,
+        1.4224
+      ],
+      "hole": null,
+      "plated": false,
+      "angle": 0,
+      "kind": 0,
+      "offset": [
+        0.0,
+        0.0
+      ],
+      "mask": {
+        "topSolderMask": 0.0508,
+        "bottomSolderMask": 0.0508,
+        "topPasteMask": -1.016,
+        "bottomPasteMask": -1.016
+      }
+    },
+    {
+      "id": "d4a79f8733465a47e1",
+      "label": "C3.1",
+      "ref": "C3",
+      "pin": "1",
+      "net": "R03C",
+      "xy": [
+        61.595,
+        82.296
+      ],
+      "layer": 1,
+      "shape": [
+        "ELLIPSE",
+        1.4224,
+        1.4224
+      ],
+      "hole": null,
+      "plated": false,
+      "angle": 0,
+      "kind": 0,
+      "offset": [
+        0.0,
+        0.0
+      ],
+      "mask": {
+        "topSolderMask": 0.0508,
+        "bottomSolderMask": 0.0508,
+        "topPasteMask": -1.016,
+        "bottomPasteMask": -1.016
+      }
+    },
+    {
+      "id": "22e991e7ca4654d3e1",
+      "label": "C4.1",
+      "ref": "C4",
+      "pin": "1",
+      "net": "R04B",
+      "xy": [
+        86.233,
+        82.296
+      ],
+      "layer": 1,
+      "shape": [
+        "ELLIPSE",
+        1.4224,
+        1.4224
+      ],
+      "hole": null,
+      "plated": false,
+      "angle": 0,
+      "kind": 0,
+      "offset": [
+        0.0,
+        0.0
+      ],
+      "mask": {
+        "topSolderMask": 0.0508,
+        "bottomSolderMask": 0.0508,
+        "topPasteMask": -1.016,
+        "bottomPasteMask": -1.016
+      }
+    },
+    {
+      "id": "72b87d6420df545ce1",
+      "label": "C9.1",
+      "ref": "C9",
+      "pin": "1",
+      "net": "R09A",
+      "xy": [
+        22.479,
+        53.848
+      ],
+      "layer": 2,
+      "shape": [
+        "ELLIPSE",
+        1.4224,
+        1.4224
+      ],
+      "hole": null,
+      "plated": false,
+      "angle": 0,
+      "kind": 0,
+      "offset": [
+        0.0,
+        0.0
+      ],
+      "mask": {
+        "topSolderMask": 0.0508,
+        "bottomSolderMask": 0.0508,
+        "topPasteMask": -1.016,
+        "bottomPasteMask": -1.016
+      }
+    },
+    {
+      "id": "023a2d870d0a50d9e1",
+      "label": "D10.1",
+      "ref": "D10",
+      "pin": "1",
+      "net": "R10C",
+      "xy": [
+        47.117,
+        33.528
+      ],
+      "layer": 2,
+      "shape": [
+        "ELLIPSE",
+        1.4224,
+        1.4224
+      ],
+      "hole": null,
+      "plated": false,
+      "angle": 0,
+      "kind": 0,
+      "offset": [
+        0.0,
+        0.0
+      ],
+      "mask": {
+        "topSolderMask": 0.0508,
+        "bottomSolderMask": 0.0508,
+        "topPasteMask": -1.016,
+        "bottomPasteMask": -1.016
+      }
+    },
+    {
+      "id": "601cf47bcb915105e1",
+      "label": "D11.1",
+      "ref": "D11",
+      "pin": "1",
+      "net": "R11C",
+      "xy": [
+        71.755,
+        33.528
+      ],
+      "layer": 2,
+      "shape": [
+        "ELLIPSE",
+        1.4224,
+        1.4224
+      ],
+      "hole": null,
+      "plated": false,
+      "angle": 0,
+      "kind": 0,
+      "offset": [
+        0.0,
+        0.0
+      ],
+      "mask": {
+        "topSolderMask": 0.0508,
+        "bottomSolderMask": 0.0508,
+        "topPasteMask": -1.016,
+        "bottomPasteMask": -1.016
+      }
+    },
+    {
+      "id": "bb5f9ccec6ef5275e1",
+      "label": "D12.1",
+      "ref": "D12",
+      "pin": "1",
+      "net": "R12C",
+      "xy": [
+        96.393,
+        33.528
+      ],
+      "layer": 2,
+      "shape": [
+        "ELLIPSE",
+        1.4224,
+        1.4224
+      ],
+      "hole": null,
+      "plated": false,
+      "angle": 0,
+      "kind": 0,
+      "offset": [
+        0.0,
+        0.0
+      ],
+      "mask": {
+        "topSolderMask": 0.0508,
+        "bottomSolderMask": 0.0508,
+        "topPasteMask": -1.016,
+        "bottomPasteMask": -1.016
+      }
+    },
+    {
+      "id": "77c508f121055d5ce1",
+      "label": "D13.1",
+      "ref": "D13",
+      "pin": "1",
+      "net": "R13A",
+      "xy": [
+        22.479,
+        4.826
+      ],
+      "layer": 2,
+      "shape": [
+        "ELLIPSE",
+        1.4224,
+        1.4224
+      ],
+      "hole": null,
+      "plated": false,
+      "angle": 0,
+      "kind": 0,
+      "offset": [
+        0.0,
+        0.0
+      ],
+      "mask": {
+        "topSolderMask": 0.0508,
+        "bottomSolderMask": 0.0508,
+        "topPasteMask": -1.016,
+        "bottomPasteMask": -1.016
+      }
+    },
+    {
+      "id": "8580de6816065999e1",
+      "label": "D14.1",
+      "ref": "D14",
+      "pin": "1",
+      "net": "R14C",
+      "xy": [
+        47.117,
+        4.826
+      ],
+      "layer": 2,
+      "shape": [
+        "ELLIPSE",
+        1.4224,
+        1.4224
+      ],
+      "hole": null,
+      "plated": false,
+      "angle": 0,
+      "kind": 0,
+      "offset": [
+        0.0,
+        0.0
+      ],
+      "mask": {
+        "topSolderMask": 0.0508,
+        "bottomSolderMask": 0.0508,
+        "topPasteMask": -1.016,
+        "bottomPasteMask": -1.016
+      }
+    },
+    {
+      "id": "cef80750d40b559ae1",
+      "label": "D15.1",
+      "ref": "D15",
+      "pin": "1",
+      "net": "R15C",
+      "xy": [
+        71.755,
+        4.826
+      ],
+      "layer": 2,
+      "shape": [
+        "ELLIPSE",
+        1.4224,
+        1.4224
+      ],
+      "hole": null,
+      "plated": false,
+      "angle": 0,
+      "kind": 0,
+      "offset": [
+        0.0,
+        0.0
+      ],
+      "mask": {
+        "topSolderMask": 0.0508,
+        "bottomSolderMask": 0.0508,
+        "topPasteMask": -1.016,
+        "bottomPasteMask": -1.016
+      }
+    },
+    {
+      "id": "9b05d33ebc585842e1",
+      "label": "D16.1",
+      "ref": "D16",
+      "pin": "1",
+      "net": "R16C",
+      "xy": [
+        96.393,
+        4.826
+      ],
+      "layer": 2,
+      "shape": [
+        "ELLIPSE",
+        1.4224,
+        1.4224
+      ],
+      "hole": null,
+      "plated": false,
+      "angle": 0,
+      "kind": 0,
+      "offset": [
+        0.0,
+        0.0
+      ],
+      "mask": {
+        "topSolderMask": 0.0508,
+        "bottomSolderMask": 0.0508,
+        "topPasteMask": -1.016,
+        "bottomPasteMask": -1.016
+      }
+    },
+    {
+      "id": "fd6a3881eff15bc3e1",
+      "label": "D9.1",
+      "ref": "D9",
+      "pin": "1",
+      "net": "R09A",
+      "xy": [
+        22.479,
+        33.528
+      ],
+      "layer": 2,
+      "shape": [
+        "ELLIPSE",
+        1.4224,
+        1.4224
+      ],
+      "hole": null,
+      "plated": false,
+      "angle": 0,
+      "kind": 0,
+      "offset": [
+        0.0,
+        0.0
+      ],
+      "mask": {
+        "topSolderMask": 0.0508,
+        "bottomSolderMask": 0.0508,
+        "topPasteMask": -1.016,
+        "bottomPasteMask": -1.016
+      }
+    },
+    {
+      "id": "b75f0621efcc531fe1",
+      "label": "X1.1",
+      "ref": "X1",
+      "pin": "1",
+      "net": "R01A",
+      "xy": [
+        6.858,
+        78.74
+      ],
+      "layer": 1,
+      "shape": [
+        "ELLIPSE",
+        1.4224,
+        1.4224
+      ],
+      "hole": null,
+      "plated": false,
+      "angle": 0,
+      "kind": 0,
+      "offset": [
+        0.0,
+        0.0
+      ],
+      "mask": {
+        "topSolderMask": 0.0508,
+        "bottomSolderMask": 0.0508,
+        "topPasteMask": -1.016,
+        "bottomPasteMask": -1.016
+      }
+    },
+    {
+      "id": "da8bb5dbac7e5451e1",
+      "label": "X2.1",
+      "ref": "X2",
+      "pin": "1",
+      "net": "R02A",
+      "xy": [
+        31.496,
+        78.74
+      ],
+      "layer": 1,
+      "shape": [
+        "ELLIPSE",
+        1.4224,
+        1.4224
+      ],
+      "hole": null,
+      "plated": false,
+      "angle": 0,
+      "kind": 0,
+      "offset": [
+        0.0,
+        0.0
+      ],
+      "mask": {
+        "topSolderMask": 0.0508,
+        "bottomSolderMask": 0.0508,
+        "topPasteMask": -1.016,
+        "bottomPasteMask": -1.016
+      }
+    },
+    {
+      "id": "eb2adf60fcd65a9ce1",
+      "label": "X3.1",
+      "ref": "X3",
+      "pin": "1",
+      "net": "R03A",
+      "xy": [
+        56.134,
+        78.74
+      ],
+      "layer": 1,
+      "shape": [
+        "ELLIPSE",
+        1.4224,
+        1.4224
+      ],
+      "hole": null,
+      "plated": false,
+      "angle": 0,
+      "kind": 0,
+      "offset": [
+        0.0,
+        0.0
+      ],
+      "mask": {
+        "topSolderMask": 0.0508,
+        "bottomSolderMask": 0.0508,
+        "topPasteMask": -1.016,
+        "bottomPasteMask": -1.016
+      }
+    },
+    {
+      "id": "bcb7e86e8f3350dce1",
+      "label": "X4.1",
+      "ref": "X4",
+      "pin": "1",
+      "net": "R04A",
+      "xy": [
+        80.772,
+        78.74
+      ],
+      "layer": 1,
+      "shape": [
+        "ELLIPSE",
+        1.4224,
+        1.4224
+      ],
+      "hole": null,
+      "plated": false,
+      "angle": 0,
+      "kind": 0,
+      "offset": [
+        0.0,
+        0.0
+      ],
+      "mask": {
+        "topSolderMask": 0.0508,
+        "bottomSolderMask": 0.0508,
+        "topPasteMask": -1.016,
+        "bottomPasteMask": -1.016
+      }
+    },
+    {
+      "id": "8fc413c118405e3ce1",
+      "label": "X5.1",
+      "ref": "X5",
+      "pin": "1",
+      "net": "R05A",
+      "xy": [
+        6.858,
+        65.278
+      ],
+      "layer": 1,
+      "shape": [
+        "ELLIPSE",
+        1.4224,
+        1.4224
+      ],
+      "hole": null,
+      "plated": false,
+      "angle": 0,
+      "kind": 0,
+      "offset": [
+        0.0,
+        0.0
+      ],
+      "mask": {
+        "topSolderMask": 0.0508,
+        "bottomSolderMask": 0.0508,
+        "topPasteMask": -1.016,
+        "bottomPasteMask": -1.016
+      }
+    },
+    {
+      "id": "1512035414f4587ce1",
+      "label": "X6.1",
+      "ref": "X6",
+      "pin": "1",
+      "net": "R06A",
+      "xy": [
+        31.496,
+        65.278
+      ],
+      "layer": 1,
+      "shape": [
+        "ELLIPSE",
+        1.4224,
+        1.4224
+      ],
+      "hole": null,
+      "plated": false,
+      "angle": 0,
+      "kind": 0,
+      "offset": [
+        0.0,
+        0.0
+      ],
+      "mask": {
+        "topSolderMask": 0.0508,
+        "bottomSolderMask": 0.0508,
+        "topPasteMask": -1.016,
+        "bottomPasteMask": -1.016
+      }
+    },
+    {
+      "id": "bb8cdabaaba85355e1",
+      "label": "X7.1",
+      "ref": "X7",
+      "pin": "1",
+      "net": "R07A",
+      "xy": [
+        56.134,
+        65.278
+      ],
+      "layer": 1,
+      "shape": [
+        "ELLIPSE",
+        1.4224,
+        1.4224
+      ],
+      "hole": null,
+      "plated": false,
+      "angle": 0,
+      "kind": 0,
+      "offset": [
+        0.0,
+        0.0
+      ],
+      "mask": {
+        "topSolderMask": 0.0508,
+        "bottomSolderMask": 0.0508,
+        "topPasteMask": -1.016,
+        "bottomPasteMask": -1.016
+      }
+    },
+    {
+      "id": "06aa2022a4815347e1",
+      "label": "X8.1",
+      "ref": "X8",
+      "pin": "1",
+      "net": "R08A",
+      "xy": [
+        80.772,
+        65.278
+      ],
+      "layer": 1,
+      "shape": [
+        "ELLIPSE",
+        1.4224,
+        1.4224
+      ],
+      "hole": null,
+      "plated": false,
+      "angle": 0,
+      "kind": 0,
+      "offset": [
+        0.0,
+        0.0
+      ],
+      "mask": {
+        "topSolderMask": 0.0508,
+        "bottomSolderMask": 0.0508,
+        "topPasteMask": -1.016,
+        "bottomPasteMask": -1.016
+      }
+    },
+    {
+      "id": "486fde7840fb59f3e1",
+      "label": "Y1.1",
+      "ref": "Y1",
+      "pin": "1",
+      "net": "R01A",
+      "xy": [
+        17.78,
+        78.74
+      ],
+      "layer": 1,
+      "shape": [
+        "ELLIPSE",
+        1.4224,
+        1.4224
+      ],
+      "hole": null,
+      "plated": false,
+      "angle": 0,
+      "kind": 0,
+      "offset": [
+        0.0,
+        0.0
+      ],
+      "mask": {
+        "topSolderMask": 0.0508,
+        "bottomSolderMask": 0.0508,
+        "topPasteMask": -1.016,
+        "bottomPasteMask": -1.016
+      }
+    },
+    {
+      "id": "bb128f9f54f852f6e1",
+      "label": "Y2.1",
+      "ref": "Y2",
+      "pin": "1",
+      "net": "R02B",
+      "xy": [
+        42.418,
+        78.74
+      ],
+      "layer": 1,
+      "shape": [
+        "ELLIPSE",
+        1.4224,
+        1.4224
+      ],
+      "hole": null,
+      "plated": false,
+      "angle": 0,
+      "kind": 0,
+      "offset": [
+        0.0,
+        0.0
+      ],
+      "mask": {
+        "topSolderMask": 0.0508,
+        "bottomSolderMask": 0.0508,
+        "topPasteMask": -1.016,
+        "bottomPasteMask": -1.016
+      }
+    },
+    {
+      "id": "6343850e7f005936e1",
+      "label": "Y3.1",
+      "ref": "Y3",
+      "pin": "1",
+      "net": "R03B",
+      "xy": [
+        67.056,
+        78.74
+      ],
+      "layer": 1,
+      "shape": [
+        "ELLIPSE",
+        1.4224,
+        1.4224
+      ],
+      "hole": null,
+      "plated": false,
+      "angle": 0,
+      "kind": 0,
+      "offset": [
+        0.0,
+        0.0
+      ],
+      "mask": {
+        "topSolderMask": 0.0508,
+        "bottomSolderMask": 0.0508,
+        "topPasteMask": -1.016,
+        "bottomPasteMask": -1.016
+      }
+    },
+    {
+      "id": "2f9d7669cfd75234e1",
+      "label": "Y4.1",
+      "ref": "Y4",
+      "pin": "1",
+      "net": "R04B",
+      "xy": [
+        91.694,
+        78.74
+      ],
+      "layer": 1,
+      "shape": [
+        "ELLIPSE",
+        1.4224,
+        1.4224
+      ],
+      "hole": null,
+      "plated": false,
+      "angle": 0,
+      "kind": 0,
+      "offset": [
+        0.0,
+        0.0
+      ],
+      "mask": {
+        "topSolderMask": 0.0508,
+        "bottomSolderMask": 0.0508,
+        "topPasteMask": -1.016,
+        "bottomPasteMask": -1.016
+      }
+    },
+    {
+      "id": "66d96d5eae5d55cde1",
+      "label": "Y5.1",
+      "ref": "Y5",
+      "pin": "1",
+      "net": "R05A",
+      "xy": [
+        17.78,
+        65.278
+      ],
+      "layer": 1,
+      "shape": [
+        "ELLIPSE",
+        1.4224,
+        1.4224
+      ],
+      "hole": null,
+      "plated": false,
+      "angle": 0,
+      "kind": 0,
+      "offset": [
+        0.0,
+        0.0
+      ],
+      "mask": {
+        "topSolderMask": 0.0508,
+        "bottomSolderMask": 0.0508,
+        "topPasteMask": -1.016,
+        "bottomPasteMask": -1.016
+      }
+    },
+    {
+      "id": "4faf1abec7115ad1e1",
+      "label": "Y6.1",
+      "ref": "Y6",
+      "pin": "1",
+      "net": "R06A",
+      "xy": [
+        42.418,
+        65.278
+      ],
+      "layer": 1,
+      "shape": [
+        "ELLIPSE",
+        1.4224,
+        1.4224
+      ],
+      "hole": null,
+      "plated": false,
+      "angle": 0,
+      "kind": 0,
+      "offset": [
+        0.0,
+        0.0
+      ],
+      "mask": {
+        "topSolderMask": 0.0508,
+        "bottomSolderMask": 0.0508,
+        "topPasteMask": -1.016,
+        "bottomPasteMask": -1.016
+      }
+    },
+    {
+      "id": "4fac4e40677d5b11e1",
+      "label": "Y7.1",
+      "ref": "Y7",
+      "pin": "1",
+      "net": "R07A",
+      "xy": [
+        67.056,
+        65.278
+      ],
+      "layer": 1,
+      "shape": [
+        "ELLIPSE",
+        1.4224,
+        1.4224
+      ],
+      "hole": null,
+      "plated": false,
+      "angle": 0,
+      "kind": 0,
+      "offset": [
+        0.0,
+        0.0
+      ],
+      "mask": {
+        "topSolderMask": 0.0508,
+        "bottomSolderMask": 0.0508,
+        "topPasteMask": -1.016,
+        "bottomPasteMask": -1.016
+      }
+    },
+    {
+      "id": "759bccf5dc55577be1",
+      "label": "Y8.1",
+      "ref": "Y8",
+      "pin": "1",
+      "net": "R08B",
+      "xy": [
+        91.694,
+        65.278
+      ],
+      "layer": 1,
+      "shape": [
+        "ELLIPSE",
+        1.4224,
+        1.4224
+      ],
+      "hole": null,
+      "plated": false,
+      "angle": 0,
+      "kind": 0,
+      "offset": [
+        0.0,
+        0.0
+      ],
+      "mask": {
+        "topSolderMask": 0.0508,
+        "bottomSolderMask": 0.0508,
+        "topPasteMask": -1.016,
+        "bottomPasteMask": -1.016
+      }
+    },
+    {
+      "id": "44f5ffcf6ccb5c7ae1",
+      "label": "Z1.1",
+      "ref": "Z1",
+      "pin": "1",
+      "net": "R01A",
+      "xy": [
+        16.51,
+        82.296
+      ],
+      "layer": 1,
+      "shape": [
+        "ELLIPSE",
+        1.4224,
+        1.4224
+      ],
+      "hole": null,
+      "plated": false,
+      "angle": 0,
+      "kind": 0,
+      "offset": [
+        0.0,
+        0.0
+      ],
+      "mask": {
+        "topSolderMask": 0.0508,
+        "bottomSolderMask": 0.0508,
+        "topPasteMask": -1.016,
+        "bottomPasteMask": -1.016
+      }
+    },
+    {
+      "id": "b8868ffb79d45c3ce1",
+      "label": "Z2.1",
+      "ref": "Z2",
+      "pin": "1",
+      "net": "R02A",
+      "xy": [
+        41.148,
+        82.296
+      ],
+      "layer": 1,
+      "shape": [
+        "ELLIPSE",
+        1.4224,
+        1.4224
+      ],
+      "hole": null,
+      "plated": false,
+      "angle": 0,
+      "kind": 0,
+      "offset": [
+        0.0,
+        0.0
+      ],
+      "mask": {
+        "topSolderMask": 0.0508,
+        "bottomSolderMask": 0.0508,
+        "topPasteMask": -1.016,
+        "bottomPasteMask": -1.016
+      }
+    },
+    {
+      "id": "a57a2dfb8fae5fece1",
+      "label": "Z3.1",
+      "ref": "Z3",
+      "pin": "1",
+      "net": "R03C",
+      "xy": [
+        65.786,
+        82.296
+      ],
+      "layer": 1,
+      "shape": [
+        "ELLIPSE",
+        1.4224,
+        1.4224
+      ],
+      "hole": null,
+      "plated": false,
+      "angle": 0,
+      "kind": 0,
+      "offset": [
+        0.0,
+        0.0
+      ],
+      "mask": {
+        "topSolderMask": 0.0508,
+        "bottomSolderMask": 0.0508,
+        "topPasteMask": -1.016,
+        "bottomPasteMask": -1.016
+      }
+    },
+    {
+      "id": "b4ec33cf1d885d62e1",
+      "label": "Z4.1",
+      "ref": "Z4",
+      "pin": "1",
+      "net": "R04B",
+      "xy": [
+        90.424,
+        82.296
+      ],
+      "layer": 1,
+      "shape": [
+        "ELLIPSE",
+        1.4224,
+        1.4224
+      ],
+      "hole": null,
+      "plated": false,
+      "angle": 0,
+      "kind": 0,
+      "offset": [
+        0.0,
+        0.0
+      ],
+      "mask": {
+        "topSolderMask": 0.0508,
+        "bottomSolderMask": 0.0508,
+        "topPasteMask": -1.016,
+        "bottomPasteMask": -1.016
+      }
+    }
+  ],
+  "traces": [
+    {
+      "id": "00b7f49f0eb55c03",
+      "net": "R10C",
+      "layer": 2,
+      "a": [
+        47.117,
+        53.848
+      ],
+      "b": [
+        47.117,
+        43.688
+      ],
+      "width": 0.3048
+    },
+    {
+      "id": "0224ebd738a15929",
+      "net": "R05A",
+      "layer": 1,
+      "a": [
+        7.493,
+        60.452
+      ],
+      "b": [
+        17.145,
+        60.452
+      ],
+      "width": 0.3048
+    },
+    {
+      "id": "059e12f9d3145ee3",
+      "net": "R15A",
+      "layer": 1,
+      "a": [
+        51.435,
+        14.986
+      ],
+      "b": [
+        66.177477,
+        14.986
+      ],
+      "width": 0.3048
+    },
+    {
+      "id": "061c383e64a35556",
+      "net": "R03C",
+      "layer": 1,
+      "a": [
+        61.595,
+        82.296
+      ],
+      "b": [
+        65.786,
+        82.296
+      ],
+      "width": 0.3048
+    },
+    {
+      "id": "0adb50b082af5cee",
+      "net": "R13A",
+      "layer": 1,
+      "a": [
+        2.159,
+        14.986
+      ],
+      "b": [
+        16.901477,
+        14.986
+      ],
+      "width": 0.3048
+    },
+    {
+      "id": "0cbc01fe005754e0",
+      "net": "R12A",
+      "layer": 1,
+      "a": [
+        76.073,
+        53.848
+      ],
+      "b": [
+        76.073,
+        43.688
+      ],
+      "width": 0.3048
+    },
+    {
+      "id": "1177d898ac45536e",
+      "net": "R01A",
+      "layer": 1,
+      "a": [
+        12.319,
+        82.296
+      ],
+      "b": [
+        16.51,
+        82.296
+      ],
+      "width": 0.3048
+    },
+    {
+      "id": "161a709b435f58f9",
+      "net": "R07A",
+      "layer": 1,
+      "a": [
+        56.769,
+        70.104
+      ],
+      "b": [
+        66.421,
+        70.104
+      ],
+      "width": 0.3048
+    },
+    {
+      "id": "1ff14cbd40605cfe",
+      "net": "R16A",
+      "layer": 1,
+      "a": [
+        76.073,
+        14.986
+      ],
+      "b": [
+        76.073,
+        4.826
+      ],
+      "width": 0.3048
+    },
+    {
+      "id": "21d75308ccc6572f",
+      "net": "R04B",
+      "layer": 1,
+      "a": [
+        86.233,
+        75.946
+      ],
+      "b": [
+        86.233,
+        82.296
+      ],
+      "width": 0.3048
+    },
+    {
+      "id": "2246bcfd34cb58b7",
+      "net": "R15A",
+      "layer": 1,
+      "a": [
+        51.435,
+        14.986
+      ],
+      "b": [
+        51.435,
+        4.826
+      ],
+      "width": 0.3048
+    },
+    {
+      "id": "23e3e1567aec541a",
+      "net": "R04B",
+      "layer": 1,
+      "a": [
+        86.233,
+        82.296
+      ],
+      "b": [
+        90.424,
+        82.296
+      ],
+      "width": 0.3048
+    },
+    {
+      "id": "25faaa6716955e3f",
+      "net": "R08A",
+      "layer": 1,
+      "a": [
+        76.581,
+        65.278
+      ],
+      "b": [
+        81.407,
+        60.452
+      ],
+      "width": 0.3048
+    },
+    {
+      "id": "29d939b94b475659",
+      "net": "R12C",
+      "layer": 2,
+      "a": [
+        96.393,
+        43.688
+      ],
+      "b": [
+        96.393,
+        33.528
+      ],
+      "width": 0.3048
+    },
+    {
+      "id": "2a7185aea8295806",
+      "net": "R09A",
+      "layer": 1,
+      "a": [
+        2.159,
+        43.688
+      ],
+      "b": [
+        2.159,
+        33.528
+      ],
+      "width": 0.3048
+    },
+    {
+      "id": "2c788f27c02051c9",
+      "net": "R14C",
+      "layer": 2,
+      "a": [
+        47.117,
+        25.146
+      ],
+      "b": [
+        47.117,
+        14.986
+      ],
+      "width": 0.3048
+    },
+    {
+      "id": "2f6e90c7a4a658b2",
+      "net": "R01A",
+      "layer": 1,
+      "a": [
+        2.667,
+        75.946
+      ],
+      "b": [
+        12.319,
+        75.946
+      ],
+      "width": 0.3048
+    },
+    {
+      "id": "31f160ba09d254ec",
+      "net": "R02A",
+      "layer": 1,
+      "a": [
+        36.957,
+        82.296
+      ],
+      "b": [
+        41.148,
+        82.296
+      ],
+      "width": 0.3048
+    },
+    {
+      "id": "320e3c59392956f0",
+      "net": "R15A",
+      "layer": 1,
+      "a": [
+        51.435,
+        25.146
+      ],
+      "b": [
+        51.435,
+        14.986
+      ],
+      "width": 0.3048
+    },
+    {
+      "id": "350c3fe8ae405309",
+      "net": "R05A",
+      "layer": 1,
+      "a": [
+        17.145,
+        60.452
+      ],
+      "b": [
+        21.971,
+        65.278
+      ],
+      "width": 0.3048
+    },
+    {
+      "id": "36e95a43d66b5f33",
+      "net": "R08A",
+      "layer": 1,
+      "a": [
+        76.581,
+        65.278
+      ],
+      "b": [
+        80.772,
+        65.278
+      ],
+      "width": 0.3048
+    },
+    {
+      "id": "3cb9937b11195ab9",
+      "net": "R02A",
+      "layer": 1,
+      "a": [
+        27.305,
+        75.946
+      ],
+      "b": [
+        36.957,
+        75.946
+      ],
+      "width": 0.3048
+    },
+    {
+      "id": "3dd8c0f16bd05c9a",
+      "net": "R16A",
+      "layer": 1,
+      "a": [
+        90.815478,
+        14.986
+      ],
+      "b": [
+        93.1926,
+        14.986
+      ],
+      "width": 0.3048
+    },
+    {
+      "id": "407f697235b552bb",
+      "net": "R01A",
+      "layer": 1,
+      "a": [
+        12.319,
+        75.946
+      ],
+      "b": [
+        21.971,
+        75.946
+      ],
+      "width": 0.3048
+    },
+    {
+      "id": "41c665f71ee5563c",
+      "net": "R03A",
+      "layer": 1,
+      "a": [
+        51.943,
+        75.946
+      ],
+      "b": [
+        56.134,
+        78.74
+      ],
+      "width": 0.3048
+    },
+    {
+      "id": "4237b80594a2510d",
+      "net": "R11A",
+      "layer": 1,
+      "a": [
+        51.435,
+        53.848
+      ],
+      "b": [
+        51.435,
+        43.688
+      ],
+      "width": 0.3048
+    },
+    {
+      "id": "4324a2d4f9da5e6f",
+      "net": "R14A",
+      "layer": 1,
+      "a": [
+        26.797,
+        25.146
+      ],
+      "b": [
+        26.797,
+        14.986
+      ],
+      "width": 0.3048
+    },
+    {
+      "id": "52226ca5050d5da7",
+      "net": "R01A",
+      "layer": 1,
+      "a": [
+        21.971,
+        75.946
+      ],
+      "b": [
+        17.78,
+        78.74
+      ],
+      "width": 0.3048
+    },
+    {
+      "id": "54a6989655ed5dd5",
+      "net": "R16C",
+      "layer": 2,
+      "a": [
+        96.393,
+        14.986
+      ],
+      "b": [
+        96.393,
+        4.826
+      ],
+      "width": 0.3048
+    },
+    {
+      "id": "55c1fe487b285dab",
+      "net": "R16C",
+      "layer": 1,
+      "a": [
+        94.0054,
+        14.986
+      ],
+      "b": [
+        96.393,
+        14.986
+      ],
+      "width": 0.3048
+    },
+    {
+      "id": "6193408741e956c2",
+      "net": "R07A",
+      "layer": 1,
+      "a": [
+        71.247,
+        65.278
+      ],
+      "b": [
+        67.056,
+        65.278
+      ],
+      "width": 0.3048
+    },
+    {
+      "id": "63b0de4631085330",
+      "net": "R05A",
+      "layer": 1,
+      "a": [
+        2.667,
+        65.278
+      ],
+      "b": [
+        7.493,
+        60.452
+      ],
+      "width": 0.3048
+    },
+    {
+      "id": "6d327ad2124259b9",
+      "net": "R05A",
+      "layer": 1,
+      "a": [
+        21.971,
+        65.278
+      ],
+      "b": [
+        17.78,
+        65.278
+      ],
+      "width": 0.3048
+    },
+    {
+      "id": "6fa54e2117445264",
+      "net": "R12A",
+      "layer": 1,
+      "a": [
+        76.073,
+        43.688
+      ],
+      "b": [
+        76.073,
+        33.528
+      ],
+      "width": 0.3048
+    },
+    {
+      "id": "72f31e0b2b12538e",
+      "net": "R16A",
+      "layer": 1,
+      "a": [
+        76.073,
+        14.986
+      ],
+      "b": [
+        90.815478,
+        14.986
+      ],
+      "width": 0.3048
+    },
+    {
+      "id": "776f9a7fb00e5655",
+      "net": "R02B",
+      "layer": 1,
+      "a": [
+        46.609,
+        75.946
+      ],
+      "b": [
+        42.418,
+        78.74
+      ],
+      "width": 0.3048
+    },
+    {
+      "id": "78731aff7d5752ee",
+      "net": "R02A",
+      "layer": 1,
+      "a": [
+        36.957,
+        75.946
+      ],
+      "b": [
+        36.957,
+        82.296
+      ],
+      "width": 0.3048
+    },
+    {
+      "id": "7cc89a40b2185a62",
+      "net": "R03C",
+      "layer": 1,
+      "a": [
+        61.595,
+        75.946
+      ],
+      "b": [
+        61.595,
+        82.296
+      ],
+      "width": 0.3048
+    },
+    {
+      "id": "7d7071df5d19577a",
+      "net": "R07A",
+      "layer": 1,
+      "a": [
+        51.943,
+        65.278
+      ],
+      "b": [
+        56.769,
+        70.104
+      ],
+      "width": 0.3048
+    },
+    {
+      "id": "7df4d0e3d9475394",
+      "net": "R02A",
+      "layer": 1,
+      "a": [
+        27.305,
+        75.946
+      ],
+      "b": [
+        31.496,
+        78.74
+      ],
+      "width": 0.3048
+    },
+    {
+      "id": "8002700abc7e547b",
+      "net": "R10A",
+      "layer": 1,
+      "a": [
+        26.797,
+        53.848
+      ],
+      "b": [
+        26.797,
+        43.688
+      ],
+      "width": 0.3048
+    },
+    {
+      "id": "80e18491220753a2",
+      "net": "R06A",
+      "layer": 1,
+      "a": [
+        32.131,
+        60.452
+      ],
+      "b": [
+        41.783,
+        60.452
+      ],
+      "width": 0.3048
+    },
+    {
+      "id": "81bb5fb688e75f6c",
+      "net": "R13A",
+      "layer": 2,
+      "a": [
+        22.479,
+        25.146
+      ],
+      "b": [
+        22.479,
+        14.986
+      ],
+      "width": 0.3048
+    },
+    {
+      "id": "83900458146d5010",
+      "net": "R08B",
+      "layer": 1,
+      "a": [
+        91.059,
+        70.104
+      ],
+      "b": [
+        95.885,
+        65.278
+      ],
+      "width": 0.3048
+    },
+    {
+      "id": "84af2e70ebae57c3",
+      "net": "R15C",
+      "layer": 2,
+      "a": [
+        71.755,
+        14.986
+      ],
+      "b": [
+        71.755,
+        4.826
+      ],
+      "width": 0.3048
+    },
+    {
+      "id": "8597fb3fb5ad5e97",
+      "net": "R06A",
+      "layer": 1,
+      "a": [
+        41.783,
+        70.104
+      ],
+      "b": [
+        46.609,
+        65.278
+      ],
+      "width": 0.3048
+    },
+    {
+      "id": "86dda59b50215c0f",
+      "net": "R09A",
+      "layer": 2,
+      "a": [
+        22.479,
+        43.688
+      ],
+      "b": [
+        22.479,
+        33.528
+      ],
+      "width": 0.3048
+    },
+    {
+      "id": "89367006020257f9",
+      "net": "R09A",
+      "layer": 2,
+      "a": [
+        22.479,
+        53.848
+      ],
+      "b": [
+        22.479,
+        43.688
+      ],
+      "width": 0.3048
+    },
+    {
+      "id": "8eea6ceb4c605458",
+      "net": "R05A",
+      "layer": 1,
+      "a": [
+        2.667,
+        65.278
+      ],
+      "b": [
+        6.858,
+        65.278
+      ],
+      "width": 0.3048
+    },
+    {
+      "id": "90781b1071a45bf4",
+      "net": "R15A",
+      "layer": 1,
+      "a": [
+        66.177477,
+        14.986
+      ],
+      "b": [
+        71.755,
+        14.986
+      ],
+      "width": 0.3048
+    },
+    {
+      "id": "9548a0983cc55c0f",
+      "net": "R14C",
+      "layer": 1,
+      "a": [
+        37.1983,
+        14.986
+      ],
+      "b": [
+        41.539477,
+        14.986
+      ],
+      "width": 0.3048
+    },
+    {
+      "id": "95615419c9eb50e8",
+      "net": "R04A",
+      "layer": 1,
+      "a": [
+        76.581,
+        75.946
+      ],
+      "b": [
+        80.772,
+        78.74
+      ],
+      "width": 0.3048
+    },
+    {
+      "id": "98c6b901c4975865",
+      "net": "R13A",
+      "layer": 1,
+      "a": [
+        2.159,
+        25.146
+      ],
+      "b": [
+        2.159,
+        14.986
+      ],
+      "width": 0.3048
+    },
+    {
+      "id": "98db95e6b4a55ac0",
+      "net": "R07A",
+      "layer": 1,
+      "a": [
+        51.943,
+        65.278
+      ],
+      "b": [
+        56.769,
+        60.452
+      ],
+      "width": 0.3048
+    },
+    {
+      "id": "9a1642f61a6d5ead",
+      "net": "R06A",
+      "layer": 1,
+      "a": [
+        41.783,
+        60.452
+      ],
+      "b": [
+        46.609,
+        65.278
+      ],
+      "width": 0.3048
+    },
+    {
+      "id": "9a894ea876be5580",
+      "net": "R09A",
+      "layer": 1,
+      "a": [
+        2.159,
+        43.688
+      ],
+      "b": [
+        22.479,
+        43.688
+      ],
+      "width": 0.3048
+    },
+    {
+      "id": "9afde184900856f0",
+      "net": "R04B",
+      "layer": 1,
+      "a": [
+        86.233,
+        75.946
+      ],
+      "b": [
+        95.885,
+        75.946
+      ],
+      "width": 0.3048
+    },
+    {
+      "id": "9ff41d9a170655a9",
+      "net": "R03B",
+      "layer": 1,
+      "a": [
+        71.247,
+        75.946
+      ],
+      "b": [
+        67.056,
+        78.74
+      ],
+      "width": 0.3048
+    },
+    {
+      "id": "a468e8c58dfd5e26",
+      "net": "R06A",
+      "layer": 1,
+      "a": [
+        27.305,
+        65.278
+      ],
+      "b": [
+        31.496,
+        65.278
+      ],
+      "width": 0.3048
+    },
+    {
+      "id": "a50df039554d5822",
+      "net": "R11C",
+      "layer": 2,
+      "a": [
+        71.755,
+        53.848
+      ],
+      "b": [
+        71.755,
+        43.688
+      ],
+      "width": 0.3048
+    },
+    {
+      "id": "a9a542019f1e5a7c",
+      "net": "R13A",
+      "layer": 1,
+      "a": [
+        2.159,
+        14.986
+      ],
+      "b": [
+        2.159,
+        4.826
+      ],
+      "width": 0.3048
+    },
+    {
+      "id": "aa4f9f4644cf5a1f",
+      "net": "R13A",
+      "layer": 1,
+      "a": [
+        16.901477,
+        14.986
+      ],
+      "b": [
+        22.479,
+        14.986
+      ],
+      "width": 0.3048
+    },
+    {
+      "id": "ab9d7fea4362537a",
+      "net": "R05A",
+      "layer": 1,
+      "a": [
+        2.667,
+        65.278
+      ],
+      "b": [
+        7.493,
+        70.104
+      ],
+      "width": 0.3048
+    },
+    {
+      "id": "ad733d83be4a5eeb",
+      "net": "R06A",
+      "layer": 1,
+      "a": [
+        46.609,
+        65.278
+      ],
+      "b": [
+        42.418,
+        65.278
+      ],
+      "width": 0.3048
+    },
+    {
+      "id": "ad7ef798ef0d583a",
+      "net": "R08A",
+      "layer": 1,
+      "a": [
+        76.581,
+        65.278
+      ],
+      "b": [
+        81.407,
+        70.104
+      ],
+      "width": 0.3048
+    },
+    {
+      "id": "aef7d52e89935d55",
+      "net": "R13A",
+      "layer": 2,
+      "a": [
+        22.479,
+        14.986
+      ],
+      "b": [
+        22.479,
+        4.826
+      ],
+      "width": 0.3048
+    },
+    {
+      "id": "afc76767bfea5cf3",
+      "net": "R07A",
+      "layer": 1,
+      "a": [
+        66.421,
+        60.452
+      ],
+      "b": [
+        71.247,
+        65.278
+      ],
+      "width": 0.3048
+    },
+    {
+      "id": "b21775777c2a5699",
+      "net": "R11A",
+      "layer": 1,
+      "a": [
+        51.435,
+        43.688
+      ],
+      "b": [
+        51.435,
+        33.528
+      ],
+      "width": 0.3048
+    },
+    {
+      "id": "b46aedd7391b5bf0",
+      "net": "R14C",
+      "layer": 2,
+      "a": [
+        47.117,
+        14.986
+      ],
+      "b": [
+        47.117,
+        4.826
+      ],
+      "width": 0.3048
+    },
+    {
+      "id": "b98e89747c8750d3",
+      "net": "R14A",
+      "layer": 1,
+      "a": [
+        26.797,
+        14.986
+      ],
+      "b": [
+        26.797,
+        4.826
+      ],
+      "width": 0.3048
+    },
+    {
+      "id": "b9fd05bde6e957e2",
+      "net": "R10C",
+      "layer": 2,
+      "a": [
+        47.117,
+        43.688
+      ],
+      "b": [
+        47.117,
+        33.528
+      ],
+      "width": 0.3048
+    },
+    {
+      "id": "bb83f1d2b51f585d",
+      "net": "R10C",
+      "layer": 1,
+      "a": [
+        37.1983,
+        43.688
+      ],
+      "b": [
+        47.117,
+        43.688
+      ],
+      "width": 0.3048
+    },
+    {
+      "id": "bcb4b8473244570c",
+      "net": "R12C",
+      "layer": 2,
+      "a": [
+        96.393,
+        53.848
+      ],
+      "b": [
+        96.393,
+        43.688
+      ],
+      "width": 0.3048
+    },
+    {
+      "id": "c14a8e2d8d0c5c5b",
+      "net": "R16C",
+      "layer": 2,
+      "a": [
+        96.393,
+        25.146
+      ],
+      "b": [
+        96.393,
+        14.986
+      ],
+      "width": 0.3048
+    },
+    {
+      "id": "c2b6a015866954a8",
+      "net": "R15C",
+      "layer": 2,
+      "a": [
+        71.755,
+        25.146
+      ],
+      "b": [
+        71.755,
+        14.986
+      ],
+      "width": 0.3048
+    },
+    {
+      "id": "c79b6a2fb0f355ca",
+      "net": "R04B",
+      "layer": 1,
+      "a": [
+        95.885,
+        75.946
+      ],
+      "b": [
+        91.694,
+        78.74
+      ],
+      "width": 0.3048
+    },
+    {
+      "id": "cb7b4f0781ac5c78",
+      "net": "R12A",
+      "layer": 1,
+      "a": [
+        76.073,
+        43.688
+      ],
+      "b": [
+        93.1926,
+        43.688
+      ],
+      "width": 0.3048
+    },
+    {
+      "id": "cd30eb85cf215d39",
+      "net": "R08B",
+      "layer": 1,
+      "a": [
+        95.885,
+        65.278
+      ],
+      "b": [
+        91.694,
+        65.278
+      ],
+      "width": 0.3048
+    },
+    {
+      "id": "d1ebeb93fbe45844",
+      "net": "R10A",
+      "layer": 1,
+      "a": [
+        26.797,
+        43.688
+      ],
+      "b": [
+        26.797,
+        33.528
+      ],
+      "width": 0.3048
+    },
+    {
+      "id": "d86065c558905757",
+      "net": "R07A",
+      "layer": 1,
+      "a": [
+        66.421,
+        70.104
+      ],
+      "b": [
+        71.247,
+        65.278
+      ],
+      "width": 0.3048
+    },
+    {
+      "id": "dde3f072d2f753cd",
+      "net": "R06A",
+      "layer": 1,
+      "a": [
+        27.305,
+        65.278
+      ],
+      "b": [
+        32.131,
+        70.104
+      ],
+      "width": 0.3048
+    },
+    {
+      "id": "df522201982c5d56",
+      "net": "R16A",
+      "layer": 1,
+      "a": [
+        76.073,
+        25.146
+      ],
+      "b": [
+        76.073,
+        14.986
+      ],
+      "width": 0.3048
+    },
+    {
+      "id": "df752680f3db59ec",
+      "net": "R14A",
+      "layer": 1,
+      "a": [
+        26.797,
+        14.986
+      ],
+      "b": [
+        36.3855,
+        14.986
+      ],
+      "width": 0.3048
+    },
+    {
+      "id": "e74fd9be0c865d19",
+      "net": "R07A",
+      "layer": 1,
+      "a": [
+        51.943,
+        65.278
+      ],
+      "b": [
+        56.134,
+        65.278
+      ],
+      "width": 0.3048
+    },
+    {
+      "id": "e9cf340634ef5eb7",
+      "net": "R05A",
+      "layer": 1,
+      "a": [
+        7.493,
+        70.104
+      ],
+      "b": [
+        17.145,
+        70.104
+      ],
+      "width": 0.3048
+    },
+    {
+      "id": "e9da8ce2e4005e99",
+      "net": "R12C",
+      "layer": 1,
+      "a": [
+        94.0054,
+        43.688
+      ],
+      "b": [
+        96.393,
+        43.688
+      ],
+      "width": 0.3048
+    },
+    {
+      "id": "eb166f59b1705a1f",
+      "net": "R11C",
+      "layer": 2,
+      "a": [
+        71.755,
+        43.688
+      ],
+      "b": [
+        71.755,
+        33.528
+      ],
+      "width": 0.3048
+    },
+    {
+      "id": "ed00722c036c5d58",
+      "net": "R11A",
+      "layer": 1,
+      "a": [
+        51.435,
+        43.688
+      ],
+      "b": [
+        71.755,
+        43.688
+      ],
+      "width": 0.3048
+    },
+    {
+      "id": "ed4e6847d7095727",
+      "net": "R14C",
+      "layer": 1,
+      "a": [
+        41.539477,
+        14.986
+      ],
+      "b": [
+        47.117,
+        14.986
+      ],
+      "width": 0.3048
+    },
+    {
+      "id": "f1860d3c21185617",
+      "net": "R01A",
+      "layer": 1,
+      "a": [
+        2.667,
+        75.946
+      ],
+      "b": [
+        6.858,
+        78.74
+      ],
+      "width": 0.3048
+    },
+    {
+      "id": "f4046c3deabc51f3",
+      "net": "R10A",
+      "layer": 1,
+      "a": [
+        26.797,
+        43.688
+      ],
+      "b": [
+        36.3855,
+        43.688
+      ],
+      "width": 0.3048
+    },
+    {
+      "id": "f4bdb950e2e8575c",
+      "net": "R05A",
+      "layer": 1,
+      "a": [
+        17.145,
+        70.104
+      ],
+      "b": [
+        21.971,
+        65.278
+      ],
+      "width": 0.3048
+    },
+    {
+      "id": "f7d38cde90555402",
+      "net": "R01A",
+      "layer": 1,
+      "a": [
+        12.319,
+        75.946
+      ],
+      "b": [
+        12.319,
+        82.296
+      ],
+      "width": 0.3048
+    },
+    {
+      "id": "f83f8f9b0b635b47",
+      "net": "R09A",
+      "layer": 1,
+      "a": [
+        2.159,
+        53.848
+      ],
+      "b": [
+        2.159,
+        43.688
+      ],
+      "width": 0.3048
+    },
+    {
+      "id": "f9e312889c3f5879",
+      "net": "R06A",
+      "layer": 1,
+      "a": [
+        27.305,
+        65.278
+      ],
+      "b": [
+        32.131,
+        60.452
+      ],
+      "width": 0.3048
+    },
+    {
+      "id": "fa496f465f2f58ca",
+      "net": "R08B",
+      "layer": 1,
+      "a": [
+        91.059,
+        60.452
+      ],
+      "b": [
+        95.885,
+        65.278
+      ],
+      "width": 0.3048
+    }
+  ],
+  "vias": [
+    {
+      "id": "217be2ec46b15eb2",
+      "net": "R09A",
+      "kind": 0,
+      "xy": [
+        22.479,
+        43.688
+      ],
+      "drill": 0.3048,
+      "diameter": 0.6604
+    },
+    {
+      "id": "2f219e31d07c5c9b",
+      "net": "R10C",
+      "kind": 0,
+      "xy": [
+        47.117,
+        43.688
+      ],
+      "drill": 0.3048,
+      "diameter": 0.6604
+    },
+    {
+      "id": "549653be6efa5088",
+      "net": "R14C",
+      "kind": 0,
+      "xy": [
+        47.117,
+        14.986
+      ],
+      "drill": 0.3048,
+      "diameter": 0.6604
+    },
+    {
+      "id": "82401421190c51fb",
+      "net": "R13A",
+      "kind": 0,
+      "xy": [
+        22.479,
+        14.986
+      ],
+      "drill": 0.3048,
+      "diameter": 0.6604
+    },
+    {
+      "id": "dd1572ff1fdd5ade",
+      "net": "R16C",
+      "kind": 0,
+      "xy": [
+        96.393,
+        14.986
+      ],
+      "drill": 0.3048,
+      "diameter": 0.6604
+    },
+    {
+      "id": "e1c22e59a10d530b",
+      "net": "R12C",
+      "kind": 0,
+      "xy": [
+        96.393,
+        43.688
+      ],
+      "drill": 0.3048,
+      "diameter": 0.6604
+    }
+  ],
+  "unsupported": [],
+  "checks": {
+    "drc": 0,
+    "schDrc": 0,
+    "ratlines": 0,
+    "pad_observations": 148,
+    "route_paths": 84,
+    "route_segments": 96,
+    "sampled_hausdorff_mm": 0.0002446,
+    "comparison_tolerance_mm": 0.003,
+    "route_pads": 76,
+    "route_vias": 6
+  }
+}

@@ -15,10 +15,7 @@ import zipfile
 from itertools import combinations
 from pathlib import Path
 
-from shapely import LineString, Point, union_all
-
 from probesplit.board import read_json, require, save_json
-from probesplit.cam import Grid, raster_labels, ring_points
 from probesplit.cam_input import (
     NAMES,
     Artwork,
@@ -27,6 +24,7 @@ from probesplit.cam_input import (
     parse_probes,
     read_members,
 )
+from tools.plot_regions import conductor_labels
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "examples" / "omissions"
@@ -116,47 +114,11 @@ def read_sample(folder: Path):
     return Artwork(layers, holes, pins, {k: sha(v) for k, v in files.items()})
 
 
-def layer_components(art, pitch):
-    """Classify the same sample points using polygons or grid row runs."""
-    points = {face: [p.xy for p in art.pins if p.face == face] for face in art.layers}
-    rings = [xy for h in art.holes for xy in ring_points(h)]
-    grid = Grid(art, pitch) if pitch else None
-    for face, marks in art.layers.items():
-        spots = points[face] + rings
-        if grid:
-            pixels = [grid.pixel(xy) for xy in spots]
-            labels = raster_labels(grid.metal[face], pixels)
-            classes = {xy: labels[grid.pixel(xy)] for xy in spots}
-        else:
-            strokes = [
-                (Point(m.a) if m.kind == "C" else LineString([m.a, m.b])).buffer(
-                    m.width / 2, quad_segs=48
-                )
-                for m in marks
-            ]
-            shape = union_all(strokes)
-            for hole in art.holes:
-                shape = shape.difference(Point(hole.a).buffer(hole.width / 2, quad_segs=48))
-            regions = list(shape.geoms) if shape.geom_type == "MultiPolygon" else [shape]
-            classes = {}
-            for xy in spots:
-                matches = [k for k, g in enumerate(regions) if g.contains(Point(xy))]
-                require(len(matches) == 1, "飞针或孔环没有唯一的铜区")
-                classes[xy] = matches[0]
-        via = {classes[p] for p in rings}
-        require(len(via) == len(art.holes), "同一孔环的采样点分属不同铜区")
-        # Only the drilled, verified annulus can join faces on this coupon.
-        for p in art.pins:
-            if p.face == face:
-                c = classes[p.xy]
-                yield (
-                    ("@PS1" if p.test else p.name.replace("_", ".")),
-                    ("via" if c in via else (face, c)),
-                )
-
-
 def matrix(art, pitch=None):
-    parts = dict(layer_components(art, pitch))
+    parts = {
+        ("@PS1" if p.test else p.name.replace("_", ".")): k
+        for p, k in conductor_labels(art, pitch).items()
+    }
     return {
         "|".join(pair): int(parts[pair[0]] == parts[pair[1]])
         for pair in combinations(sorted(parts), 2)

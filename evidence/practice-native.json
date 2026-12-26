@@ -1,0 +1,37 @@
+{
+  "source_sha256": "2efa8febfb3d33f5e67bd2156c7b4107d6621f0bbbab322296e5204349363f16",
+  "format": {
+    "epcb2": {
+      "error": 0,
+      "warning": 0,
+      "info": 1,
+      "byCode": {
+        "REF_UNVERIFIABLE": 1
+      }
+    },
+    "esch2": {
+      "error": 0,
+      "warning": 0,
+      "info": 1,
+      "byCode": {
+        "REF_UNVERIFIABLE": 1
+      }
+    },
+    "ecfg": {
+      "error": 0,
+      "warning": 0,
+      "info": 1,
+      "byCode": {
+        "REF_UNVERIFIABLE": 1
+      }
+    }
+  },
+  "result": {
+    "version": "4.1.140",
+    "drc": [],
+    "ratlines": 0,
+    "nets": [],
+    "lines": 96,
+    "vias": 6
+  }
+}
