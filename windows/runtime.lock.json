@@ -1,0 +1,20 @@
+[
+  {
+    "file": "python-3.14.11-embed-amd64.zip",
+    "bytes": 12663205,
+    "url": "https://www.python.org/ftp/python/3.14.11/python-3.14.11-embed-amd64.zip",
+    "sha256": "52b9775fe08eb7344068fb2ea161482cd78fdccbbe921603271cd60aaaec5964"
+  },
+  {
+    "file": "numpy-2.5.5-cp314-cp314-win_amd64.whl",
+    "bytes": 12710543,
+    "url": "https://files.pythonhosted.org/packages/74/e2/494516771374b43060c1b778b371cba53d576abd3aee1275eecd73896e3b/numpy-2.5.5-cp314-cp314-win_amd64.whl",
+    "sha256": "20145b11776d2f7570cd61351b156a51d3a341822282095baa819d87272bc710"
+  },
+  {
+    "file": "shapely-2.2.0-cp314-cp314-win_amd64.whl",
+    "bytes": 1843568,
+    "url": "https://files.pythonhosted.org/packages/0a/c1/b3acc1c764dff7e47485dd47fc7ff5fdc230257f02006fec049bf2b9449c/shapely-2.2.0-cp314-cp314-win_amd64.whl",
+    "sha256": "48dd1d961391f314ab7fa8812c86ca2a727bee2bdca1478730eacaea007da18e"
+  }
+]

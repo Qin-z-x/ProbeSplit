@@ -1,11 +1,11 @@
 {
   "schema": "probesplit.verification/1",
-  "version": "0.5.0",
+  "version": "0.6.0",
   "method": "saved inputs and simulation",
   "physical_test": false,
   "eda_reopened": false,
-  "unit_tests": 118,
-  "html_sha256_lf": "efa223fafc7af31a0ab09b38d11d2fa62a6d0e0d2aa0213661c18bf1c9b11199",
+  "unit_tests": 126,
+  "html_sha256_lf": "b2cf64fbc3c02b16378cb2e4cc9fa0c38bdd7f95c83b31395e466a75f4277753",
   "manufacturing_bits": 29802,
   "recorded_native_omissions": [
     {

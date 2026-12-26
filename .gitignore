@@ -5,6 +5,7 @@ __pycache__/
 dist/
 build/
 out/
+/win-local/
 .coverage
 .ruff_cache/
 .pytest_cache/

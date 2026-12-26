@@ -1,4 +1,6 @@
 * text=auto eol=lf
+Start-Windows.cmd text eol=crlf
+windows/runtime.lock.json -text
 *.png binary
 *.webp binary
 *.mp4 binary

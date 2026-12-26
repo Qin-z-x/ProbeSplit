@@ -4,7 +4,7 @@
 
 在小批量 PCB 打样和来料复核中，知道某条网不通后，还要决定下一次把两支表笔放在哪。断点罗盘读取嘉立创 EDA 专业版的双层板设计，推荐下一对焊盘。读数已经无法分辨时，它会保留全部可能，计算下一版在哪个位置增加测试点最有价值。
 
-**[直接试用，无需登录](https://qin-z-x.github.io/ProbeSplit/)　·　[看 2 分 27 秒演示](https://qin-z-x.github.io/ProbeSplit/video.html)　·　[下载离线包](https://github.com/Qin-z-x/ProbeSplit/releases)　·　[目标验收表](plan/acceptance.md)　·　[原生工程](examples/SplitLab)**
+**[直接试用，无需登录](https://qin-z-x.github.io/ProbeSplit/)　·　[看 2 分 27 秒演示](https://qin-z-x.github.io/ProbeSplit/video.html)　·　[下载离线包](https://github.com/Qin-z-x/ProbeSplit/releases)　·　[Windows 选板](plan/windows.md)　·　[目标验收表](plan/acceptance.md)　·　[原生工程](examples/SplitLab)**
 
 [![播放演示视频。用 Pulse555B 的 BAT 线路解释两种故障为何得到相同的读数。](docs/poster.jpg)](https://qin-z-x.github.io/ProbeSplit/video.html)
 
@@ -56,7 +56,9 @@ P 组两版都加入了下游 T06 这个候选，和诊断台中 LINK 的原始�
 
 ## 安装
 
-仅体验样板无需安装。分析自己的板子或复算证据需要 Python 3.11 及以上、NumPy 和 Shapely。请从仓库根目录运行。以下示例使用隔离环境，后面的命令都在激活环境后执行。
+**Windows x64 快速选板**　从[发行页](https://github.com/Qin-z-x/ProbeSplit/releases)下载 `-Windows-x64.zip`，核对摘要后完整解压，双击 `Start-Windows.cmd`。第一次按提示输入 Y，单独下载并校验最多 27.3 MB 的官方运行文件。无需预装 Python。回车复算三网样板，输入 2 复算 555 全板，输入 3 选择自己的工程。原生输入还需另备带 CLI 的嘉立创 EDA 专业版。报告保存在 `win-local/reports`。[手工准备、离线使用与校验方法](plan/windows.md)
+
+**命令行和开发环境**　仅体验样板无需安装。独立运行完整命令和复算证据需要 Python 3.11 及以上、NumPy 和 Shapely。请从仓库根目录运行。以下示例使用隔离环境，后面的命令都在激活环境后执行。
 
 **Windows PowerShell**
 
@@ -80,7 +82,7 @@ python3 -m venv .venv
 python -m pip install .
 ```
 
-实际验证平台为 Windows x64 与 Python 3.13。桌面选板窗口需要 Tk。浏览器脚本与 Python 互验还需要 Node.js。原生工程接入需要[嘉立创 EDA 专业版](https://lceda.cn/page/download)，本项目使用 4.1.140。运行快照案例无须启动客户端，无须配置模型密钥。
+实际验证平台为 Windows x64，命令行使用 Python 3.13，便携版使用嵌入式 Python 3.14.11。桌面版 `desktop` 命令需要 Tk，便携版使用 Windows 文件选择器。浏览器脚本与 Python 互验还需要 Node.js。原生工程接入需要[嘉立创 EDA 专业版](https://lceda.cn/page/download)，本项目使用 4.1.140。运行快照案例无须启动客户端，无须配置模型密钥。
 
 ## 可直接运行的案例
 

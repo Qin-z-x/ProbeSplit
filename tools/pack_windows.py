@@ -1,0 +1,106 @@
+"""Build the source-only Windows kit. Never read cached dependencies or user boards."""
+
+from __future__ import annotations
+
+import hashlib
+import zipfile
+from argparse import ArgumentParser
+from pathlib import Path
+
+from windows import start
+
+ROOT = Path(__file__).resolve().parents[1]
+# This explicit list excludes untracked modules, builds, workspaces and reports.
+MODULES = [
+    "__init__",
+    "__main__",
+    "benchmark",
+    "board",
+    "bridge",
+    "cam",
+    "cam_input",
+    "capture",
+    "copper",
+    "decision",
+    "desktop",
+    "eco",
+    "gerber",
+    "landings",
+    "planner",
+    "recheck",
+    "reference",
+    "report",
+    "session",
+    "stencil",
+    "survey",
+    "witness",
+]
+STATIC = [
+    "bench.js",
+    "board.js",
+    "engine.js",
+    "index.html",
+    "insights.js",
+    "lab.css",
+    "lab.js",
+    "style.css",
+    "tips.js",
+]
+FILES = (
+    "LICENSE",
+    "Start-Windows.cmd",
+    "plan/windows.md",
+    "windows/start.py",
+    "windows/runtime.lock.json",
+    "probesplit/read_board.js",
+    "probesplit/write_test.js",
+    *(f"probesplit/{m}.py" for m in MODULES),
+    *(f"probesplit/static/{asset}" for asset in STATIC),
+    "examples/splitlab.json",
+    "examples/pulse.json",
+    "examples/SplitLab/SplitLab.eprj3",
+    "examples/SplitLab/pcb/PCB1.epcb2",
+    "examples/SplitLab/sch/Schematic1/P1.esch2",
+    "examples/SplitLab/sch/Schematic1/Schematic1.ecfg",
+    "docs/index.html",
+    "docs/practice.html",
+)
+
+
+def build(path: Path) -> str:
+    if path.suffix.lower() != ".zip":
+        raise ValueError("输出请使用 .zip")
+    start.package_list()
+    files = {}
+    for name in FILES:
+        source = ROOT / name
+        if source.resolve() != source or not source.is_file() or name in files:
+            raise ValueError(f"无法复核源文件 {name}")
+        content = source.read_bytes()
+        if name.endswith(".cmd"):
+            if start.LOCK.encode("ascii") not in content:
+                raise ValueError("启动器和运行依赖清单不匹配")
+            content = content.replace(b"\r\n", b"\n").replace(b"\n", b"\r\n")
+        files[name] = content
+    # Fixed ZIP metadata and uncompressed source avoid timestamp and zlib differences.
+    with zipfile.ZipFile(path, "x") as out:
+        for name, data in sorted(files.items()):
+            info = zipfile.ZipInfo(name)
+            info.create_system = 3
+            info.external_attr = 0o100644 << 16
+            out.writestr(info, data)
+    with zipfile.ZipFile(path) as check:
+        if sorted(files) != check.namelist() or any(check.read(n) != v for n, v in files.items()):
+            raise ValueError("打包后的内容不一致")
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def main():
+    parser = ArgumentParser(description="组装 Windows 便携入口与原始样板，不包含运行时")
+    parser.add_argument("output", type=Path, help="新建 .zip 文件，拒绝覆盖")
+    args = parser.parse_args()
+    print(f"{build(args.output)}  {args.output.name}")
+
+
+if __name__ == "__main__":
+    main()
