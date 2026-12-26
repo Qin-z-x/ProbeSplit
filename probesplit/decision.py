@@ -8,7 +8,7 @@ from dataclasses import dataclass
 from functools import cache
 from itertools import combinations
 
-from . import recheck
+from . import recheck, witness
 from .board import require
 from .copper import Topology
 
@@ -268,8 +268,17 @@ class Study:
             state = "indistinguishable"
         else:
             state = "blocked"
+        confirmation = None
+        if not allow_one_error and state in ("unique", "indistinguishable"):
+            confirmation = witness.plan(
+                self.labels,
+                {p: not (col & bits) for p, col in self.columns.items()},
+                history,
+                options,
+            )
         return {
             "state": state,
+            "witness": confirmation,
             "recheck": allow_one_error,
             "additional": spent.bit_count(),
             "exact": self.names(clean),

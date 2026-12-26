@@ -1,11 +1,11 @@
 {
   "schema": "probesplit.verification/1",
-  "version": "0.3.0",
+  "version": "0.4.0rc1",
   "method": "saved inputs and simulation",
   "physical_test": false,
   "eda_reopened": false,
-  "unit_tests": 99,
-  "html_sha256_lf": "fb9a6145399394da73ab8c57a14682946c40622c83daa41819cfa892c12a8967",
+  "unit_tests": 107,
+  "html_sha256_lf": "8323cfe1be7027ee23d5213e4b324dfb94151cb67117fced44c1acd10f3669b6",
   "manufacturing_bits": 29802,
   "recorded_native_omissions": [
     {
@@ -129,10 +129,43 @@
     "strict_indistinguishable": 95,
     "distinct_histories": 2568
   },
+  "partition_checks": {
+    "nominal": 166,
+    "classify": 504,
+    "confirm": 1240,
+    "all_pairs": 14901,
+    "double": 1168,
+    "extra_on_double": 9525,
+    "incompatible": 1097,
+    "exposed_from_indistinguishable": 565,
+    "exposed_from_unique": 532,
+    "indistinguishable_from_model": 71,
+    "matches_one_entry": 0,
+    "distinct_tables": 690
+  },
+  "omission_trials": {
+    "boards": 20,
+    "networks": 60,
+    "within_net": 200,
+    "between_net": 520,
+    "ratlines": 15,
+    "flawed_boards_without_ratlines": 6,
+    "intact_nets": 41,
+    "strict_steps": 95,
+    "confirm_steps": 31,
+    "single": 15,
+    "single_unique": 7,
+    "single_indistinguishable": 2,
+    "single_hidden": 6,
+    "double": 4,
+    "double_conflict": 3,
+    "double_same_table": 1
+  },
   "web": {
-    "decisions": 5340,
+    "decisions": 7820,
     "models": 22,
     "rechecks": 3131,
+    "witness": 2480,
     "tips": {
       "pairs": 535,
       "mixed": 55,

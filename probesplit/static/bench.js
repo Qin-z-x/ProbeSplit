@@ -89,12 +89,13 @@
     if (tab === "overview") ProbeInsights.showOverview(el(tab), data);
   }
   const enabled = () => model.matrix.terminals.filter((n) => !current.blocked.includes(n));
+  const suggestion = () => result.next || result.witness?.checks[0];
   function pickPair(useNext) {
     const active = enabled();
     const invalid = current.pair.length !== 2 || !current.pair.every((p) => active.includes(p));
     if (useNext || invalid) {
-      current.pair = result.next
-        ? [...result.next.pair]
+      current.pair = suggestion()
+        ? [...suggestion().pair]
         : !invalid
           ? current.pair
           : active.length >= 2
@@ -137,7 +138,7 @@
         return [
           selected === "OK"
             ? "模型内仅剩无故障"
-            : "定位到 " + selected + " · " + label(model, selected),
+            : "模型内剩 " + selected + " · " + label(model, selected),
           result.additional
             ? "假定每笔读数正确。若有一条记反，另有 " + result.additional + " 种可能。"
             : "在本次清单中唯一。仍需复核接触与模型外故障。",
@@ -172,6 +173,29 @@
     return "模拟真值 " + current.expected + " · " + outcome;
   }
 
+  function witnessText(w) {
+    const step = w.checks[0];
+    const head = "端点核对 " + w.known + "/" + w.total + " 对";
+    const status = w.unavailable
+      ? "有 " + w.unavailable + " 次受限"
+      : w.needed
+        ? "建议补测 " + w.needed + " 次"
+        : "通断表已核齐";
+    const why =
+      "直接测过 " +
+      w.direct +
+      " 对，其余已知关系由组内连通和组间断开推得。" +
+      (step
+        ? "先测 " +
+          pairName(step.pair) +
+          "，预期" +
+          caption[step.value] +
+          "。若不符请复测，留意多处开路。"
+        : "") +
+      (w.unavailable ? "恢复禁测点或跳过的组合后才能核齐。" : "") +
+      "仅适用于稳定、准确的读数。核齐也无法排除通断表相同的其他缺陷。";
+    return [head + " · " + status, why];
+  }
   function showSummary() {
     const [title, text] = verdict();
     const focus = current.focus;
@@ -245,6 +269,15 @@
         "</p>";
     }
     html += "<p>" + esc(hint) + "</p>";
+    if (result.witness) {
+      const [head, description] = witnessText(result.witness);
+      html +=
+        '<details class="partition-check"><summary>' +
+        esc(head) +
+        "</summary><p>" +
+        esc(description) +
+        "</p></details>";
+    }
     if (current.recheck && result.exceptions.length) {
       html +=
         '<details class="misread-evidence" ' +
@@ -263,7 +296,7 @@
       html += '<button class="link" data-tab="design">查看测试点优化 →</button>';
     if (result.state === "conflict")
       html += '<button class="link" id="review">查看要复测的记录 ↓</button>';
-    if (result.state === "blocked")
+    if (result.state === "blocked" || result.witness?.unavailable)
       html += '<button class="link" id="release">恢复全部可测组合</button>';
     summary.innerHTML = html;
   }
@@ -277,16 +310,24 @@
         : "默认每笔都准确";
     const active = enabled();
     const pair = current.pair,
-      next = result.next;
+      next = suggestion();
     const valid = pair.length === 2;
     const recommended = !!next && next.pair.every((p) => pair.includes(p));
-    el("pair-title").textContent = !valid ? "至少需要两个端点" : recommended ? "推荐测量" : "手动选测";
+    el("pair-title").textContent = !valid
+      ? "至少需要两个端点"
+      : recommended
+        ? result.next
+          ? "推荐测量"
+          : "补测核对"
+        : "手动选测";
     el("suggest").hidden = !next || recommended;
     el("depth").hidden = !recommended;
     el("depth").textContent = recommended
-      ? next.worst !== null
-        ? "最坏还需 " + next.worst + " 次"
-        : "均衡拆分"
+      ? next.value
+        ? "按当前候选应" + caption[next.value]
+        : next.worst !== null
+          ? "最坏还需 " + next.worst + " 次"
+          : "均衡拆分"
       : "";
     const items = active.map((n) => [n, n]);
     ["first", "second"].forEach((name, i) => {
@@ -579,6 +620,7 @@
       ...result.exceptions.map((r) => "仅与第 " + r.row + " 条不符　" + r.hypotheses.join(" / ")),
       result.remaining.map((k) => k + " " + label(model, k)).join(" / "),
       result.next ? "建议测量 " + pairName(result.next.pair) : "",
+      ...(result.witness ? witnessText(result.witness) : []),
       current.blocked.length ? "禁测 " + current.blocked.join("、") : "",
     ]
       .filter(Boolean)
@@ -604,6 +646,7 @@
       "<li>选择网络。橙色代表顶层，蓝色代表底层。图中菱形是考虑的断点，圆环是探针。</li>" +
       "<li>展开“落针位置”看白心标记，通孔要落在焊环上。点击小图定位。板图的顶层和底层按钮只切换显示，点“翻到背面”才会左右镜像。坐标始终沿用原设计。</li>" +
       "<li>按图测量或用下拉框自选。点击“通”或“断”，按钮里的数字是对应结果会留下的假设数。跳过只移除此测量组合。</li>" +
+      "<li>模型内只剩一个分组时，端点核对会建议补测。若读数和预期不符，请复测并检查是否有多处开路。核齐后仍不能排除通断表相同的其他缺陷。</li>" +
       "<li>没有实物时选一个故障，按“运行”模拟完整过程。切换网络会保留当前记录。关闭页面或刷新前请导出。</li>" +
       "<li>怀疑接触不良时打开“一次误读复核”，允许整轮有一条通断读数记反。不能排除持续接触不良。“首笔故意记反”只影响下一轮模拟，求解器不会利用这个标记。</li>" +
       "<li>如仍有歧义，查看“测试点优化”。在“验证与说明”里可核对指纹、假设位置与模拟依据。</li></ol>" +

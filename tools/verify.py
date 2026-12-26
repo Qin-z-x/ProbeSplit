@@ -13,7 +13,15 @@ from probesplit import ProbeError, __version__
 from probesplit.board import load, read_json, require, save_json
 from probesplit.bridge import digest
 from probesplit.report import render
-from tools import check_web, recheck_cam, recheck_landings, recheck_stencil, recheck_trials
+from tools import (
+    check_web,
+    omission_score,
+    recheck_cam,
+    recheck_landings,
+    recheck_partitions,
+    recheck_stencil,
+    recheck_trials,
+)
 from tools.demo import EX, ROOT, build
 
 
@@ -82,7 +90,7 @@ def metrics(bundle):
 
 def verify(require_web=False):
     def stage(i, title):
-        print(f"[{i}/6] {title}", flush=True)
+        print(f"[{i}/7] {title}", flush=True)
 
     require(not sys.flags.optimize, "请关闭 -O 优化再验收")
     stage(1, "单元测试、反例与输入保护")
@@ -110,7 +118,11 @@ def verify(require_web=False):
     stage(5, "翻转一次通断，逐项核对复核候选与追加步数")
     recovery = recheck_trials.run(bundle)
     require(recovery == read_json(ROOT / "evidence/rechecks.json"), "单次误读复核结果不符")
-    stage(6, "用 Node.js 比较网页端与 Python 的每一步决策")
+    stage(6, "读取原生缺铜试验，枚举双断边，检查同表反例")
+    omissions = omission_score.replay()
+    confirmations = recheck_partitions.run(bundle)
+    require(confirmations == read_json(ROOT / "evidence/partitions.json"), "端点核对复算不一致")
+    stage(7, "用 Node.js 比较网页端与 Python 的每一步决策")
     web = None
     if shutil.which("node"):
         web = check_web.main(bundle)
@@ -130,6 +142,8 @@ def verify(require_web=False):
         "stencil_checks": stencils,
         "nominal_landings": touches["summary"],
         "misread_recovery": recovery["summary"],
+        "partition_checks": confirmations["summary"],
+        "omission_trials": omissions["summary"],
         "web": web,
         "summary": {
             k: sum(r[k] for r in rows)
@@ -165,6 +179,11 @@ def main():
     checks = report["misread_recovery"]
     print(
         f"单次注错后恢复原有分组 {checks['restored_after_strict']} 条路径，复核时错误唯一定位 {checks['false_unique']} 次。"
+    )
+    parts = report["partition_checks"]
+    print(
+        f"双断边模拟 {parts['double']} 组。端点核对发现冲突 {parts['incompatible']} 组，"
+        f"另有 {parts['indistinguishable_from_model']} 组与模型中的通断表相同。"
     )
     return 0
 

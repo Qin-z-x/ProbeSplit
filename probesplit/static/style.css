@@ -695,6 +695,22 @@ dialog p {
   margin: 0;
   accent-color: var(--teal);
 }
+.partition-check {
+  margin-top: 9px;
+  border-top: 1px solid #244b451e;
+  padding-top: 7px;
+}
+.partition-check summary {
+  color: var(--teal);
+  font-size: 13px;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+}
+.summary .partition-check p {
+  margin-top: 6px;
+  font-size: 12px;
+}
 .misread-evidence {
   margin-top: 7px;
 }

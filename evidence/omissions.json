@@ -1,0 +1,2146 @@
+{
+  "schema": "splitlab.assessment/1",
+  "physical_test": false,
+  "readings": "as-exported manufacturing layers, no injected cuts",
+  "summary": {
+    "boards": 20,
+    "networks": 60,
+    "within_net": 200,
+    "between_net": 520,
+    "ratlines": 15,
+    "flawed_boards_without_ratlines": 6,
+    "intact_nets": 41,
+    "strict_steps": 95,
+    "confirm_steps": 31,
+    "single": 15,
+    "single_unique": 7,
+    "single_indistinguishable": 2,
+    "single_hidden": 6,
+    "double": 4,
+    "double_conflict": 3,
+    "double_same_table": 1
+  },
+  "boards": {
+    "M01": {
+      "ratlines": 0,
+      "nets": {
+        "STAR": {
+          "before": {
+            "state": "unique",
+            "candidates": [
+              "OK"
+            ],
+            "steps": 2,
+            "known": 3,
+            "needed": 0
+          },
+          "extra": 0,
+          "state": "unique",
+          "candidates": [
+            "OK"
+          ],
+          "conflict": [],
+          "path": [
+            [
+              "A1.1",
+              "B1.1",
+              "closed"
+            ],
+            [
+              "A1.1",
+              "C1.1",
+              "closed"
+            ]
+          ],
+          "vector": "111",
+          "omitted_sites": []
+        },
+        "LINK": {
+          "before": {
+            "state": "unique",
+            "candidates": [
+              "OK"
+            ],
+            "steps": 3,
+            "known": 6,
+            "needed": 0
+          },
+          "extra": 0,
+          "state": "unique",
+          "candidates": [
+            "OK"
+          ],
+          "conflict": [],
+          "path": [
+            [
+              "A2.1",
+              "C2.1",
+              "closed"
+            ],
+            [
+              "A2.1",
+              "B2.1",
+              "closed"
+            ],
+            [
+              "A2.1",
+              "D2.1",
+              "closed"
+            ]
+          ],
+          "vector": "111111",
+          "omitted_sites": []
+        },
+        "LOOP": {
+          "before": {
+            "state": "indistinguishable",
+            "candidates": [
+              "OK",
+              "T01",
+              "T02"
+            ],
+            "steps": 0,
+            "known": 0,
+            "needed": 1
+          },
+          "extra": 1,
+          "state": "indistinguishable",
+          "candidates": [
+            "OK",
+            "T01",
+            "T02"
+          ],
+          "conflict": [],
+          "path": [
+            [
+              "A3.1",
+              "B3.1",
+              "closed"
+            ]
+          ],
+          "vector": "1",
+          "omitted_sites": []
+        }
+      }
+    },
+    "M02": {
+      "ratlines": 1,
+      "nets": {
+        "STAR": {
+          "before": {
+            "state": "unique",
+            "candidates": [
+              "T01"
+            ],
+            "steps": 2,
+            "known": 2,
+            "needed": 1
+          },
+          "extra": 1,
+          "state": "unique",
+          "candidates": [
+            "T01"
+          ],
+          "conflict": [],
+          "path": [
+            [
+              "A1.1",
+              "B1.1",
+              "open"
+            ],
+            [
+              "A1.1",
+              "C1.1",
+              "open"
+            ],
+            [
+              "B1.1",
+              "C1.1",
+              "closed"
+            ]
+          ],
+          "vector": "001",
+          "omitted_sites": [
+            "T01"
+          ]
+        },
+        "LINK": {
+          "before": {
+            "state": "unique",
+            "candidates": [
+              "OK"
+            ],
+            "steps": 3,
+            "known": 6,
+            "needed": 0
+          },
+          "extra": 0,
+          "state": "unique",
+          "candidates": [
+            "OK"
+          ],
+          "conflict": [],
+          "path": [
+            [
+              "A2.1",
+              "C2.1",
+              "closed"
+            ],
+            [
+              "A2.1",
+              "B2.1",
+              "closed"
+            ],
+            [
+              "A2.1",
+              "D2.1",
+              "closed"
+            ]
+          ],
+          "vector": "111111",
+          "omitted_sites": []
+        },
+        "LOOP": {
+          "before": {
+            "state": "indistinguishable",
+            "candidates": [
+              "OK",
+              "T01",
+              "T02"
+            ],
+            "steps": 0,
+            "known": 0,
+            "needed": 1
+          },
+          "extra": 1,
+          "state": "indistinguishable",
+          "candidates": [
+            "OK",
+            "T01",
+            "T02"
+          ],
+          "conflict": [],
+          "path": [
+            [
+              "A3.1",
+              "B3.1",
+              "closed"
+            ]
+          ],
+          "vector": "1",
+          "omitted_sites": []
+        }
+      }
+    },
+    "M03": {
+      "ratlines": 1,
+      "nets": {
+        "STAR": {
+          "before": {
+            "state": "unique",
+            "candidates": [
+              "T03"
+            ],
+            "steps": 2,
+            "known": 3,
+            "needed": 0
+          },
+          "extra": 0,
+          "state": "unique",
+          "candidates": [
+            "T03"
+          ],
+          "conflict": [],
+          "path": [
+            [
+              "A1.1",
+              "B1.1",
+              "open"
+            ],
+            [
+              "A1.1",
+              "C1.1",
+              "closed"
+            ]
+          ],
+          "vector": "010",
+          "omitted_sites": [
+            "T03"
+          ]
+        },
+        "LINK": {
+          "before": {
+            "state": "unique",
+            "candidates": [
+              "OK"
+            ],
+            "steps": 3,
+            "known": 6,
+            "needed": 0
+          },
+          "extra": 0,
+          "state": "unique",
+          "candidates": [
+            "OK"
+          ],
+          "conflict": [],
+          "path": [
+            [
+              "A2.1",
+              "C2.1",
+              "closed"
+            ],
+            [
+              "A2.1",
+              "B2.1",
+              "closed"
+            ],
+            [
+              "A2.1",
+              "D2.1",
+              "closed"
+            ]
+          ],
+          "vector": "111111",
+          "omitted_sites": []
+        },
+        "LOOP": {
+          "before": {
+            "state": "indistinguishable",
+            "candidates": [
+              "OK",
+              "T01",
+              "T02"
+            ],
+            "steps": 0,
+            "known": 0,
+            "needed": 1
+          },
+          "extra": 1,
+          "state": "indistinguishable",
+          "candidates": [
+            "OK",
+            "T01",
+            "T02"
+          ],
+          "conflict": [],
+          "path": [
+            [
+              "A3.1",
+              "B3.1",
+              "closed"
+            ]
+          ],
+          "vector": "1",
+          "omitted_sites": []
+        }
+      }
+    },
+    "M04": {
+      "ratlines": 1,
+      "nets": {
+        "STAR": {
+          "before": {
+            "state": "unique",
+            "candidates": [
+              "T02"
+            ],
+            "steps": 2,
+            "known": 3,
+            "needed": 0
+          },
+          "extra": 0,
+          "state": "unique",
+          "candidates": [
+            "T02"
+          ],
+          "conflict": [],
+          "path": [
+            [
+              "A1.1",
+              "B1.1",
+              "closed"
+            ],
+            [
+              "A1.1",
+              "C1.1",
+              "open"
+            ]
+          ],
+          "vector": "100",
+          "omitted_sites": [
+            "T02"
+          ]
+        },
+        "LINK": {
+          "before": {
+            "state": "unique",
+            "candidates": [
+              "OK"
+            ],
+            "steps": 3,
+            "known": 6,
+            "needed": 0
+          },
+          "extra": 0,
+          "state": "unique",
+          "candidates": [
+            "OK"
+          ],
+          "conflict": [],
+          "path": [
+            [
+              "A2.1",
+              "C2.1",
+              "closed"
+            ],
+            [
+              "A2.1",
+              "B2.1",
+              "closed"
+            ],
+            [
+              "A2.1",
+              "D2.1",
+              "closed"
+            ]
+          ],
+          "vector": "111111",
+          "omitted_sites": []
+        },
+        "LOOP": {
+          "before": {
+            "state": "indistinguishable",
+            "candidates": [
+              "OK",
+              "T01",
+              "T02"
+            ],
+            "steps": 0,
+            "known": 0,
+            "needed": 1
+          },
+          "extra": 1,
+          "state": "indistinguishable",
+          "candidates": [
+            "OK",
+            "T01",
+            "T02"
+          ],
+          "conflict": [],
+          "path": [
+            [
+              "A3.1",
+              "B3.1",
+              "closed"
+            ]
+          ],
+          "vector": "1",
+          "omitted_sites": []
+        }
+      }
+    },
+    "M05": {
+      "ratlines": 1,
+      "nets": {
+        "STAR": {
+          "before": {
+            "state": "unique",
+            "candidates": [
+              "OK"
+            ],
+            "steps": 2,
+            "known": 3,
+            "needed": 0
+          },
+          "extra": 0,
+          "state": "unique",
+          "candidates": [
+            "OK"
+          ],
+          "conflict": [],
+          "path": [
+            [
+              "A1.1",
+              "B1.1",
+              "closed"
+            ],
+            [
+              "A1.1",
+              "C1.1",
+              "closed"
+            ]
+          ],
+          "vector": "111",
+          "omitted_sites": []
+        },
+        "LINK": {
+          "before": {
+            "state": "unique",
+            "candidates": [
+              "T02"
+            ],
+            "steps": 3,
+            "known": 4,
+            "needed": 1
+          },
+          "extra": 1,
+          "state": "unique",
+          "candidates": [
+            "T02"
+          ],
+          "conflict": [],
+          "path": [
+            [
+              "A2.1",
+              "C2.1",
+              "open"
+            ],
+            [
+              "B2.1",
+              "D2.1",
+              "closed"
+            ],
+            [
+              "A2.1",
+              "B2.1",
+              "open"
+            ],
+            [
+              "B2.1",
+              "C2.1",
+              "closed"
+            ]
+          ],
+          "vector": "000111",
+          "omitted_sites": [
+            "T02"
+          ]
+        },
+        "LOOP": {
+          "before": {
+            "state": "indistinguishable",
+            "candidates": [
+              "OK",
+              "T01",
+              "T02"
+            ],
+            "steps": 0,
+            "known": 0,
+            "needed": 1
+          },
+          "extra": 1,
+          "state": "indistinguishable",
+          "candidates": [
+            "OK",
+            "T01",
+            "T02"
+          ],
+          "conflict": [],
+          "path": [
+            [
+              "A3.1",
+              "B3.1",
+              "closed"
+            ]
+          ],
+          "vector": "1",
+          "omitted_sites": []
+        }
+      }
+    },
+    "M06": {
+      "ratlines": 1,
+      "nets": {
+        "STAR": {
+          "before": {
+            "state": "unique",
+            "candidates": [
+              "OK"
+            ],
+            "steps": 2,
+            "known": 3,
+            "needed": 0
+          },
+          "extra": 0,
+          "state": "unique",
+          "candidates": [
+            "OK"
+          ],
+          "conflict": [],
+          "path": [
+            [
+              "A1.1",
+              "B1.1",
+              "closed"
+            ],
+            [
+              "A1.1",
+              "C1.1",
+              "closed"
+            ]
+          ],
+          "vector": "111",
+          "omitted_sites": []
+        },
+        "LINK": {
+          "before": {
+            "state": "unique",
+            "candidates": [
+              "T01"
+            ],
+            "steps": 2,
+            "known": 3,
+            "needed": 1
+          },
+          "extra": 1,
+          "state": "unique",
+          "candidates": [
+            "T01"
+          ],
+          "conflict": [],
+          "path": [
+            [
+              "A2.1",
+              "C2.1",
+              "closed"
+            ],
+            [
+              "A2.1",
+              "B2.1",
+              "open"
+            ],
+            [
+              "A2.1",
+              "D2.1",
+              "closed"
+            ]
+          ],
+          "vector": "011001",
+          "omitted_sites": [
+            "T01"
+          ]
+        },
+        "LOOP": {
+          "before": {
+            "state": "indistinguishable",
+            "candidates": [
+              "OK",
+              "T01",
+              "T02"
+            ],
+            "steps": 0,
+            "known": 0,
+            "needed": 1
+          },
+          "extra": 1,
+          "state": "indistinguishable",
+          "candidates": [
+            "OK",
+            "T01",
+            "T02"
+          ],
+          "conflict": [],
+          "path": [
+            [
+              "A3.1",
+              "B3.1",
+              "closed"
+            ]
+          ],
+          "vector": "1",
+          "omitted_sites": []
+        }
+      }
+    },
+    "M07": {
+      "ratlines": 1,
+      "nets": {
+        "STAR": {
+          "before": {
+            "state": "unique",
+            "candidates": [
+              "OK"
+            ],
+            "steps": 2,
+            "known": 3,
+            "needed": 0
+          },
+          "extra": 0,
+          "state": "unique",
+          "candidates": [
+            "OK"
+          ],
+          "conflict": [],
+          "path": [
+            [
+              "A1.1",
+              "B1.1",
+              "closed"
+            ],
+            [
+              "A1.1",
+              "C1.1",
+              "closed"
+            ]
+          ],
+          "vector": "111",
+          "omitted_sites": []
+        },
+        "LINK": {
+          "before": {
+            "state": "indistinguishable",
+            "candidates": [
+              "T03",
+              "V01"
+            ],
+            "steps": 2,
+            "known": 2,
+            "needed": 2
+          },
+          "extra": 2,
+          "state": "indistinguishable",
+          "candidates": [
+            "T03",
+            "V01"
+          ],
+          "conflict": [],
+          "path": [
+            [
+              "A2.1",
+              "C2.1",
+              "open"
+            ],
+            [
+              "B2.1",
+              "D2.1",
+              "open"
+            ],
+            [
+              "A2.1",
+              "B2.1",
+              "closed"
+            ],
+            [
+              "C2.1",
+              "D2.1",
+              "closed"
+            ]
+          ],
+          "vector": "100001",
+          "omitted_sites": [
+            "T03"
+          ]
+        },
+        "LOOP": {
+          "before": {
+            "state": "indistinguishable",
+            "candidates": [
+              "OK",
+              "T01",
+              "T02"
+            ],
+            "steps": 0,
+            "known": 0,
+            "needed": 1
+          },
+          "extra": 1,
+          "state": "indistinguishable",
+          "candidates": [
+            "OK",
+            "T01",
+            "T02"
+          ],
+          "conflict": [],
+          "path": [
+            [
+              "A3.1",
+              "B3.1",
+              "closed"
+            ]
+          ],
+          "vector": "1",
+          "omitted_sites": []
+        }
+      }
+    },
+    "M08": {
+      "ratlines": 1,
+      "nets": {
+        "STAR": {
+          "before": {
+            "state": "unique",
+            "candidates": [
+              "OK"
+            ],
+            "steps": 2,
+            "known": 3,
+            "needed": 0
+          },
+          "extra": 0,
+          "state": "unique",
+          "candidates": [
+            "OK"
+          ],
+          "conflict": [],
+          "path": [
+            [
+              "A1.1",
+              "B1.1",
+              "closed"
+            ],
+            [
+              "A1.1",
+              "C1.1",
+              "closed"
+            ]
+          ],
+          "vector": "111",
+          "omitted_sites": []
+        },
+        "LINK": {
+          "before": {
+            "state": "unique",
+            "candidates": [
+              "T05"
+            ],
+            "steps": 3,
+            "known": 6,
+            "needed": 0
+          },
+          "extra": 0,
+          "state": "unique",
+          "candidates": [
+            "T05"
+          ],
+          "conflict": [],
+          "path": [
+            [
+              "A2.1",
+              "C2.1",
+              "open"
+            ],
+            [
+              "B2.1",
+              "D2.1",
+              "closed"
+            ],
+            [
+              "A2.1",
+              "B2.1",
+              "closed"
+            ]
+          ],
+          "vector": "101010",
+          "omitted_sites": [
+            "T05"
+          ]
+        },
+        "LOOP": {
+          "before": {
+            "state": "indistinguishable",
+            "candidates": [
+              "OK",
+              "T01",
+              "T02"
+            ],
+            "steps": 0,
+            "known": 0,
+            "needed": 1
+          },
+          "extra": 1,
+          "state": "indistinguishable",
+          "candidates": [
+            "OK",
+            "T01",
+            "T02"
+          ],
+          "conflict": [],
+          "path": [
+            [
+              "A3.1",
+              "B3.1",
+              "closed"
+            ]
+          ],
+          "vector": "1",
+          "omitted_sites": []
+        }
+      }
+    },
+    "M09": {
+      "ratlines": 1,
+      "nets": {
+        "STAR": {
+          "before": {
+            "state": "unique",
+            "candidates": [
+              "OK"
+            ],
+            "steps": 2,
+            "known": 3,
+            "needed": 0
+          },
+          "extra": 0,
+          "state": "unique",
+          "candidates": [
+            "OK"
+          ],
+          "conflict": [],
+          "path": [
+            [
+              "A1.1",
+              "B1.1",
+              "closed"
+            ],
+            [
+              "A1.1",
+              "C1.1",
+              "closed"
+            ]
+          ],
+          "vector": "111",
+          "omitted_sites": []
+        },
+        "LINK": {
+          "before": {
+            "state": "unique",
+            "candidates": [
+              "T04"
+            ],
+            "steps": 3,
+            "known": 6,
+            "needed": 0
+          },
+          "extra": 0,
+          "state": "unique",
+          "candidates": [
+            "T04"
+          ],
+          "conflict": [],
+          "path": [
+            [
+              "A2.1",
+              "C2.1",
+              "closed"
+            ],
+            [
+              "A2.1",
+              "B2.1",
+              "closed"
+            ],
+            [
+              "A2.1",
+              "D2.1",
+              "open"
+            ]
+          ],
+          "vector": "110100",
+          "omitted_sites": [
+            "T04"
+          ]
+        },
+        "LOOP": {
+          "before": {
+            "state": "indistinguishable",
+            "candidates": [
+              "OK",
+              "T01",
+              "T02"
+            ],
+            "steps": 0,
+            "known": 0,
+            "needed": 1
+          },
+          "extra": 1,
+          "state": "indistinguishable",
+          "candidates": [
+            "OK",
+            "T01",
+            "T02"
+          ],
+          "conflict": [],
+          "path": [
+            [
+              "A3.1",
+              "B3.1",
+              "closed"
+            ]
+          ],
+          "vector": "1",
+          "omitted_sites": []
+        }
+      }
+    },
+    "M10": {
+      "ratlines": 0,
+      "nets": {
+        "STAR": {
+          "before": {
+            "state": "unique",
+            "candidates": [
+              "OK"
+            ],
+            "steps": 2,
+            "known": 3,
+            "needed": 0
+          },
+          "extra": 0,
+          "state": "unique",
+          "candidates": [
+            "OK"
+          ],
+          "conflict": [],
+          "path": [
+            [
+              "A1.1",
+              "B1.1",
+              "closed"
+            ],
+            [
+              "A1.1",
+              "C1.1",
+              "closed"
+            ]
+          ],
+          "vector": "111",
+          "omitted_sites": []
+        },
+        "LINK": {
+          "before": {
+            "state": "unique",
+            "candidates": [
+              "OK"
+            ],
+            "steps": 3,
+            "known": 6,
+            "needed": 0
+          },
+          "extra": 0,
+          "state": "unique",
+          "candidates": [
+            "OK"
+          ],
+          "conflict": [],
+          "path": [
+            [
+              "A2.1",
+              "C2.1",
+              "closed"
+            ],
+            [
+              "A2.1",
+              "B2.1",
+              "closed"
+            ],
+            [
+              "A2.1",
+              "D2.1",
+              "closed"
+            ]
+          ],
+          "vector": "111111",
+          "omitted_sites": []
+        },
+        "LOOP": {
+          "before": {
+            "state": "indistinguishable",
+            "candidates": [
+              "OK",
+              "T01",
+              "T02"
+            ],
+            "steps": 0,
+            "known": 0,
+            "needed": 1
+          },
+          "extra": 1,
+          "state": "indistinguishable",
+          "candidates": [
+            "OK",
+            "T01",
+            "T02"
+          ],
+          "conflict": [],
+          "path": [
+            [
+              "A3.1",
+              "B3.1",
+              "closed"
+            ]
+          ],
+          "vector": "1",
+          "omitted_sites": [
+            "T02"
+          ]
+        }
+      }
+    },
+    "M11": {
+      "ratlines": 0,
+      "nets": {
+        "STAR": {
+          "before": {
+            "state": "unique",
+            "candidates": [
+              "OK"
+            ],
+            "steps": 2,
+            "known": 3,
+            "needed": 0
+          },
+          "extra": 0,
+          "state": "unique",
+          "candidates": [
+            "OK"
+          ],
+          "conflict": [],
+          "path": [
+            [
+              "A1.1",
+              "B1.1",
+              "closed"
+            ],
+            [
+              "A1.1",
+              "C1.1",
+              "closed"
+            ]
+          ],
+          "vector": "111",
+          "omitted_sites": []
+        },
+        "LINK": {
+          "before": {
+            "state": "unique",
+            "candidates": [
+              "OK"
+            ],
+            "steps": 3,
+            "known": 6,
+            "needed": 0
+          },
+          "extra": 0,
+          "state": "unique",
+          "candidates": [
+            "OK"
+          ],
+          "conflict": [],
+          "path": [
+            [
+              "A2.1",
+              "C2.1",
+              "closed"
+            ],
+            [
+              "A2.1",
+              "B2.1",
+              "closed"
+            ],
+            [
+              "A2.1",
+              "D2.1",
+              "closed"
+            ]
+          ],
+          "vector": "111111",
+          "omitted_sites": []
+        },
+        "LOOP": {
+          "before": {
+            "state": "indistinguishable",
+            "candidates": [
+              "OK",
+              "T01",
+              "T02"
+            ],
+            "steps": 0,
+            "known": 0,
+            "needed": 1
+          },
+          "extra": 1,
+          "state": "indistinguishable",
+          "candidates": [
+            "OK",
+            "T01",
+            "T02"
+          ],
+          "conflict": [],
+          "path": [
+            [
+              "A3.1",
+              "B3.1",
+              "closed"
+            ]
+          ],
+          "vector": "1",
+          "omitted_sites": [
+            "T02"
+          ]
+        }
+      }
+    },
+    "M12": {
+      "ratlines": 0,
+      "nets": {
+        "STAR": {
+          "before": {
+            "state": "unique",
+            "candidates": [
+              "OK"
+            ],
+            "steps": 2,
+            "known": 3,
+            "needed": 0
+          },
+          "extra": 0,
+          "state": "unique",
+          "candidates": [
+            "OK"
+          ],
+          "conflict": [],
+          "path": [
+            [
+              "A1.1",
+              "B1.1",
+              "closed"
+            ],
+            [
+              "A1.1",
+              "C1.1",
+              "closed"
+            ]
+          ],
+          "vector": "111",
+          "omitted_sites": []
+        },
+        "LINK": {
+          "before": {
+            "state": "unique",
+            "candidates": [
+              "OK"
+            ],
+            "steps": 3,
+            "known": 6,
+            "needed": 0
+          },
+          "extra": 0,
+          "state": "unique",
+          "candidates": [
+            "OK"
+          ],
+          "conflict": [],
+          "path": [
+            [
+              "A2.1",
+              "C2.1",
+              "closed"
+            ],
+            [
+              "A2.1",
+              "B2.1",
+              "closed"
+            ],
+            [
+              "A2.1",
+              "D2.1",
+              "closed"
+            ]
+          ],
+          "vector": "111111",
+          "omitted_sites": []
+        },
+        "LOOP": {
+          "before": {
+            "state": "indistinguishable",
+            "candidates": [
+              "OK",
+              "T01",
+              "T02"
+            ],
+            "steps": 0,
+            "known": 0,
+            "needed": 1
+          },
+          "extra": 1,
+          "state": "indistinguishable",
+          "candidates": [
+            "OK",
+            "T01",
+            "T02"
+          ],
+          "conflict": [],
+          "path": [
+            [
+              "A3.1",
+              "B3.1",
+              "closed"
+            ]
+          ],
+          "vector": "1",
+          "omitted_sites": [
+            "T02"
+          ]
+        }
+      }
+    },
+    "M13": {
+      "ratlines": 0,
+      "nets": {
+        "STAR": {
+          "before": {
+            "state": "unique",
+            "candidates": [
+              "OK"
+            ],
+            "steps": 2,
+            "known": 3,
+            "needed": 0
+          },
+          "extra": 0,
+          "state": "unique",
+          "candidates": [
+            "OK"
+          ],
+          "conflict": [],
+          "path": [
+            [
+              "A1.1",
+              "B1.1",
+              "closed"
+            ],
+            [
+              "A1.1",
+              "C1.1",
+              "closed"
+            ]
+          ],
+          "vector": "111",
+          "omitted_sites": []
+        },
+        "LINK": {
+          "before": {
+            "state": "unique",
+            "candidates": [
+              "OK"
+            ],
+            "steps": 3,
+            "known": 6,
+            "needed": 0
+          },
+          "extra": 0,
+          "state": "unique",
+          "candidates": [
+            "OK"
+          ],
+          "conflict": [],
+          "path": [
+            [
+              "A2.1",
+              "C2.1",
+              "closed"
+            ],
+            [
+              "A2.1",
+              "B2.1",
+              "closed"
+            ],
+            [
+              "A2.1",
+              "D2.1",
+              "closed"
+            ]
+          ],
+          "vector": "111111",
+          "omitted_sites": []
+        },
+        "LOOP": {
+          "before": {
+            "state": "indistinguishable",
+            "candidates": [
+              "OK",
+              "T01",
+              "T02"
+            ],
+            "steps": 0,
+            "known": 0,
+            "needed": 1
+          },
+          "extra": 1,
+          "state": "indistinguishable",
+          "candidates": [
+            "OK",
+            "T01",
+            "T02"
+          ],
+          "conflict": [],
+          "path": [
+            [
+              "A3.1",
+              "B3.1",
+              "closed"
+            ]
+          ],
+          "vector": "1",
+          "omitted_sites": [
+            "T01"
+          ]
+        }
+      }
+    },
+    "M14": {
+      "ratlines": 0,
+      "nets": {
+        "STAR": {
+          "before": {
+            "state": "unique",
+            "candidates": [
+              "OK"
+            ],
+            "steps": 2,
+            "known": 3,
+            "needed": 0
+          },
+          "extra": 0,
+          "state": "unique",
+          "candidates": [
+            "OK"
+          ],
+          "conflict": [],
+          "path": [
+            [
+              "A1.1",
+              "B1.1",
+              "closed"
+            ],
+            [
+              "A1.1",
+              "C1.1",
+              "closed"
+            ]
+          ],
+          "vector": "111",
+          "omitted_sites": []
+        },
+        "LINK": {
+          "before": {
+            "state": "unique",
+            "candidates": [
+              "OK"
+            ],
+            "steps": 3,
+            "known": 6,
+            "needed": 0
+          },
+          "extra": 0,
+          "state": "unique",
+          "candidates": [
+            "OK"
+          ],
+          "conflict": [],
+          "path": [
+            [
+              "A2.1",
+              "C2.1",
+              "closed"
+            ],
+            [
+              "A2.1",
+              "B2.1",
+              "closed"
+            ],
+            [
+              "A2.1",
+              "D2.1",
+              "closed"
+            ]
+          ],
+          "vector": "111111",
+          "omitted_sites": []
+        },
+        "LOOP": {
+          "before": {
+            "state": "indistinguishable",
+            "candidates": [
+              "OK",
+              "T01",
+              "T02"
+            ],
+            "steps": 0,
+            "known": 0,
+            "needed": 1
+          },
+          "extra": 1,
+          "state": "indistinguishable",
+          "candidates": [
+            "OK",
+            "T01",
+            "T02"
+          ],
+          "conflict": [],
+          "path": [
+            [
+              "A3.1",
+              "B3.1",
+              "closed"
+            ]
+          ],
+          "vector": "1",
+          "omitted_sites": [
+            "T01"
+          ]
+        }
+      }
+    },
+    "M15": {
+      "ratlines": 0,
+      "nets": {
+        "STAR": {
+          "before": {
+            "state": "unique",
+            "candidates": [
+              "OK"
+            ],
+            "steps": 2,
+            "known": 3,
+            "needed": 0
+          },
+          "extra": 0,
+          "state": "unique",
+          "candidates": [
+            "OK"
+          ],
+          "conflict": [],
+          "path": [
+            [
+              "A1.1",
+              "B1.1",
+              "closed"
+            ],
+            [
+              "A1.1",
+              "C1.1",
+              "closed"
+            ]
+          ],
+          "vector": "111",
+          "omitted_sites": []
+        },
+        "LINK": {
+          "before": {
+            "state": "unique",
+            "candidates": [
+              "OK"
+            ],
+            "steps": 3,
+            "known": 6,
+            "needed": 0
+          },
+          "extra": 0,
+          "state": "unique",
+          "candidates": [
+            "OK"
+          ],
+          "conflict": [],
+          "path": [
+            [
+              "A2.1",
+              "C2.1",
+              "closed"
+            ],
+            [
+              "A2.1",
+              "B2.1",
+              "closed"
+            ],
+            [
+              "A2.1",
+              "D2.1",
+              "closed"
+            ]
+          ],
+          "vector": "111111",
+          "omitted_sites": []
+        },
+        "LOOP": {
+          "before": {
+            "state": "indistinguishable",
+            "candidates": [
+              "OK",
+              "T01",
+              "T02"
+            ],
+            "steps": 0,
+            "known": 0,
+            "needed": 1
+          },
+          "extra": 1,
+          "state": "indistinguishable",
+          "candidates": [
+            "OK",
+            "T01",
+            "T02"
+          ],
+          "conflict": [],
+          "path": [
+            [
+              "A3.1",
+              "B3.1",
+              "closed"
+            ]
+          ],
+          "vector": "1",
+          "omitted_sites": [
+            "T01"
+          ]
+        }
+      }
+    },
+    "M16": {
+      "ratlines": 1,
+      "nets": {
+        "STAR": {
+          "before": {
+            "state": "unique",
+            "candidates": [
+              "OK"
+            ],
+            "steps": 2,
+            "known": 3,
+            "needed": 0
+          },
+          "extra": 0,
+          "state": "unique",
+          "candidates": [
+            "OK"
+          ],
+          "conflict": [],
+          "path": [
+            [
+              "A1.1",
+              "B1.1",
+              "closed"
+            ],
+            [
+              "A1.1",
+              "C1.1",
+              "closed"
+            ]
+          ],
+          "vector": "111",
+          "omitted_sites": []
+        },
+        "LINK": {
+          "before": {
+            "state": "indistinguishable",
+            "candidates": [
+              "T03",
+              "V01"
+            ],
+            "steps": 2,
+            "known": 2,
+            "needed": 2
+          },
+          "extra": 2,
+          "state": "indistinguishable",
+          "candidates": [
+            "T03",
+            "V01"
+          ],
+          "conflict": [],
+          "path": [
+            [
+              "A2.1",
+              "C2.1",
+              "open"
+            ],
+            [
+              "B2.1",
+              "D2.1",
+              "open"
+            ],
+            [
+              "A2.1",
+              "B2.1",
+              "closed"
+            ],
+            [
+              "C2.1",
+              "D2.1",
+              "closed"
+            ]
+          ],
+          "vector": "100001",
+          "omitted_sites": [
+            "V01"
+          ]
+        },
+        "LOOP": {
+          "before": {
+            "state": "indistinguishable",
+            "candidates": [
+              "OK",
+              "T01",
+              "T02"
+            ],
+            "steps": 0,
+            "known": 0,
+            "needed": 1
+          },
+          "extra": 1,
+          "state": "indistinguishable",
+          "candidates": [
+            "OK",
+            "T01",
+            "T02"
+          ],
+          "conflict": [],
+          "path": [
+            [
+              "A3.1",
+              "B3.1",
+              "closed"
+            ]
+          ],
+          "vector": "1",
+          "omitted_sites": []
+        }
+      }
+    },
+    "M17": {
+      "ratlines": 2,
+      "nets": {
+        "STAR": {
+          "before": {
+            "state": "unique",
+            "candidates": [
+              "T01"
+            ],
+            "steps": 2,
+            "known": 2,
+            "needed": 1
+          },
+          "extra": 1,
+          "state": "conflict",
+          "candidates": [],
+          "conflict": [
+            1,
+            2,
+            3
+          ],
+          "path": [
+            [
+              "A1.1",
+              "B1.1",
+              "open"
+            ],
+            [
+              "A1.1",
+              "C1.1",
+              "open"
+            ],
+            [
+              "B1.1",
+              "C1.1",
+              "open"
+            ]
+          ],
+          "vector": "000",
+          "omitted_sites": [
+            "T01",
+            "T03"
+          ]
+        },
+        "LINK": {
+          "before": {
+            "state": "unique",
+            "candidates": [
+              "OK"
+            ],
+            "steps": 3,
+            "known": 6,
+            "needed": 0
+          },
+          "extra": 0,
+          "state": "unique",
+          "candidates": [
+            "OK"
+          ],
+          "conflict": [],
+          "path": [
+            [
+              "A2.1",
+              "C2.1",
+              "closed"
+            ],
+            [
+              "A2.1",
+              "B2.1",
+              "closed"
+            ],
+            [
+              "A2.1",
+              "D2.1",
+              "closed"
+            ]
+          ],
+          "vector": "111111",
+          "omitted_sites": []
+        },
+        "LOOP": {
+          "before": {
+            "state": "indistinguishable",
+            "candidates": [
+              "OK",
+              "T01",
+              "T02"
+            ],
+            "steps": 0,
+            "known": 0,
+            "needed": 1
+          },
+          "extra": 1,
+          "state": "indistinguishable",
+          "candidates": [
+            "OK",
+            "T01",
+            "T02"
+          ],
+          "conflict": [],
+          "path": [
+            [
+              "A3.1",
+              "B3.1",
+              "closed"
+            ]
+          ],
+          "vector": "1",
+          "omitted_sites": []
+        }
+      }
+    },
+    "M18": {
+      "ratlines": 2,
+      "nets": {
+        "STAR": {
+          "before": {
+            "state": "unique",
+            "candidates": [
+              "OK"
+            ],
+            "steps": 2,
+            "known": 3,
+            "needed": 0
+          },
+          "extra": 0,
+          "state": "unique",
+          "candidates": [
+            "OK"
+          ],
+          "conflict": [],
+          "path": [
+            [
+              "A1.1",
+              "B1.1",
+              "closed"
+            ],
+            [
+              "A1.1",
+              "C1.1",
+              "closed"
+            ]
+          ],
+          "vector": "111",
+          "omitted_sites": []
+        },
+        "LINK": {
+          "before": {
+            "state": "indistinguishable",
+            "candidates": [
+              "T03",
+              "V01"
+            ],
+            "steps": 2,
+            "known": 2,
+            "needed": 2
+          },
+          "extra": 1,
+          "state": "conflict",
+          "candidates": [],
+          "conflict": [
+            1,
+            2,
+            3
+          ],
+          "path": [
+            [
+              "A2.1",
+              "C2.1",
+              "open"
+            ],
+            [
+              "B2.1",
+              "D2.1",
+              "open"
+            ],
+            [
+              "A2.1",
+              "B2.1",
+              "open"
+            ]
+          ],
+          "vector": "000100",
+          "omitted_sites": [
+            "T02",
+            "T04"
+          ]
+        },
+        "LOOP": {
+          "before": {
+            "state": "indistinguishable",
+            "candidates": [
+              "OK",
+              "T01",
+              "T02"
+            ],
+            "steps": 0,
+            "known": 0,
+            "needed": 1
+          },
+          "extra": 1,
+          "state": "indistinguishable",
+          "candidates": [
+            "OK",
+            "T01",
+            "T02"
+          ],
+          "conflict": [],
+          "path": [
+            [
+              "A3.1",
+              "B3.1",
+              "closed"
+            ]
+          ],
+          "vector": "1",
+          "omitted_sites": []
+        }
+      }
+    },
+    "M19": {
+      "ratlines": 1,
+      "nets": {
+        "STAR": {
+          "before": {
+            "state": "unique",
+            "candidates": [
+              "OK"
+            ],
+            "steps": 2,
+            "known": 3,
+            "needed": 0
+          },
+          "extra": 0,
+          "state": "unique",
+          "candidates": [
+            "OK"
+          ],
+          "conflict": [],
+          "path": [
+            [
+              "A1.1",
+              "B1.1",
+              "closed"
+            ],
+            [
+              "A1.1",
+              "C1.1",
+              "closed"
+            ]
+          ],
+          "vector": "111",
+          "omitted_sites": []
+        },
+        "LINK": {
+          "before": {
+            "state": "unique",
+            "candidates": [
+              "OK"
+            ],
+            "steps": 3,
+            "known": 6,
+            "needed": 0
+          },
+          "extra": 0,
+          "state": "unique",
+          "candidates": [
+            "OK"
+          ],
+          "conflict": [],
+          "path": [
+            [
+              "A2.1",
+              "C2.1",
+              "closed"
+            ],
+            [
+              "A2.1",
+              "B2.1",
+              "closed"
+            ],
+            [
+              "A2.1",
+              "D2.1",
+              "closed"
+            ]
+          ],
+          "vector": "111111",
+          "omitted_sites": []
+        },
+        "LOOP": {
+          "before": {
+            "state": "indistinguishable",
+            "candidates": [
+              "OK",
+              "T01",
+              "T02"
+            ],
+            "steps": 0,
+            "known": 0,
+            "needed": 1
+          },
+          "extra": 1,
+          "state": "conflict",
+          "candidates": [],
+          "conflict": [
+            1
+          ],
+          "path": [
+            [
+              "A3.1",
+              "B3.1",
+              "open"
+            ]
+          ],
+          "vector": "0",
+          "omitted_sites": [
+            "T02",
+            "T01"
+          ]
+        }
+      }
+    },
+    "M20": {
+      "ratlines": 1,
+      "nets": {
+        "STAR": {
+          "before": {
+            "state": "unique",
+            "candidates": [
+              "OK"
+            ],
+            "steps": 2,
+            "known": 3,
+            "needed": 0
+          },
+          "extra": 0,
+          "state": "unique",
+          "candidates": [
+            "OK"
+          ],
+          "conflict": [],
+          "path": [
+            [
+              "A1.1",
+              "B1.1",
+              "closed"
+            ],
+            [
+              "A1.1",
+              "C1.1",
+              "closed"
+            ]
+          ],
+          "vector": "111",
+          "omitted_sites": []
+        },
+        "LINK": {
+          "before": {
+            "state": "indistinguishable",
+            "candidates": [
+              "T03",
+              "V01"
+            ],
+            "steps": 2,
+            "known": 2,
+            "needed": 2
+          },
+          "extra": 2,
+          "state": "indistinguishable",
+          "candidates": [
+            "T03",
+            "V01"
+          ],
+          "conflict": [],
+          "path": [
+            [
+              "A2.1",
+              "C2.1",
+              "open"
+            ],
+            [
+              "B2.1",
+              "D2.1",
+              "open"
+            ],
+            [
+              "A2.1",
+              "B2.1",
+              "closed"
+            ],
+            [
+              "C2.1",
+              "D2.1",
+              "closed"
+            ]
+          ],
+          "vector": "100001",
+          "omitted_sites": [
+            "T03",
+            "V01"
+          ]
+        },
+        "LOOP": {
+          "before": {
+            "state": "indistinguishable",
+            "candidates": [
+              "OK",
+              "T01",
+              "T02"
+            ],
+            "steps": 0,
+            "known": 0,
+            "needed": 1
+          },
+          "extra": 1,
+          "state": "indistinguishable",
+          "candidates": [
+            "OK",
+            "T01",
+            "T02"
+          ],
+          "conflict": [],
+          "path": [
+            [
+              "A3.1",
+              "B3.1",
+              "closed"
+            ]
+          ],
+          "vector": "1",
+          "omitted_sites": []
+        }
+      }
+    }
+  }
+}

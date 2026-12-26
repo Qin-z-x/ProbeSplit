@@ -98,7 +98,28 @@ def model_trials(study, rng, expected):
             guarded += 1
             if real not in status["remaining"] or len(rows) > 2 * len(study.keys):
                 raise AssertionError("Guard lost truth or failed to stop")
-    return trials, guarded
+    confirmations = 0
+    for real in study.keys:
+        rows = []
+        status = study.analyze()
+        while status["next"]:
+            pair = status["next"]["pair"]
+            rows.append(Reading(pair, study.simulate(real, pair), "simulation"))
+            status = study.analyze(rows)
+        while status["witness"]["checks"]:
+            pair = status["witness"]["checks"][0]["pair"]
+            value = study.simulate(real, pair)
+            opposite = "open" if value == "closed" else "closed"
+            invalid = compare_step([*rows, Reading(pair, opposite)], [], False)
+            if invalid["state"] != "conflict":
+                raise AssertionError("contrary partition check was not detected")
+            confirmations += 1
+            rows.append(Reading(pair, value, "simulation"))
+            status = compare_step(rows, [], False)
+            confirmations += 1
+        if status["witness"]["needed"] or real not in status["remaining"]:
+            raise AssertionError("the terminal table was not certified")
+    return trials, guarded, confirmations
 
 
 def main(bench=None):
@@ -108,6 +129,7 @@ def main(bench=None):
     expected = []
     data = []
     guarded = 0
+    confirmations = 0
     for item in bench.cases:
         c = Copper(bench.boards[item["board"]], item["net"])
         study = study_for(
@@ -119,8 +141,9 @@ def main(bench=None):
                 "order": item["matrix"]["terminals"],
             },
         )
-        trials, count = model_trials(study, rng, expected)
+        trials, count, extra_count = model_trials(study, rng, expected)
         guarded += count
+        confirmations += extra_count
         data.append({"model": {k: item[k] for k in ["net", "model", "matrix"]}, "trials": trials})
     # An independent larger graph exercises the fallback above 12 classes.
     labels = {f"P{i:02}": i for i in range(16)}
@@ -163,7 +186,13 @@ def main(bench=None):
     )
     tips = json.loads(drawing.stdout)
     print(f"checked {tips['pairs']} probe combinations from both sides")
-    return {"decisions": len(expected), "models": len(data), "rechecks": guarded, "tips": tips}
+    return {
+        "decisions": len(expected),
+        "models": len(data),
+        "rechecks": guarded,
+        "witness": confirmations,
+        "tips": tips,
+    }
 
 
 if __name__ == "__main__":

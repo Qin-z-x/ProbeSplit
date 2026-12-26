@@ -165,6 +165,63 @@ const ProbeEngine = (() => {
       const closed = remaining.filter((key) => fresh.has(key) || signature[key][i] === "1");
       return { closed, open: remaining.filter((key) => fresh.has(key) || signature[key][i] === "0") };
     }
+    // Mirror witness.py. A strict single-edge result has at most two blocks.
+    // Directly measured connections are the only positive evidence here.
+    function confirmPartition(bits, history, available) {
+      const parent = new Map(terminals.map((p, i) => [p, i]));
+      const leader = terminals.map((_, i) => i);
+      function root(p) {
+        let i = parent.get(p);
+        while (leader[i] !== i) {
+          leader[i] = leader[leader[i]];
+          i = leader[i];
+        }
+        return i;
+      }
+      function join(a, b) {
+        const i = root(a),
+          j = root(b);
+        if (i === j) return false;
+        leader[j] = i;
+        return true;
+      }
+      const direct = new Set(),
+        opens = [];
+      for (const { pair, value } of history) {
+        if (value === "skip") continue;
+        direct.add(pair);
+        if (value === "closed") join(...pair);
+        else opens.push(pair);
+      }
+      function key(a, b) {
+        const i = root(a),
+          j = root(b);
+        return Math.min(i, j) * terminals.length + Math.max(i, j);
+      }
+      const negative = new Set(opens.map((p) => key(...p)));
+      const known = tests.filter(([a, b]) => root(a) === root(b) || negative.has(key(a, b))).length;
+      const blocks = terminals.length ? 1 + Number(columns.some((c) => c & bits)) : 0;
+      let needOpen = blocks === 2 && !opens.length;
+      const needed = new Set(terminals.map(root)).size - blocks + Number(needOpen);
+      const checks = [];
+      for (const [i, col] of available) {
+        const pair = tests[i];
+        if (!(col & bits) && join(...pair)) checks.push({ pair, value: "closed" });
+        else if (col & bits && needOpen) {
+          checks.push({ pair, value: "open" });
+          needOpen = false;
+        }
+      }
+      if (checks.length > needed) throw Error("终端分组与单开路模型不符");
+      return {
+        total: tests.length,
+        direct: direct.size,
+        known,
+        needed,
+        unavailable: needed - checks.length,
+        checks,
+      };
+    }
     function analyze(rows = [], blocked = [], recheck = false) {
       if (!Array.isArray(blocked) || blocked.some((k) => !terminals.includes(k))) {
         throw Error("禁测列表有未知测点");
@@ -254,6 +311,10 @@ const ProbeEngine = (() => {
       else state = "blocked";
       return {
         state,
+        witness:
+          !recheck && (state === "unique" || state === "indistinguishable")
+            ? confirmPartition(bits, history, available)
+            : null,
         history,
         remaining,
         conflict,

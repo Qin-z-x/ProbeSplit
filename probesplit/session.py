@@ -144,4 +144,20 @@ def report_text(study: Study, result: dict) -> str:
             rows.append("可用测量不足。恢复禁测点或跳过的测量。")
         else:
             rows.append("现有测点无法继续区分，保留整组候选。")
+    if proof := result["witness"]:
+        rows.append(
+            f"端点核对 · 直接测过 {proof['direct']} 对，计入组内连通及组间断开后已知 "
+            f"{proof['known']}/{proof['total']} 对。仅适用于稳定、无误的通断读数。"
+        )
+        if not proof["needed"]:
+            rows.append("可测端点通断表已核齐。相同通断表仍可能对应不同缺陷或多处断开。")
+        if proof["checks"]:
+            check = proof["checks"][0]
+            target = "通" if check["value"] == "closed" else "断"
+            rows.append(
+                f"建议补测 {' ↔ '.join(check['pair'])}，预期{target}。"
+                f"若逐次相符且测点可用，核齐还需 {proof['needed']} 次。"
+            )
+        if proof["unavailable"]:
+            rows.append(f"有 {proof['unavailable']} 次核对受限，需恢复禁测点或跳过的测量。")
     return "\n".join(rows)
