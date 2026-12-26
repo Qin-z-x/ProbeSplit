@@ -9,8 +9,9 @@ from pathlib import Path
 
 from shapely import LineString, union_all
 
+from . import ProbeError
 from .board import fingerprint, require, save_json
-from .bridge import Bridge, copy_project, digest
+from .bridge import Bridge, CliError, copy_project, digest, isolated
 from .capture import capture, extract, normalize
 from .copper import Copper
 from .gerber import export_files, verify_flashes
@@ -118,6 +119,16 @@ def verify_revision(old: dict, new: dict, net: str, spec: dict | None, rules: Ru
     }
 
 
+def read_revision(bridge, copy, project):
+    """Fresh session. No pad creation or save operation in this path."""
+    saved = digest(copy)
+    with bridge.session(copy) as sid:
+        raw = extract(bridge, sid, project, saved)
+        new = normalize(raw)
+        gerber = export_files(bridge, sid)
+    return new, gerber
+
+
 def run_eco(
     path: Path,
     destination: Path,
@@ -126,8 +137,10 @@ def run_eco(
     rules: Rules,
     cli: str | None = None,
     scratch: Path | None = None,
+    *,
+    verify_existing: Path | None = None,
 ):
-    """Create a new sibling revision and evidence folder. Do not overwrite anything."""
+    """Write only in a new project copy, or audit a saved edit with no second write."""
     path = path.absolute()
     destination = destination.absolute()
     require(
@@ -136,6 +149,19 @@ def run_eco(
         "请使用工程外尚不存在的输出目录",
     )
     rules.check()
+    if verify_existing is not None:
+        verify_existing = verify_existing.absolute()
+        require(path.resolve() != verify_existing.resolve(), "复查应分别指定原版和已保存的改版")
+        require(
+            not destination.resolve().is_relative_to(verify_existing.parent.resolve()),
+            "复查输出目录不能位于改版工程内",
+        )
+        if scratch is not None:
+            require(
+                not scratch.resolve().is_relative_to(verify_existing.parent.resolve()),
+                "临时目录不能位于改版工程内",
+            )
+        revision_hash = digest(verify_existing)
     original_hash = digest(path)
     old = capture(path, cli, scratch)
     copper = Copper(old, net)
@@ -146,28 +172,44 @@ def run_eco(
     destination.mkdir(parents=True, exist_ok=False)
     save_json(destination / "before.json", old)
     save_json(destination / "plan.json", plan)
-    copy = copy_project(path, destination / "board" / path.stem)
-    require(original_hash == digest(copy) == old["source"]["project_sha256"], "输入工程已变动")
+    save_json(destination / "fixed-sites.json", {**study.topo.freeze(), "order": study.labels})
+    require(original_hash == old["source"]["project_sha256"], "输入工程已变动")
     try:
-        with bridge.session(copy) as sid:
-            written = bridge.invoke(sid, Path(__file__).with_name("write_test.js"), request)
-            require(
-                written["drcGroups"] == 0 and written["ratlines"] == 0, "新增点后出现 DRC 或飞线"
-            )
-        saved = digest(copy)
-        with bridge.session(copy) as sid:
-            raw = extract(bridge, sid, old["name"], saved)
-            new = normalize(raw)
-            gerber = export_files(bridge, sid)
+        if verify_existing is not None:
+            with isolated(verify_existing, scratch) as (copy, before):
+                require(before == revision_hash, "复查期间改版文件发生变化")
+                new, gerber = read_revision(bridge, copy, old["name"])
+        else:
+            copy = copy_project(path, destination / "board" / path.stem)
+            require(original_hash == digest(copy), "输入工程已变动")
+            try:
+                with bridge.session(copy) as sid:
+                    written = bridge.invoke(sid, Path(__file__).with_name("write_test.js"), request)
+                    require(
+                        written["drcGroups"] == 0 and written["ratlines"] == 0,
+                        "新增点后出现 DRC 或飞线",
+                    )
+                new, gerber = read_revision(bridge, copy, old["name"])
+            except CliError as exc:
+                raise ProbeError(
+                    f"{exc}。尚未确认改版。请勿重复写入。保留参数，改用新的 --dest "
+                    f'并追加 --verify-existing "{copy}" 只读核对。'
+                ) from exc
         verification = verify_revision(old, new, net, spec, rules)
         verification["gerber_flash_check"] = verify_flashes(
             gerber, request["items"], rules.diameter
         )
         verification["gerber_sha256"] = hashlib.sha256(gerber).hexdigest()
         verification["source_preserved"] = original_hash
+        if verify_existing is not None:
+            verification["revision_preserved"] = revision_hash
+            verification["operation"] = "read_only_recheck"
     finally:
         require(original_hash == digest(path), "处理期间输入工程发生变化")
+        if verify_existing is not None:
+            require(revision_hash == digest(verify_existing), "处理期间改版工程发生变化")
     save_json(destination / "after.json", new)
-    (destination / "gerber.zip").write_bytes(gerber)
+    with (destination / "gerber.zip").open("xb") as file:
+        file.write(gerber)
     save_json(destination / "verified.json", verification)
     return verification

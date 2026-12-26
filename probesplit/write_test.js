@@ -23,8 +23,12 @@ for (const item of args.items) {
     // Shrinking by exactly a radius can leave a spurious zero-size flash
     // after the editor rounds the diameter and expansion separately.
     const noPaste=-units(100);
-    const mask=item.layer===1 ? {topSolderMask:opening,topPasteMask:noPaste}
-                             : {bottomSolderMask:opening,bottomPasteMask:noPaste};
+    // In our 4.1.140 bottom-layer trial, supplying bottomPasteMask alone
+    // persisted null and the GBP still flashed 0.8 mm. These are unpopulated
+    // test lands. Specify both paste fields, then audit the actual output side.
+    const mask={topPasteMask:noPaste,bottomPasteMask:noPaste};
+    if (item.layer===1) mask.topSolderMask=opening;
+    else mask.bottomSolderMask=opening;
     const pad=await eda.pcb_PrimitivePad.create(
         item.layer,item.pin,units(item.xy[0]),units(item.xy[1]),0,["ELLIPSE",d,d],
         args.net,null,0,0,0,false,1,undefined,mask

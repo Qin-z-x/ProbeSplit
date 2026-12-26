@@ -109,6 +109,12 @@ def parser():
     eco.add_argument("--net", "-n", required=True)
     eco.add_argument("--sites", type=Path)
     eco.add_argument("--dest", type=Path, required=True)
+    eco.add_argument(
+        "--verify-existing",
+        type=Path,
+        metavar="REVISION.eprj3",
+        help="只读复核已保存的改版，重新读取两个工程的副本，不写入测试点",
+    )
     design_rules(eco)
     check = analysis("compare", "复查两份固定故障集的工程快照")
     check.add_argument("after", type=Path)
@@ -156,9 +162,17 @@ def execute(args):
     elif args.action == "eco":
         spec = read_json(args.sites) if args.sites else None
         summary = run_eco(
-            args.project, args.dest, args.net, spec, rules_from(args), args.cli, args.scratch
+            args.project,
+            args.dest,
+            args.net,
+            spec,
+            rules_from(args),
+            args.cli,
+            args.scratch,
+            verify_existing=args.verify_existing,
         )
-        print(f"副本、回读与闪绘核对通过 · 额外区分 {summary['gain']} 对假设")
+        mode = "只读复查" if args.verify_existing else "工程副本"
+        print(f"{mode}、回读与闪绘核对通过 · 额外区分 {summary['gain']} 对假设")
         print(args.dest / "verified.json")
     elif args.action == "inspect":
         describe(load(args.board))

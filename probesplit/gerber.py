@@ -14,6 +14,7 @@ import zipfile
 from . import ProbeError
 from .board import require
 from .bridge import Bridge
+from .stencil import clearance, parse_paste
 
 EXPORT = """
 const file=await eda.pcb_ManufactureData.getGerberFile("ProbeSplit",false,"mm");
@@ -65,10 +66,14 @@ def verify_flashes(data: bytes, items: list[dict], diameter: float):
 
             def read(code, prefix=prefix, xy=p["xy"]):
                 files = [name for name in archive.namelist() if name.endswith("." + prefix + code)]
-                if not files and code == "P":
-                    return []
                 require(len(files) == 1, f"找不到唯一的 {prefix + code} 文件")
-                return flashes(archive.read(files[0]).decode("utf-8-sig"), xy)
+                raw = archive.read(files[0]).decode("utf-8-sig")
+                values = flashes(raw, xy)
+                if code == "P":
+                    require(not values, f"测试点仍有锡膏闪绘 {values}")
+                    gap = clearance(parse_paste(raw), xy, diameter)
+                    require(gap is None or gap > 0.003, "存在覆盖测试焊盘或离其过近的锡膏开口")
+                return values
 
             copper = read("L")
             mask = read("S")
@@ -77,7 +82,6 @@ def verify_flashes(data: bytes, items: list[dict], diameter: float):
                 len(copper) == 1 and abs(copper[0] - diameter) < 0.003, "未发现匹配的铜焊盘闪绘"
             )
             require(len(mask) == 1 and abs(mask[0] - diameter - 0.1) < 0.003, "阻焊开窗闪绘不符")
-            require(not paste, f"测试点仍有锡膏闪绘 {paste}")
             results.append(
                 {
                     "pin": p["pin"],

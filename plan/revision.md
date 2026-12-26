@@ -24,6 +24,18 @@ python -m probesplit eco path/to/Board/Board.eprj3 --net LINK --cli path/to/lced
 
 先用 capture 读取基线。只在工程目录以外新建的副本操作。命令可能需要数分钟。没有正收益不写入。执行失败时可检查副本，只有完整核验通过才会生成 verified.json。换个目录重试，勿覆盖输入。生成物包含工程、修改前后的快照、改版方案、Gerber 和回读证据，可能含有设计或器件资料，请按工程权限使用。
 
+### 已保存，但重开时中断
+
+如果副本中可能已经有新焊盘，不要再次执行写入。保留原来的参数和两个工程，另选一个新目录，加上 `--verify-existing` 和已保存的改版路径。以下命令对应 README 的 LINK 样板。
+
+```sh
+python -m probesplit eco examples/SplitLab/SplitLab.eprj3 -n LINK --verify-existing out/eco/board/SplitLab/SplitLab.eprj3 --dest out/recheck --scratch out/temp
+```
+
+这条命令分别复制原版和改版，重读两者并按原参数重新计算选点。它不会执行建焊盘脚本。成功时报告有 `operation=read_only_recheck`，另记两个输入的文件摘要。若实际未写入、落盘不完整、几何或设计规则不符，复查应失败。不要用失败目录当作通过证据。命令运行过程中请避免编辑原版或改版工程。
+
+### 设计约束和回读依据
+
 - 只在原线上的离散位置采样。圆焊盘直径默认 0.8 mm，距异网铜、原有焊盘和过孔至少 0.25 mm，板边净距 0.5 mm，采样间距上限 0.5 mm。避开分叉和故障截面，不能跨接另一块铜。阻焊预设每侧扩 0.05 mm。实际以工艺要求、原厂 DRC 和机械可达性复核为准。
 - 每个备选点提供一列新的通断信息。它与任一已有测点的指纹足以区分新拆开的故障对。对原先同组的两种故障，换用另一个原测点只相当于各自异或同一位，不改变可分性。多点收益因此按拆开的故障对取并集，不能相加。
 - 默认选一个点。支持 --budget 1 至 4，--side top、bottom 或 both，--diameter、--clearance、--edge、--pitch。每种区分能力先取余量最高的代表点，小于等于 24 个代表点时枚举可兼容子集，否则做贪心边际增益选取。精确性只针对所列代表点，不能保证连续空间的最优布局或夹具可制造。

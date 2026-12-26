@@ -62,16 +62,21 @@ class FlashTests(unittest.TestCase):
         def layer(d):
             return f"%FSLAX45Y45*%\n%MOMM*%\n%ADD15C,{d}*%\nG54D15*\nG01X100000Y220000D03*\nM02*"
 
-        for paste in (None, 0, 0.1):
+        for paste in (None, "blank", 0, 0.1):
             buffer = BytesIO()
             with ZipFile(buffer, "w") as z:
                 z.writestr("top.GTL", layer(0.8))
                 z.writestr("mask.GTS", layer(0.9))
-                if paste is not None:
+                if paste == "blank":
+                    z.writestr("paste.GTP", "%FSLAX45Y45*%\n%MOMM*%\nG75*\nM02*")
+                elif paste is not None:
                     z.writestr("paste.GTP", layer(paste))
             args = (buffer.getvalue(), [{"xy": [1, 2.2], "layer": 1, "pin": "PS1"}], 0.8)
-            if paste is None:
+            if paste == "blank":
                 self.assertEqual(verify_flashes(*args)[0]["paste_flashes"], 0)
+            elif paste is None:
+                with self.assertRaisesRegex(ProbeError, "找不到唯一的 GTP"):
+                    verify_flashes(*args)
             else:
                 with self.assertRaisesRegex(ProbeError, "锡膏闪绘"):
                     verify_flashes(*args)

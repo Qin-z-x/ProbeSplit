@@ -97,7 +97,7 @@ class Bridge:
         if not self.exe:
             raise ProbeError("找不到嘉立创 EDA 专业版。请传入 --cli 程序路径或设置 JLCEDA_CLI")
 
-    def call(self, *args: str, timeout: int = 100):
+    def call(self, *args: str, timeout: int = 180):
         try:
             proc = subprocess.run(
                 [self.exe, *args],
@@ -143,7 +143,7 @@ class Bridge:
             try:
                 ready = self.invoke(sid, READY, limit=24)
             except CliError as exc:
-                if exc.code != "REQUEST_TIMEOUT":
+                if exc.code not in ("REQUEST_TIMEOUT", "BRIDGE_NOT_READY"):
                     raise
             else:
                 if ready == expected_name:
@@ -153,13 +153,32 @@ class Bridge:
             time.sleep(2)
         raise ProbeError("未读到就绪的工程，检查客户端是否有待处理的对话框")
 
+    def open_copy(self, copy: Path):
+        """A cold editor can fail before returning an ID. Never replay an edit."""
+        mode = os.environ.get("PROBESPLIT_EDA_MODE", "half_offline").lower()
+        if mode not in ("half_offline", "offline"):
+            raise ProbeError("PROBESPLIT_EDA_MODE 仅接受 half_offline 或 offline")
+        args = ("open", "--headless", "--mode", mode, "--path", copy.resolve().as_posix())
+        try:
+            return self.call(*args)
+        except CliError as exc:
+            if exc.code != "BRIDGE_NOT_READY":
+                raise
+            # A retry is safe only if the server confirms this unique new path is idle.
+            live = self.call("session", "list")
+            if any(
+                q.get("status") != "closed"
+                and (not q.get("path") or Path(q["path"]).resolve() == copy.resolve())
+                for q in live
+            ):
+                raise
+            return self.call(*args)
+
     @contextmanager
     def session(self, copy: Path) -> Iterator[str]:
         """For a disposable copy or a new build directory only."""
         expected = json.loads(copy.read_text(encoding="utf-8-sig"))["name"]
-        opened = self.call(
-            "open", "--headless", "--mode", "half_offline", "--path", copy.resolve().as_posix()
-        )
+        opened = self.open_copy(copy)
         sid = opened.get("sessionId")
         if not sid:
             raise ProbeError("客户端未返回会话 ID")

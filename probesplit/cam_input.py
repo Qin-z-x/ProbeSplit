@@ -47,6 +47,7 @@ class Contact:
     xy: XY
     face: int
     through: bool
+    test: bool = False
 
 
 @dataclass
@@ -84,7 +85,7 @@ def read_members(path: Path):
     return result
 
 
-def parse_layer(raw: str):
+def parse_layer(raw: str, *, allow_empty: bool = False):
     tools = {}
     active = None
     start = None
@@ -122,7 +123,7 @@ def parse_layer(raw: str):
         else:
             raise ProbeError(f"遇到不支持的光绘指令 {line[:60]}")
         require(len(marks) <= MAX_ITEMS, "光绘图元过多")
-    require(marks, "光绘层为空")
+    require(allow_empty or marks, "光绘层为空")
     return marks
 
 
@@ -194,6 +195,7 @@ def parse_probes(raw: str):
                 (x * 0.0254, y * 0.0254),
                 1 if r["LAYER"] == "T" else 2,
                 r["PIN_TYPE"] == "DIP",
+                r["PIN_TYPE"] == "TP",
             )
         )
     return pins

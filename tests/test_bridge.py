@@ -1,10 +1,10 @@
 import tempfile
 import unittest
 from pathlib import Path
-from unittest.mock import Mock
+from unittest.mock import Mock, patch
 
 from probesplit import ProbeError
-from probesplit.bridge import Bridge, copy_project, digest, isolated
+from probesplit.bridge import READY, Bridge, CliError, copy_project, digest, isolated
 
 
 class CopyTests(unittest.TestCase):
@@ -48,3 +48,47 @@ class CopyTests(unittest.TestCase):
             self.assertEqual(cli.call.call_count, 3 if origin == "cli" else 2)
             if origin == "cli":
                 cli.call.assert_called_with("session", "close", "--session", "ours", "--destroy")
+
+    @patch("probesplit.bridge.time.sleep")
+    def test_cold_renderer_retries_only_readiness(self, unused_sleep):
+        cli = object.__new__(Bridge)
+        cli.invoke = Mock(
+            side_effect=[
+                CliError("BRIDGE_NOT_READY", "cold"),
+                CliError("REQUEST_TIMEOUT", "retry"),
+                "board",
+            ]
+        )
+        cli.wait("ours", "board")
+        self.assertEqual(cli.invoke.call_count, 3)
+        for invocation in cli.invoke.call_args_list:
+            self.assertEqual(invocation.args, ("ours", READY))
+        cli.invoke = Mock(side_effect=CliError("NOT_ALLOWED", "refused"))
+        with self.assertRaises(CliError):
+            cli.wait("ours", "board")
+        cli.invoke.assert_called_once()
+
+    def test_retry_open_only_if_original_attempt_has_no_live_session(self):
+        cli = object.__new__(Bridge)
+        cold = CliError("BRIDGE_NOT_READY", "cold")
+        cli.call = Mock(side_effect=[cold, [], {"sessionId": "ours"}])
+        self.assertEqual(cli.open_copy(self.source)["sessionId"], "ours")
+        self.assertEqual([c.args[0] for c in cli.call.call_args_list], ["open", "session", "open"])
+        for live in ({"status": "alive", "path": str(self.source)}, {"status": "unknown"}):
+            cli.call = Mock(side_effect=[cold, [live]])
+            with self.assertRaises(CliError):
+                cli.open_copy(self.source)
+            self.assertEqual(cli.call.call_count, 2)
+
+    def test_only_supported_local_modes_open(self):
+        cli = object.__new__(Bridge)
+        cli.call = Mock()
+        with (
+            patch.dict("os.environ", {"PROBESPLIT_EDA_MODE": "online"}),
+            self.assertRaises(ProbeError),
+        ):
+            cli.open_copy(self.source)
+        cli.call.assert_not_called()
+        with patch.dict("os.environ", {"PROBESPLIT_EDA_MODE": "offline"}):
+            cli.open_copy(self.source)
+        self.assertEqual(cli.call.call_args.args[2:4], ("--mode", "offline"))
