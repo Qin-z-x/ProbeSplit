@@ -280,6 +280,114 @@
       .resources a::after {
         content: "↗";
       }
+      #third {
+        border-top: 1px solid #cfddda;
+        padding: clamp(20px, 3vw, 40px) 0;
+        scroll-margin: 20px;
+      }
+      .third-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1.5fr) minmax(320px, 1fr);
+        gap: clamp(21px, 4vw, 65px);
+        align-items: center;
+      }
+      #third .scene {
+        display: block;
+        aspect-ratio: 16 / 9;
+        width: 100%;
+        height: auto;
+        border-radius: 12px;
+        background: #09252a;
+      }
+      #third [hidden] {
+        display: none;
+      }
+      #short-control {
+        padding: 7px 15px;
+        border: 0;
+        border-radius: 7px;
+        color: white;
+        background: var(--teal);
+        font-weight: 650;
+      }
+      #short-control:hover {
+        background: var(--dark);
+      }
+      #third figcaption {
+        justify-content: flex-start;
+      }
+      #third figcaption span:last-child {
+        margin-left: auto;
+      }
+      @media (max-width: 1060px) {
+        #third .method {
+          order: 3;
+          flex-basis: 100%;
+        }
+      }
+      #third .eyebrow {
+        color: var(--teal);
+        font-size: 14px;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+      }
+      #third h2 {
+        font-size: clamp(22px, 2vw, 29px);
+        line-height: 1.4;
+        margin: 9px 0 16px;
+      }
+      #third p {
+        color: #29494c;
+        margin: 0 0 12px;
+      }
+      .predict {
+        display: flex;
+        gap: 12px;
+        margin: 20px 0 16px;
+        max-width: 420px;
+      }
+      .predict button,
+      #again {
+        border: 1px solid var(--teal);
+        color: var(--teal);
+        border-radius: 8px;
+        background: #fff;
+        padding: 11px 18px;
+        font-weight: 700;
+        flex: 1;
+      }
+      .predict button:hover,
+      #again:hover {
+        background: var(--teal);
+        color: white;
+      }
+      #third .reason {
+        color: #8a3616;
+        font-size: 18px;
+        font-weight: 650;
+      }
+      .third-links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px 18px;
+        margin-top: 10px;
+        font-size: 15px;
+      }
+      .third-links a:first-child {
+        font-weight: 700;
+      }
+      @media (max-width: 880px) {
+        .third-grid {
+          grid-template-columns: 1fr;
+          gap: 12px;
+        }
+        #third h2 {
+          margin: 5px 0 10px;
+        }
+        .predict {
+          margin: 14px 0;
+        }
+      }
       footer {
         padding: 18px 0 36px;
         color: var(--slate);
@@ -493,17 +601,24 @@
             AI 辅助，工具在本地运行，无需模型密钥。
           </p>
           <p>
-            视频保留 <a href="https://github.com/Qin-z-x/ProbeSplit/releases/tag/v0.1.0">v0.1.0 的 19 组模型</a>。
-            新版增加了 GND 原板与三点改版，共 21 组。也可在 STAR 选择 OK，勾选“首笔故意记反”后运行，再打开“一次误读复核”。
+            视频保留
+            <a href="https://github.com/Qin-z-x/ProbeSplit/releases/tag/v0.1.0">v0.1.0 的 19 组模型</a
+            >。 新版增加了 GND 原板与三点改版，共 21 组。也可在 STAR 选择
+            OK，勾选“首笔故意记反”后运行，再打开“一次误读复核”。
           </p>
           <p class="tag">#嘉立创EDA AI生态热身赛</p>
         </div>
         <div class="resources">
           <h2>复现和核对</h2>
           <a href="index.html">打开交互诊断台</a>
-          <a href="./#lab-M17">缺铜实验 · 三次读数后揭晓制造图</a>
-          <a href="https://github.com/Qin-z-x/ProbeSplit/blob/main/plan/misreads.md">如果表笔接触不良，如何复测</a>
-          <a href="https://github.com/Qin-z-x/ProbeSplit/blob/main/plan/ground.md">GND 三个底层点与一次钢网拒收</a>
+          <a href="#third">看 17 秒短片，推断第三笔</a>
+          <a href="index.html#lab-M17">缺铜实验 · 三次读数后揭晓制造图</a>
+          <a href="https://github.com/Qin-z-x/ProbeSplit/blob/main/plan/misreads.md"
+            >如果表笔接触不良，如何复测</a
+          >
+          <a href="https://github.com/Qin-z-x/ProbeSplit/blob/main/plan/ground.md"
+            >GND 三个底层点与一次钢网拒收</a
+          >
           <a href="https://github.com/Qin-z-x/ProbeSplit#readme">安装、运行和测试案例</a>
           <a href="https://github.com/Qin-z-x/ProbeSplit/blob/main/plan/acceptance.md"
             >逐条核对立项目标</a
@@ -514,6 +629,75 @@
           <a href="https://github.com/Qin-z-x/ProbeSplit/blob/main/plan/verification.md"
             >用自己的电脑复跑验收</a
           >
+        </div>
+      </section>
+      <section id="third" aria-labelledby="question">
+        <div class="third-grid">
+          <figure>
+            <video
+              class="scene"
+              id="prompt"
+              width="1920"
+              height="1080"
+              controls
+              playsinline
+              preload="none"
+              poster="third-poster.jpg"
+              aria-label="第三笔，17 秒互动题，含中文解说与字幕"
+            >
+              <source src="third.mp4" type="video/mp4" />
+              请下载下方短片观看。
+            </video>
+            <img
+              class="scene"
+              id="plot"
+              width="1440"
+              height="810"
+              src="third-answer.jpg"
+              alt="M17 导出图。左右两臂均已移除，三对端点都不通，超出了单开路模型。"
+              hidden
+            />
+            <figcaption class="media-info">
+              <button type="button" id="short-control" aria-controls="prompt" hidden>播放短片</button>
+              <span class="method">制造图重绘 · 文件复算，未做实物电测</span>
+              <span
+                ><a href="third.mp4" download>下载短片</a><a href="third.vtt" download>字幕</a></span
+              >
+            </figcaption>
+          </figure>
+          <div>
+            <div class="eyebrow">互动题　/　SplitLab · M17　/　00:17</div>
+            <h2 id="question">只剩一个答案，还要再测吗？</h2>
+            <div id="guess">
+              <p>
+                从左边的 A 出发，测右边的 B，再测上方的 C。两次都不通。若只断了一处，断点就只能在左臂。
+              </p>
+              <strong id="predict-title">按这个假设，B 与 C 应该怎样？</strong>
+              <div class="predict" role="group" aria-labelledby="predict-title">
+                <button type="button" id="closed">应该通</button>
+                <button type="button" id="open">应该断</button>
+              </div>
+              <p>选一个推断，核对第三笔和导出图。</p>
+            </div>
+            <div id="answer" hidden>
+              <p class="reason" id="reason" tabindex="-1"></p>
+              <p>
+                只有左臂断开时，B 与 C 仍相连。M17
+                的第三笔却是断，三笔读数一起推翻了最初的假设。对照导出图，左右两臂都已移除。
+              </p>
+              <p>遇到这种冲突，请先复测并核对工程。仅凭冲突本身无法断定有几处故障。</p>
+              <button type="button" id="again">重新推断</button>
+            </div>
+            <div class="third-links">
+              <a href="index.html#lab-M17">在实验台自己测三笔 →</a>
+              <a href="https://github.com/Qin-z-x/ProbeSplit/blob/main/plan/native-lab.md"
+                >文件和复算方法</a
+              >
+            </div>
+            <noscript
+              ><p><a href="third-answer.jpg">查看第三笔和导出图</a></p></noscript
+            >
+          </div>
         </div>
       </section>
     </main>
@@ -553,6 +737,51 @@
       player.addEventListener("timeupdate", mark);
       player.addEventListener("error", fail);
       player.querySelector("source").addEventListener("error", fail);
+      const questionVideo = document.querySelector("#prompt");
+      const drawing = document.querySelector("#plot");
+      const answer = document.querySelector("#answer");
+      const reason = document.querySelector("#reason");
+      const guess = document.querySelector("#guess");
+      const shortControl = document.querySelector("#short-control");
+      shortControl.hidden = false;
+      shortControl.addEventListener("click", () => {
+        if (!questionVideo.paused) return questionVideo.pause();
+        questionVideo.play().catch((err) => {
+          if (err.name !== "AbortError") shortControl.textContent = "请下载短片观看";
+        });
+      });
+      player.addEventListener("play", () => questionVideo.pause());
+      questionVideo.addEventListener("play", () => {
+        player.pause();
+        shortControl.textContent = "暂停短片";
+      });
+      questionVideo.addEventListener("pause", () => {
+        shortControl.textContent = questionVideo.ended ? "重播短片" : "播放短片";
+      });
+      function showResult(visible) {
+        questionVideo.pause();
+        shortControl.hidden = questionVideo.hidden = guess.hidden = visible;
+        shortControl.textContent = "播放短片";
+        drawing.hidden = answer.hidden = !visible;
+      }
+      for (const id of ["closed", "open"]) {
+        document.getElementById(id).addEventListener("click", () => {
+          reason.textContent =
+            id === "closed"
+              ? "推断正确。按假设应该通，文件复算却是断。"
+              : "你选的“断”和文件相符，却和单开路假设冲突。";
+          showResult(true);
+          reason.focus({ preventScroll: true });
+          if (drawing.getBoundingClientRect().top < 0) drawing.scrollIntoView({ block: "start" });
+        });
+      }
+      document.querySelector("#again").addEventListener("click", () => {
+        showResult(false);
+        if (questionVideo.readyState) questionVideo.currentTime = 0;
+        document.getElementById("closed").focus({ preventScroll: true });
+        if (questionVideo.getBoundingClientRect().top < 0)
+          questionVideo.scrollIntoView({ block: "start" });
+      });
       chapters.forEach((button) =>
         button.addEventListener("click", () => {
           playAt(Number(button.dataset.at));
