@@ -1,0 +1,52 @@
+{
+  "case": "star_b",
+  "net": "STAR",
+  "site": "T03",
+  "omitted": "ea67f424764c5eeb",
+  "predicted_vector": "010",
+  "expects_ratline": true,
+  "observed": {
+    "version": "4.1.140",
+    "drc": [
+      {
+        "name": "Connection Error",
+        "nets": [
+          "STAR"
+        ]
+      }
+    ],
+    "ratlines": 1,
+    "nets": [
+      "STAR"
+    ],
+    "lines": 13,
+    "vias": 1
+  },
+  "format": {
+    "epcb2": {
+      "error": 0,
+      "warning": 0,
+      "info": 1,
+      "byCode": {
+        "REF_UNVERIFIABLE": 1
+      }
+    },
+    "esch2": {
+      "error": 0,
+      "warning": 0,
+      "info": 1,
+      "byCode": {
+        "REF_UNVERIFIABLE": 1
+      }
+    },
+    "ecfg": {
+      "error": 0,
+      "warning": 0,
+      "info": 1,
+      "byCode": {
+        "REF_UNVERIFIABLE": 1
+      }
+    }
+  },
+  "input_preserved": "effed7eed1f1bea10052fe43693a2da55959563a08105ba9099f80268e6cd73b"
+}

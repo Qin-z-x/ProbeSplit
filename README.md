@@ -30,7 +30,7 @@ python -m unittest discover -v
 python -m probesplit diagnose examples/pulse.json -n BAT --sites examples/bat.sites.json --read C2.1 J2.1 open --read U1.3 JP1.1 open
 ```
 
-预期只剩 T / V 两个候选。查看[六位指纹、回放操作、求解原理与边界](plan/solver.md)。
+预期只剩 T / V 两个候选。查看[六位指纹、回放操作、求解原理与边界](plan/solver.md)、[测点改版与独立核对](plan/revision.md)、[自绘双层样板与四个真实缺铜副本试验](plan/coupon.md)。
 
 - 通过嘉立创 EDA 专业版 CLI 在本地工程副本上读出图元和连通数据。交叉检查原理图、焊盘与布线快照。
 - 从分层连接图建立单开路故障指纹。用独立连通性重算核对，按已有证据推荐测量。

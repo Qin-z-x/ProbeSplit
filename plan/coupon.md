@@ -32,3 +32,16 @@ python -m probesplit eco examples/SplitLab/SplitLab.eprj3 --scratch out/work --d
 原样板的 epcb2、esch2、ecfg 分别 0 错误、0 警告，跨文档引用提示均与 .eprj3 的 profile 核对。独立副本重开读取 9 个引脚、9 个焊盘、14 段走线和 1 个过孔。新增一个 TEST 点后变为 10 个焊盘、15 段走线。期望两版 DRC 和飞线均为 0。程序会比较线的几何覆盖而非直接要求段数相等。
 
 新建工程会记录实际生成时间和文档版本，摘要会不同。回归测试比较已发布工程与快照的摘要，并逐行核对再生成的图元内容。修改输入或载入其他板时须重新导出。所有读数为仿真，未经实物加工、下针或电测。
+
+## 在原厂客户端中反证
+
+运行 `python -m tools.native_cases --out out/native-cases` 可从已发布的干净原件制作四个临时缺陷副本，各去掉一个图元，再逐一进行格式校验、打开、DRC 与飞线复查。客户端报告的飞线与单开路模型预期的有无断连相符。
+
+| 真实修改 | 已导出位向量（模型） | 原厂重算飞线 | 原厂 DRC |
+|---|---|---|---|
+| [STAR 的 B 臂](../evidence/native/star_b.json) | 010 | 1，STAR | Connection Error |
+| [LINK 的主干](../evidence/native/link_trunk.json) | 100001 | 1，LINK | Connection Error |
+| [LINK 的过孔](../evidence/native/link_via.json) | 100001 | 1，LINK | Connection Error |
+| [LOOP 下支路中间段](../evidence/native/loop_lower.json) | 1 | 0 | 0 条 |
+
+本试验核对设计中有无断连和网络名称。原厂飞线不能逐对证明上表的所有读数，位向量还由独立删边和铜几何两条路径复算。最后一行并联冗余在设计检查下仍然通过，不能因此推断板上每一段导体都完整。
