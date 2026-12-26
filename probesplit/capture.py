@@ -82,12 +82,28 @@ def unique_pads(rows: list[dict]) -> list[dict]:
 def match_route(pads, traces, vias, route):
     """Bidirectional spatial coverage per (net, layer, width), not path counts."""
     expected = Counter((p["ref"], p["pin"], p["net"]) for p in pads if p["ref"])
+    independent = {p["id"]: p for p in pads if not p["ref"]}
     observed = Counter()
     for ref, c in route["components"].items():
         foot = route["footprints"][c["footprint"]]["pads"]
         for key, net in c["nets"].items():
             pin = str(foot[key]["number"])
+            if ref == "eFREEPADCOMPONENT" and c["footprint"] == "FREEPADFOOTPRINT":
+                p = independent.pop(key, None)
+                require(
+                    p is not None
+                    and p["pin"] == pin
+                    and p["net"] == (net or "")
+                    and math.dist(p["xy"], foot[key]["location"]) <= ROUTE_TOLERANCE
+                    and (
+                        p["layer"] in foot[key]["layers"]
+                        or (p["layer"] == 12 and set(foot[key]["layers"]) == {1, 2})
+                    ),
+                    f"独立焊盘位置、层或网名与布线快照不符 {pin}",
+                )
+                continue
             observed[ref, pin, net or ""] += 1
+    require(not independent, "独立焊盘未出现在布线快照")
     require(expected == observed, "布线快照与器件焊盘的数量或网名不符")
     require(sorted(route["layers"]["route"]) == [1, 2], "布线快照的信号层不符")
     remaining = list(route["vias"])
@@ -128,7 +144,7 @@ def match_route(pads, traces, vias, route):
         "route_segments": segments,
         "sampled_hausdorff_mm": round(worst, 7),
         "comparison_tolerance_mm": ROUTE_TOLERANCE,
-        "route_pads": observed.total(),
+        "route_pads": len(pads),
         "route_vias": len(vias),
     }
 

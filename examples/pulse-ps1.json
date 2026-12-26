@@ -1,0 +1,5278 @@
+{
+  "schema": "probesplit.board/1",
+  "name": "Pulse555B",
+  "pcb": "PCB1",
+  "unit": "mm",
+  "source": {
+    "tool": "lceda-pro",
+    "version": "4.1.140",
+    "project_sha256": "b8e83dbfb6d314568cdc1ac35e5726c03c0d6a2a0d71594bb849a0315ca37ee3",
+    "route_sha256": "598bb51d17627fce9cc672f2d55d500b7d666ffd6d06468bd7a39634d33de283"
+  },
+  "layers": [
+    1,
+    2
+  ],
+  "outline": [
+    [
+      0,
+      0
+    ],
+    [
+      0,
+      24.38404876809754
+    ],
+    [
+      40.64008128016256,
+      24.38404876809754
+    ],
+    [
+      40.64008128016256,
+      0
+    ],
+    [
+      0,
+      0
+    ]
+  ],
+  "pins": [
+    {
+      "ref": "C1",
+      "pin": "1",
+      "net": "VBUS"
+    },
+    {
+      "ref": "C1",
+      "pin": "2",
+      "net": "GND"
+    },
+    {
+      "ref": "C2",
+      "pin": "1",
+      "net": "BAT"
+    },
+    {
+      "ref": "C2",
+      "pin": "2",
+      "net": "GND"
+    },
+    {
+      "ref": "C3",
+      "pin": "1",
+      "net": "VCC"
+    },
+    {
+      "ref": "C3",
+      "pin": "2",
+      "net": "GND"
+    },
+    {
+      "ref": "C4",
+      "pin": "1",
+      "net": "CTRL"
+    },
+    {
+      "ref": "C4",
+      "pin": "2",
+      "net": "GND"
+    },
+    {
+      "ref": "C5",
+      "pin": "1",
+      "net": "RAMP"
+    },
+    {
+      "ref": "C5",
+      "pin": "2",
+      "net": "GND"
+    },
+    {
+      "ref": "C6",
+      "pin": "1",
+      "net": "VCC"
+    },
+    {
+      "ref": "C6",
+      "pin": "2",
+      "net": "GND"
+    },
+    {
+      "ref": "D1",
+      "pin": "1",
+      "net": "STAT"
+    },
+    {
+      "ref": "D1",
+      "pin": "2",
+      "net": "RED"
+    },
+    {
+      "ref": "D2",
+      "pin": "1",
+      "net": "GND"
+    },
+    {
+      "ref": "D2",
+      "pin": "2",
+      "net": "LIGHT"
+    },
+    {
+      "ref": "J1",
+      "pin": "7",
+      "net": "GND"
+    },
+    {
+      "ref": "J1",
+      "pin": "A12",
+      "net": "GND"
+    },
+    {
+      "ref": "J1",
+      "pin": "A5",
+      "net": "CC1"
+    },
+    {
+      "ref": "J1",
+      "pin": "A9",
+      "net": "VBUS"
+    },
+    {
+      "ref": "J1",
+      "pin": "B12",
+      "net": "GND"
+    },
+    {
+      "ref": "J1",
+      "pin": "B5",
+      "net": "CC2"
+    },
+    {
+      "ref": "J1",
+      "pin": "B9",
+      "net": "VBUS"
+    },
+    {
+      "ref": "J2",
+      "pin": "1",
+      "net": "BAT"
+    },
+    {
+      "ref": "J2",
+      "pin": "2",
+      "net": "GND"
+    },
+    {
+      "ref": "JP1",
+      "pin": "1",
+      "net": "BAT"
+    },
+    {
+      "ref": "JP1",
+      "pin": "2",
+      "net": "VCC"
+    },
+    {
+      "ref": "R1",
+      "pin": "1",
+      "net": "CC1"
+    },
+    {
+      "ref": "R1",
+      "pin": "2",
+      "net": "GND"
+    },
+    {
+      "ref": "R2",
+      "pin": "1",
+      "net": "CC2"
+    },
+    {
+      "ref": "R2",
+      "pin": "2",
+      "net": "GND"
+    },
+    {
+      "ref": "R3",
+      "pin": "1",
+      "net": "PROG"
+    },
+    {
+      "ref": "R3",
+      "pin": "2",
+      "net": "GND"
+    },
+    {
+      "ref": "R4",
+      "pin": "1",
+      "net": "VBUS"
+    },
+    {
+      "ref": "R4",
+      "pin": "2",
+      "net": "RED"
+    },
+    {
+      "ref": "R5",
+      "pin": "1",
+      "net": "CLK"
+    },
+    {
+      "ref": "R5",
+      "pin": "2",
+      "net": "RAMP"
+    },
+    {
+      "ref": "R6",
+      "pin": "1",
+      "net": "BUF"
+    },
+    {
+      "ref": "R6",
+      "pin": "2",
+      "net": "LIGHT"
+    },
+    {
+      "ref": "U1",
+      "pin": "1",
+      "net": "STAT"
+    },
+    {
+      "ref": "U1",
+      "pin": "2",
+      "net": "GND"
+    },
+    {
+      "ref": "U1",
+      "pin": "3",
+      "net": "BAT"
+    },
+    {
+      "ref": "U1",
+      "pin": "4",
+      "net": "VBUS"
+    },
+    {
+      "ref": "U1",
+      "pin": "5",
+      "net": "PROG"
+    },
+    {
+      "ref": "U2",
+      "pin": "1",
+      "net": "GND"
+    },
+    {
+      "ref": "U2",
+      "pin": "2",
+      "net": "RAMP"
+    },
+    {
+      "ref": "U2",
+      "pin": "3",
+      "net": "CLK"
+    },
+    {
+      "ref": "U2",
+      "pin": "4",
+      "net": "VCC"
+    },
+    {
+      "ref": "U2",
+      "pin": "5",
+      "net": "CTRL"
+    },
+    {
+      "ref": "U2",
+      "pin": "6",
+      "net": "RAMP"
+    },
+    {
+      "ref": "U2",
+      "pin": "7",
+      "net": ""
+    },
+    {
+      "ref": "U2",
+      "pin": "8",
+      "net": "VCC"
+    },
+    {
+      "ref": "U3",
+      "pin": "1",
+      "net": "BUF"
+    },
+    {
+      "ref": "U3",
+      "pin": "2",
+      "net": "GND"
+    },
+    {
+      "ref": "U3",
+      "pin": "3",
+      "net": "RAMP"
+    },
+    {
+      "ref": "U3",
+      "pin": "4",
+      "net": "BUF"
+    },
+    {
+      "ref": "U3",
+      "pin": "5",
+      "net": "VCC"
+    }
+  ],
+  "pads": [
+    {
+      "id": "76d2d472faf0af45",
+      "label": "@PS1",
+      "ref": "",
+      "pin": "PS1",
+      "net": "BAT",
+      "xy": [
+        11.40206,
+        19.0246
+      ],
+      "layer": 1,
+      "shape": [
+        "ELLIPSE",
+        0.8001,
+        0.8001
+      ],
+      "hole": null,
+      "plated": false,
+      "angle": 0,
+      "kind": 1,
+      "offset": [
+        0.0,
+        0.0
+      ],
+      "mask": {
+        "topSolderMask": 0.0508,
+        "bottomSolderMask": 0.0,
+        "topPasteMask": -99.9998,
+        "bottomPasteMask": -99.9998
+      }
+    },
+    {
+      "id": "d36569871e74e5b6e15",
+      "label": "C1.1",
+      "ref": "C1",
+      "pin": "1",
+      "net": "VBUS",
+      "xy": [
+        12.63396,
+        14.478
+      ],
+      "layer": 1,
+      "shape": [
+        "RECT",
+        0.8001,
+        0.89916
+      ],
+      "hole": null,
+      "plated": true,
+      "angle": 0,
+      "kind": 0,
+      "offset": [
+        0.0,
+        0.0
+      ],
+      "mask": {
+        "topSolderMask": 0.0508,
+        "bottomSolderMask": 0.0508,
+        "topPasteMask": 0.0,
+        "bottomPasteMask": 0.0
+      }
+    },
+    {
+      "id": "d36569871e74e5b6e14",
+      "label": "C1.2",
+      "ref": "C1",
+      "pin": "2",
+      "net": "GND",
+      "xy": [
+        14.03604,
+        14.478
+      ],
+      "layer": 1,
+      "shape": [
+        "RECT",
+        0.8001,
+        0.89916
+      ],
+      "hole": null,
+      "plated": true,
+      "angle": 0,
+      "kind": 0,
+      "offset": [
+        0.0,
+        0.0
+      ],
+      "mask": {
+        "topSolderMask": 0.0508,
+        "bottomSolderMask": 0.0508,
+        "topPasteMask": 0.0,
+        "bottomPasteMask": 0.0
+      }
+    },
+    {
+      "id": "b54f3e801fef2fcbe15",
+      "label": "C2.1",
+      "ref": "C2",
+      "pin": "1",
+      "net": "BAT",
+      "xy": [
+        12.25296,
+        11.303
+      ],
+      "layer": 1,
+      "shape": [
+        "RECT",
+        0.8001,
+        0.89916
+      ],
+      "hole": null,
+      "plated": true,
+      "angle": 0,
+      "kind": 0,
+      "offset": [
+        0.0,
+        0.0
+      ],
+      "mask": {
+        "topSolderMask": 0.0508,
+        "bottomSolderMask": 0.0508,
+        "topPasteMask": 0.0,
+        "bottomPasteMask": 0.0
+      }
+    },
+    {
+      "id": "b54f3e801fef2fcbe14",
+      "label": "C2.2",
+      "ref": "C2",
+      "pin": "2",
+      "net": "GND",
+      "xy": [
+        13.65504,
+        11.303
+      ],
+      "layer": 1,
+      "shape": [
+        "RECT",
+        0.8001,
+        0.89916
+      ],
+      "hole": null,
+      "plated": true,
+      "angle": 0,
+      "kind": 0,
+      "offset": [
+        0.0,
+        0.0
+      ],
+      "mask": {
+        "topSolderMask": 0.0508,
+        "bottomSolderMask": 0.0508,
+        "topPasteMask": 0.0,
+        "bottomPasteMask": 0.0
+      }
+    },
+    {
+      "id": "861bbbc725be1366e15",
+      "label": "C3.1",
+      "ref": "C3",
+      "pin": "1",
+      "net": "VCC",
+      "xy": [
+        15.93596,
+        17.272
+      ],
+      "layer": 1,
+      "shape": [
+        "RECT",
+        0.8001,
+        0.89916
+      ],
+      "hole": null,
+      "plated": true,
+      "angle": 0,
+      "kind": 0,
+      "offset": [
+        0.0,
+        0.0
+      ],
+      "mask": {
+        "topSolderMask": 0.0508,
+        "bottomSolderMask": 0.0508,
+        "topPasteMask": 0.0,
+        "bottomPasteMask": 0.0
+      }
+    },
+    {
+      "id": "861bbbc725be1366e14",
+      "label": "C3.2",
+      "ref": "C3",
+      "pin": "2",
+      "net": "GND",
+      "xy": [
+        17.33804,
+        17.272
+      ],
+      "layer": 1,
+      "shape": [
+        "RECT",
+        0.8001,
+        0.89916
+      ],
+      "hole": null,
+      "plated": true,
+      "angle": 0,
+      "kind": 0,
+      "offset": [
+        0.0,
+        0.0
+      ],
+      "mask": {
+        "topSolderMask": 0.0508,
+        "bottomSolderMask": 0.0508,
+        "topPasteMask": 0.0,
+        "bottomPasteMask": 0.0
+      }
+    },
+    {
+      "id": "cb23d78943d06c1de15",
+      "label": "C4.1",
+      "ref": "C4",
+      "pin": "1",
+      "net": "CTRL",
+      "xy": [
+        23.42896,
+        20.4216
+      ],
+      "layer": 1,
+      "shape": [
+        "RECT",
+        0.8001,
+        0.89916
+      ],
+      "hole": null,
+      "plated": true,
+      "angle": 0,
+      "kind": 0,
+      "offset": [
+        0.0,
+        0.0
+      ],
+      "mask": {
+        "topSolderMask": 0.0508,
+        "bottomSolderMask": 0.0508,
+        "topPasteMask": 0.0,
+        "bottomPasteMask": 0.0
+      }
+    },
+    {
+      "id": "cb23d78943d06c1de14",
+      "label": "C4.2",
+      "ref": "C4",
+      "pin": "2",
+      "net": "GND",
+      "xy": [
+        24.83104,
+        20.4216
+      ],
+      "layer": 1,
+      "shape": [
+        "RECT",
+        0.8001,
+        0.89916
+      ],
+      "hole": null,
+      "plated": true,
+      "angle": 0,
+      "kind": 0,
+      "offset": [
+        0.0,
+        0.0
+      ],
+      "mask": {
+        "topSolderMask": 0.0508,
+        "bottomSolderMask": 0.0508,
+        "topPasteMask": 0.0,
+        "bottomPasteMask": 0.0
+      }
+    },
+    {
+      "id": "41694c52d79a1acbe15",
+      "label": "C5.1",
+      "ref": "C5",
+      "pin": "1",
+      "net": "RAMP",
+      "xy": [
+        17.21104,
+        11.049
+      ],
+      "layer": 1,
+      "shape": [
+        "RECT",
+        0.8001,
+        0.89916
+      ],
+      "hole": null,
+      "plated": true,
+      "angle": 180,
+      "kind": 0,
+      "offset": [
+        0.0,
+        0.0
+      ],
+      "mask": {
+        "topSolderMask": 0.0508,
+        "bottomSolderMask": 0.0508,
+        "topPasteMask": 0.0,
+        "bottomPasteMask": 0.0
+      }
+    },
+    {
+      "id": "41694c52d79a1acbe14",
+      "label": "C5.2",
+      "ref": "C5",
+      "pin": "2",
+      "net": "GND",
+      "xy": [
+        15.80896,
+        11.049
+      ],
+      "layer": 1,
+      "shape": [
+        "RECT",
+        0.8001,
+        0.89916
+      ],
+      "hole": null,
+      "plated": true,
+      "angle": 180,
+      "kind": 0,
+      "offset": [
+        0.0,
+        0.0
+      ],
+      "mask": {
+        "topSolderMask": 0.0508,
+        "bottomSolderMask": 0.0508,
+        "topPasteMask": 0.0,
+        "bottomPasteMask": 0.0
+      }
+    },
+    {
+      "id": "1ae2504bed5c9174e15",
+      "label": "C6.1",
+      "ref": "C6",
+      "pin": "1",
+      "net": "VCC",
+      "xy": [
+        33.33496,
+        15.748
+      ],
+      "layer": 1,
+      "shape": [
+        "RECT",
+        0.8001,
+        0.89916
+      ],
+      "hole": null,
+      "plated": true,
+      "angle": 0,
+      "kind": 0,
+      "offset": [
+        0.0,
+        0.0
+      ],
+      "mask": {
+        "topSolderMask": 0.0508,
+        "bottomSolderMask": 0.0508,
+        "topPasteMask": 0.0,
+        "bottomPasteMask": 0.0
+      }
+    },
+    {
+      "id": "1ae2504bed5c9174e14",
+      "label": "C6.2",
+      "ref": "C6",
+      "pin": "2",
+      "net": "GND",
+      "xy": [
+        34.73704,
+        15.748
+      ],
+      "layer": 1,
+      "shape": [
+        "RECT",
+        0.8001,
+        0.89916
+      ],
+      "hole": null,
+      "plated": true,
+      "angle": 0,
+      "kind": 0,
+      "offset": [
+        0.0,
+        0.0
+      ],
+      "mask": {
+        "topSolderMask": 0.0508,
+        "bottomSolderMask": 0.0508,
+        "topPasteMask": 0.0,
+        "bottomPasteMask": 0.0
+      }
+    },
+    {
+      "id": "06fa81ad8ef17158e22",
+      "label": "D1.1",
+      "ref": "D1",
+      "pin": "1",
+      "net": "STAT",
+      "xy": [
+        2.921,
+        10.0457
+      ],
+      "layer": 1,
+      "shape": [
+        "RECT",
+        0.8001,
+        0.8001
+      ],
+      "hole": null,
+      "plated": true,
+      "angle": 180,
+      "kind": 0,
+      "offset": [
+        0.0,
+        0.0
+      ],
+      "mask": {
+        "topSolderMask": 0.0508,
+        "bottomSolderMask": 0.0508,
+        "topPasteMask": 0.0,
+        "bottomPasteMask": 0.0
+      }
+    },
+    {
+      "id": "06fa81ad8ef17158e21",
+      "label": "D1.2",
+      "ref": "D1",
+      "pin": "2",
+      "net": "RED",
+      "xy": [
+        2.921,
+        11.5443
+      ],
+      "layer": 1,
+      "shape": [
+        "RECT",
+        0.8001,
+        0.8001
+      ],
+      "hole": null,
+      "plated": true,
+      "angle": 180,
+      "kind": 0,
+      "offset": [
+        0.0,
+        0.0
+      ],
+      "mask": {
+        "topSolderMask": 0.0508,
+        "bottomSolderMask": 0.0508,
+        "topPasteMask": 0.0,
+        "bottomPasteMask": 0.0
+      }
+    },
+    {
+      "id": "e91d5ceac9226e50e22",
+      "label": "D2.1",
+      "ref": "D2",
+      "pin": "1",
+      "net": "GND",
+      "xy": [
+        38.0873,
+        6.35
+      ],
+      "layer": 1,
+      "shape": [
+        "RECT",
+        0.8001,
+        0.8001
+      ],
+      "hole": null,
+      "plated": true,
+      "angle": 270,
+      "kind": 0,
+      "offset": [
+        0.0,
+        0.0
+      ],
+      "mask": {
+        "topSolderMask": 0.0508,
+        "bottomSolderMask": 0.0508,
+        "topPasteMask": 0.0,
+        "bottomPasteMask": 0.0
+      }
+    },
+    {
+      "id": "e91d5ceac9226e50e21",
+      "label": "D2.2",
+      "ref": "D2",
+      "pin": "2",
+      "net": "LIGHT",
+      "xy": [
+        36.5887,
+        6.35
+      ],
+      "layer": 1,
+      "shape": [
+        "RECT",
+        0.8001,
+        0.8001
+      ],
+      "hole": null,
+      "plated": true,
+      "angle": 270,
+      "kind": 0,
+      "offset": [
+        0.0,
+        0.0
+      ],
+      "mask": {
+        "topSolderMask": 0.0508,
+        "bottomSolderMask": 0.0508,
+        "topPasteMask": 0.0,
+        "bottomPasteMask": 0.0
+      }
+    },
+    {
+      "id": "72febc373287c2c9e44",
+      "label": "J1.7~1",
+      "ref": "J1",
+      "pin": "7",
+      "net": "GND",
+      "xy": [
+        3.29946,
+        1.58242
+      ],
+      "layer": 12,
+      "shape": [
+        "OVAL",
+        1.00076,
+        1.69926
+      ],
+      "hole": [
+        "SLOT",
+        0.500024,
+        1.199998
+      ],
+      "plated": true,
+      "angle": 0,
+      "kind": 0,
+      "offset": [
+        -5.1e-05,
+        0.000152
+      ],
+      "mask": {
+        "topSolderMask": 0.0508,
+        "bottomSolderMask": 0.0508,
+        "topPasteMask": 0.0,
+        "bottomPasteMask": 0.0
+      }
+    },
+    {
+      "id": "72febc373287c2c9e42",
+      "label": "J1.7~2",
+      "ref": "J1",
+      "pin": "7",
+      "net": "GND",
+      "xy": [
+        3.29946,
+        5.38226
+      ],
+      "layer": 12,
+      "shape": [
+        "OVAL",
+        1.00076,
+        1.69926
+      ],
+      "hole": [
+        "SLOT",
+        0.500024,
+        1.199998
+      ],
+      "plated": true,
+      "angle": 0,
+      "kind": 0,
+      "offset": [
+        -5.1e-05,
+        5.1e-05
+      ],
+      "mask": {
+        "topSolderMask": 0.0508,
+        "bottomSolderMask": 0.0508,
+        "topPasteMask": 0.0,
+        "bottomPasteMask": 0.0
+      }
+    },
+    {
+      "id": "72febc373287c2c9e45",
+      "label": "J1.7~3",
+      "ref": "J1",
+      "pin": "7",
+      "net": "GND",
+      "xy": [
+        11.94054,
+        1.58242
+      ],
+      "layer": 12,
+      "shape": [
+        "OVAL",
+        1.00076,
+        1.69926
+      ],
+      "hole": [
+        "SLOT",
+        0.500024,
+        1.199998
+      ],
+      "plated": true,
+      "angle": 0,
+      "kind": 0,
+      "offset": [
+        0.000102,
+        0.000152
+      ],
+      "mask": {
+        "topSolderMask": 0.0508,
+        "bottomSolderMask": 0.0508,
+        "topPasteMask": 0.0,
+        "bottomPasteMask": 0.0
+      }
+    },
+    {
+      "id": "72febc373287c2c9e43",
+      "label": "J1.7~4",
+      "ref": "J1",
+      "pin": "7",
+      "net": "GND",
+      "xy": [
+        11.94054,
+        5.38226
+      ],
+      "layer": 12,
+      "shape": [
+        "OVAL",
+        1.00076,
+        1.69926
+      ],
+      "hole": [
+        "SLOT",
+        0.500024,
+        1.199998
+      ],
+      "plated": true,
+      "angle": 0,
+      "kind": 0,
+      "offset": [
+        0.000102,
+        5.1e-05
+      ],
+      "mask": {
+        "topSolderMask": 0.0508,
+        "bottomSolderMask": 0.0508,
+        "topPasteMask": 0.0,
+        "bottomPasteMask": 0.0
+      }
+    },
+    {
+      "id": "72febc373287c2c9e25",
+      "label": "J1.A12",
+      "ref": "J1",
+      "pin": "A12",
+      "net": "GND",
+      "xy": [
+        10.37082,
+        5.83438
+      ],
+      "layer": 1,
+      "shape": [
+        "RECT",
+        0.8001,
+        1.19888
+      ],
+      "hole": null,
+      "plated": true,
+      "angle": 0,
+      "kind": 0,
+      "offset": [
+        0.0,
+        0.0
+      ],
+      "mask": {
+        "topSolderMask": 0.0508,
+        "bottomSolderMask": 0.0508,
+        "topPasteMask": -99.9998,
+        "bottomPasteMask": -99.9998
+      }
+    },
+    {
+      "id": "72febc373287c2c9e28",
+      "label": "J1.A5",
+      "ref": "J1",
+      "pin": "A5",
+      "net": "CC1",
+      "xy": [
+        7.11962,
+        5.83438
+      ],
+      "layer": 1,
+      "shape": [
+        "RECT",
+        0.70104,
+        1.19888
+      ],
+      "hole": null,
+      "plated": true,
+      "angle": 0,
+      "kind": 0,
+      "offset": [
+        0.0,
+        0.0
+      ],
+      "mask": {
+        "topSolderMask": 0.0508,
+        "bottomSolderMask": 0.0508,
+        "topPasteMask": -99.9998,
+        "bottomPasteMask": -99.9998
+      }
+    },
+    {
+      "id": "72febc373287c2c9e26",
+      "label": "J1.A9",
+      "ref": "J1",
+      "pin": "A9",
+      "net": "VBUS",
+      "xy": [
+        9.13892,
+        5.83438
+      ],
+      "layer": 1,
+      "shape": [
+        "RECT",
+        0.70104,
+        1.19888
+      ],
+      "hole": null,
+      "plated": true,
+      "angle": 0,
+      "kind": 0,
+      "offset": [
+        0.0,
+        0.0
+      ],
+      "mask": {
+        "topSolderMask": 0.0508,
+        "bottomSolderMask": 0.0508,
+        "topPasteMask": -99.9998,
+        "bottomPasteMask": -99.9998
+      }
+    },
+    {
+      "id": "72febc373287c2c9e30",
+      "label": "J1.B12",
+      "ref": "J1",
+      "pin": "B12",
+      "net": "GND",
+      "xy": [
+        4.86918,
+        5.83438
+      ],
+      "layer": 1,
+      "shape": [
+        "RECT",
+        0.8001,
+        1.19888
+      ],
+      "hole": null,
+      "plated": true,
+      "angle": 0,
+      "kind": 0,
+      "offset": [
+        0.0,
+        0.0
+      ],
+      "mask": {
+        "topSolderMask": 0.0508,
+        "bottomSolderMask": 0.0508,
+        "topPasteMask": -99.9998,
+        "bottomPasteMask": -99.9998
+      }
+    },
+    {
+      "id": "72febc373287c2c9e27",
+      "label": "J1.B5",
+      "ref": "J1",
+      "pin": "B5",
+      "net": "CC2",
+      "xy": [
+        8.12038,
+        5.83438
+      ],
+      "layer": 1,
+      "shape": [
+        "RECT",
+        0.70104,
+        1.19888
+      ],
+      "hole": null,
+      "plated": true,
+      "angle": 0,
+      "kind": 0,
+      "offset": [
+        0.0,
+        0.0
+      ],
+      "mask": {
+        "topSolderMask": 0.0508,
+        "bottomSolderMask": 0.0508,
+        "topPasteMask": -99.9998,
+        "bottomPasteMask": -99.9998
+      }
+    },
+    {
+      "id": "72febc373287c2c9e29",
+      "label": "J1.B9",
+      "ref": "J1",
+      "pin": "B9",
+      "net": "VBUS",
+      "xy": [
+        6.10108,
+        5.83438
+      ],
+      "layer": 1,
+      "shape": [
+        "RECT",
+        0.70104,
+        1.19888
+      ],
+      "hole": null,
+      "plated": true,
+      "angle": 0,
+      "kind": 0,
+      "offset": [
+        0.0,
+        0.0
+      ],
+      "mask": {
+        "topSolderMask": 0.0508,
+        "bottomSolderMask": 0.0508,
+        "topPasteMask": -99.9998,
+        "bottomPasteMask": -99.9998
+      }
+    },
+    {
+      "id": "586e81d709a2acf3e15",
+      "label": "J2.1",
+      "ref": "J2",
+      "pin": "1",
+      "net": "BAT",
+      "xy": [
+        7.35076,
+        20.574
+      ],
+      "layer": 12,
+      "shape": [
+        "ELLIPSE",
+        1.6002,
+        1.6002
+      ],
+      "hole": [
+        "ROUND",
+        0.900024
+      ],
+      "plated": true,
+      "angle": 180,
+      "kind": 0,
+      "offset": [
+        0.0,
+        0.0
+      ],
+      "mask": {
+        "topSolderMask": 0.0508,
+        "bottomSolderMask": 0.0508,
+        "topPasteMask": 0.0,
+        "bottomPasteMask": 0.0
+      }
+    },
+    {
+      "id": "586e81d709a2acf3e14",
+      "label": "J2.2",
+      "ref": "J2",
+      "pin": "2",
+      "net": "GND",
+      "xy": [
+        5.34924,
+        20.574
+      ],
+      "layer": 12,
+      "shape": [
+        "ELLIPSE",
+        1.6002,
+        1.6002
+      ],
+      "hole": [
+        "ROUND",
+        0.900024
+      ],
+      "plated": true,
+      "angle": 180,
+      "kind": 0,
+      "offset": [
+        0.0,
+        0.0
+      ],
+      "mask": {
+        "topSolderMask": 0.0508,
+        "bottomSolderMask": 0.0508,
+        "topPasteMask": 0.0,
+        "bottomPasteMask": 0.0
+      }
+    },
+    {
+      "id": "494a66129a583e15e7",
+      "label": "JP1.1",
+      "ref": "JP1",
+      "pin": "1",
+      "net": "BAT",
+      "xy": [
+        13.208,
+        20.955
+      ],
+      "layer": 12,
+      "shape": [
+        "RECT",
+        1.80086,
+        1.80086
+      ],
+      "hole": [
+        "ROUND",
+        1.100023
+      ],
+      "plated": true,
+      "angle": 0,
+      "kind": 0,
+      "offset": [
+        0.0,
+        0.0
+      ],
+      "mask": {
+        "topSolderMask": 0.0508,
+        "bottomSolderMask": 0.0508,
+        "topPasteMask": 0.0,
+        "bottomPasteMask": 0.0
+      }
+    },
+    {
+      "id": "494a66129a583e15e6",
+      "label": "JP1.2",
+      "ref": "JP1",
+      "pin": "2",
+      "net": "VCC",
+      "xy": [
+        15.748,
+        20.955
+      ],
+      "layer": 12,
+      "shape": [
+        "ELLIPSE",
+        1.80086,
+        1.80086
+      ],
+      "hole": [
+        "ROUND",
+        1.100023
+      ],
+      "plated": true,
+      "angle": 0,
+      "kind": 0,
+      "offset": [
+        0.0,
+        0.0
+      ],
+      "mask": {
+        "topSolderMask": 0.0508,
+        "bottomSolderMask": 0.0508,
+        "topPasteMask": 0.0,
+        "bottomPasteMask": 0.0
+      }
+    },
+    {
+      "id": "e46436be12ba2129e8",
+      "label": "R1.1",
+      "ref": "R1",
+      "pin": "1",
+      "net": "CC1",
+      "xy": [
+        6.85038,
+        8.509
+      ],
+      "layer": 1,
+      "shape": [
+        "RECT",
+        0.80772,
+        0.8636
+      ],
+      "hole": null,
+      "plated": true,
+      "angle": 180,
+      "kind": 0,
+      "offset": [
+        0.0,
+        0.0
+      ],
+      "mask": {
+        "topSolderMask": 0.0508,
+        "bottomSolderMask": 0.0508,
+        "topPasteMask": -99.9998,
+        "bottomPasteMask": -99.9998
+      }
+    },
+    {
+      "id": "e46436be12ba2129e7",
+      "label": "R1.2",
+      "ref": "R1",
+      "pin": "2",
+      "net": "GND",
+      "xy": [
+        5.34162,
+        8.509
+      ],
+      "layer": 1,
+      "shape": [
+        "RECT",
+        0.80772,
+        0.8636
+      ],
+      "hole": null,
+      "plated": true,
+      "angle": 180,
+      "kind": 0,
+      "offset": [
+        0.0,
+        0.0
+      ],
+      "mask": {
+        "topSolderMask": 0.0508,
+        "bottomSolderMask": 0.0508,
+        "topPasteMask": -99.9998,
+        "bottomPasteMask": -99.9998
+      }
+    },
+    {
+      "id": "b4221c1b796d2937e8",
+      "label": "R2.1",
+      "ref": "R2",
+      "pin": "1",
+      "net": "CC2",
+      "xy": [
+        8.64362,
+        8.509
+      ],
+      "layer": 1,
+      "shape": [
+        "RECT",
+        0.80772,
+        0.8636
+      ],
+      "hole": null,
+      "plated": true,
+      "angle": 0,
+      "kind": 0,
+      "offset": [
+        0.0,
+        0.0
+      ],
+      "mask": {
+        "topSolderMask": 0.0508,
+        "bottomSolderMask": 0.0508,
+        "topPasteMask": -99.9998,
+        "bottomPasteMask": -99.9998
+      }
+    },
+    {
+      "id": "b4221c1b796d2937e7",
+      "label": "R2.2",
+      "ref": "R2",
+      "pin": "2",
+      "net": "GND",
+      "xy": [
+        10.15238,
+        8.509
+      ],
+      "layer": 1,
+      "shape": [
+        "RECT",
+        0.80772,
+        0.8636
+      ],
+      "hole": null,
+      "plated": true,
+      "angle": 0,
+      "kind": 0,
+      "offset": [
+        0.0,
+        0.0
+      ],
+      "mask": {
+        "topSolderMask": 0.0508,
+        "bottomSolderMask": 0.0508,
+        "topPasteMask": -99.9998,
+        "bottomPasteMask": -99.9998
+      }
+    },
+    {
+      "id": "70bdd07a31b52275e8",
+      "label": "R3.1",
+      "ref": "R3",
+      "pin": "1",
+      "net": "PROG",
+      "xy": [
+        6.72338,
+        15.24
+      ],
+      "layer": 1,
+      "shape": [
+        "RECT",
+        0.80772,
+        0.8636
+      ],
+      "hole": null,
+      "plated": true,
+      "angle": 180,
+      "kind": 0,
+      "offset": [
+        0.0,
+        0.0
+      ],
+      "mask": {
+        "topSolderMask": 0.0508,
+        "bottomSolderMask": 0.0508,
+        "topPasteMask": -99.9998,
+        "bottomPasteMask": -99.9998
+      }
+    },
+    {
+      "id": "70bdd07a31b52275e7",
+      "label": "R3.2",
+      "ref": "R3",
+      "pin": "2",
+      "net": "GND",
+      "xy": [
+        5.21462,
+        15.24
+      ],
+      "layer": 1,
+      "shape": [
+        "RECT",
+        0.80772,
+        0.8636
+      ],
+      "hole": null,
+      "plated": true,
+      "angle": 180,
+      "kind": 0,
+      "offset": [
+        0.0,
+        0.0
+      ],
+      "mask": {
+        "topSolderMask": 0.0508,
+        "bottomSolderMask": 0.0508,
+        "topPasteMask": -99.9998,
+        "bottomPasteMask": -99.9998
+      }
+    },
+    {
+      "id": "ec636a03909ac837e8",
+      "label": "R4.1",
+      "ref": "R4",
+      "pin": "1",
+      "net": "VBUS",
+      "xy": [
+        5.334,
+        11.05662
+      ],
+      "layer": 1,
+      "shape": [
+        "RECT",
+        0.80772,
+        0.8636
+      ],
+      "hole": null,
+      "plated": true,
+      "angle": 90,
+      "kind": 0,
+      "offset": [
+        0.0,
+        0.0
+      ],
+      "mask": {
+        "topSolderMask": 0.0508,
+        "bottomSolderMask": 0.0508,
+        "topPasteMask": -99.9998,
+        "bottomPasteMask": -99.9998
+      }
+    },
+    {
+      "id": "ec636a03909ac837e7",
+      "label": "R4.2",
+      "ref": "R4",
+      "pin": "2",
+      "net": "RED",
+      "xy": [
+        5.334,
+        12.56538
+      ],
+      "layer": 1,
+      "shape": [
+        "RECT",
+        0.80772,
+        0.8636
+      ],
+      "hole": null,
+      "plated": true,
+      "angle": 90,
+      "kind": 0,
+      "offset": [
+        0.0,
+        0.0
+      ],
+      "mask": {
+        "topSolderMask": 0.0508,
+        "bottomSolderMask": 0.0508,
+        "topPasteMask": -99.9998,
+        "bottomPasteMask": -99.9998
+      }
+    },
+    {
+      "id": "decabe30b8c74c81e8",
+      "label": "R5.1",
+      "ref": "R5",
+      "pin": "1",
+      "net": "CLK",
+      "xy": [
+        22.72538,
+        8.763
+      ],
+      "layer": 1,
+      "shape": [
+        "RECT",
+        0.80772,
+        0.8636
+      ],
+      "hole": null,
+      "plated": true,
+      "angle": 180,
+      "kind": 0,
+      "offset": [
+        0.0,
+        0.0
+      ],
+      "mask": {
+        "topSolderMask": 0.0508,
+        "bottomSolderMask": 0.0508,
+        "topPasteMask": -99.9998,
+        "bottomPasteMask": -99.9998
+      }
+    },
+    {
+      "id": "decabe30b8c74c81e7",
+      "label": "R5.2",
+      "ref": "R5",
+      "pin": "2",
+      "net": "RAMP",
+      "xy": [
+        21.21662,
+        8.763
+      ],
+      "layer": 1,
+      "shape": [
+        "RECT",
+        0.80772,
+        0.8636
+      ],
+      "hole": null,
+      "plated": true,
+      "angle": 180,
+      "kind": 0,
+      "offset": [
+        0.0,
+        0.0
+      ],
+      "mask": {
+        "topSolderMask": 0.0508,
+        "bottomSolderMask": 0.0508,
+        "topPasteMask": -99.9998,
+        "bottomPasteMask": -99.9998
+      }
+    },
+    {
+      "id": "04963235d63d349be8",
+      "label": "R6.1",
+      "ref": "R6",
+      "pin": "1",
+      "net": "BUF",
+      "xy": [
+        34.17062,
+        10.287
+      ],
+      "layer": 1,
+      "shape": [
+        "RECT",
+        0.80772,
+        0.8636
+      ],
+      "hole": null,
+      "plated": true,
+      "angle": 0,
+      "kind": 0,
+      "offset": [
+        0.0,
+        0.0
+      ],
+      "mask": {
+        "topSolderMask": 0.0508,
+        "bottomSolderMask": 0.0508,
+        "topPasteMask": -99.9998,
+        "bottomPasteMask": -99.9998
+      }
+    },
+    {
+      "id": "04963235d63d349be7",
+      "label": "R6.2",
+      "ref": "R6",
+      "pin": "2",
+      "net": "LIGHT",
+      "xy": [
+        35.67938,
+        10.287
+      ],
+      "layer": 1,
+      "shape": [
+        "RECT",
+        0.80772,
+        0.8636
+      ],
+      "hole": null,
+      "plated": true,
+      "angle": 0,
+      "kind": 0,
+      "offset": [
+        0.0,
+        0.0
+      ],
+      "mask": {
+        "topSolderMask": 0.0508,
+        "bottomSolderMask": 0.0508,
+        "topPasteMask": -99.9998,
+        "bottomPasteMask": -99.9998
+      }
+    },
+    {
+      "id": "648878ec64eb1b40e4",
+      "label": "U1.1",
+      "ref": "U1",
+      "pin": "1",
+      "net": "STAT",
+      "xy": [
+        8.70204,
+        12.56284
+      ],
+      "layer": 1,
+      "shape": [
+        "RECT",
+        0.49022,
+        1.15824
+      ],
+      "hole": null,
+      "plated": true,
+      "angle": 0,
+      "kind": 0,
+      "offset": [
+        0.0,
+        0.0
+      ],
+      "mask": {
+        "topSolderMask": 0.0508,
+        "bottomSolderMask": 0.0508,
+        "topPasteMask": 0.0,
+        "bottomPasteMask": 0.0
+      }
+    },
+    {
+      "id": "648878ec64eb1b40e5",
+      "label": "U1.2",
+      "ref": "U1",
+      "pin": "2",
+      "net": "GND",
+      "xy": [
+        9.652,
+        12.56284
+      ],
+      "layer": 1,
+      "shape": [
+        "RECT",
+        0.49022,
+        1.15824
+      ],
+      "hole": null,
+      "plated": true,
+      "angle": 0,
+      "kind": 0,
+      "offset": [
+        0.0,
+        0.0
+      ],
+      "mask": {
+        "topSolderMask": 0.0508,
+        "bottomSolderMask": 0.0508,
+        "topPasteMask": 0.0,
+        "bottomPasteMask": 0.0
+      }
+    },
+    {
+      "id": "648878ec64eb1b40e6",
+      "label": "U1.3",
+      "ref": "U1",
+      "pin": "3",
+      "net": "BAT",
+      "xy": [
+        10.60196,
+        12.56284
+      ],
+      "layer": 1,
+      "shape": [
+        "RECT",
+        0.49022,
+        1.15824
+      ],
+      "hole": null,
+      "plated": true,
+      "angle": 0,
+      "kind": 0,
+      "offset": [
+        0.0,
+        0.0
+      ],
+      "mask": {
+        "topSolderMask": 0.0508,
+        "bottomSolderMask": 0.0508,
+        "topPasteMask": 0.0,
+        "bottomPasteMask": 0.0
+      }
+    },
+    {
+      "id": "648878ec64eb1b40e7",
+      "label": "U1.4",
+      "ref": "U1",
+      "pin": "4",
+      "net": "VBUS",
+      "xy": [
+        10.60196,
+        14.86916
+      ],
+      "layer": 1,
+      "shape": [
+        "RECT",
+        0.49022,
+        1.17602
+      ],
+      "hole": null,
+      "plated": true,
+      "angle": 0,
+      "kind": 0,
+      "offset": [
+        0.0,
+        0.0
+      ],
+      "mask": {
+        "topSolderMask": 0.0508,
+        "bottomSolderMask": 0.0508,
+        "topPasteMask": 0.0,
+        "bottomPasteMask": 0.0
+      }
+    },
+    {
+      "id": "648878ec64eb1b40e8",
+      "label": "U1.5",
+      "ref": "U1",
+      "pin": "5",
+      "net": "PROG",
+      "xy": [
+        8.70204,
+        14.86916
+      ],
+      "layer": 1,
+      "shape": [
+        "RECT",
+        0.49022,
+        1.17602
+      ],
+      "hole": null,
+      "plated": true,
+      "angle": 0,
+      "kind": 0,
+      "offset": [
+        0.0,
+        0.0
+      ],
+      "mask": {
+        "topSolderMask": 0.0508,
+        "bottomSolderMask": 0.0508,
+        "topPasteMask": 0.0,
+        "bottomPasteMask": 0.0
+      }
+    },
+    {
+      "id": "ba710aa6e77d0cc3e22",
+      "label": "U2.1",
+      "ref": "U2",
+      "pin": "1",
+      "net": "GND",
+      "xy": [
+        19.812,
+        11.7729
+      ],
+      "layer": 1,
+      "shape": [
+        "OVAL",
+        0.56896,
+        1.95072
+      ],
+      "hole": null,
+      "plated": true,
+      "angle": 0,
+      "kind": 0,
+      "offset": [
+        0.0,
+        0.0
+      ],
+      "mask": {
+        "topSolderMask": 0.0508,
+        "bottomSolderMask": 0.0508,
+        "topPasteMask": 0.0,
+        "bottomPasteMask": 0.0
+      }
+    },
+    {
+      "id": "ba710aa6e77d0cc3e23",
+      "label": "U2.2",
+      "ref": "U2",
+      "pin": "2",
+      "net": "RAMP",
+      "xy": [
+        21.082,
+        11.7729
+      ],
+      "layer": 1,
+      "shape": [
+        "OVAL",
+        0.56896,
+        1.95072
+      ],
+      "hole": null,
+      "plated": true,
+      "angle": 0,
+      "kind": 0,
+      "offset": [
+        0.0,
+        0.0
+      ],
+      "mask": {
+        "topSolderMask": 0.0508,
+        "bottomSolderMask": 0.0508,
+        "topPasteMask": 0.0,
+        "bottomPasteMask": 0.0
+      }
+    },
+    {
+      "id": "ba710aa6e77d0cc3e24",
+      "label": "U2.3",
+      "ref": "U2",
+      "pin": "3",
+      "net": "CLK",
+      "xy": [
+        22.352,
+        11.7729
+      ],
+      "layer": 1,
+      "shape": [
+        "OVAL",
+        0.56896,
+        1.95072
+      ],
+      "hole": null,
+      "plated": true,
+      "angle": 0,
+      "kind": 0,
+      "offset": [
+        0.0,
+        0.0
+      ],
+      "mask": {
+        "topSolderMask": 0.0508,
+        "bottomSolderMask": 0.0508,
+        "topPasteMask": 0.0,
+        "bottomPasteMask": 0.0
+      }
+    },
+    {
+      "id": "ba710aa6e77d0cc3e25",
+      "label": "U2.4",
+      "ref": "U2",
+      "pin": "4",
+      "net": "VCC",
+      "xy": [
+        23.622,
+        11.7729
+      ],
+      "layer": 1,
+      "shape": [
+        "OVAL",
+        0.56896,
+        1.95072
+      ],
+      "hole": null,
+      "plated": true,
+      "angle": 0,
+      "kind": 0,
+      "offset": [
+        0.0,
+        0.0
+      ],
+      "mask": {
+        "topSolderMask": 0.0508,
+        "bottomSolderMask": 0.0508,
+        "topPasteMask": 0.0,
+        "bottomPasteMask": 0.0
+      }
+    },
+    {
+      "id": "ba710aa6e77d0cc3e29",
+      "label": "U2.5",
+      "ref": "U2",
+      "pin": "5",
+      "net": "CTRL",
+      "xy": [
+        23.622,
+        17.1831
+      ],
+      "layer": 1,
+      "shape": [
+        "OVAL",
+        0.56896,
+        1.95072
+      ],
+      "hole": null,
+      "plated": true,
+      "angle": 0,
+      "kind": 0,
+      "offset": [
+        0.0,
+        0.0
+      ],
+      "mask": {
+        "topSolderMask": 0.0508,
+        "bottomSolderMask": 0.0508,
+        "topPasteMask": 0.0,
+        "bottomPasteMask": 0.0
+      }
+    },
+    {
+      "id": "ba710aa6e77d0cc3e28",
+      "label": "U2.6",
+      "ref": "U2",
+      "pin": "6",
+      "net": "RAMP",
+      "xy": [
+        22.352,
+        17.1831
+      ],
+      "layer": 1,
+      "shape": [
+        "OVAL",
+        0.56896,
+        1.95072
+      ],
+      "hole": null,
+      "plated": true,
+      "angle": 0,
+      "kind": 0,
+      "offset": [
+        0.0,
+        0.0
+      ],
+      "mask": {
+        "topSolderMask": 0.0508,
+        "bottomSolderMask": 0.0508,
+        "topPasteMask": 0.0,
+        "bottomPasteMask": 0.0
+      }
+    },
+    {
+      "id": "ba710aa6e77d0cc3e27",
+      "label": "U2.7",
+      "ref": "U2",
+      "pin": "7",
+      "net": "",
+      "xy": [
+        21.082,
+        17.1831
+      ],
+      "layer": 1,
+      "shape": [
+        "OVAL",
+        0.56896,
+        1.95072
+      ],
+      "hole": null,
+      "plated": true,
+      "angle": 0,
+      "kind": 0,
+      "offset": [
+        0.0,
+        0.0
+      ],
+      "mask": {
+        "topSolderMask": 0.0508,
+        "bottomSolderMask": 0.0508,
+        "topPasteMask": 0.0,
+        "bottomPasteMask": 0.0
+      }
+    },
+    {
+      "id": "ba710aa6e77d0cc3e26",
+      "label": "U2.8",
+      "ref": "U2",
+      "pin": "8",
+      "net": "VCC",
+      "xy": [
+        19.812,
+        17.1831
+      ],
+      "layer": 1,
+      "shape": [
+        "OVAL",
+        0.56896,
+        1.95072
+      ],
+      "hole": null,
+      "plated": true,
+      "angle": 0,
+      "kind": 0,
+      "offset": [
+        0.0,
+        0.0
+      ],
+      "mask": {
+        "topSolderMask": 0.0508,
+        "bottomSolderMask": 0.0508,
+        "topPasteMask": 0.0,
+        "bottomPasteMask": 0.0
+      }
+    },
+    {
+      "id": "5180924b115cdf62e18",
+      "label": "U3.1",
+      "ref": "U3",
+      "pin": "1",
+      "net": "BUF",
+      "xy": [
+        29.81452,
+        13.01496
+      ],
+      "layer": 1,
+      "shape": [
+        "RECT",
+        1.09982,
+        0.59944
+      ],
+      "hole": null,
+      "plated": true,
+      "angle": 180,
+      "kind": 0,
+      "offset": [
+        0.0,
+        0.0
+      ],
+      "mask": {
+        "topSolderMask": 0.0508,
+        "bottomSolderMask": 0.0508,
+        "topPasteMask": 0.0,
+        "bottomPasteMask": 0.0
+      }
+    },
+    {
+      "id": "5180924b115cdf62e17",
+      "label": "U3.2",
+      "ref": "U3",
+      "pin": "2",
+      "net": "GND",
+      "xy": [
+        29.81452,
+        12.065
+      ],
+      "layer": 1,
+      "shape": [
+        "RECT",
+        1.09982,
+        0.59944
+      ],
+      "hole": null,
+      "plated": true,
+      "angle": 180,
+      "kind": 0,
+      "offset": [
+        0.0,
+        0.0
+      ],
+      "mask": {
+        "topSolderMask": 0.0508,
+        "bottomSolderMask": 0.0508,
+        "topPasteMask": 0.0,
+        "bottomPasteMask": 0.0
+      }
+    },
+    {
+      "id": "5180924b115cdf62e16",
+      "label": "U3.3",
+      "ref": "U3",
+      "pin": "3",
+      "net": "RAMP",
+      "xy": [
+        29.81452,
+        11.11504
+      ],
+      "layer": 1,
+      "shape": [
+        "RECT",
+        1.09982,
+        0.59944
+      ],
+      "hole": null,
+      "plated": true,
+      "angle": 180,
+      "kind": 0,
+      "offset": [
+        0.0,
+        0.0
+      ],
+      "mask": {
+        "topSolderMask": 0.0508,
+        "bottomSolderMask": 0.0508,
+        "topPasteMask": 0.0,
+        "bottomPasteMask": 0.0
+      }
+    },
+    {
+      "id": "5180924b115cdf62e15",
+      "label": "U3.4",
+      "ref": "U3",
+      "pin": "4",
+      "net": "BUF",
+      "xy": [
+        32.41548,
+        11.11504
+      ],
+      "layer": 1,
+      "shape": [
+        "RECT",
+        1.09982,
+        0.59944
+      ],
+      "hole": null,
+      "plated": true,
+      "angle": 180,
+      "kind": 0,
+      "offset": [
+        0.0,
+        0.0
+      ],
+      "mask": {
+        "topSolderMask": 0.0508,
+        "bottomSolderMask": 0.0508,
+        "topPasteMask": 0.0,
+        "bottomPasteMask": 0.0
+      }
+    },
+    {
+      "id": "5180924b115cdf62e14",
+      "label": "U3.5",
+      "ref": "U3",
+      "pin": "5",
+      "net": "VCC",
+      "xy": [
+        32.41548,
+        13.01496
+      ],
+      "layer": 1,
+      "shape": [
+        "RECT",
+        1.09982,
+        0.59944
+      ],
+      "hole": null,
+      "plated": true,
+      "angle": 180,
+      "kind": 0,
+      "offset": [
+        0.0,
+        0.0
+      ],
+      "mask": {
+        "topSolderMask": 0.0508,
+        "bottomSolderMask": 0.0508,
+        "topPasteMask": 0.0,
+        "bottomPasteMask": 0.0
+      }
+    }
+  ],
+  "traces": [
+    {
+      "id": "0020aa865544112a",
+      "net": "GND",
+      "layer": 1,
+      "a": [
+        4.852022,
+        5.821629
+      ],
+      "b": [
+        3.452025,
+        4.421632
+      ],
+      "width": 0.3048
+    },
+    {
+      "id": "00a8aa802e0dd3df",
+      "net": "BAT",
+      "layer": 1,
+      "a": [
+        11.402009,
+        11.321618
+      ],
+      "b": [
+        11.402009,
+        19.024415
+      ],
+      "width": 0.3048
+    },
+    {
+      "id": "0243a16cc49896f7",
+      "net": "VCC",
+      "layer": 1,
+      "a": [
+        18.201996,
+        19.721601
+      ],
+      "b": [
+        18.801994,
+        20.3216
+      ],
+      "width": 0.3048
+    },
+    {
+      "id": "0308b5fec6109098",
+      "net": "VCC",
+      "layer": 1,
+      "a": [
+        19.851992,
+        15.971609
+      ],
+      "b": [
+        19.801992,
+        16.021609
+      ],
+      "width": 0.3048
+    },
+    {
+      "id": "06d36e6c31304d73",
+      "net": "GND",
+      "layer": 1,
+      "a": [
+        4.852022,
+        5.821629
+      ],
+      "b": [
+        4.86918,
+        5.83438
+      ],
+      "width": 0.3048
+    },
+    {
+      "id": "0a3d13f42f85aaf5",
+      "net": "GND",
+      "layer": 1,
+      "a": [
+        11.702009,
+        4.421632
+      ],
+      "b": [
+        10.90201,
+        5.22163
+      ],
+      "width": 0.3048
+    },
+    {
+      "id": "0a8c81a8930860d0",
+      "net": "BUF",
+      "layer": 1,
+      "a": [
+        29.801972,
+        13.021615
+      ],
+      "b": [
+        30.75197,
+        13.021615
+      ],
+      "width": 0.254
+    },
+    {
+      "id": "0aefa94e834336da",
+      "net": "VBUS",
+      "layer": 1,
+      "a": [
+        5.334,
+        11.05662
+      ],
+      "b": [
+        5.352021,
+        11.071619
+      ],
+      "width": 0.3048
+    },
+    {
+      "id": "0b395465f8592988",
+      "net": "GND",
+      "layer": 1,
+      "a": [
+        4.402023,
+        11.321618
+      ],
+      "b": [
+        4.402023,
+        9.471622
+      ],
+      "width": 0.3048
+    },
+    {
+      "id": "0ca0c8dc7d8b8d4b",
+      "net": "VCC",
+      "layer": 1,
+      "a": [
+        25.101982,
+        14.421612
+      ],
+      "b": [
+        23.601985,
+        12.921615
+      ],
+      "width": 0.3048
+    },
+    {
+      "id": "0cd4caf22b65f1a5",
+      "net": "GND",
+      "layer": 1,
+      "a": [
+        14.452003,
+        11.071619
+      ],
+      "b": [
+        14.202004,
+        11.321618
+      ],
+      "width": 0.3048
+    },
+    {
+      "id": "0d8574146b42cee5",
+      "net": "GND",
+      "layer": 1,
+      "a": [
+        34.751962,
+        15.771609
+      ],
+      "b": [
+        34.73704,
+        15.748
+      ],
+      "width": 0.3048
+    },
+    {
+      "id": "10a48c7d7927eb3d",
+      "net": "STAT",
+      "layer": 1,
+      "a": [
+        3.502025,
+        9.971621
+      ],
+      "b": [
+        3.452025,
+        10.021621
+      ],
+      "width": 0.254
+    },
+    {
+      "id": "143935a7f605fc87",
+      "net": "VCC",
+      "layer": 1,
+      "a": [
+        19.801992,
+        17.171606
+      ],
+      "b": [
+        19.812,
+        17.1831
+      ],
+      "width": 0.3048
+    },
+    {
+      "id": "17d1274e25d67dd1",
+      "net": "BAT",
+      "layer": 2,
+      "a": [
+        11.402009,
+        20.5716
+      ],
+      "b": [
+        11.802008,
+        20.5716
+      ],
+      "width": 0.3048
+    },
+    {
+      "id": "1a95832f1658e610",
+      "net": "VCC",
+      "layer": 1,
+      "a": [
+        33.351965,
+        15.771609
+      ],
+      "b": [
+        33.33496,
+        15.748
+      ],
+      "width": 0.3048
+    },
+    {
+      "id": "1b215c348f693c28",
+      "net": "VBUS",
+      "layer": 1,
+      "a": [
+        9.152014,
+        3.371634
+      ],
+      "b": [
+        8.852014,
+        3.071635
+      ],
+      "width": 0.3048
+    },
+    {
+      "id": "1d4edb6ccfdb5347",
+      "net": "GND",
+      "layer": 1,
+      "a": [
+        29.81452,
+        12.065
+      ],
+      "b": [
+        29.801972,
+        12.071617
+      ],
+      "width": 0.3048
+    },
+    {
+      "id": "1dc371e82776856c",
+      "net": "VBUS",
+      "layer": 1,
+      "a": [
+        12.102008,
+        15.021611
+      ],
+      "b": [
+        12.652007,
+        14.471612
+      ],
+      "width": 0.3048
+    },
+    {
+      "id": "1e69d6279640d61a",
+      "net": "GND",
+      "layer": 1,
+      "a": [
+        10.90201,
+        5.22163
+      ],
+      "b": [
+        10.90201,
+        5.27163
+      ],
+      "width": 0.3048
+    },
+    {
+      "id": "1f2a6ef1fd025a25",
+      "net": "RAMP",
+      "layer": 1,
+      "a": [
+        19.151994,
+        8.271624
+      ],
+      "b": [
+        20.701991,
+        8.271624
+      ],
+      "width": 0.254
+    },
+    {
+      "id": "2049a1e20f048bda",
+      "net": "LIGHT",
+      "layer": 1,
+      "a": [
+        36.601959,
+        9.371622
+      ],
+      "b": [
+        35.701961,
+        10.27162
+      ],
+      "width": 0.254
+    },
+    {
+      "id": "21fd0520b56f410e",
+      "net": "VBUS",
+      "layer": 1,
+      "a": [
+        6.10202,
+        3.371634
+      ],
+      "b": [
+        6.10202,
+        5.821629
+      ],
+      "width": 0.3048
+    },
+    {
+      "id": "233716f0aa621bab",
+      "net": "GND",
+      "layer": 1,
+      "a": [
+        3.302025,
+        1.571638
+      ],
+      "b": [
+        3.29946,
+        1.58242
+      ],
+      "width": 0.3048
+    },
+    {
+      "id": "236369f4dfbc20b3",
+      "net": "VCC",
+      "layer": 1,
+      "a": [
+        15.752,
+        20.971599
+      ],
+      "b": [
+        15.748,
+        20.955
+      ],
+      "width": 0.3048
+    },
+    {
+      "id": "24c44c8293d71608",
+      "net": "GND",
+      "layer": 1,
+      "a": [
+        19.812,
+        11.7729
+      ],
+      "b": [
+        19.801992,
+        11.771617
+      ],
+      "width": 0.3048
+    },
+    {
+      "id": "25bae294347988a3",
+      "net": "GND",
+      "layer": 1,
+      "a": [
+        38.101956,
+        6.371628
+      ],
+      "b": [
+        37.051958,
+        7.421626
+      ],
+      "width": 0.3048
+    },
+    {
+      "id": "26ed1491974530c2",
+      "net": "GND",
+      "layer": 1,
+      "a": [
+        17.351997,
+        13.671614
+      ],
+      "b": [
+        18.201996,
+        14.521612
+      ],
+      "width": 0.3048
+    },
+    {
+      "id": "290065f1648fe289",
+      "net": "STAT",
+      "layer": 1,
+      "a": [
+        3.752025,
+        9.971621
+      ],
+      "b": [
+        3.502025,
+        9.971621
+      ],
+      "width": 0.254
+    },
+    {
+      "id": "29f38dcf1a3f63f9",
+      "net": "RED",
+      "layer": 1,
+      "a": [
+        3.752025,
+        11.521618
+      ],
+      "b": [
+        4.802022,
+        12.571616
+      ],
+      "width": 0.254
+    },
+    {
+      "id": "2b3780eb22ecf02c",
+      "net": "RAMP",
+      "layer": 1,
+      "a": [
+        17.201998,
+        10.22162
+      ],
+      "b": [
+        19.151994,
+        8.271624
+      ],
+      "width": 0.254
+    },
+    {
+      "id": "2e2eb9b3b679aaae",
+      "net": "STAT",
+      "layer": 2,
+      "a": [
+        7.652017,
+        9.971621
+      ],
+      "b": [
+        3.752025,
+        9.971621
+      ],
+      "width": 0.254
+    },
+    {
+      "id": "2e80784ef72d5642",
+      "net": "GND",
+      "layer": 1,
+      "a": [
+        14.052004,
+        14.471612
+      ],
+      "b": [
+        13.552005,
+        13.971613
+      ],
+      "width": 0.3048
+    },
+    {
+      "id": "2efd21bc43d09021",
+      "net": "STAT",
+      "layer": 1,
+      "a": [
+        8.402015,
+        9.821621
+      ],
+      "b": [
+        7.802016,
+        9.821621
+      ],
+      "width": 0.254
+    },
+    {
+      "id": "2fa743f39959b4e6",
+      "net": "GND",
+      "layer": 1,
+      "a": [
+        5.352021,
+        8.521624
+      ],
+      "b": [
+        4.852022,
+        8.021625
+      ],
+      "width": 0.3048
+    },
+    {
+      "id": "32e56eb5a6b06758",
+      "net": "GND",
+      "layer": 2,
+      "a": [
+        20.451991,
+        21.221598
+      ],
+      "b": [
+        17.351997,
+        18.121605
+      ],
+      "width": 0.3048
+    },
+    {
+      "id": "33ad15313a8a5a25",
+      "net": "GND",
+      "layer": 1,
+      "a": [
+        18.201996,
+        14.521612
+      ],
+      "b": [
+        17.851996,
+        14.871611
+      ],
+      "width": 0.3048
+    },
+    {
+      "id": "349f21e1dfac8906",
+      "net": "VCC",
+      "layer": 1,
+      "a": [
+        23.601985,
+        11.771617
+      ],
+      "b": [
+        23.601985,
+        12.921615
+      ],
+      "width": 0.3048
+    },
+    {
+      "id": "3dd384b9f10da37f",
+      "net": "GND",
+      "layer": 1,
+      "a": [
+        35.251962,
+        15.27161
+      ],
+      "b": [
+        34.751962,
+        15.771609
+      ],
+      "width": 0.3048
+    },
+    {
+      "id": "3ef2249542754d2c",
+      "net": "VCC",
+      "layer": 1,
+      "a": [
+        18.801994,
+        20.3216
+      ],
+      "b": [
+        19.501993,
+        20.3216
+      ],
+      "width": 0.3048
+    },
+    {
+      "id": "3f36960c82c15199",
+      "net": "BUF",
+      "layer": 1,
+      "a": [
+        33.301965,
+        11.121619
+      ],
+      "b": [
+        34.151964,
+        10.27162
+      ],
+      "width": 0.254
+    },
+    {
+      "id": "412a2de25f127292",
+      "net": "GND",
+      "layer": 1,
+      "a": [
+        11.952008,
+        1.571638
+      ],
+      "b": [
+        11.94054,
+        1.58242
+      ],
+      "width": 0.3048
+    },
+    {
+      "id": "4185ac4406ea3ebc",
+      "net": "GND",
+      "layer": 1,
+      "a": [
+        11.952008,
+        4.421632
+      ],
+      "b": [
+        11.702009,
+        4.421632
+      ],
+      "width": 0.3048
+    },
+    {
+      "id": "419a534ed6ad6813",
+      "net": "CC2",
+      "layer": 1,
+      "a": [
+        8.652015,
+        8.521624
+      ],
+      "b": [
+        8.64362,
+        8.509
+      ],
+      "width": 0.254
+    },
+    {
+      "id": "41a2986a28c370a6",
+      "net": "CC2",
+      "layer": 1,
+      "a": [
+        8.102016,
+        7.971625
+      ],
+      "b": [
+        8.652015,
+        8.521624
+      ],
+      "width": 0.254
+    },
+    {
+      "id": "428af31ec22765c6",
+      "net": "GND",
+      "layer": 1,
+      "a": [
+        24.851982,
+        20.4216
+      ],
+      "b": [
+        24.151984,
+        21.121599
+      ],
+      "width": 0.3048
+    },
+    {
+      "id": "436b0508cf141a5e",
+      "net": "BUF",
+      "layer": 1,
+      "a": [
+        34.151964,
+        10.27162
+      ],
+      "b": [
+        34.17062,
+        10.287
+      ],
+      "width": 0.254
+    },
+    {
+      "id": "446ff994bd4e3842",
+      "net": "STAT",
+      "layer": 1,
+      "a": [
+        8.702015,
+        10.121621
+      ],
+      "b": [
+        8.70204,
+        12.56284
+      ],
+      "width": 0.254
+    },
+    {
+      "id": "4644a44184dea398",
+      "net": "GND",
+      "layer": 2,
+      "a": [
+        4.402023,
+        13.021615
+      ],
+      "b": [
+        4.402023,
+        11.321618
+      ],
+      "width": 0.3048
+    },
+    {
+      "id": "4645e7568d0ce86d",
+      "net": "VCC",
+      "layer": 1,
+      "a": [
+        33.351965,
+        14.421612
+      ],
+      "b": [
+        33.351965,
+        15.771609
+      ],
+      "width": 0.3048
+    },
+    {
+      "id": "471144beafad7d82",
+      "net": "BUF",
+      "layer": 1,
+      "a": [
+        32.41548,
+        11.11504
+      ],
+      "b": [
+        32.401967,
+        11.121619
+      ],
+      "width": 0.254
+    },
+    {
+      "id": "4981de8c0f7abf5f",
+      "net": "RAMP",
+      "layer": 1,
+      "a": [
+        17.201998,
+        11.071619
+      ],
+      "b": [
+        17.201998,
+        10.22162
+      ],
+      "width": 0.254
+    },
+    {
+      "id": "4a703af8b83a26cf",
+      "net": "CLK",
+      "layer": 1,
+      "a": [
+        22.701987,
+        9.321622
+      ],
+      "b": [
+        22.701987,
+        8.771623
+      ],
+      "width": 0.254
+    },
+    {
+      "id": "4d3a43ee8d9b8a02",
+      "net": "GND",
+      "layer": 1,
+      "a": [
+        17.351997,
+        18.121605
+      ],
+      "b": [
+        17.351997,
+        17.271606
+      ],
+      "width": 0.3048
+    },
+    {
+      "id": "4d82367fe6967a84",
+      "net": "BAT",
+      "layer": 1,
+      "a": [
+        10.602011,
+        11.821617
+      ],
+      "b": [
+        11.10201,
+        11.321618
+      ],
+      "width": 0.3048
+    },
+    {
+      "id": "4dc52a55e43f88ac",
+      "net": "BUF",
+      "layer": 1,
+      "a": [
+        32.401967,
+        11.121619
+      ],
+      "b": [
+        33.301965,
+        11.121619
+      ],
+      "width": 0.254
+    },
+    {
+      "id": "4f7e22c5ddb67a8c",
+      "net": "GND",
+      "layer": 1,
+      "a": [
+        13.652005,
+        11.321618
+      ],
+      "b": [
+        13.65504,
+        11.303
+      ],
+      "width": 0.3048
+    },
+    {
+      "id": "50e3e370035dd7f7",
+      "net": "RED",
+      "layer": 1,
+      "a": [
+        2.921,
+        11.5443
+      ],
+      "b": [
+        2.902026,
+        11.521618
+      ],
+      "width": 0.254
+    },
+    {
+      "id": "51798c818405502c",
+      "net": "CTRL",
+      "layer": 1,
+      "a": [
+        23.601985,
+        19.721601
+      ],
+      "b": [
+        23.451985,
+        19.871601
+      ],
+      "width": 0.254
+    },
+    {
+      "id": "51d1d823779e5a05",
+      "net": "PROG",
+      "layer": 1,
+      "a": [
+        8.552015,
+        15.771609
+      ],
+      "b": [
+        7.252017,
+        15.771609
+      ],
+      "width": 0.254
+    },
+    {
+      "id": "528750bf09b001f1",
+      "net": "VCC",
+      "layer": 1,
+      "a": [
+        19.801992,
+        16.021609
+      ],
+      "b": [
+        19.801992,
+        17.171606
+      ],
+      "width": 0.3048
+    },
+    {
+      "id": "52bf66ed3c7c77a5",
+      "net": "BAT",
+      "layer": 2,
+      "a": [
+        11.402009,
+        20.5716
+      ],
+      "b": [
+        7.35076,
+        20.574
+      ],
+      "width": 0.3048
+    },
+    {
+      "id": "5545f7bc7c40259c",
+      "net": "GND",
+      "layer": 1,
+      "a": [
+        14.202004,
+        11.321618
+      ],
+      "b": [
+        13.652005,
+        11.321618
+      ],
+      "width": 0.3048
+    },
+    {
+      "id": "580f8f48087b0db6",
+      "net": "GND",
+      "layer": 1,
+      "a": [
+        13.552005,
+        13.971613
+      ],
+      "b": [
+        13.552005,
+        11.971617
+      ],
+      "width": 0.3048
+    },
+    {
+      "id": "5bc460bcbc6b8e0b",
+      "net": "CTRL",
+      "layer": 1,
+      "a": [
+        23.451985,
+        19.871601
+      ],
+      "b": [
+        23.451985,
+        20.4216
+      ],
+      "width": 0.254
+    },
+    {
+      "id": "5c5495615989ed00",
+      "net": "GND",
+      "layer": 1,
+      "a": [
+        5.21462,
+        15.24
+      ],
+      "b": [
+        5.202022,
+        15.22161
+      ],
+      "width": 0.3048
+    },
+    {
+      "id": "5d17d4eee4fa3d19",
+      "net": "VCC",
+      "layer": 1,
+      "a": [
+        23.622,
+        11.7729
+      ],
+      "b": [
+        23.601985,
+        11.771617
+      ],
+      "width": 0.3048
+    },
+    {
+      "id": "5d92ac8507b7c622",
+      "net": "CC1",
+      "layer": 1,
+      "a": [
+        7.11962,
+        5.83438
+      ],
+      "b": [
+        7.102018,
+        5.821629
+      ],
+      "width": 0.254
+    },
+    {
+      "id": "5de69eb8c87d3aa4",
+      "net": "CC1",
+      "layer": 1,
+      "a": [
+        7.102018,
+        7.721625
+      ],
+      "b": [
+        6.852018,
+        7.971625
+      ],
+      "width": 0.254
+    },
+    {
+      "id": "5e357e66a05007fb",
+      "net": "RAMP",
+      "layer": 1,
+      "a": [
+        21.10199,
+        13.821613
+      ],
+      "b": [
+        21.10199,
+        11.771617
+      ],
+      "width": 0.254
+    },
+    {
+      "id": "5f762ddbdb0d3cb1",
+      "net": "CC1",
+      "layer": 1,
+      "a": [
+        6.852018,
+        8.521624
+      ],
+      "b": [
+        6.85038,
+        8.509
+      ],
+      "width": 0.254
+    },
+    {
+      "id": "6080e0347dd2a85f",
+      "net": "PROG",
+      "layer": 1,
+      "a": [
+        6.702019,
+        15.22161
+      ],
+      "b": [
+        6.72338,
+        15.24
+      ],
+      "width": 0.254
+    },
+    {
+      "id": "619704c224d74eb8",
+      "net": "GND",
+      "layer": 1,
+      "a": [
+        4.852022,
+        8.021625
+      ],
+      "b": [
+        4.852022,
+        5.821629
+      ],
+      "width": 0.3048
+    },
+    {
+      "id": "6240443f85be5ef4",
+      "net": "VBUS",
+      "layer": 1,
+      "a": [
+        6.25202,
+        12.471616
+      ],
+      "b": [
+        6.25202,
+        11.971617
+      ],
+      "width": 0.3048
+    },
+    {
+      "id": "624ef33404c27751",
+      "net": "VCC",
+      "layer": 1,
+      "a": [
+        20.551991,
+        15.971609
+      ],
+      "b": [
+        19.851992,
+        15.971609
+      ],
+      "width": 0.3048
+    },
+    {
+      "id": "6435de67fd8f8f34",
+      "net": "RED",
+      "layer": 1,
+      "a": [
+        4.802022,
+        12.571616
+      ],
+      "b": [
+        5.352021,
+        12.571616
+      ],
+      "width": 0.254
+    },
+    {
+      "id": "6629f68726aab72d",
+      "net": "GND",
+      "layer": 1,
+      "a": [
+        10.352011,
+        7.771625
+      ],
+      "b": [
+        10.152012,
+        7.971625
+      ],
+      "width": 0.3048
+    },
+    {
+      "id": "66653960f722c7cc",
+      "net": "RAMP",
+      "layer": 1,
+      "a": [
+        17.21104,
+        11.049
+      ],
+      "b": [
+        17.201998,
+        11.071619
+      ],
+      "width": 0.254
+    },
+    {
+      "id": "687d2024dc927996",
+      "net": "GND",
+      "layer": 1,
+      "a": [
+        34.751962,
+        15.771609
+      ],
+      "b": [
+        30.101972,
+        20.4216
+      ],
+      "width": 0.3048
+    },
+    {
+      "id": "687f052171660a61",
+      "net": "GND",
+      "layer": 1,
+      "a": [
+        13.552005,
+        11.971617
+      ],
+      "b": [
+        13.652005,
+        11.871617
+      ],
+      "width": 0.3048
+    },
+    {
+      "id": "6a76cd9b9345d60d",
+      "net": "GND",
+      "layer": 1,
+      "a": [
+        37.051958,
+        7.421626
+      ],
+      "b": [
+        37.051958,
+        10.27162
+      ],
+      "width": 0.3048
+    },
+    {
+      "id": "6b60cbcacf2ea09d",
+      "net": "RAMP",
+      "layer": 1,
+      "a": [
+        21.10199,
+        11.771617
+      ],
+      "b": [
+        21.10199,
+        9.421622
+      ],
+      "width": 0.254
+    },
+    {
+      "id": "6c0c9117248ba0b0",
+      "net": "GND",
+      "layer": 1,
+      "a": [
+        35.251962,
+        12.371616
+      ],
+      "b": [
+        35.251962,
+        15.27161
+      ],
+      "width": 0.3048
+    },
+    {
+      "id": "6c245d6711c9aaa9",
+      "net": "CTRL",
+      "layer": 1,
+      "a": [
+        23.601985,
+        17.171606
+      ],
+      "b": [
+        23.601985,
+        19.721601
+      ],
+      "width": 0.254
+    },
+    {
+      "id": "6d428edfdd566461",
+      "net": "PROG",
+      "layer": 1,
+      "a": [
+        8.702015,
+        14.871611
+      ],
+      "b": [
+        8.702015,
+        15.62161
+      ],
+      "width": 0.254
+    },
+    {
+      "id": "7014b17bda463160",
+      "net": "GND",
+      "layer": 1,
+      "a": [
+        5.202022,
+        15.22161
+      ],
+      "b": [
+        4.402023,
+        14.421612
+      ],
+      "width": 0.3048
+    },
+    {
+      "id": "70b8b6bad4da5bfc",
+      "net": "BUF",
+      "layer": 2,
+      "a": [
+        32.701967,
+        11.071619
+      ],
+      "b": [
+        33.351965,
+        11.071619
+      ],
+      "width": 0.254
+    },
+    {
+      "id": "71a2c895fa7ed608",
+      "net": "GND",
+      "layer": 1,
+      "a": [
+        37.051958,
+        10.27162
+      ],
+      "b": [
+        35.101962,
+        12.221616
+      ],
+      "width": 0.3048
+    },
+    {
+      "id": "730f55372c32d421",
+      "net": "VBUS",
+      "layer": 1,
+      "a": [
+        5.352021,
+        11.071619
+      ],
+      "b": [
+        5.352021,
+        9.821621
+      ],
+      "width": 0.3048
+    },
+    {
+      "id": "731636dbb47a7cc2",
+      "net": "VCC",
+      "layer": 1,
+      "a": [
+        33.151966,
+        13.021615
+      ],
+      "b": [
+        33.351965,
+        13.221614
+      ],
+      "width": 0.3048
+    },
+    {
+      "id": "740e8494b20db699",
+      "net": "GND",
+      "layer": 1,
+      "a": [
+        10.85201,
+        8.521624
+      ],
+      "b": [
+        13.652005,
+        11.321618
+      ],
+      "width": 0.3048
+    },
+    {
+      "id": "7861ed7050781eaa",
+      "net": "VCC",
+      "layer": 1,
+      "a": [
+        33.351965,
+        14.421612
+      ],
+      "b": [
+        25.101982,
+        14.421612
+      ],
+      "width": 0.3048
+    },
+    {
+      "id": "7a6ae1d98c9f84b5",
+      "net": "GND",
+      "layer": 1,
+      "a": [
+        11.952008,
+        1.571638
+      ],
+      "b": [
+        11.952008,
+        4.421632
+      ],
+      "width": 0.3048
+    },
+    {
+      "id": "7b222f905e856aaf",
+      "net": "VBUS",
+      "layer": 1,
+      "a": [
+        8.852014,
+        3.071635
+      ],
+      "b": [
+        6.402019,
+        3.071635
+      ],
+      "width": 0.3048
+    },
+    {
+      "id": "7cee5616fe6f9bce",
+      "net": "VBUS",
+      "layer": 2,
+      "a": [
+        11.00201,
+        17.221606
+      ],
+      "b": [
+        6.25202,
+        12.471616
+      ],
+      "width": 0.3048
+    },
+    {
+      "id": "7d749b65b804b50a",
+      "net": "GND",
+      "layer": 1,
+      "a": [
+        11.952008,
+        4.421632
+      ],
+      "b": [
+        11.952008,
+        5.37163
+      ],
+      "width": 0.3048
+    },
+    {
+      "id": "7e2b04fdb3a96d50",
+      "net": "VBUS",
+      "layer": 1,
+      "a": [
+        9.13892,
+        5.83438
+      ],
+      "b": [
+        9.152014,
+        5.821629
+      ],
+      "width": 0.3048
+    },
+    {
+      "id": "7eaa25abbaa69bd9",
+      "net": "GND",
+      "layer": 1,
+      "a": [
+        9.652013,
+        9.021623
+      ],
+      "b": [
+        10.152012,
+        8.521624
+      ],
+      "width": 0.3048
+    },
+    {
+      "id": "7f8196c18f2df37e",
+      "net": "VBUS",
+      "layer": 1,
+      "a": [
+        6.25202,
+        11.971617
+      ],
+      "b": [
+        5.352021,
+        11.071619
+      ],
+      "width": 0.3048
+    },
+    {
+      "id": "810baa4987b95603",
+      "net": "RAMP",
+      "layer": 1,
+      "a": [
+        22.351987,
+        15.071611
+      ],
+      "b": [
+        22.352,
+        17.1831
+      ],
+      "width": 0.254
+    },
+    {
+      "id": "8277d139e3e20d37",
+      "net": "RAMP",
+      "layer": 1,
+      "a": [
+        20.701991,
+        8.271624
+      ],
+      "b": [
+        21.20199,
+        8.771623
+      ],
+      "width": 0.254
+    },
+    {
+      "id": "85e9c540fa91445c",
+      "net": "GND",
+      "layer": 1,
+      "a": [
+        17.351997,
+        17.271606
+      ],
+      "b": [
+        17.33804,
+        17.272
+      ],
+      "width": 0.3048
+    },
+    {
+      "id": "8993332140727727",
+      "net": "BAT",
+      "layer": 1,
+      "a": [
+        10.602011,
+        11.821617
+      ],
+      "b": [
+        10.60196,
+        12.56284
+      ],
+      "width": 0.3048
+    },
+    {
+      "id": "8bb20e40f2c8975b",
+      "net": "CLK",
+      "layer": 1,
+      "a": [
+        22.351987,
+        11.771617
+      ],
+      "b": [
+        22.351987,
+        9.671621
+      ],
+      "width": 0.254
+    },
+    {
+      "id": "8c13d609d210c8b1",
+      "net": "CTRL",
+      "layer": 1,
+      "a": [
+        23.622,
+        17.1831
+      ],
+      "b": [
+        23.601985,
+        17.171606
+      ],
+      "width": 0.254
+    },
+    {
+      "id": "8e681630c72cafe1",
+      "net": "GND",
+      "layer": 1,
+      "a": [
+        14.03604,
+        14.478
+      ],
+      "b": [
+        14.052004,
+        14.471612
+      ],
+      "width": 0.3048
+    },
+    {
+      "id": "8f08b485c31aa049",
+      "net": "VBUS",
+      "layer": 1,
+      "a": [
+        10.602011,
+        14.871611
+      ],
+      "b": [
+        10.602011,
+        17.621606
+      ],
+      "width": 0.3048
+    },
+    {
+      "id": "9047d79c8557eca9",
+      "net": "VBUS",
+      "layer": 1,
+      "a": [
+        5.352021,
+        9.821621
+      ],
+      "b": [
+        6.10202,
+        9.071623
+      ],
+      "width": 0.3048
+    },
+    {
+      "id": "915a394e6d86c397",
+      "net": "GND",
+      "layer": 1,
+      "a": [
+        10.37082,
+        5.83438
+      ],
+      "b": [
+        10.352011,
+        5.821629
+      ],
+      "width": 0.3048
+    },
+    {
+      "id": "95d02de57425f1d2",
+      "net": "RAMP",
+      "layer": 1,
+      "a": [
+        21.20199,
+        9.321622
+      ],
+      "b": [
+        21.20199,
+        8.771623
+      ],
+      "width": 0.254
+    },
+    {
+      "id": "9693149b3ac7edc4",
+      "net": "LIGHT",
+      "layer": 1,
+      "a": [
+        36.601959,
+        6.371628
+      ],
+      "b": [
+        36.601959,
+        9.371622
+      ],
+      "width": 0.254
+    },
+    {
+      "id": "99620a2925ea98e5",
+      "net": "RAMP",
+      "layer": 1,
+      "a": [
+        21.10199,
+        9.421622
+      ],
+      "b": [
+        21.20199,
+        9.321622
+      ],
+      "width": 0.254
+    },
+    {
+      "id": "998e2154417e005a",
+      "net": "BAT",
+      "layer": 1,
+      "a": [
+        11.10201,
+        11.321618
+      ],
+      "b": [
+        11.402009,
+        11.321618
+      ],
+      "width": 0.3048
+    },
+    {
+      "id": "9ae7128f96c36673",
+      "net": "GND",
+      "layer": 1,
+      "a": [
+        3.302025,
+        4.421632
+      ],
+      "b": [
+        3.302025,
+        5.37163
+      ],
+      "width": 0.3048
+    },
+    {
+      "id": "9bf8337d092b95dd",
+      "net": "RAMP",
+      "layer": 1,
+      "a": [
+        29.81452,
+        11.11504
+      ],
+      "b": [
+        29.801972,
+        11.121619
+      ],
+      "width": 0.254
+    },
+    {
+      "id": "9c09dbeaebfba4b9",
+      "net": "GND",
+      "layer": 1,
+      "a": [
+        4.702023,
+        9.171622
+      ],
+      "b": [
+        5.352021,
+        8.521624
+      ],
+      "width": 0.3048
+    },
+    {
+      "id": "9e0bd80ea8b2c560",
+      "net": "VBUS",
+      "layer": 1,
+      "a": [
+        12.652007,
+        14.471612
+      ],
+      "b": [
+        12.63396,
+        14.478
+      ],
+      "width": 0.3048
+    },
+    {
+      "id": "9f6acd2b0f9f917e",
+      "net": "VCC",
+      "layer": 1,
+      "a": [
+        15.952,
+        19.721601
+      ],
+      "b": [
+        18.201996,
+        19.721601
+      ],
+      "width": 0.3048
+    },
+    {
+      "id": "9f8517ba2857a6d6",
+      "net": "CLK",
+      "layer": 1,
+      "a": [
+        22.351987,
+        9.671621
+      ],
+      "b": [
+        22.701987,
+        9.321622
+      ],
+      "width": 0.254
+    },
+    {
+      "id": "a10d59a7a2d62190",
+      "net": "VBUS",
+      "layer": 1,
+      "a": [
+        6.402019,
+        3.071635
+      ],
+      "b": [
+        6.10202,
+        3.371634
+      ],
+      "width": 0.3048
+    },
+    {
+      "id": "a164ff4341d35b9e",
+      "net": "GND",
+      "layer": 1,
+      "a": [
+        5.352021,
+        19.671601
+      ],
+      "b": [
+        5.352021,
+        20.5716
+      ],
+      "width": 0.3048
+    },
+    {
+      "id": "a1cb661b7d5e6b93",
+      "net": "RAMP",
+      "layer": 2,
+      "a": [
+        27.101978,
+        11.121619
+      ],
+      "b": [
+        26.301979,
+        11.121619
+      ],
+      "width": 0.254
+    },
+    {
+      "id": "a4e60804ad697a47",
+      "net": "GND",
+      "layer": 2,
+      "a": [
+        24.151984,
+        21.221598
+      ],
+      "b": [
+        20.451991,
+        21.221598
+      ],
+      "width": 0.3048
+    },
+    {
+      "id": "a533a635a3497f6a",
+      "net": "GND",
+      "layer": 1,
+      "a": [
+        24.851982,
+        20.4216
+      ],
+      "b": [
+        30.101972,
+        20.4216
+      ],
+      "width": 0.3048
+    },
+    {
+      "id": "a5858f693879361a",
+      "net": "GND",
+      "layer": 1,
+      "a": [
+        3.452025,
+        4.421632
+      ],
+      "b": [
+        3.302025,
+        4.421632
+      ],
+      "width": 0.3048
+    },
+    {
+      "id": "a7142360116cf622",
+      "net": "PROG",
+      "layer": 1,
+      "a": [
+        8.702015,
+        15.62161
+      ],
+      "b": [
+        8.552015,
+        15.771609
+      ],
+      "width": 0.254
+    },
+    {
+      "id": "a8de9f8d1135e2d8",
+      "net": "RAMP",
+      "layer": 1,
+      "a": [
+        21.20199,
+        8.771623
+      ],
+      "b": [
+        21.21662,
+        8.763
+      ],
+      "width": 0.254
+    },
+    {
+      "id": "aceea52021577127",
+      "net": "GND",
+      "layer": 1,
+      "a": [
+        15.802,
+        11.071619
+      ],
+      "b": [
+        14.452003,
+        11.071619
+      ],
+      "width": 0.3048
+    },
+    {
+      "id": "ad4ed2a19aa82a4a",
+      "net": "LIGHT",
+      "layer": 1,
+      "a": [
+        35.701961,
+        10.27162
+      ],
+      "b": [
+        35.67938,
+        10.287
+      ],
+      "width": 0.254
+    },
+    {
+      "id": "ae998867871b416e",
+      "net": "GND",
+      "layer": 1,
+      "a": [
+        17.351997,
+        12.621616
+      ],
+      "b": [
+        17.351997,
+        13.671614
+      ],
+      "width": 0.3048
+    },
+    {
+      "id": "aee1f2d392b1a8dc",
+      "net": "GND",
+      "layer": 1,
+      "a": [
+        19.801992,
+        13.071615
+      ],
+      "b": [
+        18.351995,
+        14.521612
+      ],
+      "width": 0.3048
+    },
+    {
+      "id": "af1321119e131b19",
+      "net": "GND",
+      "layer": 1,
+      "a": [
+        34.951962,
+        12.071617
+      ],
+      "b": [
+        35.101962,
+        12.221616
+      ],
+      "width": 0.3048
+    },
+    {
+      "id": "af13a3d786e6683c",
+      "net": "VBUS",
+      "layer": 1,
+      "a": [
+        9.152014,
+        5.821629
+      ],
+      "b": [
+        9.152014,
+        3.371634
+      ],
+      "width": 0.3048
+    },
+    {
+      "id": "afa12e9b0a89d75c",
+      "net": "STAT",
+      "layer": 1,
+      "a": [
+        3.452025,
+        10.021621
+      ],
+      "b": [
+        2.902026,
+        10.021621
+      ],
+      "width": 0.254
+    },
+    {
+      "id": "b2beb0f13c613da0",
+      "net": "VCC",
+      "layer": 1,
+      "a": [
+        19.801992,
+        20.021601
+      ],
+      "b": [
+        19.801992,
+        17.171606
+      ],
+      "width": 0.3048
+    },
+    {
+      "id": "b3a2aa52745f30a0",
+      "net": "CTRL",
+      "layer": 1,
+      "a": [
+        23.451985,
+        20.4216
+      ],
+      "b": [
+        23.42896,
+        20.4216
+      ],
+      "width": 0.254
+    },
+    {
+      "id": "b57c3b22d22abc7e",
+      "net": "VBUS",
+      "layer": 2,
+      "a": [
+        10.602011,
+        17.621606
+      ],
+      "b": [
+        11.00201,
+        17.221606
+      ],
+      "width": 0.3048
+    },
+    {
+      "id": "b6766b3a38cf3d68",
+      "net": "VCC",
+      "layer": 1,
+      "a": [
+        19.501993,
+        20.3216
+      ],
+      "b": [
+        19.801992,
+        20.021601
+      ],
+      "width": 0.3048
+    },
+    {
+      "id": "b74de4cc968e9e37",
+      "net": "GND",
+      "layer": 1,
+      "a": [
+        10.352011,
+        5.821629
+      ],
+      "b": [
+        10.352011,
+        7.771625
+      ],
+      "width": 0.3048
+    },
+    {
+      "id": "b83ff93571b0d4dc",
+      "net": "BAT",
+      "layer": 1,
+      "a": [
+        11.402009,
+        19.024415
+      ],
+      "b": [
+        11.402009,
+        20.5716
+      ],
+      "width": 0.3048
+    },
+    {
+      "id": "b93f71af4ea071ee",
+      "net": "RAMP",
+      "layer": 2,
+      "a": [
+        26.301979,
+        11.121619
+      ],
+      "b": [
+        22.351987,
+        15.071611
+      ],
+      "width": 0.254
+    },
+    {
+      "id": "b9512e4eeb780a01",
+      "net": "GND",
+      "layer": 1,
+      "a": [
+        29.801972,
+        12.071617
+      ],
+      "b": [
+        34.951962,
+        12.071617
+      ],
+      "width": 0.3048
+    },
+    {
+      "id": "b96d122f7183d7c9",
+      "net": "STAT",
+      "layer": 1,
+      "a": [
+        2.902026,
+        10.021621
+      ],
+      "b": [
+        2.921,
+        10.0457
+      ],
+      "width": 0.254
+    },
+    {
+      "id": "ba450604a65852c5",
+      "net": "BAT",
+      "layer": 2,
+      "a": [
+        13.202006,
+        20.971599
+      ],
+      "b": [
+        13.208,
+        20.955
+      ],
+      "width": 0.3048
+    },
+    {
+      "id": "ba6b8c7aa10b66fe",
+      "net": "CC1",
+      "layer": 1,
+      "a": [
+        7.102018,
+        5.821629
+      ],
+      "b": [
+        7.102018,
+        7.721625
+      ],
+      "width": 0.254
+    },
+    {
+      "id": "bb543192d5252d12",
+      "net": "GND",
+      "layer": 1,
+      "a": [
+        19.801992,
+        11.771617
+      ],
+      "b": [
+        19.801992,
+        13.071615
+      ],
+      "width": 0.3048
+    },
+    {
+      "id": "bccc4485b57585a6",
+      "net": "RED",
+      "layer": 1,
+      "a": [
+        2.902026,
+        11.521618
+      ],
+      "b": [
+        3.752025,
+        11.521618
+      ],
+      "width": 0.254
+    },
+    {
+      "id": "bd1906e5334e680a",
+      "net": "VCC",
+      "layer": 1,
+      "a": [
+        15.93596,
+        17.272
+      ],
+      "b": [
+        15.952,
+        17.271606
+      ],
+      "width": 0.3048
+    },
+    {
+      "id": "bebef1c6e9568945",
+      "net": "BAT",
+      "layer": 2,
+      "a": [
+        12.202008,
+        20.971599
+      ],
+      "b": [
+        13.202006,
+        20.971599
+      ],
+      "width": 0.3048
+    },
+    {
+      "id": "bfb2bb563305c99f",
+      "net": "GND",
+      "layer": 1,
+      "a": [
+        5.202022,
+        15.22161
+      ],
+      "b": [
+        5.202022,
+        19.521602
+      ],
+      "width": 0.3048
+    },
+    {
+      "id": "c02410bf41a7dd22",
+      "net": "VCC",
+      "layer": 1,
+      "a": [
+        32.41548,
+        13.01496
+      ],
+      "b": [
+        32.401967,
+        13.021615
+      ],
+      "width": 0.3048
+    },
+    {
+      "id": "c03170f3af6489e8",
+      "net": "BAT",
+      "layer": 2,
+      "a": [
+        11.802008,
+        20.5716
+      ],
+      "b": [
+        12.202008,
+        20.971599
+      ],
+      "width": 0.3048
+    },
+    {
+      "id": "c113cb5e4fced2f3",
+      "net": "BAT",
+      "layer": 1,
+      "a": [
+        11.402009,
+        11.321618
+      ],
+      "b": [
+        12.252007,
+        11.321618
+      ],
+      "width": 0.3048
+    },
+    {
+      "id": "c229e991c70a0774",
+      "net": "GND",
+      "layer": 1,
+      "a": [
+        9.652013,
+        9.021623
+      ],
+      "b": [
+        9.652,
+        12.56284
+      ],
+      "width": 0.3048
+    },
+    {
+      "id": "c6f4834fd78474fc",
+      "net": "VCC",
+      "layer": 1,
+      "a": [
+        15.952,
+        19.721601
+      ],
+      "b": [
+        15.752,
+        19.921601
+      ],
+      "width": 0.3048
+    },
+    {
+      "id": "c79e2580a827c314",
+      "net": "CC2",
+      "layer": 1,
+      "a": [
+        8.102016,
+        5.821629
+      ],
+      "b": [
+        8.102016,
+        7.971625
+      ],
+      "width": 0.254
+    },
+    {
+      "id": "c96aa9fd287c2431",
+      "net": "VBUS",
+      "layer": 1,
+      "a": [
+        6.10202,
+        5.821629
+      ],
+      "b": [
+        6.10108,
+        5.83438
+      ],
+      "width": 0.3048
+    },
+    {
+      "id": "cb1f651c11c367c8",
+      "net": "GND",
+      "layer": 2,
+      "a": [
+        4.852022,
+        9.321622
+      ],
+      "b": [
+        9.652013,
+        9.321622
+      ],
+      "width": 0.3048
+    },
+    {
+      "id": "cb82d54143b19928",
+      "net": "GND",
+      "layer": 1,
+      "a": [
+        17.851996,
+        16.771607
+      ],
+      "b": [
+        17.351997,
+        17.271606
+      ],
+      "width": 0.3048
+    },
+    {
+      "id": "cdab70b958e7484f",
+      "net": "BUF",
+      "layer": 1,
+      "a": [
+        29.81452,
+        13.01496
+      ],
+      "b": [
+        29.801972,
+        13.021615
+      ],
+      "width": 0.254
+    },
+    {
+      "id": "cde67716ccba902a",
+      "net": "BUF",
+      "layer": 2,
+      "a": [
+        30.75197,
+        13.021615
+      ],
+      "b": [
+        32.701967,
+        11.071619
+      ],
+      "width": 0.254
+    },
+    {
+      "id": "ce4fb7b18cba3038",
+      "net": "STAT",
+      "layer": 1,
+      "a": [
+        8.702015,
+        10.121621
+      ],
+      "b": [
+        8.402015,
+        9.821621
+      ],
+      "width": 0.254
+    },
+    {
+      "id": "d030213848819339",
+      "net": "GND",
+      "layer": 1,
+      "a": [
+        35.101962,
+        12.221616
+      ],
+      "b": [
+        35.251962,
+        12.371616
+      ],
+      "width": 0.3048
+    },
+    {
+      "id": "d1664867833844df",
+      "net": "GND",
+      "layer": 1,
+      "a": [
+        10.152012,
+        8.521624
+      ],
+      "b": [
+        10.15238,
+        8.509
+      ],
+      "width": 0.3048
+    },
+    {
+      "id": "d1fa0aab5a756f1f",
+      "net": "GND",
+      "layer": 1,
+      "a": [
+        15.80896,
+        11.049
+      ],
+      "b": [
+        15.802,
+        11.071619
+      ],
+      "width": 0.3048
+    },
+    {
+      "id": "d203f340b77d199f",
+      "net": "VCC",
+      "layer": 1,
+      "a": [
+        15.752,
+        19.921601
+      ],
+      "b": [
+        15.752,
+        20.971599
+      ],
+      "width": 0.3048
+    },
+    {
+      "id": "d2ed4a8099bf6f1f",
+      "net": "GND",
+      "layer": 1,
+      "a": [
+        4.402023,
+        14.421612
+      ],
+      "b": [
+        4.402023,
+        13.021615
+      ],
+      "width": 0.3048
+    },
+    {
+      "id": "d491bf3ae390753a",
+      "net": "GND",
+      "layer": 1,
+      "a": [
+        5.34162,
+        8.509
+      ],
+      "b": [
+        5.352021,
+        8.521624
+      ],
+      "width": 0.3048
+    },
+    {
+      "id": "d57ac6675887cd44",
+      "net": "GND",
+      "layer": 1,
+      "a": [
+        11.94054,
+        5.38226
+      ],
+      "b": [
+        11.952008,
+        5.37163
+      ],
+      "width": 0.3048
+    },
+    {
+      "id": "d7ce978960b972a2",
+      "net": "GND",
+      "layer": 1,
+      "a": [
+        10.152012,
+        8.521624
+      ],
+      "b": [
+        10.85201,
+        8.521624
+      ],
+      "width": 0.3048
+    },
+    {
+      "id": "d8055d0b09c44111",
+      "net": "VCC",
+      "layer": 1,
+      "a": [
+        33.351965,
+        13.221614
+      ],
+      "b": [
+        33.351965,
+        14.421612
+      ],
+      "width": 0.3048
+    },
+    {
+      "id": "d8aa67dd315d2f04",
+      "net": "VBUS",
+      "layer": 1,
+      "a": [
+        6.10202,
+        9.071623
+      ],
+      "b": [
+        6.10202,
+        5.821629
+      ],
+      "width": 0.3048
+    },
+    {
+      "id": "d9b7ef2ba5c3e005",
+      "net": "RAMP",
+      "layer": 2,
+      "a": [
+        22.351987,
+        15.071611
+      ],
+      "b": [
+        21.10199,
+        13.821613
+      ],
+      "width": 0.254
+    },
+    {
+      "id": "de746398171a55f8",
+      "net": "GND",
+      "layer": 1,
+      "a": [
+        10.152012,
+        7.971625
+      ],
+      "b": [
+        10.152012,
+        8.521624
+      ],
+      "width": 0.3048
+    },
+    {
+      "id": "e23e5acc143ee0c4",
+      "net": "RAMP",
+      "layer": 1,
+      "a": [
+        21.082,
+        11.7729
+      ],
+      "b": [
+        21.10199,
+        11.771617
+      ],
+      "width": 0.254
+    },
+    {
+      "id": "e560a719600ea65d",
+      "net": "GND",
+      "layer": 1,
+      "a": [
+        18.351995,
+        14.521612
+      ],
+      "b": [
+        18.201996,
+        14.521612
+      ],
+      "width": 0.3048
+    },
+    {
+      "id": "e95e64a483657379",
+      "net": "GND",
+      "layer": 1,
+      "a": [
+        38.0873,
+        6.35
+      ],
+      "b": [
+        38.101956,
+        6.371628
+      ],
+      "width": 0.3048
+    },
+    {
+      "id": "e97e0c1960afe051",
+      "net": "GND",
+      "layer": 1,
+      "a": [
+        5.352021,
+        20.5716
+      ],
+      "b": [
+        5.34924,
+        20.574
+      ],
+      "width": 0.3048
+    },
+    {
+      "id": "e9b9a8f6128f69b6",
+      "net": "GND",
+      "layer": 1,
+      "a": [
+        5.202022,
+        19.521602
+      ],
+      "b": [
+        5.352021,
+        19.671601
+      ],
+      "width": 0.3048
+    },
+    {
+      "id": "e9e66ba207a3c7c2",
+      "net": "CC1",
+      "layer": 1,
+      "a": [
+        6.852018,
+        7.971625
+      ],
+      "b": [
+        6.852018,
+        8.521624
+      ],
+      "width": 0.254
+    },
+    {
+      "id": "eb162e90aabbefd2",
+      "net": "GND",
+      "layer": 1,
+      "a": [
+        3.302025,
+        1.571638
+      ],
+      "b": [
+        3.302025,
+        4.421632
+      ],
+      "width": 0.3048
+    },
+    {
+      "id": "eca3a34f0f392feb",
+      "net": "GND",
+      "layer": 1,
+      "a": [
+        24.151984,
+        21.121599
+      ],
+      "b": [
+        24.151984,
+        21.221598
+      ],
+      "width": 0.3048
+    },
+    {
+      "id": "ef30208ce5e41e1d",
+      "net": "RAMP",
+      "layer": 1,
+      "a": [
+        29.801972,
+        11.121619
+      ],
+      "b": [
+        27.101978,
+        11.121619
+      ],
+      "width": 0.254
+    },
+    {
+      "id": "efa982b76a3c6151",
+      "net": "GND",
+      "layer": 1,
+      "a": [
+        15.802,
+        11.071619
+      ],
+      "b": [
+        17.351997,
+        12.621616
+      ],
+      "width": 0.3048
+    },
+    {
+      "id": "f12adcc688484379",
+      "net": "GND",
+      "layer": 1,
+      "a": [
+        10.90201,
+        5.27163
+      ],
+      "b": [
+        10.352011,
+        5.821629
+      ],
+      "width": 0.3048
+    },
+    {
+      "id": "f186d7b2fc33e2b8",
+      "net": "LIGHT",
+      "layer": 1,
+      "a": [
+        36.5887,
+        6.35
+      ],
+      "b": [
+        36.601959,
+        6.371628
+      ],
+      "width": 0.254
+    },
+    {
+      "id": "f21b3116e6ea6630",
+      "net": "BAT",
+      "layer": 1,
+      "a": [
+        12.252007,
+        11.321618
+      ],
+      "b": [
+        12.25296,
+        11.303
+      ],
+      "width": 0.3048
+    },
+    {
+      "id": "f233a2f1e348d6f2",
+      "net": "GND",
+      "layer": 1,
+      "a": [
+        13.652005,
+        11.871617
+      ],
+      "b": [
+        13.652005,
+        11.321618
+      ],
+      "width": 0.3048
+    },
+    {
+      "id": "f2ef178566c82f28",
+      "net": "GND",
+      "layer": 1,
+      "a": [
+        4.702023,
+        9.171622
+      ],
+      "b": [
+        4.852022,
+        9.321622
+      ],
+      "width": 0.3048
+    },
+    {
+      "id": "f3089db730578c3f",
+      "net": "CC2",
+      "layer": 1,
+      "a": [
+        8.12038,
+        5.83438
+      ],
+      "b": [
+        8.102016,
+        5.821629
+      ],
+      "width": 0.254
+    },
+    {
+      "id": "f37c8735777e1fe7",
+      "net": "VCC",
+      "layer": 1,
+      "a": [
+        15.952,
+        17.271606
+      ],
+      "b": [
+        15.952,
+        19.721601
+      ],
+      "width": 0.3048
+    },
+    {
+      "id": "f55184c6220ebb83",
+      "net": "GND",
+      "layer": 1,
+      "a": [
+        3.29946,
+        5.38226
+      ],
+      "b": [
+        3.302025,
+        5.37163
+      ],
+      "width": 0.3048
+    },
+    {
+      "id": "f6795fc00c001f87",
+      "net": "RED",
+      "layer": 1,
+      "a": [
+        5.352021,
+        12.571616
+      ],
+      "b": [
+        5.334,
+        12.56538
+      ],
+      "width": 0.254
+    },
+    {
+      "id": "f719a17a25dd6b54",
+      "net": "STAT",
+      "layer": 1,
+      "a": [
+        7.802016,
+        9.821621
+      ],
+      "b": [
+        7.652017,
+        9.971621
+      ],
+      "width": 0.254
+    },
+    {
+      "id": "f9293aa271390302",
+      "net": "VBUS",
+      "layer": 1,
+      "a": [
+        12.102008,
+        17.221606
+      ],
+      "b": [
+        12.102008,
+        15.021611
+      ],
+      "width": 0.3048
+    },
+    {
+      "id": "f92b21d167e1476d",
+      "net": "GND",
+      "layer": 1,
+      "a": [
+        17.851996,
+        14.871611
+      ],
+      "b": [
+        17.851996,
+        16.771607
+      ],
+      "width": 0.3048
+    },
+    {
+      "id": "fb6224916bf0a696",
+      "net": "VCC",
+      "layer": 1,
+      "a": [
+        32.401967,
+        13.021615
+      ],
+      "b": [
+        33.151966,
+        13.021615
+      ],
+      "width": 0.3048
+    },
+    {
+      "id": "fbb95342a3111bd7",
+      "net": "GND",
+      "layer": 1,
+      "a": [
+        4.402023,
+        9.471622
+      ],
+      "b": [
+        4.702023,
+        9.171622
+      ],
+      "width": 0.3048
+    },
+    {
+      "id": "fd51e3d88898c154",
+      "net": "CLK",
+      "layer": 1,
+      "a": [
+        22.701987,
+        8.771623
+      ],
+      "b": [
+        22.72538,
+        8.763
+      ],
+      "width": 0.254
+    },
+    {
+      "id": "fd5d210f0419b0b1",
+      "net": "VBUS",
+      "layer": 2,
+      "a": [
+        11.00201,
+        17.221606
+      ],
+      "b": [
+        12.102008,
+        17.221606
+      ],
+      "width": 0.3048
+    },
+    {
+      "id": "fee9aefdb7f7fcd4",
+      "net": "VCC",
+      "layer": 1,
+      "a": [
+        23.601985,
+        12.921615
+      ],
+      "b": [
+        20.551991,
+        15.971609
+      ],
+      "width": 0.3048
+    },
+    {
+      "id": "ffa4bbf7b094c5b8",
+      "net": "PROG",
+      "layer": 1,
+      "a": [
+        7.252017,
+        15.771609
+      ],
+      "b": [
+        6.702019,
+        15.22161
+      ],
+      "width": 0.254
+    }
+  ],
+  "vias": [
+    {
+      "id": "07f7b8418d1e9942",
+      "net": "VBUS",
+      "kind": 0,
+      "xy": [
+        10.602011,
+        17.621606
+      ],
+      "drill": 0.3048,
+      "diameter": 0.6096
+    },
+    {
+      "id": "0fa03bf8c1bce21c",
+      "net": "BUF",
+      "kind": 0,
+      "xy": [
+        30.75197,
+        13.021615
+      ],
+      "drill": 0.3048,
+      "diameter": 0.6096
+    },
+    {
+      "id": "2c85161bba76c1bc",
+      "net": "GND",
+      "kind": 0,
+      "xy": [
+        4.402023,
+        13.021615
+      ],
+      "drill": 0.3048,
+      "diameter": 0.6096
+    },
+    {
+      "id": "2f128be4a088e402",
+      "net": "RAMP",
+      "kind": 0,
+      "xy": [
+        22.351987,
+        15.071611
+      ],
+      "drill": 0.3048,
+      "diameter": 0.6096
+    },
+    {
+      "id": "3ee2f351947a7edc",
+      "net": "GND",
+      "kind": 0,
+      "xy": [
+        4.402023,
+        11.321618
+      ],
+      "drill": 0.3048,
+      "diameter": 0.6096
+    },
+    {
+      "id": "416e26e97486a73b",
+      "net": "STAT",
+      "kind": 0,
+      "xy": [
+        3.752025,
+        9.971621
+      ],
+      "drill": 0.3048,
+      "diameter": 0.6096
+    },
+    {
+      "id": "470ecf4710227e3b",
+      "net": "RAMP",
+      "kind": 0,
+      "xy": [
+        27.101978,
+        11.121619
+      ],
+      "drill": 0.3048,
+      "diameter": 0.6096
+    },
+    {
+      "id": "633f1066dc1a0a92",
+      "net": "BAT",
+      "kind": 0,
+      "xy": [
+        11.402009,
+        20.5716
+      ],
+      "drill": 0.3048,
+      "diameter": 0.6096
+    },
+    {
+      "id": "7641a231bbf221a5",
+      "net": "VBUS",
+      "kind": 0,
+      "xy": [
+        12.102008,
+        17.221606
+      ],
+      "drill": 0.3048,
+      "diameter": 0.6096
+    },
+    {
+      "id": "a5f6566adf2b6fdc",
+      "net": "GND",
+      "kind": 0,
+      "xy": [
+        4.852022,
+        9.321622
+      ],
+      "drill": 0.3048,
+      "diameter": 0.6096
+    },
+    {
+      "id": "aaa826c74d316f8c",
+      "net": "GND",
+      "kind": 0,
+      "xy": [
+        9.652013,
+        9.321622
+      ],
+      "drill": 0.3048,
+      "diameter": 0.6096
+    },
+    {
+      "id": "b526e0cabefe9472",
+      "net": "GND",
+      "kind": 0,
+      "xy": [
+        17.351997,
+        18.121605
+      ],
+      "drill": 0.3048,
+      "diameter": 0.6096
+    },
+    {
+      "id": "c6702d6522a65b4a",
+      "net": "GND",
+      "kind": 0,
+      "xy": [
+        24.151984,
+        21.221598
+      ],
+      "drill": 0.3048,
+      "diameter": 0.6096
+    },
+    {
+      "id": "cbc506f23065a9d9",
+      "net": "STAT",
+      "kind": 0,
+      "xy": [
+        7.652017,
+        9.971621
+      ],
+      "drill": 0.3048,
+      "diameter": 0.6096
+    },
+    {
+      "id": "cf4eb6274b413d5c",
+      "net": "BUF",
+      "kind": 0,
+      "xy": [
+        33.351965,
+        11.071619
+      ],
+      "drill": 0.3048,
+      "diameter": 0.6096
+    },
+    {
+      "id": "d87b93d71c3dbfd6",
+      "net": "RAMP",
+      "kind": 0,
+      "xy": [
+        21.10199,
+        13.821613
+      ],
+      "drill": 0.3048,
+      "diameter": 0.6096
+    },
+    {
+      "id": "ec8e1bd36d2e03d1",
+      "net": "VBUS",
+      "kind": 0,
+      "xy": [
+        6.25202,
+        12.471616
+      ],
+      "drill": 0.3048,
+      "diameter": 0.6096
+    }
+  ],
+  "unsupported": [],
+  "checks": {
+    "drc": 0,
+    "schDrc": 0,
+    "ratlines": 0,
+    "pad_observations": 121,
+    "route_paths": 107,
+    "route_segments": 225,
+    "sampled_hausdorff_mm": 7.72e-05,
+    "comparison_tolerance_mm": 0.003,
+    "route_pads": 61,
+    "route_vias": 17
+  }
+}

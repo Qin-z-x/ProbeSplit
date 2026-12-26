@@ -1,0 +1,168 @@
+{
+  "net": "BAT",
+  "comparison": "same_discrete_sites",
+  "fixed_sites": {
+    "schema": "probesplit.sites/1",
+    "net": "BAT",
+    "sites": [
+      {
+        "key": "A",
+        "kind": "trace",
+        "layer": 1,
+        "xy": [
+          11.62746,
+          11.321618
+        ]
+      },
+      {
+        "key": "B",
+        "kind": "trace",
+        "layer": 1,
+        "xy": [
+          10.85201,
+          11.571618
+        ]
+      },
+      {
+        "key": "C",
+        "kind": "trace",
+        "layer": 2,
+        "xy": [
+          9.624032,
+          20.572654
+        ]
+      },
+      {
+        "key": "D",
+        "kind": "trace",
+        "layer": 2,
+        "xy": [
+          12.002008,
+          20.7716
+        ]
+      },
+      {
+        "key": "T",
+        "kind": "trace",
+        "layer": 1,
+        "xy": [
+          11.402009,
+          15.0
+        ]
+      },
+      {
+        "key": "V",
+        "kind": "via",
+        "layer": 12,
+        "xy": [
+          11.402009,
+          20.5716
+        ]
+      }
+    ],
+    "order": [
+      "C2.1",
+      "U1.3",
+      "J2.1",
+      "JP1.1"
+    ]
+  },
+  "old_board": "e1e12da33075b702c4f14d3301c9925e368f1ceab63e6c69cbf609b70be55bbe",
+  "new_board": "89bc3b3653e7831f0107ad2bb280b396e3aa23f6ffe72693fe54d648ab037969",
+  "original_columns_preserved": 6,
+  "original_pads_preserved": 60,
+  "new_terminals": [
+    "@PS1"
+  ],
+  "before": {
+    "classes": 6,
+    "pairs": 21,
+    "distinguished": 20,
+    "ambiguous": 1
+  },
+  "after": {
+    "classes": 7,
+    "pairs": 21,
+    "distinguished": 21,
+    "ambiguous": 0
+  },
+  "gain": 1,
+  "before_groups": [
+    [
+      "OK"
+    ],
+    [
+      "A"
+    ],
+    [
+      "B"
+    ],
+    [
+      "C"
+    ],
+    [
+      "D"
+    ],
+    [
+      "T",
+      "V"
+    ]
+  ],
+  "after_groups": [
+    [
+      "OK"
+    ],
+    [
+      "A"
+    ],
+    [
+      "B"
+    ],
+    [
+      "C"
+    ],
+    [
+      "D"
+    ],
+    [
+      "T"
+    ],
+    [
+      "V"
+    ]
+  ],
+  "old_checks": {
+    "drc": 0,
+    "schDrc": 0,
+    "ratlines": 0,
+    "pad_observations": 120,
+    "route_paths": 106,
+    "route_segments": 224,
+    "sampled_hausdorff_mm": 7.72e-05,
+    "comparison_tolerance_mm": 0.003,
+    "route_pads": 60,
+    "route_vias": 17
+  },
+  "new_checks": {
+    "drc": 0,
+    "schDrc": 0,
+    "ratlines": 0,
+    "pad_observations": 121,
+    "route_paths": 107,
+    "route_segments": 225,
+    "sampled_hausdorff_mm": 7.72e-05,
+    "comparison_tolerance_mm": 0.003,
+    "route_pads": 61,
+    "route_vias": 17
+  },
+  "gerber_flash_check": [
+    {
+      "pin": "PS1",
+      "copper_mm": 0.8,
+      "mask_mm": 0.9,
+      "paste_flashes": 0
+    }
+  ],
+  "gerber_sha256": "cf090baa4ad4dc5a17d38e277aa0839bf9eb5003f5d0930078ed827d3953a0c8",
+  "source_preserved": "9d916a01eaa724e164a468d667c017cd5a63f10c0a7e0efed61648fc1191f40d"
+}
