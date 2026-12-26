@@ -1,0 +1,428 @@
+{
+  "schema": "splitlab.pairs/1",
+  "physical_test": false,
+  "summary": {
+    "boards": 8,
+    "pairs": 4,
+    "measured_bits": 324,
+    "preserved_bits": 144
+  },
+  "paired": {
+    "OK": {
+      "before": "P01",
+      "after": "P05",
+      "old_vector": "111111",
+      "A2.1_to_PS1": 1,
+      "new_vector": "1111111111"
+    },
+    "T03": {
+      "before": "P02",
+      "after": "P06",
+      "old_vector": "100001",
+      "A2.1_to_PS1": 0,
+      "new_vector": "1000000111"
+    },
+    "V01": {
+      "before": "P03",
+      "after": "P07",
+      "old_vector": "100001",
+      "A2.1_to_PS1": 1,
+      "new_vector": "1001001100"
+    },
+    "T06": {
+      "before": "P04",
+      "after": "P08",
+      "old_vector": "100001",
+      "A2.1_to_PS1": 1,
+      "new_vector": "1001001100"
+    }
+  },
+  "boards": {
+    "P01": {
+      "revised": false,
+      "condition": "OK",
+      "ratlines": 0,
+      "link": {
+        "before": {
+          "state": "unique",
+          "candidates": [
+            "OK"
+          ],
+          "steps": 3,
+          "known": 6,
+          "needed": 0
+        },
+        "extra": 0,
+        "state": "unique",
+        "candidates": [
+          "OK"
+        ],
+        "conflict": [],
+        "path": [
+          [
+            "A2.1",
+            "C2.1",
+            "closed"
+          ],
+          [
+            "A2.1",
+            "B2.1",
+            "closed"
+          ],
+          [
+            "A2.1",
+            "D2.1",
+            "closed"
+          ]
+        ],
+        "vector": "111111"
+      }
+    },
+    "P02": {
+      "revised": false,
+      "condition": "T03",
+      "ratlines": 1,
+      "link": {
+        "before": {
+          "state": "indistinguishable",
+          "candidates": [
+            "T03",
+            "V01",
+            "T06"
+          ],
+          "steps": 2,
+          "known": 2,
+          "needed": 2
+        },
+        "extra": 2,
+        "state": "indistinguishable",
+        "candidates": [
+          "T03",
+          "V01",
+          "T06"
+        ],
+        "conflict": [],
+        "path": [
+          [
+            "A2.1",
+            "C2.1",
+            "open"
+          ],
+          [
+            "B2.1",
+            "D2.1",
+            "open"
+          ],
+          [
+            "A2.1",
+            "B2.1",
+            "closed"
+          ],
+          [
+            "C2.1",
+            "D2.1",
+            "closed"
+          ]
+        ],
+        "vector": "100001"
+      }
+    },
+    "P03": {
+      "revised": false,
+      "condition": "V01",
+      "ratlines": 1,
+      "link": {
+        "before": {
+          "state": "indistinguishable",
+          "candidates": [
+            "T03",
+            "V01",
+            "T06"
+          ],
+          "steps": 2,
+          "known": 2,
+          "needed": 2
+        },
+        "extra": 2,
+        "state": "indistinguishable",
+        "candidates": [
+          "T03",
+          "V01",
+          "T06"
+        ],
+        "conflict": [],
+        "path": [
+          [
+            "A2.1",
+            "C2.1",
+            "open"
+          ],
+          [
+            "B2.1",
+            "D2.1",
+            "open"
+          ],
+          [
+            "A2.1",
+            "B2.1",
+            "closed"
+          ],
+          [
+            "C2.1",
+            "D2.1",
+            "closed"
+          ]
+        ],
+        "vector": "100001"
+      }
+    },
+    "P04": {
+      "revised": false,
+      "condition": "T06",
+      "ratlines": 1,
+      "link": {
+        "before": {
+          "state": "indistinguishable",
+          "candidates": [
+            "T03",
+            "V01",
+            "T06"
+          ],
+          "steps": 2,
+          "known": 2,
+          "needed": 2
+        },
+        "extra": 2,
+        "state": "indistinguishable",
+        "candidates": [
+          "T03",
+          "V01",
+          "T06"
+        ],
+        "conflict": [],
+        "path": [
+          [
+            "A2.1",
+            "C2.1",
+            "open"
+          ],
+          [
+            "B2.1",
+            "D2.1",
+            "open"
+          ],
+          [
+            "A2.1",
+            "B2.1",
+            "closed"
+          ],
+          [
+            "C2.1",
+            "D2.1",
+            "closed"
+          ]
+        ],
+        "vector": "100001"
+      }
+    },
+    "P05": {
+      "revised": true,
+      "condition": "OK",
+      "ratlines": 0,
+      "link": {
+        "before": {
+          "state": "unique",
+          "candidates": [
+            "OK"
+          ],
+          "steps": 3,
+          "known": 6,
+          "needed": 1
+        },
+        "extra": 1,
+        "state": "unique",
+        "candidates": [
+          "OK"
+        ],
+        "conflict": [],
+        "path": [
+          [
+            "A2.1",
+            "C2.1",
+            "closed"
+          ],
+          [
+            "A2.1",
+            "B2.1",
+            "closed"
+          ],
+          [
+            "A2.1",
+            "D2.1",
+            "closed"
+          ],
+          [
+            "A2.1",
+            "@PS1",
+            "closed"
+          ]
+        ],
+        "vector": "1111111111"
+      }
+    },
+    "P06": {
+      "revised": true,
+      "condition": "T03",
+      "ratlines": 1,
+      "link": {
+        "before": {
+          "state": "unique",
+          "candidates": [
+            "T03"
+          ],
+          "steps": 3,
+          "known": 5,
+          "needed": 2
+        },
+        "extra": 2,
+        "state": "unique",
+        "candidates": [
+          "T03"
+        ],
+        "conflict": [],
+        "path": [
+          [
+            "A2.1",
+            "C2.1",
+            "open"
+          ],
+          [
+            "A2.1",
+            "@PS1",
+            "open"
+          ],
+          [
+            "A2.1",
+            "B2.1",
+            "closed"
+          ],
+          [
+            "C2.1",
+            "D2.1",
+            "closed"
+          ],
+          [
+            "C2.1",
+            "@PS1",
+            "closed"
+          ]
+        ],
+        "vector": "1000000111"
+      }
+    },
+    "P07": {
+      "revised": true,
+      "condition": "V01",
+      "ratlines": 1,
+      "link": {
+        "before": {
+          "state": "indistinguishable",
+          "candidates": [
+            "V01",
+            "T06"
+          ],
+          "steps": 3,
+          "known": 5,
+          "needed": 2
+        },
+        "extra": 2,
+        "state": "indistinguishable",
+        "candidates": [
+          "V01",
+          "T06"
+        ],
+        "conflict": [],
+        "path": [
+          [
+            "A2.1",
+            "C2.1",
+            "open"
+          ],
+          [
+            "A2.1",
+            "@PS1",
+            "closed"
+          ],
+          [
+            "A2.1",
+            "D2.1",
+            "open"
+          ],
+          [
+            "A2.1",
+            "B2.1",
+            "closed"
+          ],
+          [
+            "C2.1",
+            "D2.1",
+            "closed"
+          ]
+        ],
+        "vector": "1001001100"
+      }
+    },
+    "P08": {
+      "revised": true,
+      "condition": "T06",
+      "ratlines": 1,
+      "link": {
+        "before": {
+          "state": "indistinguishable",
+          "candidates": [
+            "V01",
+            "T06"
+          ],
+          "steps": 3,
+          "known": 5,
+          "needed": 2
+        },
+        "extra": 2,
+        "state": "indistinguishable",
+        "candidates": [
+          "V01",
+          "T06"
+        ],
+        "conflict": [],
+        "path": [
+          [
+            "A2.1",
+            "C2.1",
+            "open"
+          ],
+          [
+            "A2.1",
+            "@PS1",
+            "closed"
+          ],
+          [
+            "A2.1",
+            "D2.1",
+            "open"
+          ],
+          [
+            "A2.1",
+            "B2.1",
+            "closed"
+          ],
+          [
+            "C2.1",
+            "D2.1",
+            "closed"
+          ]
+        ],
+        "vector": "1001001100"
+      }
+    }
+  }
+}

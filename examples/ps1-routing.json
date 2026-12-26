@@ -1,0 +1,76 @@
+[
+  {
+    "type": "PAD",
+    "id": "373f7d90c1eb74c1",
+    "data": {
+      "partitionId": "",
+      "groupId": 0,
+      "netName": "LINK",
+      "layerId": 1,
+      "num": "PS1",
+      "centerX": 1910.4125,
+      "centerY": 650,
+      "padAngle": 0,
+      "hole": null,
+      "defaultPad": {
+        "padType": "ELLIPSE",
+        "width": 31.4961,
+        "height": 31.4961
+      },
+      "specialPad": [],
+      "padOffsetX": 0,
+      "padOffsetY": 0,
+      "relativeAngle": null,
+      "plated": false,
+      "padType": "TEST",
+      "topSolderExpansion": 1.9685,
+      "bottomSolderExpansion": null,
+      "topPasteExpansion": -3937.0079,
+      "bottomPasteExpansion": -3937.0079,
+      "locked": false,
+      "zIndex": -1,
+      "connectMode": null,
+      "spokeSpace": null,
+      "spokeWidth": null,
+      "spokeAngle": null,
+      "unusedInnerLayers": [],
+      "padLen": 0,
+      "propagationDelay": 0,
+      "attrsMap": {}
+    }
+  },
+  {
+    "type": "LINE",
+    "id": "6fae1450f0d8141b",
+    "data": {
+      "partitionId": "",
+      "groupId": 0,
+      "netName": "LINK",
+      "layerId": 1,
+      "startX": 1330,
+      "startY": 650,
+      "endX": 1910.4125,
+      "endY": 650,
+      "width": 12,
+      "locked": false,
+      "zIndex": -1
+    }
+  },
+  {
+    "type": "LINE",
+    "id": "8fc72f83c125fb92",
+    "data": {
+      "partitionId": "",
+      "groupId": 0,
+      "netName": "LINK",
+      "layerId": 1,
+      "startX": 1910.4125,
+      "startY": 650,
+      "endX": 2130,
+      "endY": 650,
+      "width": 12,
+      "locked": false,
+      "zIndex": -1
+    }
+  }
+]

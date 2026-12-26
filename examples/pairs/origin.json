@@ -1,0 +1,590 @@
+{
+  "P01": {
+    "sample": "P01",
+    "revised": false,
+    "condition": "OK",
+    "gap_center_mil": null,
+    "air_gap_mil": null,
+    "observed": {
+      "version": "4.1.140",
+      "drc": [],
+      "ratlines": 0,
+      "nets": [],
+      "lines": 14,
+      "vias": 1
+    },
+    "format": {
+      "epcb2": {
+        "error": 0,
+        "warning": 0,
+        "info": 1,
+        "byCode": {
+          "REF_UNVERIFIABLE": 1
+        }
+      },
+      "esch2": {
+        "error": 0,
+        "warning": 0,
+        "info": 1,
+        "byCode": {
+          "REF_UNVERIFIABLE": 1
+        }
+      },
+      "ecfg": {
+        "error": 0,
+        "warning": 0,
+        "info": 1,
+        "byCode": {
+          "REF_UNVERIFIABLE": 1
+        }
+      }
+    },
+    "source_preserved": "effed7eed1f1bea10052fe43693a2da55959563a08105ba9099f80268e6cd73b",
+    "input_sha256": "effed7eed1f1bea10052fe43693a2da55959563a08105ba9099f80268e6cd73b",
+    "archive_sha256": "0250e8d30e5d77bc2e215c87feae4ebc4740634ff8da17f7edddebc18b8df094",
+    "members": [
+      "Drill_PTH_Through.DRL",
+      "Drill_PTH_Through_Via.DRL",
+      "FlyingProbeTesting.json",
+      "Gerber_BoardOutlineLayer.GKO",
+      "Gerber_BottomLayer.GBL",
+      "Gerber_BottomPasteMaskLayer.GBP",
+      "Gerber_BottomSilkscreenLayer.GBO",
+      "Gerber_BottomSolderMaskLayer.GBS",
+      "Gerber_DrillDrawingLayer.GDD",
+      "Gerber_TopLayer.GTL",
+      "Gerber_TopPasteMaskLayer.GTP",
+      "Gerber_TopSilkscreenLayer.GTO",
+      "Gerber_TopSolderMaskLayer.GTS",
+      "PCB下单必读.txt"
+    ],
+    "preserved": {
+      "Gerber_TopLayer.GTL": "f01a5909b46387c7d5caf50e5a7969b7e2b2dcf1ca2565f97a76c6b2d1903418",
+      "Gerber_BottomLayer.GBL": "bff5548a3e900e3d211062344ec7ac07298b14bd1dfc9f3d6a4d2ef1bdacad4c",
+      "Drill_PTH_Through.DRL": "4082aa4140a247dae1b19abcc6280094822bca5dacf1ea4f4559033879afdac0",
+      "FlyingProbeTesting.json": "e9e1dcac24c83ac0decfd2913fd8755028bb3dbc55e907c7a1d2843f991636ab"
+    }
+  },
+  "P02": {
+    "sample": "P02",
+    "revised": false,
+    "condition": "T03",
+    "gap_center_mil": [
+      1723.5,
+      650
+    ],
+    "air_gap_mil": 20,
+    "observed": {
+      "version": "4.1.140",
+      "drc": [
+        {
+          "name": "Connection Error",
+          "nets": [
+            "LINK"
+          ]
+        }
+      ],
+      "ratlines": 1,
+      "nets": [
+        "LINK"
+      ],
+      "lines": 15,
+      "vias": 1
+    },
+    "format": {
+      "epcb2": {
+        "error": 0,
+        "warning": 0,
+        "info": 1,
+        "byCode": {
+          "REF_UNVERIFIABLE": 1
+        }
+      },
+      "esch2": {
+        "error": 0,
+        "warning": 0,
+        "info": 1,
+        "byCode": {
+          "REF_UNVERIFIABLE": 1
+        }
+      },
+      "ecfg": {
+        "error": 0,
+        "warning": 0,
+        "info": 1,
+        "byCode": {
+          "REF_UNVERIFIABLE": 1
+        }
+      }
+    },
+    "source_preserved": "effed7eed1f1bea10052fe43693a2da55959563a08105ba9099f80268e6cd73b",
+    "input_sha256": "33bb772cba1704c4261a8f05d1dae05fc67e84f4e6f952e4eed78d00a08dd3b4",
+    "archive_sha256": "3733dd6b94cf567740bc7e0fb797a18eb104d53b0ecc2a26c87fb6d6c817abb7",
+    "members": [
+      "Drill_PTH_Through.DRL",
+      "Drill_PTH_Through_Via.DRL",
+      "FlyingProbeTesting.json",
+      "Gerber_BoardOutlineLayer.GKO",
+      "Gerber_BottomLayer.GBL",
+      "Gerber_BottomPasteMaskLayer.GBP",
+      "Gerber_BottomSilkscreenLayer.GBO",
+      "Gerber_BottomSolderMaskLayer.GBS",
+      "Gerber_DrillDrawingLayer.GDD",
+      "Gerber_TopLayer.GTL",
+      "Gerber_TopPasteMaskLayer.GTP",
+      "Gerber_TopSilkscreenLayer.GTO",
+      "Gerber_TopSolderMaskLayer.GTS",
+      "PCB下单必读.txt"
+    ],
+    "preserved": {
+      "Gerber_TopLayer.GTL": "40f1982b22575f9d352a95c8df33865ccf5210f4f463e77235f57e6e50d92879",
+      "Gerber_BottomLayer.GBL": "7ebbc34ab90d350163958f2f90f37951f9779cee099a99d3c8bda9ea163a80a3",
+      "Drill_PTH_Through.DRL": "a6b4d3267d72f8241b714e84b0a4ea5647628a2b219355a749b415188da4c55c",
+      "FlyingProbeTesting.json": "47606bb608c7548a2b1c8781fbaf61c1a71aef764d492ae76dc80aba9d6cd558"
+    }
+  },
+  "P03": {
+    "sample": "P03",
+    "revised": false,
+    "condition": "V01",
+    "gap_center_mil": null,
+    "air_gap_mil": null,
+    "observed": {
+      "version": "4.1.140",
+      "drc": [
+        {
+          "name": "Connection Error",
+          "nets": [
+            "LINK"
+          ]
+        }
+      ],
+      "ratlines": 1,
+      "nets": [
+        "LINK"
+      ],
+      "lines": 14,
+      "vias": 0
+    },
+    "format": {
+      "epcb2": {
+        "error": 0,
+        "warning": 0,
+        "info": 1,
+        "byCode": {
+          "REF_UNVERIFIABLE": 1
+        }
+      },
+      "esch2": {
+        "error": 0,
+        "warning": 0,
+        "info": 1,
+        "byCode": {
+          "REF_UNVERIFIABLE": 1
+        }
+      },
+      "ecfg": {
+        "error": 0,
+        "warning": 0,
+        "info": 1,
+        "byCode": {
+          "REF_UNVERIFIABLE": 1
+        }
+      }
+    },
+    "source_preserved": "effed7eed1f1bea10052fe43693a2da55959563a08105ba9099f80268e6cd73b",
+    "input_sha256": "d62f580e249e676e5d6262e524bfc4f99fbc3cfa3624732d7d5f15fb3e5dfd99",
+    "archive_sha256": "a4df4890a06ae1627811522d4ef0ddd31d986ff8cb4ddd7ee1a09ebce1c55f81",
+    "members": [
+      "FlyingProbeTesting.json",
+      "Gerber_BoardOutlineLayer.GKO",
+      "Gerber_BottomLayer.GBL",
+      "Gerber_BottomPasteMaskLayer.GBP",
+      "Gerber_BottomSilkscreenLayer.GBO",
+      "Gerber_BottomSolderMaskLayer.GBS",
+      "Gerber_DrillDrawingLayer.GDD",
+      "Gerber_TopLayer.GTL",
+      "Gerber_TopPasteMaskLayer.GTP",
+      "Gerber_TopSilkscreenLayer.GTO",
+      "Gerber_TopSolderMaskLayer.GTS",
+      "PCB下单必读.txt"
+    ],
+    "preserved": {
+      "Gerber_TopLayer.GTL": "e9b95710231adc99b45de090c0ed4e48e2167eef24ec134199f04d87a283b6e0",
+      "Gerber_BottomLayer.GBL": "5558a4d94007aea53ee6c7bcccf73b30bd26accf7123e75ba15aa899952e9678",
+      "FlyingProbeTesting.json": "47606bb608c7548a2b1c8781fbaf61c1a71aef764d492ae76dc80aba9d6cd558"
+    }
+  },
+  "P04": {
+    "sample": "P04",
+    "revised": false,
+    "condition": "T06",
+    "gap_center_mil": [
+      2020.0,
+      650
+    ],
+    "air_gap_mil": 20,
+    "observed": {
+      "version": "4.1.140",
+      "drc": [
+        {
+          "name": "Connection Error",
+          "nets": [
+            "LINK"
+          ]
+        }
+      ],
+      "ratlines": 1,
+      "nets": [
+        "LINK"
+      ],
+      "lines": 15,
+      "vias": 1
+    },
+    "format": {
+      "epcb2": {
+        "error": 0,
+        "warning": 0,
+        "info": 1,
+        "byCode": {
+          "REF_UNVERIFIABLE": 1
+        }
+      },
+      "esch2": {
+        "error": 0,
+        "warning": 0,
+        "info": 1,
+        "byCode": {
+          "REF_UNVERIFIABLE": 1
+        }
+      },
+      "ecfg": {
+        "error": 0,
+        "warning": 0,
+        "info": 1,
+        "byCode": {
+          "REF_UNVERIFIABLE": 1
+        }
+      }
+    },
+    "source_preserved": "effed7eed1f1bea10052fe43693a2da55959563a08105ba9099f80268e6cd73b",
+    "input_sha256": "3f5baa6ebe90ba54ee1565767f605e4e18867f0a2939e808669258440db92751",
+    "archive_sha256": "eb2c993564879c54ffdd1987f619c154006a9cf434ab5e79b4b71cd2c8ba1f6d",
+    "members": [
+      "Drill_PTH_Through.DRL",
+      "Drill_PTH_Through_Via.DRL",
+      "FlyingProbeTesting.json",
+      "Gerber_BoardOutlineLayer.GKO",
+      "Gerber_BottomLayer.GBL",
+      "Gerber_BottomPasteMaskLayer.GBP",
+      "Gerber_BottomSilkscreenLayer.GBO",
+      "Gerber_BottomSolderMaskLayer.GBS",
+      "Gerber_DrillDrawingLayer.GDD",
+      "Gerber_TopLayer.GTL",
+      "Gerber_TopPasteMaskLayer.GTP",
+      "Gerber_TopSilkscreenLayer.GTO",
+      "Gerber_TopSolderMaskLayer.GTS",
+      "PCB下单必读.txt"
+    ],
+    "preserved": {
+      "Gerber_TopLayer.GTL": "a895ff68e3d908c640600a1f66d04a31d3764ac247d24ae30a0ab62fd326e021",
+      "Gerber_BottomLayer.GBL": "f023dd0a874acd933a5076d8a3e5de54bf99735a08c799e33a4ffd3a8bc0f125",
+      "Drill_PTH_Through.DRL": "bdf4ab8c60a1571ad3ced06ffb79aa13904a87a95800eef0c3d9b185fc746e9e",
+      "FlyingProbeTesting.json": "47606bb608c7548a2b1c8781fbaf61c1a71aef764d492ae76dc80aba9d6cd558"
+    }
+  },
+  "P05": {
+    "sample": "P05",
+    "revised": true,
+    "condition": "OK",
+    "gap_center_mil": null,
+    "air_gap_mil": null,
+    "observed": {
+      "version": "4.1.140",
+      "drc": [],
+      "ratlines": 0,
+      "nets": [],
+      "lines": 15,
+      "vias": 1
+    },
+    "format": {
+      "epcb2": {
+        "error": 0,
+        "warning": 0,
+        "info": 1,
+        "byCode": {
+          "REF_UNVERIFIABLE": 1
+        }
+      },
+      "esch2": {
+        "error": 0,
+        "warning": 0,
+        "info": 1,
+        "byCode": {
+          "REF_UNVERIFIABLE": 1
+        }
+      },
+      "ecfg": {
+        "error": 0,
+        "warning": 0,
+        "info": 1,
+        "byCode": {
+          "REF_UNVERIFIABLE": 1
+        }
+      }
+    },
+    "source_preserved": "effed7eed1f1bea10052fe43693a2da55959563a08105ba9099f80268e6cd73b",
+    "input_sha256": "7323ad90dba0e19b0a43dccfce3a706e783eaf41ec9a86b65c152c8a9577f21f",
+    "archive_sha256": "1e51647672c0df9ec81359df230fab111c9345ee90fa5e42cea46f7589107b2d",
+    "members": [
+      "Drill_PTH_Through.DRL",
+      "Drill_PTH_Through_Via.DRL",
+      "FlyingProbeTesting.json",
+      "Gerber_BoardOutlineLayer.GKO",
+      "Gerber_BottomLayer.GBL",
+      "Gerber_BottomPasteMaskLayer.GBP",
+      "Gerber_BottomSilkscreenLayer.GBO",
+      "Gerber_BottomSolderMaskLayer.GBS",
+      "Gerber_DrillDrawingLayer.GDD",
+      "Gerber_TopLayer.GTL",
+      "Gerber_TopPasteMaskLayer.GTP",
+      "Gerber_TopSilkscreenLayer.GTO",
+      "Gerber_TopSolderMaskLayer.GTS",
+      "PCB下单必读.txt"
+    ],
+    "preserved": {
+      "Gerber_TopLayer.GTL": "78964a1c672a02c6f9a2b88693ece007de20d00165bd305ce35a4c7a5c15b62d",
+      "Gerber_BottomLayer.GBL": "d5e4b528cefe049b73f7d865c8330d826333d3021b0b7af7ad68a0a8a401f19b",
+      "Drill_PTH_Through.DRL": "0652a60c076206f8ff6ced21ec37f73131adaa62bebec98a8d764edcbbe00a2e",
+      "FlyingProbeTesting.json": "333ec638c62f28fe2cc4a7f6ebb8be4f1dcaf556b083a2fbb076db5fd73173be"
+    }
+  },
+  "P06": {
+    "sample": "P06",
+    "revised": true,
+    "condition": "T03",
+    "gap_center_mil": [
+      1723.5,
+      650
+    ],
+    "air_gap_mil": 20,
+    "observed": {
+      "version": "4.1.140",
+      "drc": [
+        {
+          "name": "Connection Error",
+          "nets": [
+            "LINK"
+          ]
+        }
+      ],
+      "ratlines": 1,
+      "nets": [
+        "LINK"
+      ],
+      "lines": 16,
+      "vias": 1
+    },
+    "format": {
+      "epcb2": {
+        "error": 0,
+        "warning": 0,
+        "info": 1,
+        "byCode": {
+          "REF_UNVERIFIABLE": 1
+        }
+      },
+      "esch2": {
+        "error": 0,
+        "warning": 0,
+        "info": 1,
+        "byCode": {
+          "REF_UNVERIFIABLE": 1
+        }
+      },
+      "ecfg": {
+        "error": 0,
+        "warning": 0,
+        "info": 1,
+        "byCode": {
+          "REF_UNVERIFIABLE": 1
+        }
+      }
+    },
+    "source_preserved": "effed7eed1f1bea10052fe43693a2da55959563a08105ba9099f80268e6cd73b",
+    "input_sha256": "624d828f6b25f69e8d30a3c3b4534703ed5a5034a294f9f78496b685c55d81b8",
+    "archive_sha256": "288b1a92ee87c3f56ec60189f3b425fe6b5ab3769c5607da2d07e94761a538c0",
+    "members": [
+      "Drill_PTH_Through.DRL",
+      "Drill_PTH_Through_Via.DRL",
+      "FlyingProbeTesting.json",
+      "Gerber_BoardOutlineLayer.GKO",
+      "Gerber_BottomLayer.GBL",
+      "Gerber_BottomPasteMaskLayer.GBP",
+      "Gerber_BottomSilkscreenLayer.GBO",
+      "Gerber_BottomSolderMaskLayer.GBS",
+      "Gerber_DrillDrawingLayer.GDD",
+      "Gerber_TopLayer.GTL",
+      "Gerber_TopPasteMaskLayer.GTP",
+      "Gerber_TopSilkscreenLayer.GTO",
+      "Gerber_TopSolderMaskLayer.GTS",
+      "PCB下单必读.txt"
+    ],
+    "preserved": {
+      "Gerber_TopLayer.GTL": "9024dc4bbf0af539f097db7efca96cad62e4f9c231ceb6bef15ebce249cbd349",
+      "Gerber_BottomLayer.GBL": "f30212bbe7982d315144bbca3a0db470a9c2ad4ef1fc87313430cc9a689220fe",
+      "Drill_PTH_Through.DRL": "bb66c2fcc1fbf4d37d831e7a0d5b9c149e1ab6a489c469029501a3a81e8207d0",
+      "FlyingProbeTesting.json": "20347bd05c1473a3d3758582fd8062d2fe507a74530debcfc0b73c944fd060a5"
+    }
+  },
+  "P07": {
+    "sample": "P07",
+    "revised": true,
+    "condition": "V01",
+    "gap_center_mil": null,
+    "air_gap_mil": null,
+    "observed": {
+      "version": "4.1.140",
+      "drc": [
+        {
+          "name": "Connection Error",
+          "nets": [
+            "LINK"
+          ]
+        }
+      ],
+      "ratlines": 1,
+      "nets": [
+        "LINK"
+      ],
+      "lines": 15,
+      "vias": 0
+    },
+    "format": {
+      "epcb2": {
+        "error": 0,
+        "warning": 0,
+        "info": 1,
+        "byCode": {
+          "REF_UNVERIFIABLE": 1
+        }
+      },
+      "esch2": {
+        "error": 0,
+        "warning": 0,
+        "info": 1,
+        "byCode": {
+          "REF_UNVERIFIABLE": 1
+        }
+      },
+      "ecfg": {
+        "error": 0,
+        "warning": 0,
+        "info": 1,
+        "byCode": {
+          "REF_UNVERIFIABLE": 1
+        }
+      }
+    },
+    "source_preserved": "effed7eed1f1bea10052fe43693a2da55959563a08105ba9099f80268e6cd73b",
+    "input_sha256": "d51c305928ba09ef12cde7444f722da3a880a06da7d122d3fb6e14b4173a39d6",
+    "archive_sha256": "77b0ff7214c2cd6a47933bda9eac31eb59450581b02941c3753e5bf70137faf4",
+    "members": [
+      "FlyingProbeTesting.json",
+      "Gerber_BoardOutlineLayer.GKO",
+      "Gerber_BottomLayer.GBL",
+      "Gerber_BottomPasteMaskLayer.GBP",
+      "Gerber_BottomSilkscreenLayer.GBO",
+      "Gerber_BottomSolderMaskLayer.GBS",
+      "Gerber_DrillDrawingLayer.GDD",
+      "Gerber_TopLayer.GTL",
+      "Gerber_TopPasteMaskLayer.GTP",
+      "Gerber_TopSilkscreenLayer.GTO",
+      "Gerber_TopSolderMaskLayer.GTS",
+      "PCB下单必读.txt"
+    ],
+    "preserved": {
+      "Gerber_TopLayer.GTL": "3fdcf5f61ea99c8a3111d620645d1e78634bc5d57761bef530dd7c7061f6fa16",
+      "Gerber_BottomLayer.GBL": "c8557b2bdaebef4e8e6ff72de38e79f20c7c997b0b47c35d1d670dad9d8d4da2",
+      "FlyingProbeTesting.json": "20347bd05c1473a3d3758582fd8062d2fe507a74530debcfc0b73c944fd060a5"
+    }
+  },
+  "P08": {
+    "sample": "P08",
+    "revised": true,
+    "condition": "T06",
+    "gap_center_mil": [
+      2020.0,
+      650
+    ],
+    "air_gap_mil": 20,
+    "observed": {
+      "version": "4.1.140",
+      "drc": [
+        {
+          "name": "Connection Error",
+          "nets": [
+            "LINK"
+          ]
+        }
+      ],
+      "ratlines": 1,
+      "nets": [
+        "LINK"
+      ],
+      "lines": 16,
+      "vias": 1
+    },
+    "format": {
+      "epcb2": {
+        "error": 0,
+        "warning": 0,
+        "info": 1,
+        "byCode": {
+          "REF_UNVERIFIABLE": 1
+        }
+      },
+      "esch2": {
+        "error": 0,
+        "warning": 0,
+        "info": 1,
+        "byCode": {
+          "REF_UNVERIFIABLE": 1
+        }
+      },
+      "ecfg": {
+        "error": 0,
+        "warning": 0,
+        "info": 1,
+        "byCode": {
+          "REF_UNVERIFIABLE": 1
+        }
+      }
+    },
+    "source_preserved": "effed7eed1f1bea10052fe43693a2da55959563a08105ba9099f80268e6cd73b",
+    "input_sha256": "3e48a7a507b3cc15b6fa8a0b86be63696ab478cb8cdfe3c8261ebf78538de07d",
+    "archive_sha256": "5391ec5cc1d4185b147bdedf629005a310ce40a59dc67cbbe55b94bb52f4fea2",
+    "members": [
+      "Drill_PTH_Through.DRL",
+      "Drill_PTH_Through_Via.DRL",
+      "FlyingProbeTesting.json",
+      "Gerber_BoardOutlineLayer.GKO",
+      "Gerber_BottomLayer.GBL",
+      "Gerber_BottomPasteMaskLayer.GBP",
+      "Gerber_BottomSilkscreenLayer.GBO",
+      "Gerber_BottomSolderMaskLayer.GBS",
+      "Gerber_DrillDrawingLayer.GDD",
+      "Gerber_TopLayer.GTL",
+      "Gerber_TopPasteMaskLayer.GTP",
+      "Gerber_TopSilkscreenLayer.GTO",
+      "Gerber_TopSolderMaskLayer.GTS",
+      "PCB下单必读.txt"
+    ],
+    "preserved": {
+      "Gerber_TopLayer.GTL": "2260a88efb0a81fe502c0a51ec4e96988ff527d45391c7a21a6d2814298338b3",
+      "Gerber_BottomLayer.GBL": "2b5314d479b12bde09f885550299a0f0ed9e085403b76a2e66a64ac09d7999f1",
+      "Drill_PTH_Through.DRL": "684168c4d106a1b25c6df70e23415e3dffe98397e7da02421ff9331fa5eb406b",
+      "FlyingProbeTesting.json": "20347bd05c1473a3d3758582fd8062d2fe507a74530debcfc0b73c944fd060a5"
+    }
+  }
+}
