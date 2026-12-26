@@ -107,6 +107,7 @@ def separability(groups: list[int]) -> dict:
 class Reading:
     pair: Pair
     value: str  # open, closed or skip
+    source: str = "manual"
 
 
 @dataclass(frozen=True)

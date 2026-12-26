@@ -13,6 +13,7 @@ from .copper import Copper
 from .decision import Reading
 from .eco import run_eco, verify_revision
 from .planner import Rules, optimize
+from .report import Bundle, write_report
 from .session import read_evidence, report_text, save_evidence, study_for
 
 
@@ -60,6 +61,12 @@ def parser():
     export.add_argument("-o", "--output", type=Path, required=True, help="新快照路径")
     inspect = s.add_parser("inspect", help="校验并列出快照网络")
     inspect.add_argument("board", type=Path)
+    view = s.add_parser("report", help="输出无需服务或联网的自包含 HTML 诊断台")
+    view.add_argument("board", type=Path)
+    view.add_argument("--net", "-n", required=True)
+    view.add_argument("--sites", type=Path)
+    view.add_argument("-o", "--output", type=Path, required=True)
+    view.add_argument("--copper", action="store_true", help="加入逐故障铜几何验证与步数对比")
 
     def analysis(name, desc):
         cmd = s.add_parser(name, help=desc)
@@ -114,6 +121,16 @@ def execute(args):
         print(args.dest / "verified.json")
     elif args.action == "inspect":
         describe(load(args.board))
+    elif args.action == "report":
+        bundle = Bundle()
+        bundle.add(
+            load(args.board),
+            args.net,
+            spec=read_json(args.sites) if args.sites else None,
+            verify=args.copper,
+        )
+        write_report(args.output, bundle)
+        print(f"离线诊断台已写入 {args.output}，含整板铜几何，仅向有权查看者分享。")
     else:
         board = load(args.board)
         copper = Copper(board, args.net)
@@ -154,6 +171,9 @@ def execute(args):
             status = study.analyze(rows, disabled)
             payload = {"summary": study.summary(), "result": status}
             message = report_text(study, status)
+            if any(row.source == "simulation" for row in rows):
+                message = "本轮包含模拟读数，不属于实物测量记录。\n" + message
+                payload["includes_simulation"] = True
             if args.save_log:
                 save_json(args.save_log, save_evidence(board, study, rows, disabled))
         if args.output:

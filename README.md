@@ -16,15 +16,16 @@
 
 2026-12-26 启动开发。[立项目标](plan/proposal.md) · [验收约定](plan/acceptance.md) · [工程读取说明](plan/capture.md)
 
-已实现工程导出及跨来源核对。使用 Python 3.11 或更高版本，在仓库根目录运行下面的命令。Windows 可将 python 换成 py -3.13。
+已实现工程导出、诊断、改版回读和[交互诊断台](plan/workbench.md)。使用 Python 3.11 或更高版本，在仓库根目录运行下面的命令。Windows 可将 python 换成 py -3.13。
 
 ```sh
 python -m pip install .
 python -m probesplit inspect examples/pulse.json
+python -m tools.demo out/demo.html
 python -m unittest discover -v
 ```
 
-预期看到 57 个逻辑引脚、60 个物理焊盘、201 段走线和 17 个过孔。可直接用下面的命令复现最初的问题。
+预期看到 57 个逻辑引脚、60 个物理焊盘、201 段走线和 17 个过孔。打开 out/demo.html，点击“运行”即可演练。也可直接用下面的命令复现最初的问题。
 
 ```sh
 python -m probesplit diagnose examples/pulse.json -n BAT --sites examples/bat.sites.json --read C2.1 J2.1 open --read U1.3 JP1.1 open
@@ -37,4 +38,4 @@ python -m probesplit diagnose examples/pulse.json -n BAT --sites examples/bat.si
 - 提供离线交互板图、诊断记录和测试点改版实证。所有位置和度量都要能回到实际输入。
 - 仅讨论无元件、断电、无外部路径的裸板。仿真、EDA 重开检查和实物测量分别记录。不得用软件推断替代生产测试或安全检查。
 
-开发过程使用 AI 辅助。核心工具计划在本地确定性运行，无模型服务依赖。作者署名为秦子轩。原创程序采用 [MIT](LICENSE) 许可证。嘉立创 EDA 客户端、商业器件库和第三方依赖不随代码分发。
+开发过程使用 AI 辅助。核心工具在本地确定性运行，无模型服务依赖。作者署名为秦子轩。原创程序采用 [MIT](LICENSE) 许可证。嘉立创 EDA 客户端、商业器件库和第三方依赖不随源码分发。

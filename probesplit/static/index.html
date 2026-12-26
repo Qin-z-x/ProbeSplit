@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#102c30">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>断点罗盘 ProbeSplit · 裸板开路诊断</title>
+<style><!--style.css--></style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+  <symbol id="ic-mark" viewBox="0 0 40 40"><g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 3a17 17 0 1 0 17 17M20 3v4M3 20h4m13 13v4m13-17h4"/><path stroke="#ffb559" d="M12 26l6-6V10m5 11 6-6v-5"/><circle stroke="#ffb559" cx="29" cy="7" r="2.6"/><circle cx="11" cy="27" r="2.8"/></g></symbol>
+  <symbol id="ic-in" viewBox="0 0 24 24"><path d="M4 16v4h16v-4M12 16V4M7 9l5-5 5 5"/></symbol>
+  <symbol id="ic-out" viewBox="0 0 24 24"><path d="M4 16v4h16v-4M12 4v12m-5-5 5 5 5-5"/></symbol>
+  <symbol id="ic-fit" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="ic-back" viewBox="0 0 24 24"><path d="M8 4 3 9l5 5M3 9h11a6 6 0 0 1 0 12h-3"/></symbol>
+  <symbol id="ic-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V3H4v13h1"/></symbol>
+  <symbol id="ic-play" viewBox="0 0 24 24"><path d="m6 4 13 8-13 8z" fill="currentColor"/></symbol>
+  <symbol id="ic-restart" viewBox="0 0 24 24"><path d="M4 11a8 8 0 1 1 2 7M4 11V4m0 7h7"/></symbol>
+  <symbol id="ic-connect" viewBox="0 0 24 24"><circle cx="5" cy="12" r="3"/><circle cx="19" cy="12" r="3"/><path d="M8 12h8"/></symbol>
+  <symbol id="ic-open" viewBox="0 0 24 24"><circle cx="5" cy="14" r="3"/><circle cx="19" cy="14" r="3"/><path d="m7 12 8-7"/></symbol>
+  <symbol id="ic-fwd" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></symbol>
+</defs>
+</svg>
+<header class="bar">
+  <div class="wrap bar-inner">
+    <div class="brand"><svg aria-hidden="true"><use href="#ic-mark"/></svg><div>断点罗盘<small>PROBESPLIT</small></div></div>
+    <nav aria-label="主要视图"><button data-tab="bench" class="on">诊断台</button><button data-tab="design">测试点优化</button><button data-tab="evidence">验证与说明</button></nav>
+    <div class="file-tools">
+      <button id="import"><svg class="ic"><use href="#ic-in"/></svg>导入记录</button>
+      <button id="export"><svg class="ic"><use href="#ic-out"/></svg>导出记录</button>
+      <input id="file" type="file" accept="application/json,.json" hidden>
+    </div>
+  </div>
+</header>
+<main class="wrap">
+  <div class="context">
+    <div class="selector"><span class="mini" id="board-id">PCB</span><select id="case" aria-label="切换工程与网络"></select></div>
+    <div class="context-meta" id="metrics"></div>
+    <button class="hint" id="guide" type="button"><b>?</b> 快速入门</button>
+  </div>
+  <section id="bench" class="page">
+    <div class="workspace">
+      <div class="board-box">
+        <div class="board-tools">
+          <div class="layer-ctrl" id="layers">
+            <button data-layer="0" class="on">双层</button>
+            <button data-layer="1"><i class="line-top"></i>顶层</button>
+            <button data-layer="2"><i class="line-bot"></i>底层</button>
+          </div>
+          <div class="map-ctrl">
+            <button id="zoom-out" aria-label="缩小">−</button>
+            <button id="zoom-in" aria-label="放大">+</button>
+            <button id="reset-map" title="适合目标网" aria-label="适合目标网"><svg class="ic"><use href="#ic-fit"/></svg></button>
+            <button id="fit" title="查看全板">全板</button>
+          </div>
+        </div>
+        <div id="drawing" tabindex="0" aria-label="交互式 PCB 板图。可拖动、缩放、点击端点选测"></div>
+        <div class="board-foot"><span id="coords"></span><div><i class="diamond"></i>假设截面 <i class="pin"></i>表笔</div></div>
+      </div>
+      <aside class="console">
+        <div class="summary" id="verdict" aria-live="polite"></div>
+        <div id="choice">
+          <div class="section-head"><b id="pair-title">推荐测量</b><button class="link" id="suggest">用推荐组合</button><span id="depth"></span></div>
+          <div class="contacts">
+            <label><span class="probe-number">1</span><select id="first" aria-label="第一支表笔"></select></label>
+            <span id="between">↔</span>
+            <label><span class="probe-number">2</span><select id="second" aria-label="第二支表笔"></select></label>
+          </div>
+          <div class="readings">
+            <button id="closed"><svg class="ic"><use href="#ic-connect"/></svg>通<small></small></button>
+            <button id="open"><svg class="ic"><use href="#ic-open"/></svg>断<small></small></button>
+            <button id="skip">跳过</button>
+          </div>
+        </div>
+        <div class="sim-box">
+          <div><b>模拟演练</b><small>按选定故障生成读数</small></div>
+          <div class="sim-controls"><select id="truth" aria-label="选择模拟故障"></select><button id="simulate"><svg class="ic"><use href="#ic-play"/></svg>运行</button></div>
+        </div>
+        <details id="access"><summary>禁测与探针限制 <span id="disabled-count"></span></summary><div id="blocks"></div></details>
+      </aside>
+    </div>
+    <div class="notebook">
+      <div class="note-head"><h2>测量记录 <span id="row-count"></span></h2>
+        <div><button id="copy"><svg class="ic"><use href="#ic-copy"/></svg>复制结论</button><button id="undo"><svg class="ic"><use href="#ic-back"/></svg>撤销</button><button id="clear"><svg class="ic"><use href="#ic-restart"/></svg>重置</button></div>
+      </div>
+      <div id="log"></div>
+    </div>
+  </section>
+  <section id="design" class="page" hidden></section>
+  <section id="evidence" class="page" hidden></section>
+  <footer><span>仅限断电、未装件、无外部连接的双层裸板 · 单处开路模型</span><span id="stamp"></span></footer>
+</main>
+<div id="toast" role="status" aria-live="polite" hidden></div>
+<dialog id="intro"><div id="intro-body"></div><div class="case-actions"><button id="intro-close" class="primary">进入诊断台</button></div></dialog>
+<noscript>请在启用 JavaScript 的浏览器中打开本地文件。</noscript>
+<script type="application/json" id="data"><!--payload--></script>
+<script><!--engine.js--></script>
+<script><!--board.js--></script>
+<script><!--insights.js--></script>
+<script><!--bench.js--></script>
+</body>
+</html>

@@ -59,8 +59,22 @@ class EvidenceTests(unittest.TestCase):
                     {"readings": [{"pair": ["X", "X"], "value": "closed"}]},
                     {"blocked": ["X"]},
                     {"readings": [False]},
+                    {"readings": [{"pair": ["C2.1", "J2.1"], "value": "open", "source": 0}]},
                 )
             ):
                 other = p.with_name(str(idx) + ".json")
                 save_json(other, {**valid, **change})
                 self.command("--replay", str(other), expected=2)
+
+    def test_simulation_flag_survives_cli_roundtrip(self):
+        with tempfile.TemporaryDirectory() as directory:
+            initial = Path(directory) / "initial.json"
+            imported = initial.with_name("from-browser.json")
+            saved = initial.with_name("saved.json")
+            self.command("--read", "C2.1", "J2.1", "open", "--save-log", str(initial))
+            record = read_json(initial)
+            record["readings"][0]["source"] = "simulation"
+            save_json(imported, record)
+            output = self.command("--replay", str(imported), "--save-log", str(saved))
+            self.assertIn("模拟读数", output)
+            self.assertEqual(read_json(saved), record)

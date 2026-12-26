@@ -29,7 +29,7 @@ def save_evidence(board: dict, study: Study, rows: list[Reading], block: list[st
         "model": session_id(board, study),
         "net": study.topo.net,
         "blocked": sorted(set(block)),
-        "readings": [{"pair": list(r.pair), "value": r.value} for r in rows],
+        "readings": [{"pair": list(r.pair), "value": r.value, "source": r.source} for r in rows],
     }
 
 
@@ -55,7 +55,9 @@ def read_evidence(log: dict, board: dict, study: Study) -> tuple[list[Reading], 
             "回放记录含无效读数",
         )
         pair = study.normalize((r["pair"][0], r["pair"][1]))
-        history.append(Reading(pair, r["value"]))
+        source = r.get("source", "import")
+        require(source in ("manual", "simulation", "import"), "未知读数来源")
+        history.append(Reading(pair, r["value"], source))
     return history, disabled
 
 

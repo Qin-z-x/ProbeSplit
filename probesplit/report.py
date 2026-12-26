@@ -1,0 +1,101 @@
+"""Package verified, network-specific response matrices in a portable HTML bench."""
+
+from __future__ import annotations
+
+from dataclasses import asdict
+from pathlib import Path
+
+from . import __version__
+from .benchmark import assess
+from .board import canonical, fingerprint, require
+from .copper import Copper
+from .decision import EXACT_CLASSES
+from .planner import Rules, optimize
+from .session import session_id, study_for
+
+STATIC = Path(__file__).with_name("static")
+
+
+class Bundle:
+    def __init__(self):
+        self.boards = {}
+        self.cases = []
+
+    def add(
+        self,
+        board,
+        net,
+        *,
+        spec=None,
+        title=None,
+        truth=None,
+        compare=None,
+        verify=False,
+        guide="",
+        aliases=None,
+    ):
+        copper = Copper(board, net)
+        study = study_for(copper, spec)
+        require(
+            len(study.columns) * len(study.keys) <= 200000,
+            "报告的指纹矩阵过大，请选择更小的网络或使用 CLI",
+        )
+        key = fingerprint(board)
+        self.boards[key] = board
+        measure = study.summary()
+        plan = optimize(copper, study, Rules())
+        trial = None
+        if verify:
+            result = assess(study, board)
+            trial = {k: v for k, v in result.items() if k != "runs"}
+        item = {
+            "board": key,
+            "net": net,
+            "title": title or f"{board['name']} · {net}",
+            "model": session_id(board, study),
+            "matrix": measure,
+            "sites": [asdict(s) for s in study.topo.sites],
+            "plan": plan,
+            "trial": trial,
+            "truth": truth or study.keys[1 if len(study.keys) > 1 else 0],
+            "guide": guide,
+            "aliases": aliases or {},
+            "compare": compare,
+        }
+        require(item["truth"] in study.keys, "模拟位置未找到")
+        self.cases.append(item)
+        return item
+
+    def data(self):
+        return {
+            "schema": "probesplit.bench/1",
+            "version": __version__,
+            "exact": EXACT_CLASSES,
+            "boards": self.boards,
+            "cases": self.cases,
+        }
+
+
+def render(bundle: Bundle) -> str:
+    require(bundle.cases, "报告至少需要一个网络")
+    page = (STATIC / "index.html").read_text(encoding="utf8")
+    for asset in ("style.css", "engine.js", "board.js", "insights.js", "bench.js"):
+        token = "<!--" + asset + "-->"
+        require(page.count(token) == 1, f"模板插槽错误 {asset}")
+        page = page.replace(token, (STATIC / asset).read_text(encoding="utf8"))
+    # Payload is data, never JS syntax. Literal tag openers cannot end the JSON script.
+    encoded = (
+        canonical(bundle.data())
+        .replace("<", r"\u003c")
+        .replace(">", r"\u003e")
+        .replace("&", r"\u0026")
+    )
+    return page.replace("<!--payload-->", encoded)
+
+
+def write_report(dest: Path, bundle: Bundle):
+    require(dest.suffix.lower() == ".html", "报告文件请使用 .html 后缀")
+    html = render(bundle)
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    with dest.open("x", encoding="utf8", newline="\n") as f:
+        f.write(html)
