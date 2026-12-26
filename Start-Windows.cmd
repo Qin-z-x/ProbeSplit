@@ -12,14 +12,13 @@ set "OPENBLAS_NUM_THREADS=1"
 set "OMP_NUM_THREADS=1"
 echo.
 echo   ProbeSplit    /    Windows x64
-echo   断点罗盘 · 整板检查
-echo   正在核对运行文件，初次解压可能需要稍等片刻。
 echo.
 rem Only the three fixed official archives in the byte-pinned manifest.
 rem Use stock Windows PowerShell and curl. No policy or machine settings change.
 "%SystemRoot%\System32\WindowsPowerShell\v1.0\powershell.exe" -NoLogo -NoProfile -Command ^
   "$ErrorActionPreference='Stop';" ^
   "if(-not [Environment]::Is64BitProcess -or $env:PROCESSOR_ARCHITECTURE -ne 'AMD64'){throw 'Windows x64 required'};" ^
+  "$msg=Get-Content -LiteralPath 'windows\messages.json' -Raw -Encoding UTF8 | ConvertFrom-Json;Write-Host $msg.checking;" ^
   "$lock=Get-Item -LiteralPath 'windows\runtime.lock.json';" ^
   "if((Get-FileHash -LiteralPath $lock.FullName -Algorithm SHA256).Hash -ne 'eb7004a05c7cf95f44427f5ded3c33d3f5eb108050bd146dcc3fb7fd9a92a188'){throw 'Changed runtime.lock.json'};" ^
   "$packages=Get-Content -LiteralPath $lock.FullName -Raw -Encoding UTF8 | ConvertFrom-Json;" ^
@@ -29,9 +28,7 @@ rem Use stock Windows PowerShell and curl. No policy or machine settings change.
   "foreach($dir in @($root,$cache)){if(-not (Test-Path -LiteralPath $dir)){[void][IO.Directory]::CreateDirectory($dir)};Assert-OrdinaryPath (Get-Item -LiteralPath $dir -Force)};" ^
   "$consent=$false;foreach($pkg in $packages){" ^
   "$path=Join-Path $cache $pkg.file;if(-not (Test-Path -LiteralPath $path)){" ^
-  "if(-not $consent){Write-Host '首次运行需从 python.org 和 files.pythonhosted.org 下载缺少的文件，合计最多 27.3 MB。';" ^
-  "Write-Host '仅准备本文件夹的 win-local，不安装到系统。也可手工放入 archives 后离线运行。';" ^
-  "Write-Host '输入 Y 并回车同意下载，其他键取消。  Download runtime? [y/N]';" ^
+  "if(-not $consent){Write-Host $msg.download;" ^
   "if([Console]::ReadLine() -ne 'Y'){exit 2};$consent=$true};" ^
   "Write-Host ('Downloading '+$pkg.file);$part=Join-Path $cache ([Guid]::NewGuid().ToString('N')+'.part');" ^
   "$curl=Join-Path $env:SystemRoot 'System32\curl.exe';" ^
@@ -46,7 +43,7 @@ rem Use stock Windows PowerShell and curl. No policy or machine settings change.
   "foreach($entry in $z.Entries){$file=Get-Item -LiteralPath (Join-Path $py $entry.Name) -Force;Assert-OrdinaryPath $file;" ^
   "$stream=$entry.Open();try{$sha=(Get-FileHash -InputStream $stream -Algorithm SHA256).Hash}finally{$stream.Dispose()};" ^
   "if($sha -ne (Get-FileHash -LiteralPath $file.FullName -Algorithm SHA256).Hash){throw ('Changed runtime: '+$entry.Name)}}}finally{$z.Dispose()};" ^
-  "Write-Host '  3 / 3   已核对 Python、NumPy、Shapely 文件。'"
+  "Write-Host $msg.verified"
 if "%ERRORLEVEL%"=="2" goto cancelled
 if not "%ERRORLEVEL%"=="0" goto failed
 "win-local\python-3.14.11\python.exe" -I -B -X utf8 "windows\start.py"
@@ -60,8 +57,8 @@ popd
 exit /b 2
 :failed
 echo.
-echo   启动或复核未通过。请查阅 plan\windows.md，或直接打开 docs\index.html 体验。
-echo   请勿关闭系统保护或忽略文件校验错误。
+echo   Start or validation failed. See plan\windows.md or open docs\index.html.
+echo   Keep system protections and file checks enabled.
 pause
 if defined oldCodePage "%SystemRoot%\System32\chcp.com" %oldCodePage% >nul
 popd

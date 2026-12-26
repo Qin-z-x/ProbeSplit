@@ -1,0 +1,5 @@
+{
+  "checking": "断点罗盘 · 整板检查\n正在核对运行文件，初次解压可能需要稍等片刻。",
+  "download": "首次运行需从 python.org 和 files.pythonhosted.org 下载缺少的文件，合计最多 27.3 MB。\n仅准备本文件夹的 win-local，不安装到系统。也可手工放入 archives 后离线运行。\n输入 Y 并回车同意下载，其他键取消。  Download runtime? [y/N]",
+  "verified": "3 / 3   已核对 Python、NumPy、Shapely 文件。"
+}

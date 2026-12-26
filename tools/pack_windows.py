@@ -51,6 +51,7 @@ FILES = (
     "Start-Windows.cmd",
     "plan/windows.md",
     "windows/start.py",
+    "windows/messages.json",
     "windows/runtime.lock.json",
     "probesplit/read_board.js",
     "probesplit/write_test.js",
@@ -78,9 +79,11 @@ def build(path: Path) -> str:
             raise ValueError(f"无法复核源文件 {name}")
         content = source.read_bytes()
         if name.endswith(".cmd"):
-            if start.LOCK.encode("ascii") not in content:
+            if not content.isascii() or start.LOCK.encode("ascii") not in content:
                 raise ValueError("启动器和运行依赖清单不匹配")
             content = content.replace(b"\r\n", b"\n").replace(b"\n", b"\r\n")
+        elif name.endswith((".py", ".js", ".md", ".html", ".css")):
+            content = content.replace(b"\r\n", b"\n")
         files[name] = content
     # Fixed ZIP metadata and uncompressed source avoid timestamp and zlib differences.
     with zipfile.ZipFile(path, "x") as out:
