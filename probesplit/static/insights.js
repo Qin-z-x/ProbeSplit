@@ -275,5 +275,77 @@ const ProbeInsights = (() => {
       " 种时，优先搜索最小最坏测量次数。更大问题用均衡拆分。禁测只限制接下来的选测，已经录入的证据依旧保留。出现矛盾时指出一组不能再删减的冲突，不推断哪一条记录一定错。</p></section>";
     node.innerHTML = s;
   }
-  return { showDesign, showEvidence, label, mm, pair };
+  function showOverview(node, data) {
+    let html =
+      '<div class="survey-intro"><div class="kicker">BOARD REVIEW</div><h1>哪些网络还需要测试点？</h1>' +
+      "<p>每块原板的每个命名网络仅出现一次。优先显示与正常导通相同的故障，再按增加一个测点可多区分的假设对数排序。</p></div>";
+    for (const report of data.inventory) {
+      const ready = report.nets.filter((entry) => !entry.error),
+        refused = report.nets.filter((entry) => entry.error);
+      const blind = ready.filter((entry) => entry.hidden.length);
+      const improvements = ready.filter((entry) => entry.gain > 0);
+      html +=
+        '<section class="panel survey"><div class="kicker">' +
+        esc(report.board.slice(0, 12)) +
+        "</div><h2>" +
+        esc(report.name) +
+        "</h2>" +
+        '<div class="hero-stats"><div><b>' +
+        ready.length +
+        " / " +
+        report.nets.length +
+        "</b><small>可分析网络</small></div>" +
+        "<div><b>" +
+        blind.length +
+        "</b><small>存在未检出开路的网络</small></div>" +
+        "<div><b>" +
+        improvements.length +
+        "</b><small>加点有收益的网络</small></div>" +
+        "<div><b>" +
+        ready.filter((entry) => entry.manufacturing).length +
+        "</b><small>已用制造文件复算</small></div></div>";
+      if (refused.length)
+        html +=
+          '<div class="notice"><b>未判定，未计入通过项</b><br>' +
+          refused.map((r) => tag(r.net) + "　" + esc(r.error)).join("<br>") +
+          "</div>";
+      if (report.unnamed_pads)
+        html +=
+          '<p class="subtle">另有 ' + report.unnamed_pads + " 个无网名焊盘，仅作为几何避让对象。</p>";
+      html += table(
+        [
+          "选网诊断",
+          "可触达端点",
+          "开路假设",
+          "与 OK 同组",
+          "可区分的假设对",
+          "加一点的收益",
+          "查看方案",
+        ],
+        ready.map((entry) => [
+          '<button class="link" data-case="' + entry.index + '">' + tag(entry.net) + " ↗</button>",
+          String(entry.terminals),
+          String(entry.positions),
+          entry.hidden.length ? '<span class="red">' + esc(entry.hidden.join(" / ")) + "</span>" : "—",
+          esc(fmt(entry.metrics)),
+          entry.gain ? '<b class="green">+' + entry.gain + " 对</b>" : "0 对",
+          '<button class="link" data-plan="' +
+            entry.index +
+            '">' +
+            (entry.gain ? "看位置" : "看依据") +
+            " →</button>",
+        ]),
+      );
+      const missing = ready.filter((entry) => entry.notes.length);
+      if (missing.length)
+        html +=
+          '<div class="notice">' +
+          missing.map((entry) => tag(entry.net) + "　" + esc(entry.notes.join("。"))).join("<br>") +
+          "</div>";
+      html +=
+        '<p class="subtle">每网均另含无故障 OK。加点收益按每个网络单独估计，未做跨网络的夹具或空间联合优化。只有注明回读的方案已经在工程副本中验证。</p></section>';
+    }
+    node.innerHTML = html;
+  }
+  return { showDesign, showEvidence, showOverview, label, mm, pair };
 })();

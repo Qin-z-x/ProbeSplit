@@ -225,9 +225,28 @@ def extract(bridge: Bridge, sid: str, project: str, source_hash: str) -> dict:
     return observation
 
 
-def capture(path: Path, cli: str | None = None, scratch: Path | None = None) -> dict:
+def capture(
+    path: Path,
+    cli: str | None = None,
+    scratch: Path | None = None,
+    *,
+    output_cam: Path | None = None,
+) -> dict:
+    if output_cam is not None:
+        require(
+            not output_cam.exists()
+            and not output_cam.resolve().is_relative_to(path.parent.resolve()),
+            "制造文件必须存入原工程外的全新路径",
+        )
     bridge = Bridge(cli)
     with isolated(path, scratch) as (copy, before), bridge.session(copy) as sid:
         name = json.loads(copy.read_text(encoding="utf-8-sig"))["name"]
         data = normalize(extract(bridge, sid, name, before))
+        if output_cam is not None:
+            from .gerber import export_files
+
+            archive = export_files(bridge, sid)
+    if output_cam is not None:
+        with output_cam.open("xb") as f:
+            f.write(archive)
     return data

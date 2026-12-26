@@ -20,6 +20,8 @@ class Bundle:
     def __init__(self):
         self.boards = {}
         self.cases = []
+        self.inventory = []
+        self.initial = "bench"
 
     def add(
         self,
@@ -83,6 +85,8 @@ class Bundle:
             "exact": EXACT_CLASSES,
             "boards": self.boards,
             "cases": self.cases,
+            "inventory": self.inventory,
+            "initial": self.initial,
         }
 
 

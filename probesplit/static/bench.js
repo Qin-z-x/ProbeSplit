@@ -8,7 +8,7 @@
   const caption = { open: "断", closed: "通", skip: "跳过" };
   const sources = { manual: "手动", simulation: "模拟", import: "导入" };
   const sessions = new Map();
-  const tabs = ["bench", "design", "evidence"];
+  const tabs = ["bench", "design", "evidence", "overview"];
   const options = (items) =>
     items.map(([v, title]) => '<option value="' + esc(v) + '">' + esc(title) + "</option>").join("");
   let model,
@@ -58,6 +58,11 @@
   }
   function changeTab(name) {
     tab = name;
+    const isOverview = name === "overview";
+    document.querySelector(".context").hidden = isOverview;
+    el("export").hidden = isOverview;
+    el("stamp").textContent =
+      "ProbeSplit " + data.version + (isOverview ? "" : "  /  " + model.model.slice(0, 10));
     for (const key of tabs) el(key).hidden = key !== tab;
     for (const node of document.querySelectorAll("nav button")) {
       node.classList.toggle("on", node.dataset.tab === tab);
@@ -69,6 +74,7 @@
       redrawMini();
     }
     if (tab === "evidence") ProbeInsights.showEvidence(el(tab), data, model);
+    if (tab === "overview") ProbeInsights.showOverview(el(tab), data);
   }
   const enabled = () => model.matrix.terminals.filter((n) => !current.blocked.includes(n));
   function pickPair(useNext) {
@@ -485,6 +491,7 @@
     const ds = target.dataset;
     if (ds.tab) changeTab(ds.tab);
     if (ds.case !== undefined) loadCase(Number(ds.case), "bench");
+    if (ds.plan !== undefined) loadCase(Number(ds.plan), "design");
     if (ds.transfer !== undefined) transfer(Number(ds.transfer));
     if (ds.locate !== undefined) {
       changeTab("bench");
@@ -502,7 +509,13 @@
       current.rows.splice(Number(ds.remove), 1);
       update();
     }
-    if (ds.case !== undefined || ds.transfer !== undefined || ds.locate !== undefined || ds.tab)
+    if (
+      ds.case !== undefined ||
+      ds.plan !== undefined ||
+      ds.transfer !== undefined ||
+      ds.locate !== undefined ||
+      ds.tab
+    )
       window.scrollTo(0, 0);
     if (target.id === "review") el("log").scrollIntoView({ block: "center" });
     if (target.id === "release") {
@@ -630,8 +643,17 @@
     else if (e.key === "0") fit(false);
   };
   el("case").innerHTML = options(data.cases.map((c, i) => [i, c.title]));
+  el("summary-nav").hidden = !data.inventory.length;
   const initial = Number(location.hash.match(/^#case-(\d+)$/)?.[1]);
-  loadCase(Number.isInteger(initial) && initial >= 0 && initial < data.cases.length ? initial : 0);
+  const hasCase = Number.isInteger(initial) && initial >= 0 && initial < data.cases.length;
+  loadCase(
+    hasCase ? initial : 0,
+    hasCase
+      ? "bench"
+      : location.hash === "#overview" && data.inventory.length
+        ? "overview"
+        : data.initial,
+  );
   new ResizeObserver(() => draw()).observe(map);
   window.addEventListener("resize", () => {
     if (tab === "design") redrawMini();

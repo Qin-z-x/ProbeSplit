@@ -6,10 +6,13 @@ from argparse import ArgumentParser
 from copy import deepcopy
 from pathlib import Path
 
+from probesplit import ProbeError
 from probesplit.board import load, read_json, save_json
+from probesplit.copper import Copper
 from probesplit.eco import verify_revision
 from probesplit.planner import Rules
 from probesplit.report import Bundle, write_report
+from probesplit.survey import summarize
 
 ROOT = Path(__file__).resolve().parents[1]
 EX = ROOT / "examples"
@@ -133,6 +136,13 @@ def build(*, attach_cam=True):
             ):
                 raise ValueError("Re-run the manufacturing check for these snapshots")
             model["manufacturing"] = {k: record[k] for k in ("pitches_um", "bits_per_pitch")}
+    try:
+        Copper(board, "GND")
+    except ProbeError as exc:
+        summarize(bundle, board, {"GND": str(exc)})
+    else:
+        raise ValueError("GND no longer rejected; include it in the checked cases")
+    summarize(bundle, coupon, {})
     return bundle
 
 

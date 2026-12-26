@@ -27,7 +27,7 @@
 <header class="bar">
   <div class="wrap bar-inner">
     <div class="brand"><svg aria-hidden="true"><use href="#ic-mark"/></svg><div>断点罗盘<small>PROBESPLIT</small></div></div>
-    <nav aria-label="主要视图"><button data-tab="bench" class="on">诊断台</button><button data-tab="design">测试点优化</button><button data-tab="evidence">验证与说明</button></nav>
+    <nav aria-label="主要视图"><button data-tab="bench" class="on">诊断台</button><button data-tab="design">测试点优化</button><button data-tab="evidence">验证与说明</button><button data-tab="overview" id="summary-nav" hidden>全板概览</button></nav>
     <div class="file-tools">
       <button id="import"><svg class="ic"><use href="#ic-in"/></svg>导入记录</button>
       <button id="export"><svg class="ic"><use href="#ic-out"/></svg>导出记录</button>
@@ -91,6 +91,7 @@
   </section>
   <section id="design" class="page" hidden></section>
   <section id="evidence" class="page" hidden></section>
+  <section id="overview" class="page" hidden></section>
   <footer><span>仅限断电、未装件、无外部连接的双层裸板 · 单处开路模型</span><span id="stamp"></span></footer>
 </main>
 <div id="toast" role="status" aria-live="polite" hidden></div>

@@ -1008,6 +1008,63 @@ dialog form {
   display: flex;
   justify-content: flex-end;
 }
+.survey-intro {
+  padding: 30px 3px 20px;
+}
+.survey-intro h1 {
+  margin: 6px 0;
+}
+.survey-intro p {
+  max-width: 76ch;
+  color: var(--muted);
+  line-height: 1.8;
+}
+.survey h2 {
+  margin-top: 6px;
+  font: 600 22px/1.5 var(--mono);
+}
+.survey .hero-stats {
+  gap: clamp(22px, 6vw, 98px);
+}
+.survey .hero-stats b {
+  font-size: 27px;
+}
+.survey .scrollbox {
+  max-height: 640px;
+}
+.survey .subtle {
+  font-size: 12.5px;
+  margin-top: 15px;
+  max-width: none;
+}
+.survey .link {
+  font-size: 13px;
+}
+@media (max-width: 1030px) {
+  nav {
+    gap: 16px;
+  }
+  .bar-inner {
+    gap: 22px;
+  }
+}
+@media (max-width: 830px) {
+  nav {
+    gap: 10px;
+  }
+  .bar-inner {
+    gap: 14px;
+  }
+}
+@media (max-width: 580px) {
+  .survey-intro h1 {
+    font-size: 21px;
+  }
+  .survey .hero-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+}
 @media (min-width: 1500px) {
   .console > div {
     padding: 22px 25px;
@@ -1141,7 +1198,7 @@ dialog form {
   }
   nav button {
     font-size: 13px;
-    padding-inline: 7px;
+    padding-inline: 2px;
   }
   .context {
     padding: 11px 0;

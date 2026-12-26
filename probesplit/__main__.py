@@ -61,6 +61,17 @@ def parser():
     export.add_argument("-o", "--output", type=Path, required=True, help="新快照路径")
     inspect = s.add_parser("inspect", help="校验并列出快照网络")
     inspect.add_argument("board", type=Path)
+    survey = s.add_parser("scan", help="从原生工程或快照逐网生成检查清单与离线诊断台")
+    survey.add_argument("source", type=Path, help=".eprj3 工程索引或 JSON 快照")
+    survey.add_argument("--dest", type=Path, required=True, help="工程以外的新目录")
+    survey.add_argument("--scratch", type=Path, help="工程副本的临时父目录")
+    survey.add_argument("--cli", help="嘉立创 EDA 专业版程序路径")
+    survey.add_argument("--copper", action="store_true", help="独立几何与测量策略复算")
+    cam_options = survey.add_mutually_exclusive_group()
+    cam_options.add_argument("--artwork", type=Path, help="现有制造包或四项文件目录")
+    cam_options.add_argument(
+        "--export-cam", action="store_true", help="从原生工程副本导出制造包并逐网复算"
+    )
     view = s.add_parser("report", help="输出无需服务或联网的自包含 HTML 诊断台")
     view.add_argument("board", type=Path)
     view.add_argument("--net", "-n", required=True)
@@ -109,7 +120,23 @@ def parser():
 
 
 def execute(args):
-    if args.action == "capture":
+    if args.action == "scan":
+        from .survey import scan
+
+        info = scan(
+            args.source,
+            args.dest,
+            cli=args.cli,
+            scratch=args.scratch,
+            verify=args.copper,
+            artwork=args.artwork,
+            export_cam=args.export_cam,
+            progress=lambda msg: print(msg, file=sys.stderr, flush=True),
+        )
+        print(
+            f"可分析 {info['passed']} 网 · 未判定 {info['unavailable']} 网。详情见 {args.dest / 'index.html'}"
+        )
+    elif args.action == "capture":
         if args.output.exists() or args.output.resolve().is_relative_to(
             args.project.parent.resolve()
         ):

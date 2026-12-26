@@ -18,6 +18,8 @@
 
 已实现工程导出、诊断、改版回读和[交互诊断台](plan/workbench.md)。使用 Python 3.11 或更高版本，在仓库根目录运行下面的命令。Windows 可将 python 换成 py -3.13。
 
+也可以从一个 .eprj3 文件直接做[整板检查](plan/survey.md)，或用[原厂铜层与飞针表逐位复算](plan/cam.md)。
+
 ```sh
 python -m pip install .
 python -m probesplit inspect examples/pulse.json
