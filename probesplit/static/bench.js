@@ -8,7 +8,8 @@
   const caption = { open: "断", closed: "通", skip: "跳过" };
   const sources = { manual: "手动", simulation: "模拟", import: "导入" };
   const sessions = new Map();
-  const tabs = ["bench", "design", "evidence", "overview"];
+  const tabs = ["bench", "design", "evidence", "overview", "lab"];
+  let lab;
   const options = (items) =>
     items.map(([v, title]) => '<option value="' + esc(v) + '">' + esc(title) + "</option>").join("");
   let model,
@@ -70,9 +71,10 @@
   }
   function changeTab(name) {
     tab = name;
-    const isOverview = name === "overview";
+    const isOverview = name === "overview" || name === "lab";
     document.querySelector(".context").hidden = isOverview;
     el("export").hidden = isOverview;
+    el("import").hidden = name === "lab";
     el("stamp").textContent =
       "ProbeSplit " + data.version + (isOverview ? "" : "  /  " + model.model.slice(0, 10));
     for (const key of tabs) el(key).hidden = key !== tab;
@@ -87,6 +89,10 @@
     }
     if (tab === "evidence") ProbeInsights.showEvidence(el(tab), data, model);
     if (tab === "overview") ProbeInsights.showOverview(el(tab), data);
+    if (tab === "lab" && data.lab) {
+      lab ??= ProbeLab.mount(el("lab"), data, location.hash.slice(5));
+      lab.draw();
+    }
   }
   const enabled = () => model.matrix.terminals.filter((n) => !current.blocked.includes(n));
   const suggestion = () => result.next || result.witness?.checks[0];
@@ -859,15 +865,18 @@
   };
   el("case").innerHTML = options(data.cases.map((c, i) => [i, c.title]));
   el("summary-nav").hidden = !data.inventory.length;
+  el("lab-nav").hidden = !data.lab;
   const initial = Number(location.hash.match(/^#case-(\d+)$/)?.[1]);
   const hasCase = Number.isInteger(initial) && initial >= 0 && initial < data.cases.length;
   loadCase(
     hasCase ? initial : 0,
     hasCase
       ? "bench"
-      : location.hash === "#overview" && data.inventory.length
-        ? "overview"
-        : data.initial,
+      : data.lab && /^#lab(?:-[MP]\d\d)?$/.test(location.hash)
+        ? "lab"
+        : location.hash === "#overview" && data.inventory.length
+          ? "overview"
+          : data.initial,
   );
   new ResizeObserver(() => draw()).observe(map);
   window.addEventListener("resize", () => {

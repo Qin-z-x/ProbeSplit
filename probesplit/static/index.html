@@ -7,6 +7,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <title>断点罗盘 ProbeSplit · 裸板开路诊断</title>
 <style><!--style.css--></style>
+<!--lab.css-->
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -27,7 +28,7 @@
 <header class="bar">
   <div class="wrap bar-inner">
     <div class="brand"><svg aria-hidden="true"><use href="#ic-mark"/></svg><div>断点罗盘<small>PROBESPLIT</small></div></div>
-    <nav aria-label="主要视图"><button data-tab="bench" class="on">诊断台</button><button data-tab="design">测试点优化</button><button data-tab="evidence">验证与说明</button><button data-tab="overview" id="summary-nav" hidden>全板概览</button></nav>
+    <nav aria-label="主要视图"><button data-tab="bench" class="on">诊断台</button><button data-tab="design">测试点优化</button><button data-tab="lab" id="lab-nav" hidden>缺铜实验</button><button data-tab="evidence">验证与说明</button><button data-tab="overview" id="summary-nav" hidden>全板概览</button></nav>
     <div class="file-tools">
       <button id="import"><svg class="ic"><use href="#ic-in"/></svg>导入记录</button>
       <button id="export"><svg class="ic"><use href="#ic-out"/></svg>导出记录</button>
@@ -104,6 +105,7 @@
   <section id="design" class="page" hidden></section>
   <section id="evidence" class="page" hidden></section>
   <section id="overview" class="page" hidden></section>
+  <section id="lab" class="page" hidden></section>
   <footer><span>仅限断电、未装件、无外部连接的双层裸板 · 单处开路模型</span><span id="stamp"></span></footer>
 </main>
 <div id="toast" role="status" aria-live="polite" hidden></div>
@@ -114,6 +116,7 @@
 <script><!--tips.js--></script>
 <script><!--board.js--></script>
 <script><!--insights.js--></script>
+<!--lab.js-->
 <script><!--bench.js--></script>
 </body>
 </html>

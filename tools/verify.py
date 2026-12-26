@@ -16,6 +16,7 @@ from probesplit.report import render
 from tools import (
     check_web,
     omission_score,
+    pair_score,
     recheck_cam,
     recheck_landings,
     recheck_partitions,
@@ -120,6 +121,7 @@ def verify(require_web=False):
     require(recovery == read_json(ROOT / "evidence/rechecks.json"), "单次误读复核结果不符")
     stage(6, "读取原生缺铜试验，枚举双断边，检查同表反例")
     omissions = omission_score.replay()
+    pairs = pair_score.replay()
     confirmations = recheck_partitions.run(bundle)
     require(confirmations == read_json(ROOT / "evidence/partitions.json"), "端点核对复算不一致")
     stage(7, "用 Node.js 比较网页端与 Python 的每一步决策")
@@ -144,6 +146,7 @@ def verify(require_web=False):
         "misread_recovery": recovery["summary"],
         "partition_checks": confirmations["summary"],
         "omission_trials": omissions["summary"],
+        "paired_trials": pairs["summary"],
         "web": web,
         "summary": {
             k: sum(r[k] for r in rows)

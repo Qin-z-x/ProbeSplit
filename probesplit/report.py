@@ -22,6 +22,7 @@ class Bundle:
         self.cases = []
         self.inventory = []
         self.initial = "bench"
+        self.lab = None
 
     def add(
         self,
@@ -89,6 +90,7 @@ class Bundle:
             "cases": self.cases,
             "inventory": self.inventory,
             "initial": self.initial,
+            **({"lab": self.lab} if self.lab is not None else {}),
         }
 
 
@@ -99,6 +101,14 @@ def render(bundle: Bundle) -> str:
         token = "<!--" + asset + "-->"
         require(page.count(token) == 1, f"模板插槽错误 {asset}")
         page = page.replace(token, (STATIC / asset).read_text(encoding="utf8"))
+    # Only the public sample has data for the missing-copper exercise.
+    for name, tag in (("lab.js", "script"), ("lab.css", "style")):
+        token = "<!--" + name + "-->"
+        require(page.count(token) == 1, f"模板插槽错误 {name}")
+        value = ""
+        if bundle.lab is not None:
+            value = f"<{tag}>" + (STATIC / name).read_text(encoding="utf8") + f"</{tag}>"
+        page = page.replace(token, value)
     # Payload is data, never JS syntax. Literal tag openers cannot end the JSON script.
     encoded = (
         canonical(bundle.data())

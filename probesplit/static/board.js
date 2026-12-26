@@ -36,7 +36,7 @@ const BoardView = (() => {
       proposed = [],
     } = opts;
     const mini = node.id === "mini-board";
-    const uid = mini ? "s" : "m";
+    const uid = node.id === "lab-map" ? "lab" : mini ? "s" : "m";
     const w = Math.max(250, node.clientWidth),
       h = Math.max(182, node.clientHeight);
     const pads = board.pads.filter((p) => p.net === model.net);
@@ -45,7 +45,7 @@ const BoardView = (() => {
       whole ? board.outline : [...pads.map((p) => p.xy), ...selected.flatMap((t) => [t.a, t.b])],
     );
     const px = whole ? 40 : w < 450 ? 88 : 168;
-    const py = whole ? 30 : h < 360 ? 94 : 126;
+    const py = whole ? 30 : uid === "lab" ? Math.min(140, Math.max(102, h * 0.44)) : h < 360 ? 94 : 126;
     const scale =
       Math.min((w - px) / Math.max(extent.w, 3), (h - py) / Math.max(extent.h, 3), 80) * zoom;
     const sign = flipped ? -1 : 1;
@@ -191,6 +191,24 @@ const BoardView = (() => {
           '" fill="#0a282b"/>';
       }
     }
+    for (const mark of opts.missing || []) {
+      const [x, y] = project(mark.xy);
+      if (mark.kind === "line") {
+        svg +=
+          '<path d="' +
+          path([mark.a, mark.b]) +
+          '" stroke="#ff9482" fill="none" stroke-width="2.5" stroke-dasharray="5 6"/>';
+      }
+      svg +=
+        '<g transform="translate(' +
+        x +
+        " " +
+        y +
+        ')" fill="none" stroke="#ff9a89" stroke-width="2.5">' +
+        '<circle r="12" stroke="#241b1d" stroke-width="5"/><circle r="12"/>' +
+        (mark.kind === "gap" ? '<path d="M0 -22V-14M0 14V22"/>' : '<path d="M-4 -4L4 4M-4 4L4 -4"/>') +
+        "</g>";
+    }
     const chosen = model.sites.find((q) => q.key === focus);
     if (chosen?.path.length && visible(chosen.layer)) {
       svg +=
@@ -203,6 +221,10 @@ const BoardView = (() => {
     const obstacles = pads
       .filter((p) => visible(p.layer))
       .map((p) => [...project(p.xy), Math.max(15, (Math.max(...p.shape.slice(1)) * scale) / 2 + 3)]);
+    if (uid === "lab") {
+      for (const mark of opts.missing || []) obstacles.push([...project(mark.xy), 23]);
+      for (const via of board.vias) if (via.net === model.net) obstacles.push([...project(via.xy), 13]);
+    }
     const faultLabels = [];
     for (const f of model.sites) {
       if (!visible(f.layer) || (!remaining.includes(f.key) && f.key !== focus)) continue;

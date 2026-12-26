@@ -152,8 +152,10 @@ def build(*, attach_cam=True):
         variant="pulse-ground",
     )
     if attach_cam:
+        from tools.lab_data import build_lab
         from tools.recheck_landings import attach
 
+        bundle.lab = build_lab()
         attach(bundle, read_json(ROOT / "evidence/landings.json"))
         proof = read_json(ROOT / "evidence" / "cam-check.json")
         for model, record in zip(bundle.cases, proof["cases"], strict=True):

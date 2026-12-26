@@ -45,3 +45,5 @@ python -m probesplit eco examples/SplitLab/SplitLab.eprj3 --scratch out/work --d
 | [LOOP 下支路中间段](../evidence/native/loop_lower.json) | 1 | 0 | 0 条 |
 
 本试验核对设计中有无断连和网络名称。原厂飞线不能逐对证明上表的所有读数，位向量还由独立删边和铜几何两条路径复算。最后一行并联冗余在设计检查下仍然通过，不能因此推断板上每一段导体都完整。
+
+后续[缺铜实验](native-lab.md)另做 28 份副本并实际导出各自的铜层。可先在[浏览器重放](https://qin-z-x.github.io/ProbeSplit/#lab-M17)，再对照该轮的飞线、Gerber、钻孔与飞针坐标。上文的四份副本单独存档。

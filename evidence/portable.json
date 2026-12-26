@@ -1,11 +1,11 @@
 {
   "schema": "probesplit.verification/1",
-  "version": "0.4.0rc1",
+  "version": "0.4.0",
   "method": "saved inputs and simulation",
   "physical_test": false,
   "eda_reopened": false,
-  "unit_tests": 107,
-  "html_sha256_lf": "8323cfe1be7027ee23d5213e4b324dfb94151cb67117fced44c1acd10f3669b6",
+  "unit_tests": 113,
+  "html_sha256_lf": "c821f5979bbe96d40885ad455ee36194267ff3fad529f7509029a01bfd8cfd8b",
   "manufacturing_bits": 29802,
   "recorded_native_omissions": [
     {
@@ -161,7 +161,20 @@
     "double_conflict": 3,
     "double_same_table": 1
   },
+  "paired_trials": {
+    "boards": 8,
+    "pairs": 4,
+    "measured_bits": 324,
+    "preserved_bits": 144
+  },
   "web": {
+    "lab": {
+      "samples": 28,
+      "subsets": 4681,
+      "transitions": 16453,
+      "terminal": 1518,
+      "recommended": 82
+    },
     "decisions": 7820,
     "models": 22,
     "rechecks": 3131,

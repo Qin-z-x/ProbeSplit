@@ -122,6 +122,32 @@ def model_trials(study, rng, expected):
     return trials, guarded, confirmations
 
 
+def lab_checks(lab):
+    from probesplit.board import read_json
+
+    ordinary = read_json(ROOT / "evidence/omissions.json")["boards"]
+    paired = read_json(ROOT / "evidence/pairs.json")["boards"]
+    expected = {
+        i: (ordinary[i]["nets"][item["model"]] if i in ordinary else paired[i]["link"])
+        for i, item in lab["samples"].items()
+    }
+    process = subprocess.run(
+        ["node", "tools/check_lab.cjs"],
+        input=canonical(
+            {"models": lab["models"], "samples": lab["samples"], "expected": expected}
+        ).encode(),
+        stdout=subprocess.PIPE,
+        cwd=ROOT,
+        check=True,
+        timeout=120,
+    )
+    stats = json.loads(process.stdout)
+    print(
+        f"checked {stats['samples']} native replays and {stats['subsets']} reachable reading subsets"
+    )
+    return stats
+
+
 def main(bench=None):
     if bench is None:
         bench = build()
@@ -187,6 +213,7 @@ def main(bench=None):
     tips = json.loads(drawing.stdout)
     print(f"checked {tips['pairs']} probe combinations from both sides")
     return {
+        "lab": lab_checks(bench.lab) if bench.lab else None,
         "decisions": len(expected),
         "models": len(data),
         "rechecks": guarded,

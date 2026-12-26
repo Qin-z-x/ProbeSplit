@@ -32,6 +32,8 @@ class BenchTests(unittest.TestCase):
         self.assertIn("default-src 'none'", html)
         self.assertEqual(html.count("</script>"), 6)
         self.assertEqual(html.count("const ProbeTips ="), 1)
+        self.assertNotIn("const ProbeLab =", html)
+        self.assertNotIn("lab", payload(html))
         self.assertEqual(payload(html)["cases"][0]["title"], "<!--payload-->")
         self.assertEqual(next(iter(payload(html)["boards"].values()))["name"], board["name"])
 
