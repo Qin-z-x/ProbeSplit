@@ -16,7 +16,7 @@
 
 ## 当前状态
 
-2026-12-26 启动开发。[立项目标](plan/proposal.md) · [验收约定](plan/acceptance.md) · [工程读取说明](plan/capture.md)
+2026-12-26 启动开发。[立项目标](plan/proposal.md) · [验收约定](plan/acceptance.md) · [一键复验](plan/verification.md) · [工程读取说明](plan/capture.md)
 
 已实现工程导出、诊断、改版回读和[交互诊断台](plan/workbench.md)。使用 Python 3.11 或更高版本，在仓库根目录运行下面的命令。Windows 可将 python 换成 py -3.13。
 

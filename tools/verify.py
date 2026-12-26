@@ -1,0 +1,160 @@
+"""One invocation for all portable checks. Does not open a native project or a browser."""
+
+from __future__ import annotations
+
+import argparse
+import hashlib
+import shutil
+import sys
+import unittest
+from pathlib import Path
+
+from probesplit import ProbeError, __version__
+from probesplit.board import load, read_json, require, save_json
+from probesplit.bridge import digest
+from probesplit.report import render
+from tools import check_web, recheck_cam
+from tools.demo import EX, ROOT, build
+
+
+def native_records(cases):
+    """Check the recorded observations, including an intentionally invisible omission."""
+    source = digest(EX / "SplitLab" / "SplitLab.eprj3")
+    require(
+        source == read_json(ROOT / "evidence/splitlab-verified.json")["source_preserved"],
+        "原生 SplitLab 与验证基线不符",
+    )
+    boards = {k: load(EX / f"{k}.json") for k in ("splitlab", "pulse")}
+    for key, board in boards.items():
+        proof = read_json(ROOT / f"evidence/{key}-verified.json")
+        require(proof["old_checks"]["route_pads"] == len(board["pads"]), "改版焊盘基线不符")
+        for stage in ("old_checks", "new_checks"):
+            checks = proof[stage]
+            require(
+                all(checks[k] == 0 for k in ("drc", "schDrc", "ratlines")), f"回读状态不符 {stage}"
+            )
+        require(
+            proof["gerber_flash_check"]
+            == [{"pin": "PS1", "copper_mm": 0.8, "mask_mm": 0.9, "paste_flashes": 0}],
+            "制造开窗记录不符",
+        )
+    observed = []
+    for name, net, site, ratlines in [
+        ("star_b", "STAR", "T03", 1),
+        ("link_trunk", "LINK", "T03", 1),
+        ("link_via", "LINK", "V01", 1),
+        ("loop_lower", "LOOP", "T01", 0),
+    ]:
+        proof = read_json(ROOT / f"evidence/native/{name}.json")
+        match = next(item for item in cases if item["name"] == "splitlab" and item["net"] == net)
+        expected = match["signature"][site]
+        actual = proof["observed"]
+        expected_drc = [{"name": "Connection Error", "nets": [net]}] if ratlines else []
+        require(
+            (proof["case"], proof["net"], proof["site"], proof["input_preserved"])
+            == (name, net, site, source)
+            and proof["predicted_vector"] == expected
+            and actual["ratlines"] == ratlines
+            and actual["drc"] == expected_drc
+            and proof["expects_ratline"] is bool(ratlines)
+            and (expected != match["signature"]["OK"]) == bool(ratlines),
+            f"缺铜记录与当前输入、预测或观测不符 {name}",
+        )
+        observed.append({"case": name, "ratlines": ratlines, "expected": expected})
+    return observed
+
+
+def metrics(bundle):
+    """Don't pool repeated revisions into a physical success rate."""
+    rows = []
+    for case in bundle.cases:
+        p = case["trial"]
+        require(
+            p["copper_match"]
+            and p["deletion_match"]
+            and p["false_unique"] == 0
+            and p["observations"] == p["truth_retained"],
+            f"真值未保留或误判 {case['title']}",
+        )
+        rows.append({"case": case["title"], "model": case["model"], **p})
+    return rows
+
+
+def verify(require_web=False):
+    def stage(i, title):
+        print(f"[{i}/5] {title}", flush=True)
+
+    require(not sys.flags.optimize, "请关闭 -O 优化再验收")
+    stage(1, "单元测试、反例与输入保护")
+    suite = unittest.defaultTestLoader.discover(str(ROOT / "tests"), top_level_dir=str(ROOT))
+    result = unittest.TextTestRunner(verbosity=1).run(suite)
+    require(result.testsRun > 0 and result.wasSuccessful() and not result.skipped, "测试未完整通过")
+    stage(2, "从四份快照重建演示，核对网页和每步真值")
+    bundle = build()
+    html = render(bundle)
+    require(
+        html == (ROOT / "docs/index.html").read_text(encoding="utf-8"),
+        "公开 HTML 与当前重建结果不一致",
+    )
+    rows = metrics(bundle)
+    stage(3, "读取铜层、钻孔和飞针表，分别按 20 和 10 微米复算")
+    manufacturing = recheck_cam.run(bundle)
+    require(
+        manufacturing == read_json(ROOT / "evidence/cam-check.json"), "制造文件复算与快照证据不符"
+    )
+    stage(4, "核对原生样板摘要、缺铜记录和改版回读结果，不启动 EDA")
+    native = native_records(manufacturing["cases"])
+    stage(5, "用 Node.js 比较网页端与 Python 的每一步决策")
+    web = None
+    if shutil.which("node"):
+        web = check_web.main(bundle)
+    else:
+        require(not require_web, "找不到 Node.js，不能运行必选的网页互验")
+        print("部分验收 · 未发现 Node.js，已跳过网页脚本互验")
+    return {
+        "schema": "probesplit.verification/1",
+        "version": __version__,
+        "method": "saved inputs and simulation",
+        "physical_test": False,
+        "eda_reopened": False,
+        "unit_tests": result.testsRun,
+        "html_sha256_lf": hashlib.sha256(html.encode()).hexdigest(),
+        "manufacturing_bits": manufacturing["total_bits"],
+        "recorded_native_omissions": native,
+        "web": web,
+        "summary": {
+            k: sum(r[k] for r in rows)
+            for k in ("trials", "observations", "truth_retained", "false_unique")
+        },
+        "models": rows,
+    }
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--require-web", action="store_true", help="缺少 Node.js 时返回失败")
+    parser.add_argument("--out", type=Path, help="另存结果到全新 JSON 文件")
+    args = parser.parse_args()
+    try:
+        if args.out:
+            require(not args.out.exists(), "目标已存在，请换新文件名")
+        report = verify(args.require_web)
+        if args.out:
+            save_json(args.out, report)
+    except (ProbeError, OSError) as exc:
+        print(f"未通过 · {exc}", file=sys.stderr)
+        return 1
+    summary = report["summary"]
+    print(
+        f"通过 {report['unit_tests']} 项测试，{len(report['models'])} 组模型，"
+        f"制造文件 {report['manufacturing_bits']} 位复算一致"
+    )
+    print(
+        f"模拟读数步骤保留真值 {summary['truth_retained']}/{summary['observations']}，"
+        f"错误唯一定位 {summary['false_unique']}。不代表实物测试。"
+    )
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

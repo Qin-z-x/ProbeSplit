@@ -52,8 +52,9 @@ def scenarios(study, rng):
         yield rows, blocked
 
 
-def main():
-    bench = build()
+def main(bench=None):
+    if bench is None:
+        bench = build()
     rng = random.Random(5577)
     expected = []
     data = []
@@ -109,6 +110,7 @@ def main():
         if canonical(a) != canonical(b):
             raise AssertionError(f"JS/Python disagree on trial {idx}: {a!r} != {b!r}")
     print(f"matched {len(expected)} complete decisions across {len(data)} cases")
+    return {"decisions": len(expected), "models": len(data)}
 
 
 if __name__ == "__main__":

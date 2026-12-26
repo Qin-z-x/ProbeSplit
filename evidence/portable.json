@@ -1,0 +1,849 @@
+{
+  "schema": "probesplit.verification/1",
+  "version": "0.1.0",
+  "method": "saved inputs and simulation",
+  "physical_test": false,
+  "eda_reopened": false,
+  "unit_tests": 56,
+  "html_sha256_lf": "ee4134c895a4ffbcdb5a1c32fbc5e9f01ab97239ca36bed07a43dabae7d4a886",
+  "manufacturing_bits": 1450,
+  "recorded_native_omissions": [
+    {
+      "case": "star_b",
+      "ratlines": 1,
+      "expected": "010"
+    },
+    {
+      "case": "link_trunk",
+      "ratlines": 1,
+      "expected": "100001"
+    },
+    {
+      "case": "link_via",
+      "ratlines": 1,
+      "expected": "100001"
+    },
+    {
+      "case": "loop_lower",
+      "ratlines": 0,
+      "expected": "1"
+    }
+  ],
+  "web": {
+    "decisions": 1770,
+    "models": 20
+  },
+  "summary": {
+    "trials": 102,
+    "observations": 755,
+    "truth_retained": 755,
+    "false_unique": 0
+  },
+  "models": [
+    {
+      "case": "BAT · 四点原板",
+      "model": "e98a65def664cd190caeed202d41ec30764e6fb3d267147632c95d8eaee012e5",
+      "net": "BAT",
+      "method": "simulation",
+      "deletion_match": true,
+      "copper_match": true,
+      "metrics": {
+        "classes": 6,
+        "pairs": 21,
+        "distinguished": 20,
+        "ambiguous": 1
+      },
+      "trials": 7,
+      "observations": 56,
+      "truth_retained": 56,
+      "false_unique": 0,
+      "minimum_fixed_subset": [
+        [
+          "C2.1",
+          "U1.3"
+        ],
+        [
+          "C2.1",
+          "J2.1"
+        ],
+        [
+          "C2.1",
+          "JP1.1"
+        ]
+      ],
+      "steps": {
+        "fixed": {
+          "mean": 2.7143,
+          "worst": 3
+        },
+        "fixed_effective": {
+          "mean": 2.7143,
+          "worst": 3
+        },
+        "adaptive": {
+          "mean": 2.5714,
+          "worst": 3
+        }
+      }
+    },
+    {
+      "case": "BAT · 增加 PS1",
+      "model": "0d5df43caff802b76e12550e2e82d3bf83ee8dc1bcb3740f33ff99013ee556c4",
+      "net": "BAT",
+      "method": "simulation",
+      "deletion_match": true,
+      "copper_match": true,
+      "metrics": {
+        "classes": 7,
+        "pairs": 21,
+        "distinguished": 21,
+        "ambiguous": 0
+      },
+      "trials": 7,
+      "observations": 66,
+      "truth_retained": 66,
+      "false_unique": 0,
+      "minimum_fixed_subset": [
+        [
+          "C2.1",
+          "U1.3"
+        ],
+        [
+          "C2.1",
+          "J2.1"
+        ],
+        [
+          "C2.1",
+          "JP1.1"
+        ],
+        [
+          "C2.1",
+          "@PS1"
+        ]
+      ],
+      "steps": {
+        "fixed": {
+          "mean": 3.5714,
+          "worst": 4
+        },
+        "fixed_effective": {
+          "mean": 3,
+          "worst": 4
+        },
+        "adaptive": {
+          "mean": 2.8571,
+          "worst": 3
+        }
+      }
+    },
+    {
+      "case": "STAR · 三支路",
+      "model": "1a44ee00169fd3db7cbdf8f073f2e4d3deacbf86bed6814af7a4136e6fd19e32",
+      "net": "STAR",
+      "method": "simulation",
+      "deletion_match": true,
+      "copper_match": true,
+      "metrics": {
+        "classes": 4,
+        "pairs": 6,
+        "distinguished": 6,
+        "ambiguous": 0
+      },
+      "trials": 4,
+      "observations": 24,
+      "truth_retained": 24,
+      "false_unique": 0,
+      "minimum_fixed_subset": [
+        [
+          "A1.1",
+          "B1.1"
+        ],
+        [
+          "A1.1",
+          "C1.1"
+        ]
+      ],
+      "steps": {
+        "fixed": {
+          "mean": 2,
+          "worst": 2
+        },
+        "fixed_effective": {
+          "mean": 2,
+          "worst": 2
+        },
+        "adaptive": {
+          "mean": 2,
+          "worst": 2
+        }
+      }
+    },
+    {
+      "case": "LOOP · 并联盲区",
+      "model": "706c59b0d881aba50e19a8b11206ea3580252a3f8fd12eafa892e6e1abda1d0a",
+      "net": "LOOP",
+      "method": "simulation",
+      "deletion_match": true,
+      "copper_match": true,
+      "metrics": {
+        "classes": 1,
+        "pairs": 3,
+        "distinguished": 0,
+        "ambiguous": 3
+      },
+      "trials": 3,
+      "observations": 0,
+      "truth_retained": 0,
+      "false_unique": 0,
+      "minimum_fixed_subset": [],
+      "steps": {
+        "fixed": {
+          "mean": 0,
+          "worst": 0
+        },
+        "fixed_effective": {
+          "mean": 0,
+          "worst": 0
+        },
+        "adaptive": {
+          "mean": 0,
+          "worst": 0
+        }
+      }
+    },
+    {
+      "case": "LINK · 跨层原板",
+      "model": "122e03a7959a24137dad313b44235cf6ab20d74fc25143bf601534b475606bc5",
+      "net": "LINK",
+      "method": "simulation",
+      "deletion_match": true,
+      "copper_match": true,
+      "metrics": {
+        "classes": 6,
+        "pairs": 21,
+        "distinguished": 20,
+        "ambiguous": 1
+      },
+      "trials": 7,
+      "observations": 56,
+      "truth_retained": 56,
+      "false_unique": 0,
+      "minimum_fixed_subset": [
+        [
+          "A2.1",
+          "B2.1"
+        ],
+        [
+          "A2.1",
+          "C2.1"
+        ],
+        [
+          "A2.1",
+          "D2.1"
+        ]
+      ],
+      "steps": {
+        "fixed": {
+          "mean": 2.7143,
+          "worst": 3
+        },
+        "fixed_effective": {
+          "mean": 2.7143,
+          "worst": 3
+        },
+        "adaptive": {
+          "mean": 2.5714,
+          "worst": 3
+        }
+      }
+    },
+    {
+      "case": "LINK · 增加 PS1",
+      "model": "8dc1ef5d92eafa07932f38816ec3fbd844de0a1dae2c3fc6a6ce2f657baf39b1",
+      "net": "LINK",
+      "method": "simulation",
+      "deletion_match": true,
+      "copper_match": true,
+      "metrics": {
+        "classes": 7,
+        "pairs": 21,
+        "distinguished": 21,
+        "ambiguous": 0
+      },
+      "trials": 7,
+      "observations": 64,
+      "truth_retained": 64,
+      "false_unique": 0,
+      "minimum_fixed_subset": [
+        [
+          "A2.1",
+          "B2.1"
+        ],
+        [
+          "A2.1",
+          "C2.1"
+        ],
+        [
+          "A2.1",
+          "D2.1"
+        ],
+        [
+          "A2.1",
+          "@PS1"
+        ]
+      ],
+      "steps": {
+        "fixed": {
+          "mean": 3.1429,
+          "worst": 4
+        },
+        "fixed_effective": {
+          "mean": 3.1429,
+          "worst": 4
+        },
+        "adaptive": {
+          "mean": 2.8571,
+          "worst": 3
+        }
+      }
+    },
+    {
+      "case": "BAT · 新增反例 T2",
+      "model": "4280d167d4e9785fb5e532bf04c0f2e74dd6824316b1d5a5c4ecbb1a42a654a4",
+      "net": "BAT",
+      "method": "simulation",
+      "deletion_match": true,
+      "copper_match": true,
+      "metrics": {
+        "classes": 7,
+        "pairs": 28,
+        "distinguished": 27,
+        "ambiguous": 1
+      },
+      "trials": 8,
+      "observations": 75,
+      "truth_retained": 75,
+      "false_unique": 0,
+      "minimum_fixed_subset": [
+        [
+          "C2.1",
+          "U1.3"
+        ],
+        [
+          "C2.1",
+          "J2.1"
+        ],
+        [
+          "C2.1",
+          "JP1.1"
+        ],
+        [
+          "C2.1",
+          "@PS1"
+        ]
+      ],
+      "steps": {
+        "fixed": {
+          "mean": 3.5,
+          "worst": 4
+        },
+        "fixed_effective": {
+          "mean": 3,
+          "worst": 4
+        },
+        "adaptive": {
+          "mean": 2.875,
+          "worst": 3
+        }
+      }
+    },
+    {
+      "case": "BUF · 自动取样",
+      "model": "e48c4c90f013d3d56bffda21742050cee942cdf3648fd7d6d9967f6920c67d72",
+      "net": "BUF",
+      "method": "simulation",
+      "deletion_match": true,
+      "copper_match": true,
+      "metrics": {
+        "classes": 4,
+        "pairs": 21,
+        "distinguished": 15,
+        "ambiguous": 6
+      },
+      "trials": 7,
+      "observations": 42,
+      "truth_retained": 42,
+      "false_unique": 0,
+      "minimum_fixed_subset": [
+        [
+          "R6.1",
+          "U3.1"
+        ],
+        [
+          "R6.1",
+          "U3.4"
+        ]
+      ],
+      "steps": {
+        "fixed": {
+          "mean": 2,
+          "worst": 2
+        },
+        "fixed_effective": {
+          "mean": 2,
+          "worst": 2
+        },
+        "adaptive": {
+          "mean": 2,
+          "worst": 2
+        }
+      }
+    },
+    {
+      "case": "CC1 · 自动取样",
+      "model": "15fb84ed8f6b23cd26bd6230242ff37d1be44280b881327e58c57178125870bd",
+      "net": "CC1",
+      "method": "simulation",
+      "deletion_match": true,
+      "copper_match": true,
+      "metrics": {
+        "classes": 2,
+        "pairs": 1,
+        "distinguished": 1,
+        "ambiguous": 0
+      },
+      "trials": 2,
+      "observations": 6,
+      "truth_retained": 6,
+      "false_unique": 0,
+      "minimum_fixed_subset": [
+        [
+          "J1.A5",
+          "R1.1"
+        ]
+      ],
+      "steps": {
+        "fixed": {
+          "mean": 1,
+          "worst": 1
+        },
+        "fixed_effective": {
+          "mean": 1,
+          "worst": 1
+        },
+        "adaptive": {
+          "mean": 1,
+          "worst": 1
+        }
+      }
+    },
+    {
+      "case": "CC2 · 自动取样",
+      "model": "56a1df7547d7f4005ecd52300264d45e7491bf85c5c8d7de2ab3967697feeb19",
+      "net": "CC2",
+      "method": "simulation",
+      "deletion_match": true,
+      "copper_match": true,
+      "metrics": {
+        "classes": 2,
+        "pairs": 1,
+        "distinguished": 1,
+        "ambiguous": 0
+      },
+      "trials": 2,
+      "observations": 6,
+      "truth_retained": 6,
+      "false_unique": 0,
+      "minimum_fixed_subset": [
+        [
+          "J1.B5",
+          "R2.1"
+        ]
+      ],
+      "steps": {
+        "fixed": {
+          "mean": 1,
+          "worst": 1
+        },
+        "fixed_effective": {
+          "mean": 1,
+          "worst": 1
+        },
+        "adaptive": {
+          "mean": 1,
+          "worst": 1
+        }
+      }
+    },
+    {
+      "case": "CLK · 自动取样",
+      "model": "5285a3cbc4c9020e692cd12788cae7d365e8eca3c70d4d1e9e30a809baa1d779",
+      "net": "CLK",
+      "method": "simulation",
+      "deletion_match": true,
+      "copper_match": true,
+      "metrics": {
+        "classes": 2,
+        "pairs": 1,
+        "distinguished": 1,
+        "ambiguous": 0
+      },
+      "trials": 2,
+      "observations": 6,
+      "truth_retained": 6,
+      "false_unique": 0,
+      "minimum_fixed_subset": [
+        [
+          "R5.1",
+          "U2.3"
+        ]
+      ],
+      "steps": {
+        "fixed": {
+          "mean": 1,
+          "worst": 1
+        },
+        "fixed_effective": {
+          "mean": 1,
+          "worst": 1
+        },
+        "adaptive": {
+          "mean": 1,
+          "worst": 1
+        }
+      }
+    },
+    {
+      "case": "CTRL · 自动取样",
+      "model": "1f0bcc0e4f5c436ee72b8e98e2283d5d917732cc46d7bacf3c99feea48b76edd",
+      "net": "CTRL",
+      "method": "simulation",
+      "deletion_match": true,
+      "copper_match": true,
+      "metrics": {
+        "classes": 2,
+        "pairs": 1,
+        "distinguished": 1,
+        "ambiguous": 0
+      },
+      "trials": 2,
+      "observations": 6,
+      "truth_retained": 6,
+      "false_unique": 0,
+      "minimum_fixed_subset": [
+        [
+          "C4.1",
+          "U2.5"
+        ]
+      ],
+      "steps": {
+        "fixed": {
+          "mean": 1,
+          "worst": 1
+        },
+        "fixed_effective": {
+          "mean": 1,
+          "worst": 1
+        },
+        "adaptive": {
+          "mean": 1,
+          "worst": 1
+        }
+      }
+    },
+    {
+      "case": "LIGHT · 自动取样",
+      "model": "33326c0ab1180f8ab522d12acaf7daaf3e5c14dd83a5461658a3002afc54fa43",
+      "net": "LIGHT",
+      "method": "simulation",
+      "deletion_match": true,
+      "copper_match": true,
+      "metrics": {
+        "classes": 2,
+        "pairs": 1,
+        "distinguished": 1,
+        "ambiguous": 0
+      },
+      "trials": 2,
+      "observations": 6,
+      "truth_retained": 6,
+      "false_unique": 0,
+      "minimum_fixed_subset": [
+        [
+          "D2.2",
+          "R6.2"
+        ]
+      ],
+      "steps": {
+        "fixed": {
+          "mean": 1,
+          "worst": 1
+        },
+        "fixed_effective": {
+          "mean": 1,
+          "worst": 1
+        },
+        "adaptive": {
+          "mean": 1,
+          "worst": 1
+        }
+      }
+    },
+    {
+      "case": "PROG · 自动取样",
+      "model": "5ef9ee94b6a64fd0870b5343c2a28b503f90e5f78186ec966906a869e9bac993",
+      "net": "PROG",
+      "method": "simulation",
+      "deletion_match": true,
+      "copper_match": true,
+      "metrics": {
+        "classes": 2,
+        "pairs": 1,
+        "distinguished": 1,
+        "ambiguous": 0
+      },
+      "trials": 2,
+      "observations": 6,
+      "truth_retained": 6,
+      "false_unique": 0,
+      "minimum_fixed_subset": [
+        [
+          "R3.1",
+          "U1.5"
+        ]
+      ],
+      "steps": {
+        "fixed": {
+          "mean": 1,
+          "worst": 1
+        },
+        "fixed_effective": {
+          "mean": 1,
+          "worst": 1
+        },
+        "adaptive": {
+          "mean": 1,
+          "worst": 1
+        }
+      }
+    },
+    {
+      "case": "RAMP · 自动取样",
+      "model": "ebb3f42779e6661f9d0a2f5c8f47296f715bdad6ded282b4a70245aa5bb8eb7a",
+      "net": "RAMP",
+      "method": "simulation",
+      "deletion_match": true,
+      "copper_match": true,
+      "metrics": {
+        "classes": 6,
+        "pairs": 55,
+        "distinguished": 48,
+        "ambiguous": 7
+      },
+      "trials": 11,
+      "observations": 105,
+      "truth_retained": 105,
+      "false_unique": 0,
+      "minimum_fixed_subset": [
+        [
+          "C5.1",
+          "U2.2"
+        ],
+        [
+          "C5.1",
+          "U2.6"
+        ],
+        [
+          "R5.2",
+          "U3.3"
+        ]
+      ],
+      "steps": {
+        "fixed": {
+          "mean": 3.5455,
+          "worst": 4
+        },
+        "fixed_effective": {
+          "mean": 3.5455,
+          "worst": 4
+        },
+        "adaptive": {
+          "mean": 2.4545,
+          "worst": 3
+        }
+      }
+    },
+    {
+      "case": "RED · 自动取样",
+      "model": "fe8dc3bde0c8b485b309b645adf78c6f0ebd81ea647eabe55bcf8a14e5ffc5a8",
+      "net": "RED",
+      "method": "simulation",
+      "deletion_match": true,
+      "copper_match": true,
+      "metrics": {
+        "classes": 2,
+        "pairs": 1,
+        "distinguished": 1,
+        "ambiguous": 0
+      },
+      "trials": 2,
+      "observations": 6,
+      "truth_retained": 6,
+      "false_unique": 0,
+      "minimum_fixed_subset": [
+        [
+          "D1.2",
+          "R4.2"
+        ]
+      ],
+      "steps": {
+        "fixed": {
+          "mean": 1,
+          "worst": 1
+        },
+        "fixed_effective": {
+          "mean": 1,
+          "worst": 1
+        },
+        "adaptive": {
+          "mean": 1,
+          "worst": 1
+        }
+      }
+    },
+    {
+      "case": "STAT · 自动取样",
+      "model": "513a779442508015fe237a124ba202a7e07dd56332b6430f76fb7d8a347bedc7",
+      "net": "STAT",
+      "method": "simulation",
+      "deletion_match": true,
+      "copper_match": true,
+      "metrics": {
+        "classes": 2,
+        "pairs": 15,
+        "distinguished": 5,
+        "ambiguous": 10
+      },
+      "trials": 6,
+      "observations": 18,
+      "truth_retained": 18,
+      "false_unique": 0,
+      "minimum_fixed_subset": [
+        [
+          "D1.1",
+          "U1.1"
+        ]
+      ],
+      "steps": {
+        "fixed": {
+          "mean": 1,
+          "worst": 1
+        },
+        "fixed_effective": {
+          "mean": 1,
+          "worst": 1
+        },
+        "adaptive": {
+          "mean": 1,
+          "worst": 1
+        }
+      }
+    },
+    {
+      "case": "VBUS · 自动取样",
+      "model": "56aa3c2b83349d2849fa7ec2e1cee00f4c7560f5a509688fb8df09cd850e4a6b",
+      "net": "VBUS",
+      "method": "simulation",
+      "deletion_match": true,
+      "copper_match": true,
+      "metrics": {
+        "classes": 6,
+        "pairs": 66,
+        "distinguished": 57,
+        "ambiguous": 9
+      },
+      "trials": 12,
+      "observations": 112,
+      "truth_retained": 112,
+      "false_unique": 0,
+      "minimum_fixed_subset": [
+        [
+          "C1.1",
+          "J1.A9"
+        ],
+        [
+          "C1.1",
+          "R4.1"
+        ],
+        [
+          "J1.B9",
+          "U1.4"
+        ]
+      ],
+      "steps": {
+        "fixed": {
+          "mean": 3.75,
+          "worst": 4
+        },
+        "fixed_effective": {
+          "mean": 3.0833,
+          "worst": 4
+        },
+        "adaptive": {
+          "mean": 2.5,
+          "worst": 3
+        }
+      }
+    },
+    {
+      "case": "VCC · 自动取样",
+      "model": "264f4cdae2f14495149223f5790ce824a78e14605b47caa6bf5a8e3da46b0268",
+      "net": "VCC",
+      "method": "simulation",
+      "deletion_match": true,
+      "copper_match": true,
+      "metrics": {
+        "classes": 9,
+        "pairs": 36,
+        "distinguished": 36,
+        "ambiguous": 0
+      },
+      "trials": 9,
+      "observations": 95,
+      "truth_retained": 95,
+      "false_unique": 0,
+      "minimum_fixed_subset": [
+        [
+          "C3.1",
+          "C6.1"
+        ],
+        [
+          "C3.1",
+          "JP1.2"
+        ],
+        [
+          "C3.1",
+          "U2.4"
+        ],
+        [
+          "U2.8",
+          "U3.5"
+        ]
+      ],
+      "steps": {
+        "fixed": {
+          "mean": 3.8889,
+          "worst": 5
+        },
+        "fixed_effective": {
+          "mean": 3.4444,
+          "worst": 4
+        },
+        "adaptive": {
+          "mean": 3.2222,
+          "worst": 4
+        }
+      }
+    }
+  ]
+}
