@@ -14,7 +14,7 @@ from .decision import Reading
 from .eco import run_eco, verify_revision
 from .planner import Rules, optimize
 from .report import Bundle, write_report
-from .session import read_evidence, report_text, save_evidence, study_for
+from .session import read_evidence, recheck_policy, report_text, save_evidence, study_for
 
 
 def describe(board):
@@ -101,6 +101,17 @@ def parser():
     diag.add_argument("--replay", type=Path)
     diag.add_argument("--save-log", type=Path)
     diag.add_argument("--undo", action="count", default=0)
+    mode = diag.add_mutually_exclusive_group()
+    mode.add_argument(
+        "--allow-one-error", action="store_true", default=None, help="复核整轮至多一条错误读数"
+    )
+    mode.add_argument(
+        "--strict",
+        dest="allow_one_error",
+        action="store_false",
+        default=None,
+        help="要求每条都正确，覆盖回放设置",
+    )
     analysis("freeze", "导出固定物理故障清单")
     plan = analysis("plan", "按新增可区分假设对数排序可行测试点")
     design_rules(plan)
@@ -228,21 +239,39 @@ def execute(args):
                 {k: v for k, v in payload.items() if k != "runs"}, indent=2, ensure_ascii=False
             )
         else:
-            rows, disabled = (
-                read_evidence(read_json(args.replay), board, study) if args.replay else ([], [])
-            )
+            check = False
+            if args.replay:
+                log = read_json(args.replay)
+                rows, disabled = read_evidence(log, board, study)
+                check = recheck_policy(log)
+            else:
+                rows, disabled = [], []
+            if args.allow_one_error is not None:
+                check = args.allow_one_error
             rows.extend(Reading((a, b), v) for a, b, v in args.read)
             require(args.undo <= len(rows) <= 512, "读数超过 512 条或撤销过多")
             rows = rows[: len(rows) - args.undo]
             disabled.extend(args.block)
-            status = study.analyze(rows, disabled)
+            status = study.analyze(rows, disabled, allow_one_error=check)
             payload = {"summary": study.summary(), "result": status}
             message = report_text(study, status)
             if any(row.source == "simulation" for row in rows):
                 message = "本轮包含模拟读数，不属于实物测量记录。\n" + message
                 payload["includes_simulation"] = True
+            inverted = [i for i, row in enumerate(rows, 1) if row.inverted]
+            if inverted:
+                payload["simulation_inversions"] = inverted
+                message = (
+                    "模拟记录标注了翻转的行号 "
+                    + "、".join(map(str, inverted))
+                    + "。此标记不参与求解。\n"
+                    + message
+                )
             if args.save_log:
-                save_json(args.save_log, save_evidence(board, study, rows, disabled))
+                save_json(
+                    args.save_log,
+                    save_evidence(board, study, rows, disabled, allow_one_error=check),
+                )
         if args.output:
             save_json(args.output, payload)
         print(

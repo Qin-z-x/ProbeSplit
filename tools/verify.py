@@ -13,7 +13,7 @@ from probesplit import ProbeError, __version__
 from probesplit.board import load, read_json, require, save_json
 from probesplit.bridge import digest
 from probesplit.report import render
-from tools import check_web, recheck_cam, recheck_stencil
+from tools import check_web, recheck_cam, recheck_stencil, recheck_trials
 from tools.demo import EX, ROOT, build
 
 
@@ -82,7 +82,7 @@ def metrics(bundle):
 
 def verify(require_web=False):
     def stage(i, title):
-        print(f"[{i}/5] {title}", flush=True)
+        print(f"[{i}/6] {title}", flush=True)
 
     require(not sys.flags.optimize, "请关闭 -O 优化再验收")
     stage(1, "单元测试、反例与输入保护")
@@ -105,7 +105,10 @@ def verify(require_web=False):
     stage(4, "核对原生样板、缺铜、改版与钢网正反例，不启动 EDA")
     native = native_records(manufacturing["cases"])
     stencils = recheck_stencil.run()
-    stage(5, "用 Node.js 比较网页端与 Python 的每一步决策")
+    stage(5, "翻转一次通断，逐项核对复核候选与追加步数")
+    recovery = recheck_trials.run(bundle)
+    require(recovery == read_json(ROOT / "evidence/rechecks.json"), "单次误读复核结果不符")
+    stage(6, "用 Node.js 比较网页端与 Python 的每一步决策")
     web = None
     if shutil.which("node"):
         web = check_web.main(bundle)
@@ -123,6 +126,7 @@ def verify(require_web=False):
         "manufacturing_bits": manufacturing["total_bits"],
         "recorded_native_omissions": native,
         "stencil_checks": stencils,
+        "misread_recovery": recovery["summary"],
         "web": web,
         "summary": {
             k: sum(r[k] for r in rows)
@@ -154,6 +158,10 @@ def main():
     print(
         f"模拟读数步骤保留真值 {summary['truth_retained']}/{summary['observations']}，"
         f"错误唯一定位 {summary['false_unique']}。不代表实物测试。"
+    )
+    checks = report["misread_recovery"]
+    print(
+        f"单次注错后恢复原有分组 {checks['restored_after_strict']} 条路径，复核时错误唯一定位 {checks['false_unique']} 次。"
     )
     return 0
 

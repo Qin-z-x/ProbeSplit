@@ -25,6 +25,12 @@
 
 视频使用 [v0.1.0 版](https://github.com/Qin-z-x/ProbeSplit/releases/tag/v0.1.0)的工程输入和统计，保留当时的 19 组案例。后续加入 GND 原板、底层三点改版和交互约束选择器，下面列出当前版本的复算结果。
 
+## 刻意记错第一笔，会发生什么
+
+换到 **STAR · 三支路**，选择模拟故障 **OK · 无故障**，勾选**首笔故意记反**，先不要勾选复核。点运行，前两笔会让普通模式选错 T03。打开**一次误读复核**，不需要重新运行。原始记录保留，候选变为 OK、T01、T03。按新建议连续输入两次“通”，应只剩 OK 并提示复查第 1 条。
+
+复核允许整轮最多一条记录有误。它会多测几次，仍然不能保证持续接触不良时的结果。可查看[对照实验和复测上限](plan/misreads.md)。
+
 ## 安装
 
 仅体验样板无需安装。分析自己的板子或复算证据需要 Python 3.11 及以上、NumPy 和 Shapely。请从仓库根目录运行。以下示例使用隔离环境，后面的命令都在激活环境后执行。
@@ -110,6 +116,15 @@ python -m tools.recheck_stencil
 
 前三条分别应得到 **三个底层点、顶层无正收益、473/496 提升到 483/496**。原板有 20 个可测端点，增加三个点后原有的 190 列读数不变。最后一条检查三个合格改版和一次拒收。被拒的副本虽然 DRC、飞线都是 0，仍然给三处测点留下了锡膏开口。[查看实情与范围](plan/ground.md)
 
+### 7　原样保留记录，允许一条误读
+
+```sh
+python -m probesplit diagnose examples/splitlab.json -n STAR --allow-one-error --read A1.1 B1.1 open --read A1.1 C1.1 closed
+python -m probesplit diagnose examples/splitlab.json -n STAR --allow-one-error --read A1.1 B1.1 open --read A1.1 C1.1 closed --read B1.1 C1.1 closed --read A1.1 B1.1 closed
+```
+
+第一条命令与例 1 输入相同。T03 完全吻合，OK 只与第一条不符，T01 只与第二条不符。应建议测 B1.1 和 C1.1。第二条命令追加两次“通”，只剩 OK。若关闭复核，完整的四次读数里第 1、4 条直接矛盾。
+
 ## 从自己的工程生成报告
 
 ```sh
@@ -142,9 +157,10 @@ Windows 安装好依赖后也能双击 `verify.cmd`。没有 Node.js 时去掉 `
 | 改版是否实际落盘 | [Pulse](evidence/pulse-verified.json) · [SplitLab](evidence/splitlab-verified.json) · [GND](evidence/pulse-ground-verified.json) | 三次改版共新增 5 个 TEST 焊盘，DRC 与飞线为 0。铜径 0.8 mm、阻焊开窗 0.9 mm，锡膏图形不覆盖测点 |
 | 原厂能否发现缺铜 | [四个原生缺陷副本](evidence/native) | 删去 STAR 一臂、LINK 主干或过孔各出现 1 条飞线。删去 LOOP 下支路仍为 0 |
 | 自适应策略能少测几次 | [七个等权假设，同一改版板卡](plan/revision.md) | 新版 BAT 按名称固定顺序平均 3.5714 次，跳过无信息项 3 次，自适应 2.8571 次，最坏依次为 4、4、3 |
-| 是否错误排除了真实假设 | [独立删边与缩线重算](probesplit/reference.py) | 21 组模型中的 166 项假设，三种策略合计 2,442 步均保留真值，错误唯一定位 0 次 |
+| 正确读数是否排除了真实假设 | [独立删边与缩线重算](probesplit/reference.py) | 21 组模型中的 166 项假设，三种策略合计 2,442 步均保留真值，错误唯一定位 0 次 |
+| 若中途记反一笔 | [普通模式](evidence/strict-flips.json) · [复核](evidence/rechecks.json) | 刻意注错 504 条路径，其中 409 条先得到错误的唯一结论。在原记录上复核，追加 2–5 次正确读数，504 条均恢复到包含真值的原分组 |
 | 生产数据能否重现指纹 | [双分辨率复算](evidence/cam-check.json) | 14,901 位分别按 20 与 10 微米重算，29,802 位比对相符 |
-| 两种实现是否一致 | [网页决策互验](tools/check_web.py) | 21 个演示模型和一个合成链图共 2,209 次判断一致 |
+| 两种实现是否一致 | [网页决策互验](tools/check_web.py) | 21 个演示模型和一个合成链图共 5,340 次判断一致，其中 3,131 次开启复核 |
 
 这些是固定输入下的模拟和文件验证，未进行实物电测。它们没有给出现场准确率，也不能用来保证任意断点都能定位。更换目标、测点或故障清单后应重新比较。
 

@@ -19,12 +19,18 @@ const data=JSON.parse(fs.readFileSync(0,"utf8"));
 const result=[];
 for(const group of data){
   const runner=engine.create(group.model);
-  for(const test of group.trials)result.push(runner.analyze(test.rows,test.blocked));
+  for(const test of group.trials)result.push(runner.analyze(test.rows,test.blocked,test.recheck));
   const {matrix,model,net}=group.model;
   const readings=[{pair:matrix.tests[0],value:"open",source:"simulation"}];
   const record={schema:"probesplit.log/1",model,net,blocked:[],readings};
   if(runner.parse(record).rows[0].source!=="simulation")throw Error("lost evidence source");
+  const guarded={...record,schema:"probesplit.log/2",policy:"one-error",
+    readings:[{...readings[0],inverted:true}]};
+  if(!runner.parse(guarded).recheck||!runner.parse(guarded).rows[0].inverted)
+    throw Error("lost simulation or recheck flag");
   for(const invalid of [{model:"bad"},{blocked:["invalid"]},{readings:[null]},
+      {schema:"probesplit.log/2"},{policy:"one-error"},
+      {readings:[{...readings[0],source:"manual",inverted:true}]},
       {readings:[{...readings[0],value:"invented"}]}, {readings:Array(513).fill(readings[0])}]){
     let caught=false;
     try{runner.parse({...record,...invalid});}catch{caught=true;}
@@ -52,12 +58,48 @@ def scenarios(study, rng):
         yield rows, blocked
 
 
+def model_trials(study, rng, expected):
+    guarded = 0
+    trials = []
+
+    def compare_step(rows, blocked, recheck):
+        expected.append(study.analyze(rows, blocked, allow_one_error=recheck))
+        trials.append(
+            {
+                "rows": [{"pair": row.pair, "value": row.value} for row in rows],
+                "blocked": blocked,
+                "recheck": recheck,
+            }
+        )
+        return expected[-1]
+
+    for rows, blocked in scenarios(study, rng):
+        compare_step(rows, blocked, False)
+        compare_step(rows, blocked, True)
+        guarded += 1
+    for real in study.keys:
+        rows = []
+        status = study.analyze(allow_one_error=True)
+        while status["next"]:
+            pair = status["next"]["pair"]
+            value = study.simulate(real, pair)
+            if not rows:
+                value = "open" if value == "closed" else "closed"
+            rows.append(Reading(pair, value, "simulation"))
+            status = compare_step(rows, [], True)
+            guarded += 1
+            if real not in status["remaining"] or len(rows) > 2 * len(study.keys):
+                raise AssertionError("Guard lost truth or failed to stop")
+    return trials, guarded
+
+
 def main(bench=None):
     if bench is None:
         bench = build()
     rng = random.Random(5577)
     expected = []
     data = []
+    guarded = 0
     for item in bench.cases:
         c = Copper(bench.boards[item["board"]], item["net"])
         study = study_for(
@@ -69,15 +111,8 @@ def main(bench=None):
                 "order": item["matrix"]["terminals"],
             },
         )
-        trials = []
-        for rows, blocked in scenarios(study, rng):
-            expected.append(study.analyze(rows, blocked))
-            trials.append(
-                {
-                    "rows": [{"pair": row.pair, "value": row.value} for row in rows],
-                    "blocked": blocked,
-                }
-            )
+        trials, count = model_trials(study, rng, expected)
+        guarded += count
         data.append({"model": {k: item[k] for k in ["net", "model", "matrix"]}, "trials": trials})
     # An independent larger graph exercises the fallback above 12 classes.
     labels = {f"P{i:02}": i for i in range(16)}
@@ -110,7 +145,7 @@ def main(bench=None):
         if canonical(a) != canonical(b):
             raise AssertionError(f"JS/Python disagree on trial {idx}: {a!r} != {b!r}")
     print(f"matched {len(expected)} complete decisions across {len(data)} cases")
-    return {"decisions": len(expected), "models": len(data)}
+    return {"decisions": len(expected), "models": len(data), "rechecks": guarded}
 
 
 if __name__ == "__main__":

@@ -29,7 +29,16 @@
     clearTimeout(toastTimer);
     toastTimer = setTimeout(() => (el("toast").hidden = true), 3550);
   }
-  const blank = () => ({ rows: [], blocked: [], truth: model.truth, pair: [], focus: "" });
+  const blank = () => ({
+    rows: [],
+    blocked: [],
+    truth: model.truth,
+    pair: [],
+    focus: "",
+    recheck: false,
+    inject: false,
+  });
+  const sourceLabel = (row) => sources[row.source] + (row.inverted ? " · 记反" : "");
   function loadCase(i, nextTab = tab) {
     index = i;
     model = data.cases[i];
@@ -92,7 +101,8 @@
     }
   }
   function update(useNext = true) {
-    result = engine.analyze(current.rows, current.blocked);
+    if (!current.rows.some((row) => row.source === "simulation")) current.expected = null;
+    result = engine.analyze(current.rows, current.blocked, current.recheck);
     if (useNext && !result.remaining.includes(current.focus)) current.focus = "";
     pickPair(useNext);
     showSummary();
@@ -104,13 +114,30 @@
     const initial = !current.rows.length;
     const conflict = result.conflict.map((n) => "#" + n).join("、");
     const selected = result.remaining[0];
+    if (result.state === "conflict" && current.recheck)
+      return ["一条误读解释不了", "请重测 " + conflict + "。检查接触、板号或模型外故障。"];
+    if (result.state === "unique" && current.recheck)
+      return [
+        selected === "OK" ? "复核只剩无故障" : "复核只剩 " + selected + " · " + label(model, selected),
+        result.exact.length
+          ? "整轮至多一次误读的前提下，现有记录只支持这一种假设。"
+          : "仅与第 " + result.exceptions[0].row + " 条不符。请重新落针确认，原记录已保留。",
+      ];
+    if (current.recheck && result.state === "indistinguishable" && !result.exact.length) {
+      return [
+        "需复测，故障仍分不开",
+        "全部候选都与第 " + result.exceptions[0].row + " 条不符。其余读数相同，不能据此唯一定位。",
+      ];
+    }
     switch (result.state) {
       case "unique":
         return [
           selected === "OK"
             ? "模型内仅剩无故障"
             : "定位到 " + selected + " · " + label(model, selected),
-          "在本次清单中唯一。仍需复核接触与模型外故障。",
+          result.additional
+            ? "假定每笔读数正确。若有一条记反，另有 " + result.additional + " 种可能。"
+            : "在本次清单中唯一。仍需复核接触与模型外故障。",
         ];
       case "blocked":
         return ["可用测量不足", "解除禁测或撤回跳过的组合，才能继续区分。"];
@@ -125,10 +152,23 @@
           initial ? "从第一对测点开始" : "还剩 " + result.remaining.length + " 种可能",
           initial
             ? "按图放置两支表笔，输入通断。也可以在下方运行模拟。"
-            : "选择候选编号可在图上查看断点位置。",
+            : current.recheck
+              ? "整轮最多一笔记反。两种答案都可能保留同一候选，重复测量时请重新落针。"
+              : "选择候选编号可在图上查看断点位置。",
         ];
     }
   }
+  function simulationLabel() {
+    if (!current.expected) return "";
+    const survives = result.remaining.includes(current.expected);
+    const outcome = survives
+      ? result.remaining.length === 1
+        ? "与结论一致"
+        : "仍在候选中"
+      : "已被排除";
+    return "模拟真值 " + current.expected + " · " + outcome;
+  }
+
   function showSummary() {
     const [title, text] = verdict();
     const focus = current.focus;
@@ -142,6 +182,10 @@
     const original = model.matrix.hypotheses.length;
     const summary = el("verdict");
     summary.dataset.state = result.state;
+    summary.classList.toggle(
+      "fragile",
+      result.state === "unique" && !current.recheck && result.additional > 0,
+    );
     const mode = current.rows.some((r) => r.source === "simulation")
       ? "含模拟读数"
       : !current.rows.length
@@ -188,7 +232,30 @@
           )
           .join("") +
         "</div>";
+    if (current.expected) {
+      const retained = result.remaining.includes(current.expected);
+      html +=
+        '<p class="ground-truth ' +
+        (retained ? "correct" : "missed") +
+        '">' +
+        esc(simulationLabel()) +
+        "</p>";
+    }
     html += "<p>" + esc(hint) + "</p>";
+    if (current.recheck && result.exceptions.length) {
+      html +=
+        '<details class="misread-evidence" ' +
+        (result.remaining.length <= 5 && result.state === "continue" ? "open" : "") +
+        "><summary>逐条吻合 " +
+        result.exact.length +
+        " · 差一条 " +
+        result.additional +
+        "</summary><div>";
+      if (result.exact.length) html += "<p>全吻合　" + esc(result.exact.join(" / ")) + "</p>";
+      for (const item of result.exceptions)
+        html += "<p>仅 #" + item.row + " 不符　" + esc(item.hypotheses.join(" / ")) + "</p>";
+      html += "</div></details>";
+    }
     if (result.state === "indistinguishable" && model.plan.gain)
       html += '<button class="link" data-tab="design">查看测试点优化 →</button>';
     if (result.state === "conflict")
@@ -198,6 +265,13 @@
     summary.innerHTML = html;
   }
   function showControls() {
+    el("recheck").checked = current.recheck;
+    el("inject").checked = !!current.inject;
+    el("check-hint").textContent = current.recheck
+      ? "整轮最多记反一次"
+      : result.additional && !result.next
+        ? "可直接复核原记录"
+        : "默认每笔都准确";
     const active = enabled();
     const pair = current.pair,
       next = result.next;
@@ -207,7 +281,7 @@
     el("suggest").hidden = !next || recommended;
     el("depth").hidden = !recommended;
     el("depth").textContent = recommended
-      ? next.policy === "minimax"
+      ? next.worst !== null
         ? "最坏还需 " + next.worst + " 次"
         : "均衡拆分"
       : "";
@@ -218,7 +292,9 @@
       el(name).disabled = !valid;
       el(name).title = pair[i] || "";
     });
-    const split = valid ? engine.split(result.remaining, pair) : null;
+    const split = valid
+      ? engine.split(result.remaining, pair, current.recheck ? result.exact : [])
+      : null;
     for (const key of ["closed", "open"]) {
       const button = el(key);
       button.disabled = !valid || result.state === "conflict" || current.rows.length >= 512;
@@ -251,7 +327,12 @@
         )
         .join("") + '<p class="minor">勾选后停用该端点，已记录的读数仍参与判断。</p>';
     el("undo").disabled = !current.rows.length;
-    el("clear").disabled = !current.rows.length && !current.blocked.length && !current.focus;
+    el("clear").disabled =
+      !current.rows.length &&
+      !current.blocked.length &&
+      !current.focus &&
+      !current.recheck &&
+      !current.inject;
   }
   function showLog() {
     el("row-count").textContent = String(current.rows.length);
@@ -278,7 +359,7 @@
               ' 种</span><span class="origin ' +
               (conflict ? "red" : "minor") +
               '">' +
-              sources[current.rows[i].source] +
+              sourceLabel(current.rows[i]) +
               (conflict ? " · 请复测" : "") +
               '</span><button data-remove="' +
               i +
@@ -349,20 +430,36 @@
     )
       return;
     const rows = [];
-    const push = (pair) =>
-      rows.push({ pair, value: engine.valueAt(current.truth, pair), source: "simulation" });
-    let step = engine.analyze([], current.blocked);
+    const push = (pair) => {
+      const value = engine.valueAt(current.truth, pair);
+      const invert = current.inject && rows.length === 0;
+      rows.push({
+        pair,
+        value: invert ? (value === "open" ? "closed" : "open") : value,
+        source: "simulation",
+        ...(invert ? { inverted: true } : {}),
+      });
+    };
+    let step = engine.analyze([], current.blocked, current.recheck);
     while (step.next && rows.length < 512) {
       push(step.next.pair);
-      step = engine.analyze(rows, current.blocked);
+      step = engine.analyze(rows, current.blocked, current.recheck);
     }
     // A direct check in a fully redundant network illustrates why continuity is inconclusive.
     if (!rows.length && enabled().length >= 2) push(enabled().slice(0, 2));
     current.rows = rows;
+    current.expected = current.truth;
     current.pair = rows.length ? [...rows.at(-1).pair] : [];
     current.focus = "";
     update();
-    toast("模拟 " + current.truth + " · " + rows.length + " 次读数已写入下方记录");
+    toast(
+      "模拟 " +
+        current.truth +
+        (rows[0]?.inverted ? " · 首笔已记反" : "") +
+        " · " +
+        rows.length +
+        " 次读数已写入下方记录",
+    );
   }
 
   function transfer(revised) {
@@ -374,10 +471,13 @@
     )
       return;
     const rev = data.cases[revised];
-    const rows = from.rows.map((r) => ({ pair: [...r.pair], value: r.value, source: "simulation" }));
+    const rows = from.rows.map((r) => ({ ...r, pair: [...r.pair], source: "simulation" }));
     const blocked = [...from.blocked];
-    ProbeEngine.create(rev, data.exact).analyze(rows, blocked);
+    ProbeEngine.create(rev, data.exact).analyze(rows, blocked, from.recheck);
     sessions.set(revised, {
+      recheck: from.recheck,
+      expected: rev.matrix.hypotheses.includes(from.expected) ? from.expected : null,
+      inject: false,
       rows,
       blocked,
       pair: [],
@@ -389,7 +489,8 @@
   }
   function exportLog() {
     const log = {
-      schema: "probesplit.log/1",
+      schema: current.recheck ? "probesplit.log/2" : "probesplit.log/1",
+      ...(current.recheck ? { policy: "one-error" } : {}),
       model: model.model,
       net: model.net,
       blocked: current.blocked,
@@ -425,7 +526,7 @@
         !confirm("将替换 “" + target.title + "” 的现有记录。确认导入吗？")
       )
         return;
-      sessions.set(dest, { ...restored, pair: [], truth: target.truth, focus: "" });
+      sessions.set(dest, { ...restored, inject: false, pair: [], truth: target.truth, focus: "" });
       loadCase(dest, "bench");
       toast("已用本机求解器重算 " + restored.rows.length + " 条记录");
     } catch (err) {
@@ -437,6 +538,7 @@
     const text = [
       board.name + " / " + model.net + " / " + model.model.slice(0, 12),
       "断电裸板 · 仅考虑清单内单处开路或无故障",
+      current.recheck ? "复核模式 · 全部读数合计最多一条记反" : "普通模式 · 假定每条读数准确",
       ...result.history.map(
         (r, i) =>
           "#" +
@@ -446,10 +548,12 @@
           "  " +
           caption[r.value] +
           " [" +
-          sources[current.rows[i].source] +
+          sourceLabel(current.rows[i]) +
           "]",
       ),
       title + "。" + message,
+      simulationLabel(),
+      ...result.exceptions.map((r) => "仅与第 " + r.row + " 条不符　" + r.hypotheses.join(" / ")),
       result.remaining.map((k) => k + " " + label(model, k)).join(" / "),
       result.next ? "建议测量 " + pairName(result.next.pair) : "",
       current.blocked.length ? "禁测 " + current.blocked.join("、") : "",
@@ -477,6 +581,7 @@
       "<li>选择网络。橙色代表顶层，蓝色代表底层。图中菱形是考虑的断点，圆环是探针。</li>" +
       "<li>按图测量或用下拉框自选。点击“通”或“断”，按钮里的数字是对应结果会留下的假设数。跳过只移除此测量组合。</li>" +
       "<li>没有实物时选一个故障，按“运行”模拟完整过程。切换网络会保留当前记录。关闭页面或刷新前请导出。</li>" +
+      "<li>怀疑接触不良时打开“一次误读复核”，允许整轮有一条通断读数记反。不能排除持续接触不良。“首笔故意记反”只影响下一轮模拟，求解器不会利用这个标记。</li>" +
       "<li>如仍有歧义，查看“测试点优化”。在“验证与说明”里可核对指纹、假设位置与模拟依据。</li></ol>" +
       "<p>" +
       esc(model.guide) +
@@ -540,6 +645,20 @@
   el("second").onchange = (e) => changePair(1, e.target.value);
   el("suggest").onclick = () => update();
   el("simulate").onclick = simulate;
+  el("inject").onchange = (e) => {
+    current.inject = e.target.checked;
+    showControls();
+  };
+  el("recheck").onchange = (e) => {
+    current.recheck = e.target.checked;
+    current.focus = "";
+    update();
+    toast(
+      current.recheck
+        ? "已按整轮最多一条误读复核，原读数保留。"
+        : "恢复普通模式，按每条读数都准确重算。",
+    );
+  };
   for (const value of Object.keys(caption)) el(value).onclick = () => add(value);
   el("undo").onclick = () => {
     current.rows.pop();

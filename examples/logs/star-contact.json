@@ -1,0 +1,26 @@
+{
+  "schema": "probesplit.log/2",
+  "policy": "one-error",
+  "model": "1a44ee00169fd3db7cbdf8f073f2e4d3deacbf86bed6814af7a4136e6fd19e32",
+  "net": "STAR",
+  "blocked": [],
+  "readings": [
+    {
+      "pair": [
+        "A1.1",
+        "B1.1"
+      ],
+      "value": "open",
+      "source": "simulation",
+      "inverted": true
+    },
+    {
+      "pair": [
+        "A1.1",
+        "C1.1"
+      ],
+      "value": "closed",
+      "source": "simulation"
+    }
+  ]
+}

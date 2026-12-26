@@ -79,6 +79,67 @@ const ProbeEngine = (() => {
     return { idx, policy: "minimax", worst };
   }
 
+  // Plan on reachable signature classes. The candidate list is never compressed.
+  function recheckPlan(classes, clean, available, uses) {
+    const n = classes.length;
+    if (n < 2) return null;
+    const full = bit(n) - 1n;
+    const compact = (mask) =>
+      classes.reduce((out, group, i) => (group & mask ? out | bit(i) : out), 0n);
+    const fresh = compact(clean);
+    const cuts = new Map();
+    for (const [idx, mask] of available) {
+      const a = compact(mask),
+        b = full ^ a,
+        cut = a < b ? a : b;
+      if (cut && (!cuts.has(cut) || uses[idx] < uses[cuts.get(cut)])) cuts.set(cut, idx);
+    }
+    const memo = new Map();
+    function cost(a, b, mask) {
+      return (
+        1 +
+        Math.max(depth(a & mask, (b & mask) | (a & ~mask)), depth(a & ~mask, (b & ~mask) | (a & mask)))
+      );
+    }
+    function depth(a, b) {
+      const alive = a | b;
+      if (!(alive & (alive - 1n))) return 0;
+      const state = (a << BigInt(n)) | b;
+      if (memo.has(state)) return memo.get(state);
+      let best = Infinity;
+      const seen = new Set();
+      for (const col of cuts.keys()) {
+        const left = alive & col,
+          right = alive ^ left;
+        const k = left < right ? left : right;
+        if (!k || seen.has(k)) continue;
+        seen.add(k);
+        best = Math.min(best, cost(a, b, k));
+      }
+      memo.set(state, best);
+      return best;
+    }
+    const small = n <= 7;
+    let best = null;
+    for (const [mask, idx] of cuts) {
+      const width = small ? cost(fresh, full ^ fresh, mask) : 0;
+      const gap = Math.abs(n - 2 * count(mask));
+      if (
+        !best ||
+        width < best.width ||
+        (width === best.width && (gap < best.gap || (gap === best.gap && uses[idx] < uses[best.idx])))
+      ) {
+        best = { idx, width, gap };
+      }
+    }
+    if (!best) throw Error("无法选择复核测点");
+    return {
+      idx: best.idx,
+      worst: small ? best.width : null,
+      policy: small ? "recheck-minimax" : "recheck-balanced",
+    };
+  }
+
   function create(model, exact = 12) {
     const { hypotheses: keys, signature, terminals, tests } = model.matrix;
     const columns = tests.map((_, i) =>
@@ -98,17 +159,21 @@ const ProbeEngine = (() => {
       if (!keys.includes(key)) throw Error("未找到该假设");
       return signature[key][pairIndex(pair)] === "1" ? "closed" : "open";
     }
-    function split(remaining, pair) {
+    function split(remaining, pair, exactKeys = []) {
       const i = pairIndex(pair);
-      const closed = remaining.filter((key) => signature[key][i] === "1");
-      return { closed, open: remaining.filter((key) => signature[key][i] === "0") };
+      const fresh = new Set(exactKeys);
+      const closed = remaining.filter((key) => fresh.has(key) || signature[key][i] === "1");
+      return { closed, open: remaining.filter((key) => fresh.has(key) || signature[key][i] === "0") };
     }
-    function analyze(rows = [], blocked = []) {
+    function analyze(rows = [], blocked = [], recheck = false) {
       if (!Array.isArray(blocked) || blocked.some((k) => !terminals.includes(k))) {
         throw Error("禁测列表有未知测点");
       }
       if (!Array.isArray(rows) || rows.length > 512) throw Error("最多 512 条读数");
-      let bits = all;
+      let bits = all,
+        clean = all,
+        spent = 0n;
+      const uses = Array(tests.length).fill(0);
       const equations = [],
         skipped = new Set(),
         history = [];
@@ -120,7 +185,10 @@ const ProbeEngine = (() => {
           if (value !== "open" && value !== "closed") throw Error("读数只能是通、断或跳过");
           const allowed = value === "open" ? columns[idx] : all ^ columns[idx];
           equations.push({ n: n + 1, allowed });
-          bits &= allowed;
+          uses[idx]++;
+          spent = (spent & allowed) | (clean & ~allowed);
+          clean &= allowed;
+          bits = recheck ? clean | spent : clean;
         }
         history.push({ pair: tests[idx], value, remaining: count(bits) });
       });
@@ -129,43 +197,98 @@ const ProbeEngine = (() => {
         if (!skipped.has(i) && !pair.some((x) => blocked.includes(x))) available.set(i, columns[i]);
       });
       const groups = partition(bits, columns).map(names);
-      const reachable = partition(bits, available.values()).map(names);
+      const classes = partition(bits, available.values());
+      const reachable = classes.map(names);
       const remaining = names(bits);
-      const choice = recommend(bits, available, exact);
+      const choice = recheck
+        ? recheckPlan(classes, clean, available, uses)
+        : recommend(bits, available, exact);
+      const exactKeys = names(clean);
+      const exceptions = [];
+      if (recheck)
+        for (const { n, allowed } of equations) {
+          const misses = spent & ~allowed;
+          if (misses) exceptions.push({ row: n, hypotheses: names(misses) });
+        }
       let state,
         next = null,
         conflict = [];
       if (!bits) {
         state = "conflict";
         let core = [...equations];
-        for (const item of [...equations].reverse()) {
+        if (!recheck) {
+          const impossible = equations.find((x) => !x.allowed);
+          if (impossible) core = [impossible];
+          else
+            for (const [idx, a] of equations.entries()) {
+              const opposed = equations.slice(idx + 1).find((b) => !(a.allowed & b.allowed));
+              if (opposed) {
+                core = [a, opposed];
+                break;
+              }
+            }
+        }
+        for (const item of [...core].reverse()) {
           const rest = core.filter((x) => x !== item);
-          if (!rest.reduce((m, x) => m & x.allowed, all)) core = rest;
+          let ok = all,
+            near = 0n;
+          for (const { allowed } of rest) {
+            near = (near & allowed) | (ok & ~allowed);
+            ok &= allowed;
+            if (!ok && !near) break;
+          }
+          if (!ok && !(recheck && near)) core = rest;
         }
         conflict = core.map((x) => x.n);
       } else if (choice) {
         state = "continue";
         const pair = tests[choice.idx];
-        next = { pair, ...split(remaining, pair), policy: choice.policy, worst: choice.worst };
+        next = {
+          pair,
+          ...split(remaining, pair, recheck ? exactKeys : []),
+          policy: choice.policy,
+          worst: choice.worst,
+        };
       } else if (remaining.length === 1) state = "unique";
       else if (groups.length === 1) state = "indistinguishable";
       else state = "blocked";
-      return { state, history, remaining, conflict, groups, reachable, next };
+      return {
+        state,
+        history,
+        remaining,
+        conflict,
+        groups,
+        reachable,
+        next,
+        recheck,
+        exact: exactKeys,
+        additional: count(spent),
+        exceptions,
+      };
     }
     function parse(log) {
-      if (log?.schema !== "probesplit.log/1" || log?.model !== model.model || log?.net !== model.net) {
+      const recheck = log?.schema === "probesplit.log/2" && log?.policy === "one-error";
+      const ordinary = log?.schema === "probesplit.log/1" && log?.policy === undefined;
+      if ((!recheck && !ordinary) || log?.model !== model.model || log?.net !== model.net) {
         throw Error("记录与板卡、端点顺序或故障清单不符");
       }
       if (!Array.isArray(log.readings) || !Array.isArray(log.blocked)) throw Error("记录格式错误");
-      const result = analyze(log.readings, log.blocked);
+      const result = analyze(log.readings, log.blocked, recheck);
       return {
+        recheck,
         blocked: [...new Set(log.blocked)],
         rows: result.history.map(({ pair, value }, i) => {
           const row = log.readings[i];
           if (row.source !== undefined && !["simulation", "manual", "import"].includes(row.source))
             throw Error("未知读数来源");
           const source = row.source === "simulation" ? "simulation" : "import";
-          return { pair, value, source };
+          if (
+            row.inverted !== undefined &&
+            (typeof row.inverted !== "boolean" ||
+              (row.inverted && (source !== "simulation" || value === "skip")))
+          )
+            throw Error("模拟翻转标识不符");
+          return { pair, value, source, ...(row.inverted ? { inverted: true } : {}) };
         }),
       };
     }

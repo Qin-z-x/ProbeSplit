@@ -23,22 +23,42 @@ def session_id(board: dict, study: Study):
     )
 
 
-def save_evidence(board: dict, study: Study, rows: list[Reading], block: list[str]):
+def save_evidence(
+    board: dict, study: Study, rows: list[Reading], block: list[str], *, allow_one_error=False
+):
     return {
-        "schema": "probesplit.log/1",
+        "schema": "probesplit.log/2" if allow_one_error else "probesplit.log/1",
+        **({"policy": "one-error"} if allow_one_error else {}),
         "model": session_id(board, study),
         "net": study.topo.net,
         "blocked": sorted(set(block)),
-        "readings": [{"pair": list(r.pair), "value": r.value, "source": r.source} for r in rows],
+        "readings": [
+            {
+                "pair": list(r.pair),
+                "value": r.value,
+                "source": r.source,
+                **({"inverted": True} if r.inverted else {}),
+            }
+            for r in rows
+        ],
     }
 
 
-def read_evidence(log: dict, board: dict, study: Study) -> tuple[list[Reading], list[str]]:
+def recheck_policy(log: dict) -> bool:
+    require(isinstance(log, dict), "回放记录应为 JSON 对象")
+    if log.get("schema") == "probesplit.log/1" and "policy" not in log:
+        return False
     require(
-        isinstance(log, dict)
-        and log.get("schema") == "probesplit.log/1"
-        and log.get("model") == session_id(board, study)
-        and log.get("net") == study.topo.net,
+        log.get("schema") == "probesplit.log/2" and log.get("policy") == "one-error",
+        "回放模式或版本不受支持",
+    )
+    return True
+
+
+def read_evidence(log: dict, board: dict, study: Study) -> tuple[list[Reading], list[str]]:
+    recheck_policy(log)
+    require(
+        log.get("model") == session_id(board, study) and log.get("net") == study.topo.net,
         "回放记录与板卡、测点顺序或假设集不符",
     )
     disabled = log.get("blocked")
@@ -57,7 +77,13 @@ def read_evidence(log: dict, board: dict, study: Study) -> tuple[list[Reading], 
         pair = study.normalize((r["pair"][0], r["pair"][1]))
         source = r.get("source", "import")
         require(source in ("manual", "simulation", "import"), "未知读数来源")
-        history.append(Reading(pair, r["value"], source))
+        inverted = r.get("inverted", False)
+        require(
+            type(inverted) is bool
+            and (not inverted or (source == "simulation" and r["value"] != "skip")),
+            "模拟翻转标识不符",
+        )
+        history.append(Reading(pair, r["value"], source, inverted))
     return history, disabled
 
 
@@ -85,6 +111,17 @@ def report_text(study: Study, result: dict) -> str:
         word = {"closed": "通", "open": "断", "skip": "跳过"}[step["value"]]
         rows.append(f"#{i}  {' ↔ '.join(step['pair'])}  {word}    余 {step['remaining']} 种")
     state = result["state"]
+    if result["recheck"]:
+        rows.append("一次误读复核 · 整轮至多一条通断读数有误，未改写原记录。")
+        rows.append("逐条都吻合  " + (" / ".join(result["exact"]) or "无"))
+        for event in result["exceptions"]:
+            rows.append(f"仅与第 {event['row']} 条不符  " + " / ".join(event["hypotheses"]))
+        if result["exceptions"] and not result["exact"]:
+            rows.append("没有完全相符的假设，请重新落针复测可疑读数。")
+    elif state == "unique" and result["additional"]:
+        rows.append(
+            f"若有一条误读，另有 {result['additional']} 种可能。可加 --allow-one-error 复核。"
+        )
     if state == "conflict":
         numbers = "、".join("#" + str(i) for i in result["conflict"])
         rows.append(f"证据冲突 · 复测 {numbers}，核对探针接触、板号和多故障可能。")
@@ -93,8 +130,12 @@ def report_text(study: Study, result: dict) -> str:
         if result["next"]:
             n = result["next"]
             description = (
-                f"最坏还需 {n['worst']} 次" if n["policy"] == "minimax" else "按可辨类别均衡拆分"
+                f"到可辨类别最坏还需 {n['worst']} 次"
+                if n["worst"] is not None
+                else "按可辨类别均衡拆分"
             )
+            if result["recheck"]:
+                rows.append("复核允许同一假设在两种结果下都保留。重复测量时请重新落针。")
             rows.append(f"建议测量  {' ↔ '.join(n['pair'])}   {description}")
             rows.append(f"若通  {' / '.join(n['closed'])}    若断  {' / '.join(n['open'])}")
         elif state == "unique":

@@ -551,6 +551,78 @@ dialog p {
 #verdict[data-state="unique"] {
   background: #f1faf5;
 }
+#verdict[data-state="unique"].fragile {
+  background: #fff9ed;
+}
+.recheck-bar,
+.recheck-bar label,
+.inject {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.recheck-bar {
+  padding: 8px clamp(14px, 1.5vw, 20px);
+  border-block: 1px solid var(--line);
+  justify-content: space-between;
+  background: #fafcfb;
+  font-size: 13px;
+}
+.recheck-bar:has(:checked) {
+  background: #e8f6f3;
+  color: var(--teal);
+}
+.recheck-bar label,
+.inject {
+  cursor: pointer;
+  min-height: 27px;
+  font-weight: 600;
+}
+.recheck-bar span,
+.inject {
+  color: var(--muted);
+  font-size: 12px;
+}
+.recheck-bar input,
+.inject input {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  accent-color: var(--teal);
+}
+.misread-evidence {
+  margin-top: 7px;
+}
+.misread-evidence summary {
+  color: var(--teal);
+  font-size: 13px;
+}
+.misread-evidence div {
+  padding: 5px 12px;
+  margin-top: 5px;
+  border-left: 2px solid #91bfb6;
+  max-height: 120px;
+  overflow: auto;
+}
+.misread-evidence div p {
+  font: 12px/1.65 var(--mono);
+  margin: 0;
+}
+.inject:has(:checked) {
+  color: #9a3929;
+}
+.summary p.ground-truth {
+  margin-top: 9px;
+  font-weight: 650;
+  line-height: 1.5;
+  font-size: 13px;
+}
+.ground-truth.correct {
+  color: #096450;
+}
+.ground-truth.missed {
+  color: #a63720;
+}
 #verdict[data-state="indistinguishable"] {
   background: #fffaef;
 }

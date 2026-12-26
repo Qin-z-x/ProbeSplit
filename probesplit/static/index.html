@@ -62,6 +62,10 @@
       </div>
       <aside class="console">
         <div class="summary" id="verdict" aria-live="polite"></div>
+        <section class="recheck-bar" aria-label="复核设置">
+          <label><input type="checkbox" id="recheck">一次误读复核</label>
+          <span id="check-hint"></span>
+        </section>
         <div id="choice">
           <div class="section-head"><b id="pair-title">推荐测量</b><button class="link" id="suggest">用推荐组合</button><span id="depth"></span></div>
           <div class="contacts">
@@ -76,7 +80,7 @@
           </div>
         </div>
         <div class="sim-box">
-          <div><b>模拟演练</b><small>按选定故障生成读数</small></div>
+          <div><b>模拟演练</b><label class="inject"><input type="checkbox" id="inject">首笔故意记反</label></div>
           <div class="sim-controls"><select id="truth" aria-label="选择模拟故障"></select><button id="simulate"><svg class="ic"><use href="#ic-play"/></svg>运行</button></div>
         </div>
         <details id="access"><summary>禁测与探针限制 <span id="disabled-count"></span></summary><div id="blocks"></div></details>

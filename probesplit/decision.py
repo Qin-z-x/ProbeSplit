@@ -2,11 +2,13 @@
 
 from __future__ import annotations
 
+from collections import Counter
 from collections.abc import Iterable
 from dataclasses import dataclass
 from functools import cache
 from itertools import combinations
 
+from . import recheck
 from .board import require
 from .copper import Topology
 
@@ -108,6 +110,7 @@ class Reading:
     pair: Pair
     value: str  # open, closed or skip
     source: str = "manual"
+    inverted: bool = False  # Records simulation provenance only. Never a policy input.
 
 
 @dataclass(frozen=True)
@@ -194,13 +197,21 @@ class Study:
         col = self.columns[self.normalize(pair)]
         return "open" if (1 << self.keys.index(fault)) & col else "closed"
 
-    def analyze(self, readings: Iterable[Reading] = (), blocked: Iterable[str] = ()) -> dict:
+    def analyze(
+        self,
+        readings: Iterable[Reading] = (),
+        blocked: Iterable[str] = (),
+        *,
+        allow_one_error: bool = False,
+    ) -> dict:
         disabled = set(blocked)
         require(disabled <= set(self.labels), "禁测列表中有未知焊盘")
         rows = list(readings)
         constraints = []
         skipped = set()
+        clean, spent = self.all, 0
         bits = self.all
+        uses = Counter()
         history = []
         for i, row in enumerate(rows, 1):
             pair = self.normalize(row.pair)
@@ -211,7 +222,9 @@ class Study:
                 col = self.columns[pair]
                 allowed = col if row.value == "open" else self.all ^ col
                 constraints.append((i, allowed))
-                bits &= allowed
+                uses[pair] += 1
+                clean, spent = recheck.advance(clean, spent, allowed)
+                bits = clean | spent if allow_one_error else clean
             history.append({"pair": pair, "value": row.value, "remaining": bits.bit_count()})
         options = {
             p: col
@@ -220,21 +233,26 @@ class Study:
         }
         groups = split_groups(bits, self.columns.values())
         reachable = split_groups(bits, options.values())
-        choice = recommend(bits, options)
+        if allow_one_error:
+            plan = recheck.choose(reachable, clean, options, uses)
+            choice = None
+            if plan:
+                pair, worst = plan
+                col = options[pair]
+                choice = Choice(
+                    pair,
+                    clean | (spent & ~col),
+                    clean | (spent & col),
+                    "recheck-minimax" if worst is not None else "recheck-balanced",
+                    worst,
+                )
+        else:
+            choice = recommend(bits, options)
         conflict = []
         suggestion = None
         if not bits:
             state = "conflict"
-            # Deletion yields an inclusion-minimal conflict, not necessarily minimum size.
-            core = constraints.copy()
-            for current in reversed(constraints):
-                rest = self.all
-                for entry in core:
-                    if entry != current:
-                        rest &= entry[1]
-                if not rest:
-                    core.remove(current)
-            conflict = [i for i, _ in core]
+            conflict = recheck.conflict_rows(self.all, constraints, allow_one_error)
         elif choice:
             state = "continue"
             suggestion = {
@@ -252,6 +270,14 @@ class Study:
             state = "blocked"
         return {
             "state": state,
+            "recheck": allow_one_error,
+            "additional": spent.bit_count(),
+            "exact": self.names(clean),
+            "exceptions": [
+                {"row": i, "hypotheses": self.names(spent & ~matches)}
+                for i, matches in constraints
+                if allow_one_error and spent & ~matches
+            ],
             "history": history,
             "remaining": self.names(bits),
             "conflict": conflict,
