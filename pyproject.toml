@@ -14,11 +14,17 @@ dependencies = ["shapely>=2.1,<3", "numpy>=1.24,<3"]
 [project.scripts]
 probesplit = "probesplit.__main__:main"
 
+[project.urls]
+Homepage = "https://qin-z-x.github.io/ProbeSplit/"
+Repository = "https://github.com/Qin-z-x/ProbeSplit"
+Issues = "https://github.com/Qin-z-x/ProbeSplit/issues"
+
 [tool.setuptools]
 packages = ["probesplit"]
+include-package-data = false
 
 [tool.setuptools.package-data]
-probesplit = ["*.js", "static/*"]
+probesplit = ["*.js", "static/*.html", "static/*.css", "static/*.js"]
 
 [tool.ruff]
 line-length = 100

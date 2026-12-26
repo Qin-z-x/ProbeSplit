@@ -11,7 +11,7 @@
 | A5 | 改版收益 | 以固定位置的七种假设比较。四端点分出六组，增设中间测点后预期能分出七组。增加更靠近过孔的裂纹时仍有盲区 | [BAT 改版](revision.md)可分假设对 20/21 → 21/21。加入 T2 后 27/28，V 与 T2 同组 |
 | A6 | 实际新增测试点 | 在副本中加入 TEST 焊盘，重开后核对网络、层、坐标、阻焊、原端点、DRC、飞线及输入完整性 | 原厂回读 [Pulse](../evidence/pulse-verified.json) 与 [SplitLab](../evidence/splitlab-verified.json)。各新增一个 TEST，铜径 0.8 mm，开窗 0.9 mm，锡膏闪绘 0 |
 | A7 | 独立校验 | 逐故障重算连通性，与快速方法及手算对照。报告真值保留、错误唯一定位、最坏与平均步数及不利样例 | [逐项数据](../evidence/portable.json)。真值保留 755/755 步，错误唯一定位 0 次。[独立生产文件复算](cam.md) 1,450 位 |
-| A8 | 离线复现与交付 | CLI、离线板图与回放、工程样例、一键回归、中文说明、至少三个可执行用例、操作视频 | [离线板图](../docs/index.html)、[样例](../examples)、[命令行](../README.md)、[验收](verification.md) 已交付，操作视频制作中 |
+| A8 | 离线复现与交付 | CLI、离线板图与回放、工程样例、一键回归、中文说明、至少三个可执行用例、操作视频 | [在线试用](https://qin-z-x.github.io/ProbeSplit/)、[离线板图](../docs/index.html)、[原生工程](../examples/SplitLab)、[五组命令](../README.md)、[验收](verification.md)、[八章操作视频](https://qin-z-x.github.io/ProbeSplit/video.html) |
 
 ## 预先约定的指标
 

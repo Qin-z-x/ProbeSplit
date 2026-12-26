@@ -1,46 +1,145 @@
 # 断点罗盘 ProbeSplit
 
-**一块裸板，四个焊盘，六种两两通断测法。为什么全测完了，仍然分不清一段主干和一个过孔？**
+**四个焊盘，六对全测完，为什么还是分不清主干断线和过孔失联？**
 
-在双层 PCB 上，走线开路和过孔失联可能产生相同的导通读数。ProbeSplit 想帮小批量打样、来料复核与实验教学回答三个问题。
+在小批量 PCB 打样和来料复核中，知道某条网不通后，还要决定下一次把两支表笔放在哪。断点罗盘读取嘉立创 EDA 专业版的双层板设计，推荐下一对焊盘。读数已经无法分辨时，它会保留全部可能，计算下一版在哪个位置增加测试点最有价值。
 
-1. 下一次，两支表笔该放在哪？
-2. 哪些故障凭现有测点永远分不开？
-3. 下个版本增加哪个测试点，能消除多少歧义？
+**[直接试用，无需登录](https://qin-z-x.github.io/ProbeSplit/)　·　[看 2 分 27 秒演示](https://qin-z-x.github.io/ProbeSplit/video.html)　·　[目标验收表](plan/acceptance.md)　·　[原生工程](examples/SplitLab)**
 
-工具生态赛道 · [嘉立创 EDA AI 驱动硬件开发工具生态热身赛](https://oshwhub.com/activities/ai-hardware-tool-ecosystem)
+[![播放演示视频。用 Pulse555B 的 BAT 线路解释两种故障为何得到相同的读数。](docs/poster.jpg)](https://qin-z-x.github.io/ProbeSplit/video.html)
+
+秦子轩 · 工具生态赛道 · [嘉立创 EDA AI 驱动硬件开发工具生态热身赛](https://oshwhub.com/activities/ai-hardware-tool-ecosystem)
 
 #嘉立创EDA AI生态热身赛
 
-**[直接试用](https://qin-z-x.github.io/ProbeSplit/)** · [本地导入自己的板子](plan/survey.md) · [怎样分辨主干和过孔](plan/workbench.md)
+## 用一分钟做一次反证
 
-## 当前状态
+1. 打开[诊断台](https://qin-z-x.github.io/ProbeSplit/)，选择 **BAT · 四点原板**。保持推荐探针，先后点两次**断**。如果不能联网，可下载本仓库后双击 `docs/index.html`。视频在 `docs/ProbeSplit.mp4`。
+2. 只剩主干 T 和过孔 V。点**验证与说明**，两种假设的六位指纹都是 `100001`。换顺序或重复测量也无法分开。
+3. 点**测试点优化 → 带入原板读数**。在工程副本上增加 PS1 后，测 C2.1 与 @PS1，断指向 T，通指向 V。试着先给同一对录入断，再录入通。应提示复测第 3、4 条。撤销两次即可换一个结果。
+4. 选择 **BAT · 新增反例 T2**，点**运行**。现在多考虑一处位于 PS1 和过孔之间的裂纹，T2 与 V 又无法区分。七种假设分成七组的结论有明确的适用范围。
 
-2026-12-26 启动开发。[立项目标](plan/proposal.md) · [验收约定](plan/acceptance.md) · [一键复验](plan/verification.md) · [工程读取说明](plan/capture.md)
+以上是**软件模拟**，界面支持禁测、跳过、撤销、导入和导出。[更多操作和记录回放](plan/workbench.md)
 
-已实现工程导出、诊断、改版回读和[交互诊断台](plan/workbench.md)。使用 Python 3.11 或更高版本，在仓库根目录运行下面的命令。Windows 可将 python 换成 py -3.13。
+## 安装
 
-也可以从一个 .eprj3 文件直接做[整板检查](plan/survey.md)，或用[原厂铜层与飞针表逐位复算](plan/cam.md)。
+仅体验样板无需安装。分析自己的板子或复算证据需要 Python 3.11 及以上、NumPy 和 Shapely。请从仓库根目录运行。以下示例使用隔离环境，后面的命令都在激活环境后执行。
 
-```sh
+**Windows PowerShell**
+
+```powershell
+git clone https://github.com/Qin-z-x/ProbeSplit.git
+Set-Location ProbeSplit
+py -3.13 -m venv .venv
+.\.venv\Scripts\Activate.ps1
 python -m pip install .
-python -m probesplit inspect examples/pulse.json
-python -m probesplit desktop
-python -m tools.demo out/demo.html
-python -m unittest discover -v
 ```
 
-预期看到 57 个逻辑引脚、60 个物理焊盘、201 段走线和 17 个过孔。打开 out/demo.html，点击“运行”即可演练。也可直接用下面的命令复现最初的问题。
+没有安装 Git 也可下载 [源代码 ZIP](https://github.com/Qin-z-x/ProbeSplit/archive/refs/heads/main.zip) 并解压。若系统限制激活脚本，跳过激活，将命令中的 `python` 直接替换为 `.\.venv\Scripts\python.exe`。不需要改系统策略。
+
+**macOS 或 Linux 的快照模式**
+
+```sh
+git clone https://github.com/Qin-z-x/ProbeSplit.git
+cd ProbeSplit
+python3 -m venv .venv
+. .venv/bin/activate
+python -m pip install .
+```
+
+实际验证平台为 Windows x64 与 Python 3.13。桌面选板窗口需要 Tk。浏览器脚本与 Python 互验还需要 Node.js。原生工程接入需要[嘉立创 EDA 专业版](https://lceda.cn/page/download)，本项目使用 4.1.140。运行快照案例无须启动客户端，无须配置模型密钥。
+
+## 可直接运行的案例
+
+以下命令互不依赖。open 表示断，closed 表示通，skip 表示暂不测。每个案例都能输入不同读数或改变限制。
+
+### 1　从三支路中找出故障
+
+```sh
+python -m probesplit diagnose examples/splitlab.json -n STAR --read A1.1 B1.1 open --read A1.1 C1.1 closed
+```
+
+预期仅剩 T03，即 B1 右支路。把第二次也改成 open，候选改为 A1 左支路 T01。[原生缺线试验](plan/coupon.md)
+
+### 2　判断何时应该停止测量
 
 ```sh
 python -m probesplit diagnose examples/pulse.json -n BAT --sites examples/bat.sites.json --read C2.1 J2.1 open --read U1.3 JP1.1 open
 ```
 
-预期只剩 T / V 两个候选。查看[六位指纹、回放操作、求解原理与边界](plan/solver.md)、[测点改版与独立核对](plan/revision.md)、[自绘双层样板与四个真实缺铜副本试验](plan/coupon.md)。
+预期报告 6 个可辨类别、能区分 20/21 对假设，候选为 T / V。固定清单只指定位置和顺序，通断由程序计算。[手算与原理](plan/solver.md)
 
-- 通过嘉立创 EDA 专业版 CLI 在本地工程副本上读出图元和连通数据。交叉检查原理图、焊盘与布线快照。
-- 从分层连接图建立单开路故障指纹。用独立连通性重算核对，按已有证据推荐测量。
-- 提供离线交互板图、诊断记录和测试点改版实证。所有位置和度量都要能回到实际输入。
-- 仅讨论无元件、断电、无外部路径的裸板。仿真、EDA 重开检查和实物测量分别记录。不得用软件推断替代生产测试或安全检查。
+### 3　并联回路导通，仍然无法排除断线
 
-开发过程使用 AI 辅助。核心工具在本地确定性运行，无模型服务依赖。作者署名为秦子轩。原创程序采用 [MIT](LICENSE) 许可证。嘉立创 EDA 客户端、商业器件库和第三方依赖不随源码分发。
+```sh
+python -m probesplit diagnose examples/splitlab.json -n LOOP --read A3.1 B3.1 closed
+```
+
+预期 OK、T01、T02 三者同组。任一支路单独开路后仍有另一条路径。把 closed 改成 open 则出现模型无法解释的读数。
+
+### 4　找出互相矛盾的读数
+
+```sh
+python -m probesplit diagnose examples/splitlab.json -n STAR --read A1.1 B1.1 closed --read B1.1 C1.1 closed --read A1.1 C1.1 open
+```
+
+预期没有一致候选，指出第 1、2、3 条需要一起复测。追加 `--undo` 可撤销最后一步。程序不会猜测哪条读数错了。
+
+### 5　设计新测点，改变允许落针的板面
+
+```sh
+python -m probesplit plan examples/pulse.json -n BAT --sites examples/bat.sites.json
+python -m probesplit plan examples/pulse.json -n BAT --sites examples/bat.sites.json --side bottom
+python -m probesplit compare examples/pulse.json examples/pulse-ps1.json -n BAT --sites examples/bat.sites.json
+```
+
+第一条在顶层推荐 PS1，中心约为 (11.4020, 19.0244) mm。第二条限定底面，当前采样无正收益。第三条从实际改版快照复查，原 60 个焊盘和六列通断均保留，七个假设可区分 21/21 对。[改版与制造验证](plan/revision.md)
+
+## 从自己的工程生成报告
+
+```sh
+python -m probesplit desktop
+```
+
+在窗口中选择已保存、关闭的本地 .eprj3 目录工程索引或本工具的 JSON 快照。仅打开可信文件。选择原工程之外的报告位置，必要时指定官方客户端。点击**开始检查**，完成后点**打开离线报告**。
+
+偏好命令行时可以先用自绘 SplitLab 验证整板读取，再在另一个副本加点。每次都要使用新输出目录。首次打开或导出可能需要几分钟。
+
+```sh
+python -m probesplit scan examples/SplitLab/SplitLab.eprj3 --dest out/lab --scratch out/temp --export-cam --copper
+python -m probesplit eco examples/SplitLab/SplitLab.eprj3 -n LINK --dest out/eco --scratch out/temp
+```
+
+预期第一条生成 `out/lab/index.html`、板卡快照、网络清单和制造包。STAR、LINK、LOOP 三网均可检查。第二条仅在新副本中写入测试焊盘，保存、重开并复查，通过后生成 `out/eco/verified.json`。如果找不到客户端，可在命令后添加 `--cli "客户端可执行文件的完整路径"`。
+
+[读取与一致性检查](plan/capture.md) · [整板检查与未判定原因](plan/survey.md) · [从光绘、钻孔和飞针表独立复算](plan/cam.md)
+
+## 怎样验证结果
+
+```sh
+python -m tools.verify --require-web
+```
+
+Windows 安装好依赖后也能双击 `verify.cmd`。没有 Node.js 时去掉 `--require-web`，工具会明确标出跳过的项目。[一键验收与统计口径](plan/verification.md) · [机器可读证据](evidence/portable.json)
+
+| 问题 | 核对证据 | 本次观察 |
+|---|---|---|
+| 改版是否实际落盘 | [Pulse 读回](evidence/pulse-verified.json) · [SplitLab 读回](evidence/splitlab-verified.json) | 各新增 1 个 TEST 焊盘，DRC 与飞线为 0，铜径 0.8 mm、阻焊开窗 0.9 mm，同位锡膏闪绘 0 |
+| 原厂能否发现缺铜 | [四个原生缺陷副本](evidence/native) | 删去 STAR 一臂、LINK 主干或过孔各出现 1 条飞线。删去 LOOP 下支路仍为 0 |
+| 自适应策略能少测几次 | [七个等权假设，同一改版板卡](plan/revision.md) | 新版 BAT 按名称固定顺序平均 3.5714 次，跳过无信息项 3 次，自适应 2.8571 次，最坏依次为 4、4、3 |
+| 是否错误排除了真实假设 | [独立删边与缩线重算](probesplit/reference.py) | 19 组模型中的 102 项假设，三种策略合计 755 步均保留真值，错误唯一定位 0 次 |
+| 生产数据能否重现指纹 | [双分辨率复算](evidence/cam-check.json) | 725 位分别按 20 与 10 微米重算，1,450 位比对相符 |
+| 两种实现是否一致 | [网页决策互验](tools/check_web.py) | 19 个演示模型和一个合成链图共 1,770 次判断一致 |
+
+这些是固定输入下的模拟和文件验证，未进行实物电测。它们没有给出现场准确率，也不能用来保证任意断点都能定位。更换目标、测点或故障清单后应重新比较。
+
+## 使用边界与反馈
+
+- 仅适用于断电、未装件、无外接路径的双层裸板。通断按理想二值处理，假定最多一条走线在指定截面开路，或一个贯通过孔层间失联。短路、高阻、间歇故障和多处同时开路不在定位范围内。
+- 自动采样不覆盖连续空间中的所有位置。探针接触、工艺间距、净距、阻焊与机械可达性需独立检查。测点收益指指定假设下能新增区分的故障对数。工具不能替代生产测试。
+- 不支持的铜结构、孔型或无法核对的网络给出原因。比如 Pulse 的 GND 含偏心槽孔，因此整板 14 个命名网络中 13 个可分析。报告含整板布局，请按工程权限保管。
+- 遇到不同结果，欢迎在 [Issues](https://github.com/Qin-z-x/ProbeSplit/issues) 提交最小可公开样例、版本、操作和预期。不要上传私有板图、密钥或个人联系方式。
+
+[最初立项目标](plan/proposal.md) · [验收表](plan/acceptance.md) · [开发记录](https://github.com/Qin-z-x/ProbeSplit/commits/main/)
+
+项目于 2026-12-26 新建。开发和文档使用 Codex 辅助，视频采用合成中文解说。诊断、测试点规划及验证均在本地按确定性规则运行，未接入在线推理模型。原创程序采用 [MIT](LICENSE) 许可证。官方 EDA 客户端、商业器件库和第三方依赖不随本仓库分发。
