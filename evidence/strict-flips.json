@@ -1,0 +1,188 @@
+{
+  "schema": "probesplit.misreads/1",
+  "physical_test": false,
+  "models": [
+    {
+      "name": "BAT · 四点原板",
+      "model": "e98a65def664cd190caeed202d41ec30764e6fb3d267147632c95d8eaee012e5",
+      "faults_including_OK": 7,
+      "zero_step": 0,
+      "injections": 18,
+      "strict_unique": 14,
+      "strict_indistinguishable": 4
+    },
+    {
+      "name": "BAT · 增加 PS1",
+      "model": "0d5df43caff802b76e12550e2e82d3bf83ee8dc1bcb3740f33ff99013ee556c4",
+      "faults_including_OK": 7,
+      "zero_step": 0,
+      "injections": 20,
+      "strict_unique": 20
+    },
+    {
+      "name": "STAR · 三支路",
+      "model": "1a44ee00169fd3db7cbdf8f073f2e4d3deacbf86bed6814af7a4136e6fd19e32",
+      "faults_including_OK": 4,
+      "zero_step": 0,
+      "injections": 8,
+      "strict_unique": 8
+    },
+    {
+      "name": "LOOP · 并联盲区",
+      "model": "706c59b0d881aba50e19a8b11206ea3580252a3f8fd12eafa892e6e1abda1d0a",
+      "faults_including_OK": 3,
+      "zero_step": 3
+    },
+    {
+      "name": "LINK · 跨层原板",
+      "model": "122e03a7959a24137dad313b44235cf6ab20d74fc25143bf601534b475606bc5",
+      "faults_including_OK": 7,
+      "zero_step": 0,
+      "injections": 18,
+      "strict_unique": 14,
+      "strict_indistinguishable": 4
+    },
+    {
+      "name": "LINK · 增加 PS1",
+      "model": "8dc1ef5d92eafa07932f38816ec3fbd844de0a1dae2c3fc6a6ce2f657baf39b1",
+      "faults_including_OK": 7,
+      "zero_step": 0,
+      "injections": 20,
+      "strict_unique": 20
+    },
+    {
+      "name": "BAT · 新增反例 T2",
+      "model": "4280d167d4e9785fb5e532bf04c0f2e74dd6824316b1d5a5c4ecbb1a42a654a4",
+      "faults_including_OK": 8,
+      "zero_step": 0,
+      "injections": 23,
+      "strict_unique": 19,
+      "strict_indistinguishable": 4
+    },
+    {
+      "name": "BUF · 自动取样",
+      "model": "e48c4c90f013d3d56bffda21742050cee942cdf3648fd7d6d9967f6920c67d72",
+      "faults_including_OK": 7,
+      "zero_step": 0,
+      "injections": 14,
+      "strict_indistinguishable": 2,
+      "strict_unique": 12
+    },
+    {
+      "name": "CC1 · 自动取样",
+      "model": "15fb84ed8f6b23cd26bd6230242ff37d1be44280b881327e58c57178125870bd",
+      "faults_including_OK": 2,
+      "zero_step": 0,
+      "injections": 2,
+      "strict_unique": 2
+    },
+    {
+      "name": "CC2 · 自动取样",
+      "model": "56a1df7547d7f4005ecd52300264d45e7491bf85c5c8d7de2ab3967697feeb19",
+      "faults_including_OK": 2,
+      "zero_step": 0,
+      "injections": 2,
+      "strict_unique": 2
+    },
+    {
+      "name": "CLK · 自动取样",
+      "model": "5285a3cbc4c9020e692cd12788cae7d365e8eca3c70d4d1e9e30a809baa1d779",
+      "faults_including_OK": 2,
+      "zero_step": 0,
+      "injections": 2,
+      "strict_unique": 2
+    },
+    {
+      "name": "CTRL · 自动取样",
+      "model": "1f0bcc0e4f5c436ee72b8e98e2283d5d917732cc46d7bacf3c99feea48b76edd",
+      "faults_including_OK": 2,
+      "zero_step": 0,
+      "injections": 2,
+      "strict_unique": 2
+    },
+    {
+      "name": "LIGHT · 自动取样",
+      "model": "33326c0ab1180f8ab522d12acaf7daaf3e5c14dd83a5461658a3002afc54fa43",
+      "faults_including_OK": 2,
+      "zero_step": 0,
+      "injections": 2,
+      "strict_unique": 2
+    },
+    {
+      "name": "PROG · 自动取样",
+      "model": "5ef9ee94b6a64fd0870b5343c2a28b503f90e5f78186ec966906a869e9bac993",
+      "faults_including_OK": 2,
+      "zero_step": 0,
+      "injections": 2,
+      "strict_unique": 2
+    },
+    {
+      "name": "RAMP · 自动取样",
+      "model": "ebb3f42779e6661f9d0a2f5c8f47296f715bdad6ded282b4a70245aa5bb8eb7a",
+      "faults_including_OK": 11,
+      "zero_step": 0,
+      "injections": 27,
+      "strict_indistinguishable": 17,
+      "strict_unique": 10
+    },
+    {
+      "name": "RED · 自动取样",
+      "model": "fe8dc3bde0c8b485b309b645adf78c6f0ebd81ea647eabe55bcf8a14e5ffc5a8",
+      "faults_including_OK": 2,
+      "zero_step": 0,
+      "injections": 2,
+      "strict_unique": 2
+    },
+    {
+      "name": "STAT · 自动取样",
+      "model": "513a779442508015fe237a124ba202a7e07dd56332b6430f76fb7d8a347bedc7",
+      "faults_including_OK": 6,
+      "zero_step": 0,
+      "injections": 6,
+      "strict_indistinguishable": 1,
+      "strict_unique": 5
+    },
+    {
+      "name": "VBUS · 自动取样",
+      "model": "56aa3c2b83349d2849fa7ec2e1cee00f4c7560f5a509688fb8df09cd850e4a6b",
+      "faults_including_OK": 12,
+      "zero_step": 0,
+      "injections": 30,
+      "strict_unique": 14,
+      "strict_indistinguishable": 16
+    },
+    {
+      "name": "VCC · 自动取样",
+      "model": "264f4cdae2f14495149223f5790ce824a78e14605b47caa6bf5a8e3da46b0268",
+      "faults_including_OK": 9,
+      "zero_step": 0,
+      "injections": 29,
+      "strict_unique": 29
+    },
+    {
+      "name": "GND · 20 个原测点",
+      "model": "b2b848ac0da502250d858b18df2c4d1d89f244ad2ba7d7a32f7f065bb2ba1e4d",
+      "faults_including_OK": 32,
+      "zero_step": 0,
+      "injections": 134,
+      "strict_unique": 122,
+      "strict_indistinguishable": 12
+    },
+    {
+      "name": "GND · 增加 3 个底层点",
+      "model": "8a66346e8a10bcdf7e1d6ad8f6912da9d5d974a8f74d404fbc347e301ff3df3b",
+      "faults_including_OK": 32,
+      "zero_step": 0,
+      "injections": 143,
+      "strict_unique": 108,
+      "strict_indistinguishable": 35
+    }
+  ],
+  "total": {
+    "faults_including_OK": 166,
+    "zero_step": 3,
+    "injections": 504,
+    "strict_unique": 409,
+    "strict_indistinguishable": 95
+  }
+}
