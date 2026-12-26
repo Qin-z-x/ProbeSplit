@@ -1,11 +1,11 @@
 {
   "schema": "probesplit.verification/1",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "method": "saved inputs and simulation",
   "physical_test": false,
   "eda_reopened": false,
   "unit_tests": 118,
-  "html_sha256_lf": "c821f5979bbe96d40885ad455ee36194267ff3fad529f7509029a01bfd8cfd8b",
+  "html_sha256_lf": "efa223fafc7af31a0ab09b38d11d2fa62a6d0e0d2aa0213661c18bf1c9b11199",
   "manufacturing_bits": 29802,
   "recorded_native_omissions": [
     {
@@ -194,6 +194,14 @@
       "mixed": 55,
       "through": 23,
       "orientations": 32
+    },
+    "practice": {
+      "zones": 16,
+      "subsets": 4392,
+      "steps": 48,
+      "conflicts": 2,
+      "manual": 100,
+      "contacts": 76
     }
   },
   "summary": {

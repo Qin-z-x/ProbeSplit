@@ -23,6 +23,7 @@ from tools import (
     recheck_partitions,
     recheck_stencil,
     recheck_trials,
+    sheet_web,
 )
 from tools.demo import EX, ROOT, build
 
@@ -128,9 +129,14 @@ def verify(require_web=False):
     confirmations = recheck_partitions.run(bundle)
     require(confirmations == read_json(ROOT / "evidence/partitions.json"), "端点核对复算不一致")
     stage(7, "用 Node.js 比较网页端与 Python 的每一步决策")
+    book = sheet_web.verify(with_node=bool(shutil.which("node")))
     web = None
     if shutil.which("node"):
         web = check_web.main(bundle)
+        web["practice"] = book
+        print(
+            f"练习板 {book['zones']} 区，{book['subsets']:,} 种测量集合，{book['manual']} 项手工输入与回放检查"
+        )
     else:
         require(not require_web, "找不到 Node.js，不能运行必选的网页互验")
         print("部分验收 · 未发现 Node.js，已跳过网页脚本互验")

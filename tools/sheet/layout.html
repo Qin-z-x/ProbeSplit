@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#102c30">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; object-src 'none'; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<title>十六区练习板 · 断点罗盘 ProbeSplit</title>
+<style><!--sheet.css--></style>
+</head>
+<body>
+<svg width="0" height="0" aria-hidden="true" class="library"><defs>
+<!--icons-->
+<!--vectors-->
+</defs></svg>
+<div class="screen">
+<header><div class="wrap line">
+  <a class="brand" href="index.html"><svg aria-hidden="true"><use href="#ic-mark"/></svg><span>断点罗盘<small>PROBESPLIT</small></span></a>
+  <nav aria-label="页面导航"><a href="index.html">诊断台</a><a href="https://github.com/Qin-z-x/ProbeSplit/blob/main/plan/practice.md" rel="noreferrer" target="_blank">设计说明 ↗</a><button id="print">打印定位卡</button></nav>
+</div></header>
+<main class="wrap">
+<div class="intro line">
+ <div><h1>十六区练习板<span class="rev">SPLITLAB 16</span></h1><p id="explain">读取光绘中的一对通断，看看下一笔该量哪里。没有制板或实物电测。</p></div>
+ <div class="mode" role="group" aria-label="记录来源"><button id="plot" aria-pressed="true">文件演练</button><button id="manual" aria-pressed="false">手工记录</button></div>
+</div>
+<noscript>此页需要启用 JavaScript。可在仓库的 plan/practice.md 查看纸面复测方法。</noscript>
+<div class="bench">
+ <section class="board card" aria-labelledby="zoneTitle">
+  <div class="line cap">
+    <h2 id="zoneTitle"></h2>
+    <div class="ops"><button id="locate"><svg class="icon" aria-hidden="true"><use href="#ic-fit"/></svg>整板定位</button><button id="reveal" aria-pressed="false">揭晓铜层</button></div>
+  </div>
+  <div id="canvas"></div>
+  <div id="guide"></div>
+ </section>
+ <section class="meter card" aria-labelledby="readTitle">
+   <div class="line"><h2 id="readTitle">测量记录</h2><span id="source"></span></div>
+   <div id="status" aria-live="polite" aria-atomic="true"><div id="result"></div><p id="advice"></p></div>
+   <div id="selection" class="line">
+     <label for="pair">本次测量</label><select id="pair"></select><button id="suggest">按建议</button>
+   </div>
+   <div class="entry">
+    <button id="sample" class="primary"><svg class="icon" aria-hidden="true"><use href="#ic-play"/></svg>读取一笔</button>
+    <button id="closed" class="primary" hidden><svg class="icon" aria-hidden="true"><use href="#ic-connect"/></svg>通</button>
+    <button id="open" class="negative" hidden><svg class="icon" aria-hidden="true"><use href="#ic-open"/></svg>断</button>
+    <button id="skip">跳过</button>
+   </div>
+   <div class="trail line"><strong id="historyTitle"></strong><div class="ops"><button id="undo"><svg class="icon" aria-hidden="true"><use href="#ic-back"/></svg>撤销</button><button id="clear">清空本区</button></div></div>
+   <div id="history" tabindex="0" aria-labelledby="historyTitle"></div>
+   <div id="proof" hidden></div>
+   <details id="scope" open><summary>候选和判定依据</summary><div id="choices"></div></details>
+ </section>
+ <section class="zones card" aria-labelledby="zheading">
+   <div class="line"><h2 id="zheading">选择练习区</h2><span id="progress"></span></div>
+   <div id="grid"></div>
+   <div class="hint" id="question"></div>
+ </section>
+ <section class="files card" aria-labelledby="fheading">
+  <div class="line"><h2 id="fheading">本地记录</h2><span id="records"></span></div>
+  <div class="fileActions">
+   <button id="save"><svg class="icon" aria-hidden="true"><use href="#ic-out"/></svg>导出 JSON</button>
+   <button id="csv">导出 CSV</button>
+   <button id="read"><svg class="icon" aria-hidden="true"><use href="#ic-in"/></svg>导入记录</button>
+   <input hidden type="file" id="input" accept="application/json,.json">
+  </div>
+  <p>两种来源分开记录。关闭或刷新前请导出当前来源的全部分区。导入仅接受本页的 JSON，数据只在本机处理。</p>
+ </section>
+</div>
+<section class="instructions">
+  <h2>先核对点号，再落表笔</h2>
+  <div class="notes">
+   <div><h3>01　只用独立练习板</h3><p>手工录入只适用于无源、未装件、无外接连接的 SplitLab16。不可在带电线路上测通断。没有板时直接选文件演练。</p></div>
+   <div><h3>02　辅助点不计入推断</h3><p>前八区的 A 与 X、B 与 Y 各自相通。前四区还有 C 与 Z。可在“本次测量”中选择接触核对，遇到不稳先复查。</p></div>
+   <div><h3>03　从两面找同一区</h3><p>让 NO POWER 在上，沿竖轴翻面。09–16 区的 C 和 D 位于背面，下排的 E 是额外测点。过孔不作测点。</p></div>
+  </div>
+</section>
+<footer class="line"><span>秦子轩　·　#嘉立创EDA AI生态热身赛</span><span>EDA 4.1.140　 /　98.552 × 89.916 mm</span></footer>
+</main>
+<dialog id="whole" aria-labelledby="mapHeading"><div class="line"><h2 id="mapHeading"></h2><button id="close">关闭</button></div>
+<div id="map"></div><div class="line"><p id="orientation"></p><button id="flip">翻到背面</button></div></dialog>
+<dialog id="ask" aria-labelledby="askText"><p id="askText"></p><div class="ops"><button id="cancel">取消</button><button class="primary" id="ok">确认</button></div></dialog>
+<div role="status" id="message" hidden></div>
+</div>
+<div class="paper" aria-hidden="true">
+<h1>断点罗盘 · 十六区定位卡</h1>
+<p>无源、未装件、无外接连接。两面 NO POWER 朝上。正面与背面沿竖轴翻转。</p>
+<div id="paperMaps"></div>
+<div class="scale"></div><p>上方两端刻度应相距 20 mm。按实际大小打印，先量标尺。此页仅供找点，禁止作加工底片。</p>
+<p>空白记录卡　/　按字母组合记通或断，不确定请留空。前八区的辅助接触对不参与诊断。</p>
+</div>
+<script id="data" type="application/json"><!--payload--></script>
+<script><!--engine.js--></script>
+<script><!--record.js--></script>
+<script><!--view.js--></script>
+</body>
+</html>
