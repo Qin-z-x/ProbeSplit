@@ -14,7 +14,17 @@
 
 ## 当前状态
 
-2026-12-26 启动开发。这里先记录[立项目标](plan/proposal.md)和[验收约定](plan/acceptance.md)，后续按真实开发进度加入程序、原生工程、回归结果以及演示。下列内容是设计目标，当前提交尚无可运行的诊断器。
+2026-12-26 启动开发。[立项目标](plan/proposal.md) · [验收约定](plan/acceptance.md) · [工程读取说明](plan/capture.md)
+
+已实现工程导出及跨来源核对。使用 Python 3.11 或更高版本，在仓库根目录运行下面的命令。Windows 可将 python 换成 py -3.13。
+
+```sh
+python -m pip install .
+python -m probesplit inspect examples/pulse.json
+python -m unittest discover -v
+```
+
+预期看到 57 个逻辑引脚、60 个物理焊盘、201 段走线和 17 个过孔。后续将继续加入诊断与测点优化。
 
 - 通过嘉立创 EDA 专业版 CLI 在本地工程副本上读出图元和连通数据。交叉检查原理图、焊盘与布线快照。
 - 从分层连接图建立单开路故障指纹。用独立连通性重算核对，按已有证据推荐测量。
