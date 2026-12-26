@@ -56,6 +56,10 @@ def parser():
     p = ArgumentParser(prog="probesplit", description="断点罗盘 · 断电、未装件裸板的单开路诊断")
     p.add_argument("--version", action="version", version=__version__)
     s = p.add_subparsers(dest="action", required=True)
+    desktop = s.add_parser("desktop", help="打开本地选板窗口，生成离线诊断台")
+    desktop.add_argument("source", type=Path, nargs="?", help="预选原生工程或快照，不自动执行")
+    desktop.add_argument("--folder", type=Path, default=Path("out"), help="每次检查的输出父目录")
+    desktop.add_argument("--cli", help="嘉立创 EDA 专业版程序路径")
     export = s.add_parser("capture", help="在隔离副本上读取嘉立创 EDA 工程并交叉验证")
     common_eda(export)
     export.add_argument("-o", "--output", type=Path, required=True, help="新快照路径")
@@ -120,7 +124,11 @@ def parser():
 
 
 def execute(args):
-    if args.action == "scan":
+    if args.action == "desktop":
+        from .desktop import launch
+
+        launch(args.source, args.folder, args.cli)
+    elif args.action == "scan":
         from .survey import scan
 
         info = scan(

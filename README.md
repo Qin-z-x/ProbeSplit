@@ -12,6 +12,8 @@
 
 #嘉立创EDA AI生态热身赛
 
+**[直接试用](https://qin-z-x.github.io/ProbeSplit/)** · [本地导入自己的板子](plan/survey.md) · [怎样分辨主干和过孔](plan/workbench.md)
+
 ## 当前状态
 
 2026-12-26 启动开发。[立项目标](plan/proposal.md) · [验收约定](plan/acceptance.md) · [工程读取说明](plan/capture.md)
@@ -23,6 +25,7 @@
 ```sh
 python -m pip install .
 python -m probesplit inspect examples/pulse.json
+python -m probesplit desktop
 python -m tools.demo out/demo.html
 python -m unittest discover -v
 ```
