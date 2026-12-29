@@ -2,17 +2,30 @@
 
 from __future__ import annotations
 
-import base64
 import hashlib
-import io
 import json
-import zipfile
 from pathlib import Path
 
 from probesplit.audit_input import VIA
 from probesplit.board import read_json, require
 from probesplit.cam_input import NAMES
+from probesplit.web_assets import encode, pack
 
+__all__ = [
+    "BOARDS",
+    "EDIT",
+    "MANIFEST",
+    "MEMBERS",
+    "ROOT",
+    "SAMPLES",
+    "SOURCE",
+    "captures",
+    "encode",
+    "examples",
+    "files",
+    "pack",
+    "synthetic",
+]
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / "examples/fab"
 MANIFEST = SOURCE / "origin.json"
@@ -73,19 +86,6 @@ def synthetic(facts):
     return contents
 
 
-def pack(members, *, deflate=False):
-    """Use STORE in the static page so the exact bytes don't depend on a zlib release."""
-    out = io.BytesIO()
-    kind = zipfile.ZIP_DEFLATED if deflate else zipfile.ZIP_STORED
-    with zipfile.ZipFile(out, "w") as archive:
-        for name, data in sorted(members.items()):
-            info = zipfile.ZipInfo(name)
-            info.create_system = 3
-            info.external_attr = 0o100644 << 16
-            archive.writestr(info, data, compress_type=kind)
-    return out.getvalue()
-
-
 def examples(*, all_clients=False, deflate=False):
     output = {}
     for name, source in captures().items():
@@ -97,7 +97,3 @@ def examples(*, all_clients=False, deflate=False):
         if name == "148-K03":
             output[EDIT] = pack(synthetic(data), deflate=deflate)
     return output
-
-
-def encode(data):
-    return {k: base64.b64encode(value).decode("ascii") for k, value in data.items()}

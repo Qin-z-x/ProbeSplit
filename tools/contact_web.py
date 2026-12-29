@@ -7,53 +7,19 @@ import json
 import subprocess
 from pathlib import Path
 
-from probesplit import __version__
 from probesplit.board import require
+from probesplit.contact_html import LOGIC, STATIC, UI
+from probesplit.contact_html import render as render_contact
 from tools.contact_samples import examples
 from tools.contact_score import replay
 from tools.fab_samples import ROOT, encode
-from tools.fab_web import STATIC, _csp
 
+__all__ = ["LOGIC", "PAGE", "ROOT", "STATIC", "UI", "render", "verify"]
 PAGE = ROOT / "docs/contact.html"
-LOGIC = [
-    "engine.js",
-    "fab-zip.js",
-    "fab-parse.js",
-    "fab-geometry.js",
-    "zipopen-geometry.js",
-    "contact-geometry.js",
-    "contact-plan.js",
-]
-UI = ["contact-worker.js", "fab-map.js", "contact-plot.js", "contact-view.js"]
 
 
 def render():
-    def asset(key):
-        value = (STATIC / key).read_text("utf8")
-        require(
-            "</script" not in value.lower() and "</style" not in value.lower(), "意外的结束标记"
-        )
-        return value
-
-    logic = "\n".join(map(asset, LOGIC))
-    ui = {key: asset(key) for key in UI}
-    css = asset("contact.css")
-    values = {
-        "zips": json.dumps(encode(examples()), separators=(",", ":")),
-        "logic": logic,
-        "scripts": " ".join(map(_csp, [logic, *ui.values()])),
-        "styles": _csp(css),
-        "contact.css": css,
-        "version": __version__,
-        **ui,
-    }
-    html = (STATIC / "contact.html").read_text("utf8")
-    for key, data in values.items():
-        slot = "<!--" + key + "-->"
-        require(html.count(slot) == 1, "落针页资源不符 " + key)
-        html = html.replace(slot, data)
-    require("<!--" not in html, "落针页还有未填的插槽")
-    return html
+    return render_contact(encode(examples()))
 
 
 def verify(*, with_node=True):

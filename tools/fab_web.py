@@ -3,14 +3,13 @@
 from __future__ import annotations
 
 import argparse
-import base64
-import hashlib
 import json
 import subprocess
 from pathlib import Path
 
 from probesplit import __version__
 from probesplit.board import require
+from probesplit.web_assets import csp as _csp
 from tools.fab_samples import ROOT, encode, examples
 from tools.fab_score import replay
 
@@ -25,10 +24,6 @@ CORE = [
     "fab-facts.js",
     "fab-gap.js",
 ]
-
-
-def _csp(value: str):
-    return "'sha256-" + base64.b64encode(hashlib.sha256(value.encode()).digest()).decode() + "'"
 
 
 def render() -> str:
