@@ -10,6 +10,7 @@ import tempfile
 import unittest
 import zipfile
 from contextlib import redirect_stdout
+from html.parser import HTMLParser
 from pathlib import Path
 from unittest.mock import patch
 from urllib.parse import urlsplit
@@ -35,6 +36,29 @@ class WindowsTests(unittest.TestCase):
         self.addCleanup(tmp.cleanup)
         self.root = Path(tmp.name).resolve()
         self.fresh = self.root / "展开"
+
+    def test_windows_sample_pages_have_all_relative_assets(self):
+        class References(HTMLParser):
+            def __init__(self):
+                super().__init__()
+                self.links = []
+
+            def handle_starttag(self, tag, attrs):
+                for key, target in attrs:
+                    if key in ("src", "href") and target:
+                        url = urlsplit(target)
+                        if not url.scheme and not url.netloc and url.path:
+                            self.links.append(url.path)
+
+        for name in pack_windows.FILES:
+            if name.endswith(".html") and name.startswith("docs/"):
+                parser = References()
+                parser.feed((start.ROOT / name).read_text("utf8"))
+                parser.close()
+                for link in parser.links:
+                    self.assertIn(
+                        (Path(name).parent / link).as_posix(), pack_windows.FILES, (name, link)
+                    )
 
     def test_manifest_was_pinned_before_start(self):
         entries = start.package_list()

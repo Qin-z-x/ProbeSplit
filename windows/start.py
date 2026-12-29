@@ -305,6 +305,49 @@ def choose_comparison():
     )
 
 
+def choose_motion():
+    """Build an offline workbench for a single net on a local snapshot."""
+    source = choose("选择 ProbeSplit 板级快照 JSON", "*.json", ROOT / "examples")
+    if source is None:
+        return None
+    from probesplit.board import load, save_json
+    from probesplit.copper import Copper
+    from probesplit.desktop import Request
+    from probesplit.motion import ACCESS, Access
+    from probesplit.motion_page import write_page
+    from probesplit.motion_run import caption, case_for, plan_report
+    from probesplit.session import study_for
+    from probesplit.survey import named_nets
+
+    regular(source)
+    ensure(source.suffix.lower() == ".json", "请选择板级 JSON 快照")
+    board = load(source)
+    names = named_nets(board)
+    ensure(names, "未找到可选网络")
+    print("  可选网络", "　".join(f"{i} {n}" for i, n in enumerate(names, 1)))
+    picked = input("  输入网络编号，回车取消   ").strip()
+    if not picked:
+        return None
+    ensure(picked in {str(i) for i in range(1, len(names) + 1)}, "请输入列表中的编号")
+    copper = Copper(board, names[int(picked) - 1])
+    study = study_for(copper)
+    mode = input("  板面　1 可跨面　2 每笔同面　3 仅顶面　4 仅底面　回车默认 1   ").strip() or "1"
+    ensure(mode in ("1", "2", "3", "4"), "板面选项无效")
+    case = case_for(board, copper, study)
+    report = plan_report(case, Access(ACCESS[int(mode) - 1]))
+    out = LOCAL / "reports"
+    out.mkdir(exist_ok=True)
+    regular(out, True)
+    dest = Request(source, out).destination()
+    dest.mkdir(exist_ok=False)
+    regular(dest, True)
+    save_json(dest / "motion.json", report)
+    write_page(dest / "index.html", board, case, report)
+    print(caption(report))
+    print("  本地报告含板图与网名。手动读数只留在页面，请另行导出保存。")
+    return dest / "index.html"
+
+
 def menu():
     print("""
   只使用可信的工程和官方客户端。原生文件须先在编辑器内保存、关闭。
@@ -314,19 +357,25 @@ def menu():
   3   选择自己的工程或快照       4   用官方客户端复查原生样板
   5   打开离线诊断台            6   打开十六区练习板
   7   打开九焊盘挑战            8   核对设计快照与制版 ZIP
+  9   试试两支表笔的测法       10   用自己的快照规划测量
   0   退出
 """)
     while True:
-        action = input("  请选择 0–8，回车默认 1   ").strip() or "1"
+        action = input("  请选择 0–10，回车默认 1   ").strip() or "1"
         if action == "0":
             return
         try:
-            if action in ("5", "6", "7"):
-                leaf = {"5": "index.html", "6": "practice.html", "7": "check.html"}[action]
+            if action in ("5", "6", "7", "9"):
+                leaf = {
+                    "5": "index.html",
+                    "6": "practice.html",
+                    "7": "check.html",
+                    "9": "move.html",
+                }[action]
                 os.startfile(ROOT / "docs" / leaf)
                 continue
-            if action == "8":
-                path = choose_comparison()
+            if action in ("8", "10"):
+                path = choose_comparison() if action == "8" else choose_motion()
                 if path is None:
                     continue
             else:
@@ -344,7 +393,7 @@ def menu():
                     }[action]
                     source = ROOT / "examples" / leaf
                 else:
-                    print("  请输入数字 0 到 8")
+                    print("  请输入数字 0 到 10")
                     continue
                 if source is None:
                     continue

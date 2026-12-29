@@ -1,0 +1,3554 @@
+{
+  "schema": "probesplit.motion_check/1",
+  "physical_test": false,
+  "score_order": [
+    "worst_readings",
+    "total_readings",
+    "total_landings",
+    "total_mixed"
+  ],
+  "summary": {
+    "models": 21,
+    "access_profiles": 84,
+    "fixed_profiles": 70,
+    "guided_paths": 1992,
+    "fixed_paths": 1794,
+    "dense_cost_states": 31616,
+    "by_mode": {
+      "both": {
+        "models": 21,
+        "paths_per_strategy": 166,
+        "models_losing_distinctions": 0,
+        "models_without_split": 1,
+        "totals": {
+          "original": {
+            "readings": 504,
+            "landings": 832,
+            "mixed": 40
+          },
+          "readings": {
+            "readings": 503,
+            "landings": 745,
+            "mixed": 36
+          },
+          "landings": {
+            "readings": 512,
+            "landings": 699,
+            "mixed": 26
+          }
+        },
+        "landings_vs_original": {
+          "fewer_landings": 77,
+          "same_landings": 85,
+          "more_landings": 4,
+          "more_readings": 24
+        }
+      },
+      "same": {
+        "models": 21,
+        "paths_per_strategy": 166,
+        "models_losing_distinctions": 2,
+        "models_without_split": 1,
+        "totals": {
+          "original": {
+            "readings": 496,
+            "landings": 828,
+            "mixed": 0
+          },
+          "readings": {
+            "readings": 494,
+            "landings": 760,
+            "mixed": 0
+          },
+          "landings": {
+            "readings": 502,
+            "landings": 707,
+            "mixed": 0
+          }
+        },
+        "landings_vs_original": {
+          "fewer_landings": 80,
+          "same_landings": 80,
+          "more_landings": 6,
+          "more_readings": 22
+        }
+      },
+      "top": {
+        "models": 21,
+        "paths_per_strategy": 166,
+        "models_losing_distinctions": 3,
+        "models_without_split": 1,
+        "totals": {
+          "original": {
+            "readings": 478,
+            "landings": 807,
+            "mixed": 0
+          },
+          "readings": {
+            "readings": 476,
+            "landings": 719,
+            "mixed": 0
+          },
+          "landings": {
+            "readings": 483,
+            "landings": 670,
+            "mixed": 0
+          }
+        },
+        "landings_vs_original": {
+          "fewer_landings": 77,
+          "same_landings": 84,
+          "more_landings": 5,
+          "more_readings": 21
+        }
+      },
+      "bottom": {
+        "models": 21,
+        "paths_per_strategy": 166,
+        "models_losing_distinctions": 20,
+        "models_without_split": 14,
+        "totals": {
+          "original": {
+            "readings": 203,
+            "landings": 335,
+            "mixed": 0
+          },
+          "readings": {
+            "readings": 203,
+            "landings": 327,
+            "mixed": 0
+          },
+          "landings": {
+            "readings": 208,
+            "landings": 308,
+            "mixed": 0
+          }
+        },
+        "landings_vs_original": {
+          "fewer_landings": 20,
+          "same_landings": 146,
+          "more_landings": 0,
+          "more_readings": 12
+        }
+      }
+    }
+  },
+  "models": [
+    {
+      "title": "BAT · 四点原板",
+      "model": "e98a65def664cd190caeed202d41ec30764e6fb3d267147632c95d8eaee012e5",
+      "hypotheses": 7,
+      "before": 6,
+      "access": {
+        "both": {
+          "after": 6,
+          "lost": 0,
+          "available": 13,
+          "scores": {
+            "original": [
+              3,
+              18,
+              29,
+              0
+            ],
+            "readings": [
+              3,
+              18,
+              29,
+              0
+            ],
+            "landings": [
+              3,
+              19,
+              26,
+              0
+            ]
+          },
+          "comparison": {
+            "fewer_landings": 3,
+            "same_landings": 3,
+            "more_landings": 1,
+            "more_readings": 3
+          },
+          "profile_sha256": "27a31b83c6d478b69ed8cf9329a42d6c1f06ede7e8307eb5d70daf3753411502",
+          "fixed": {
+            "hold": [
+              "C2.1",
+              1
+            ],
+            "classes": 6,
+            "profile_sha256": "d127a51b1789c46184574c5919338c440448da2b34e5fff80b5cb56d2393181e"
+          }
+        },
+        "same": {
+          "after": 6,
+          "lost": 0,
+          "available": 7,
+          "scores": {
+            "original": [
+              3,
+              18,
+              29,
+              0
+            ],
+            "readings": [
+              3,
+              18,
+              29,
+              0
+            ],
+            "landings": [
+              3,
+              19,
+              26,
+              0
+            ]
+          },
+          "comparison": {
+            "fewer_landings": 3,
+            "same_landings": 3,
+            "more_landings": 1,
+            "more_readings": 3
+          },
+          "profile_sha256": "5210ba8c20938b66356c522a481d251399576a6e5a6308f6353996f93c2664b6",
+          "fixed": {
+            "hold": [
+              "C2.1",
+              1
+            ],
+            "classes": 6,
+            "profile_sha256": "e7f11ab8dd2b594739a3e332a6b081734aa666d6e711e75452c60513945beea4"
+          }
+        },
+        "top": {
+          "after": 6,
+          "lost": 0,
+          "available": 6,
+          "scores": {
+            "original": [
+              3,
+              18,
+              29,
+              0
+            ],
+            "readings": [
+              3,
+              18,
+              29,
+              0
+            ],
+            "landings": [
+              3,
+              19,
+              26,
+              0
+            ]
+          },
+          "comparison": {
+            "fewer_landings": 3,
+            "same_landings": 3,
+            "more_landings": 1,
+            "more_readings": 3
+          },
+          "profile_sha256": "3f0c8fae3d916f293dbe1d300c7f4fa840a74456eaa0378bdc5df73fa8b8d7fd",
+          "fixed": {
+            "hold": [
+              "C2.1",
+              1
+            ],
+            "classes": 6,
+            "profile_sha256": "16b7541983b37e4dbb5f6af48d243131ec86dcde58a6464910094a287e315989"
+          }
+        },
+        "bottom": {
+          "after": 2,
+          "lost": 10,
+          "available": 1,
+          "scores": {
+            "original": [
+              1,
+              7,
+              14,
+              0
+            ],
+            "readings": [
+              1,
+              7,
+              14,
+              0
+            ],
+            "landings": [
+              1,
+              7,
+              14,
+              0
+            ]
+          },
+          "comparison": {
+            "fewer_landings": 0,
+            "same_landings": 7,
+            "more_landings": 0,
+            "more_readings": 0
+          },
+          "profile_sha256": "70a50ed5fa0c2293262b2c2d8af8ef6d58c5bc2be3b23c7eb157ba7afa5e16ae",
+          "fixed": {
+            "hold": [
+              "J2.1",
+              2
+            ],
+            "classes": 2,
+            "profile_sha256": "3e9cd2510dca11533b6f72017cabf8ff17fbb9412c635b227fd464d3088f2a88"
+          }
+        }
+      }
+    },
+    {
+      "title": "BAT · 增加 PS1",
+      "model": "0d5df43caff802b76e12550e2e82d3bf83ee8dc1bcb3740f33ff99013ee556c4",
+      "hypotheses": 7,
+      "before": 7,
+      "access": {
+        "both": {
+          "after": 7,
+          "lost": 0,
+          "available": 19,
+          "scores": {
+            "original": [
+              3,
+              20,
+              27,
+              0
+            ],
+            "readings": [
+              3,
+              20,
+              27,
+              0
+            ],
+            "landings": [
+              3,
+              20,
+              27,
+              0
+            ]
+          },
+          "comparison": {
+            "fewer_landings": 1,
+            "same_landings": 5,
+            "more_landings": 1,
+            "more_readings": 1
+          },
+          "profile_sha256": "eda1c8afd6d8e1916f0bd62f3f28cebe1353f6b90c1bc6460db276efddaae2a5",
+          "fixed": {
+            "hold": [
+              "C2.1",
+              1
+            ],
+            "classes": 7,
+            "profile_sha256": "2971c6e753ec370d316d0114e22c2a6e06264f2d17b0cfd4ede3115701b39112"
+          }
+        },
+        "same": {
+          "after": 7,
+          "lost": 0,
+          "available": 11,
+          "scores": {
+            "original": [
+              3,
+              20,
+              27,
+              0
+            ],
+            "readings": [
+              3,
+              20,
+              27,
+              0
+            ],
+            "landings": [
+              3,
+              20,
+              27,
+              0
+            ]
+          },
+          "comparison": {
+            "fewer_landings": 1,
+            "same_landings": 5,
+            "more_landings": 1,
+            "more_readings": 1
+          },
+          "profile_sha256": "fa2d48a54ca7de61c138677d505bf74edb1bc56276961378e9e33483a4026034",
+          "fixed": {
+            "hold": [
+              "C2.1",
+              1
+            ],
+            "classes": 7,
+            "profile_sha256": "68670da514e9022d70ef670d4e2926da318d80105e3fce762993de22232b4462"
+          }
+        },
+        "top": {
+          "after": 7,
+          "lost": 0,
+          "available": 10,
+          "scores": {
+            "original": [
+              3,
+              20,
+              27,
+              0
+            ],
+            "readings": [
+              3,
+              20,
+              27,
+              0
+            ],
+            "landings": [
+              3,
+              20,
+              27,
+              0
+            ]
+          },
+          "comparison": {
+            "fewer_landings": 1,
+            "same_landings": 5,
+            "more_landings": 1,
+            "more_readings": 1
+          },
+          "profile_sha256": "8ea7b7f93c6ded5f6e2a1908f87c5d553ac50d30777e3e07ca9b3cbbf0017455",
+          "fixed": {
+            "hold": [
+              "C2.1",
+              1
+            ],
+            "classes": 7,
+            "profile_sha256": "2b26d0da896157b5cd640dc917d68e0ee6169ce71fcd64cb0e0687cd0c18dbd3"
+          }
+        },
+        "bottom": {
+          "after": 2,
+          "lost": 11,
+          "available": 1,
+          "scores": {
+            "original": [
+              1,
+              7,
+              14,
+              0
+            ],
+            "readings": [
+              1,
+              7,
+              14,
+              0
+            ],
+            "landings": [
+              1,
+              7,
+              14,
+              0
+            ]
+          },
+          "comparison": {
+            "fewer_landings": 0,
+            "same_landings": 7,
+            "more_landings": 0,
+            "more_readings": 0
+          },
+          "profile_sha256": "9a38f63e5ee6a40c019146f1dbd6ed436fd6a8c42d161a8c3b16f298cc268f01",
+          "fixed": {
+            "hold": [
+              "J2.1",
+              2
+            ],
+            "classes": 2,
+            "profile_sha256": "a82841033c82c2f45a9a098c3e5ac792f1ad64ab188970dc1b7efc497448f7d2"
+          }
+        }
+      }
+    },
+    {
+      "title": "STAR · 三支路",
+      "model": "1a44ee00169fd3db7cbdf8f073f2e4d3deacbf86bed6814af7a4136e6fd19e32",
+      "hypotheses": 4,
+      "before": 4,
+      "access": {
+        "both": {
+          "after": 4,
+          "lost": 0,
+          "available": 3,
+          "scores": {
+            "original": [
+              2,
+              8,
+              12,
+              0
+            ],
+            "readings": [
+              2,
+              8,
+              12,
+              0
+            ],
+            "landings": [
+              2,
+              8,
+              12,
+              0
+            ]
+          },
+          "comparison": {
+            "fewer_landings": 0,
+            "same_landings": 4,
+            "more_landings": 0,
+            "more_readings": 0
+          },
+          "profile_sha256": "f538fef1db4e5e2f476eef8ac3c467aace572bbb579ae9313aac5561717a1b42",
+          "fixed": {
+            "hold": [
+              "A1.1",
+              1
+            ],
+            "classes": 4,
+            "profile_sha256": "d1cbc008bd30df793b60ba432cd789c791930098bc0b859c5e26f7f87de5c3b5"
+          }
+        },
+        "same": {
+          "after": 4,
+          "lost": 0,
+          "available": 3,
+          "scores": {
+            "original": [
+              2,
+              8,
+              12,
+              0
+            ],
+            "readings": [
+              2,
+              8,
+              12,
+              0
+            ],
+            "landings": [
+              2,
+              8,
+              12,
+              0
+            ]
+          },
+          "comparison": {
+            "fewer_landings": 0,
+            "same_landings": 4,
+            "more_landings": 0,
+            "more_readings": 0
+          },
+          "profile_sha256": "1d2a64ded5cdf757a92060457b3e139ca4bc041d4ce43e566195bf7a36e5fc64",
+          "fixed": {
+            "hold": [
+              "A1.1",
+              1
+            ],
+            "classes": 4,
+            "profile_sha256": "5ded1df68595f5acd60bca1e0aa91e6137e8ca1313393ab39da93bbcfd5593de"
+          }
+        },
+        "top": {
+          "after": 4,
+          "lost": 0,
+          "available": 3,
+          "scores": {
+            "original": [
+              2,
+              8,
+              12,
+              0
+            ],
+            "readings": [
+              2,
+              8,
+              12,
+              0
+            ],
+            "landings": [
+              2,
+              8,
+              12,
+              0
+            ]
+          },
+          "comparison": {
+            "fewer_landings": 0,
+            "same_landings": 4,
+            "more_landings": 0,
+            "more_readings": 0
+          },
+          "profile_sha256": "a8f5c3d43f7fff164a3591fe373f0448457f8039bc742e0811e48f06e73a66c1",
+          "fixed": {
+            "hold": [
+              "A1.1",
+              1
+            ],
+            "classes": 4,
+            "profile_sha256": "77b33bae6e195881c4dc5f88c92a6280dabd20515d364b1d7f43a41963872209"
+          }
+        },
+        "bottom": {
+          "after": 1,
+          "lost": 6,
+          "available": 0,
+          "scores": {
+            "original": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "readings": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "landings": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "comparison": {
+            "fewer_landings": 0,
+            "same_landings": 4,
+            "more_landings": 0,
+            "more_readings": 0
+          },
+          "profile_sha256": "5a67df841d241e20b5893fec3261c4d0bb6062c1ea0d4f476df995922d211035"
+        }
+      }
+    },
+    {
+      "title": "LOOP · 并联盲区",
+      "model": "706c59b0d881aba50e19a8b11206ea3580252a3f8fd12eafa892e6e1abda1d0a",
+      "hypotheses": 3,
+      "before": 1,
+      "access": {
+        "both": {
+          "after": 1,
+          "lost": 0,
+          "available": 1,
+          "scores": {
+            "original": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "readings": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "landings": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "comparison": {
+            "fewer_landings": 0,
+            "same_landings": 3,
+            "more_landings": 0,
+            "more_readings": 0
+          },
+          "profile_sha256": "d9df858b0ed5bdc2097794228453131b880d34690fac98063a8670f10ee4876f",
+          "fixed": {
+            "hold": [
+              "A3.1",
+              1
+            ],
+            "classes": 1,
+            "profile_sha256": "c1442d12101fd6e5fa9825298d4aa286ea68c9a3d138ea4a18bbc021f1609912"
+          }
+        },
+        "same": {
+          "after": 1,
+          "lost": 0,
+          "available": 1,
+          "scores": {
+            "original": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "readings": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "landings": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "comparison": {
+            "fewer_landings": 0,
+            "same_landings": 3,
+            "more_landings": 0,
+            "more_readings": 0
+          },
+          "profile_sha256": "06afee2f4c3f85b2ebe160570ca86631bca07b9b68c9cb0990dc14505ef758aa",
+          "fixed": {
+            "hold": [
+              "A3.1",
+              1
+            ],
+            "classes": 1,
+            "profile_sha256": "cd5c99382240739023ff835495c53c85d19ab7ca39613eacb6b9be3f9bf35f7e"
+          }
+        },
+        "top": {
+          "after": 1,
+          "lost": 0,
+          "available": 1,
+          "scores": {
+            "original": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "readings": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "landings": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "comparison": {
+            "fewer_landings": 0,
+            "same_landings": 3,
+            "more_landings": 0,
+            "more_readings": 0
+          },
+          "profile_sha256": "3b4040f864d7b4f8225bfdeb81563f7a689805fe01bd8d107ed0270e2968de32",
+          "fixed": {
+            "hold": [
+              "A3.1",
+              1
+            ],
+            "classes": 1,
+            "profile_sha256": "9f98c976b01d433d9f53164eea476c9e04d1d0ed26de48de7596beeacb033ae5"
+          }
+        },
+        "bottom": {
+          "after": 1,
+          "lost": 0,
+          "available": 0,
+          "scores": {
+            "original": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "readings": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "landings": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "comparison": {
+            "fewer_landings": 0,
+            "same_landings": 3,
+            "more_landings": 0,
+            "more_readings": 0
+          },
+          "profile_sha256": "b4439e022e8e5513ad481fa31ffb8960e2c901cda5a41bcfa73fa42ae5299593"
+        }
+      }
+    },
+    {
+      "title": "LINK · 跨层原板",
+      "model": "122e03a7959a24137dad313b44235cf6ab20d74fc25143bf601534b475606bc5",
+      "hypotheses": 7,
+      "before": 6,
+      "access": {
+        "both": {
+          "after": 6,
+          "lost": 0,
+          "available": 6,
+          "scores": {
+            "original": [
+              3,
+              18,
+              29,
+              13
+            ],
+            "readings": [
+              3,
+              18,
+              29,
+              13
+            ],
+            "landings": [
+              3,
+              19,
+              26,
+              7
+            ]
+          },
+          "comparison": {
+            "fewer_landings": 2,
+            "same_landings": 5,
+            "more_landings": 0,
+            "more_readings": 2
+          },
+          "profile_sha256": "ea21207282526d152aab05751d830a068e20fbe537f0d19a24361fbe33e72572",
+          "fixed": {
+            "hold": [
+              "A2.1",
+              1
+            ],
+            "classes": 6,
+            "profile_sha256": "237530ce9f566f9ef77408a9d08ab61c472ec9ea14e365dc154bae44af19b9bd"
+          }
+        },
+        "same": {
+          "after": 3,
+          "lost": 4,
+          "available": 2,
+          "scores": {
+            "original": [
+              2,
+              12,
+              24,
+              0
+            ],
+            "readings": [
+              2,
+              12,
+              24,
+              0
+            ],
+            "landings": [
+              2,
+              12,
+              24,
+              0
+            ]
+          },
+          "comparison": {
+            "fewer_landings": 0,
+            "same_landings": 7,
+            "more_landings": 0,
+            "more_readings": 0
+          },
+          "profile_sha256": "833e97faa3d07d699c166445ec7a819fa2c9a6423db47481cc7f5f8d4b105c00",
+          "fixed": {
+            "hold": [
+              "A2.1",
+              1
+            ],
+            "classes": 2,
+            "profile_sha256": "c8a1f1ceec1e4e3e5bd52e2df1e96ba414cdc1538fe00336d490ecfbe1bf099e"
+          }
+        },
+        "top": {
+          "after": 2,
+          "lost": 10,
+          "available": 1,
+          "scores": {
+            "original": [
+              1,
+              7,
+              14,
+              0
+            ],
+            "readings": [
+              1,
+              7,
+              14,
+              0
+            ],
+            "landings": [
+              1,
+              7,
+              14,
+              0
+            ]
+          },
+          "comparison": {
+            "fewer_landings": 0,
+            "same_landings": 7,
+            "more_landings": 0,
+            "more_readings": 0
+          },
+          "profile_sha256": "1bce675f23d1a6a5c21cf5cfb9403756cdd3c611b1429bf49e5a7829bf3478c2",
+          "fixed": {
+            "hold": [
+              "A2.1",
+              1
+            ],
+            "classes": 2,
+            "profile_sha256": "acfd53b225ae93d6c863bf7f61382b288da740a79f50bce58b8b096847347506"
+          }
+        },
+        "bottom": {
+          "after": 2,
+          "lost": 10,
+          "available": 1,
+          "scores": {
+            "original": [
+              1,
+              7,
+              14,
+              0
+            ],
+            "readings": [
+              1,
+              7,
+              14,
+              0
+            ],
+            "landings": [
+              1,
+              7,
+              14,
+              0
+            ]
+          },
+          "comparison": {
+            "fewer_landings": 0,
+            "same_landings": 7,
+            "more_landings": 0,
+            "more_readings": 0
+          },
+          "profile_sha256": "f711a21b6b2c321b0f1193c547978f7a3aa641d5fe663b708b11f2772f4d905f",
+          "fixed": {
+            "hold": [
+              "C2.1",
+              2
+            ],
+            "classes": 2,
+            "profile_sha256": "a13bbef85a7a7f7bb79576a5a26f1b0d2afb967b06338957cc950f2d78c98ceb"
+          }
+        }
+      }
+    },
+    {
+      "title": "LINK · 增加 PS1",
+      "model": "8dc1ef5d92eafa07932f38816ec3fbd844de0a1dae2c3fc6a6ce2f657baf39b1",
+      "hypotheses": 7,
+      "before": 7,
+      "access": {
+        "both": {
+          "after": 7,
+          "lost": 0,
+          "available": 10,
+          "scores": {
+            "original": [
+              3,
+              20,
+              27,
+              11
+            ],
+            "readings": [
+              3,
+              20,
+              27,
+              11
+            ],
+            "landings": [
+              3,
+              20,
+              27,
+              11
+            ]
+          },
+          "comparison": {
+            "fewer_landings": 0,
+            "same_landings": 7,
+            "more_landings": 0,
+            "more_readings": 0
+          },
+          "profile_sha256": "55bd28596471b96fd7e2fd809295f60c022bc24b8a7ff01fc28d4df83d283e10",
+          "fixed": {
+            "hold": [
+              "A2.1",
+              1
+            ],
+            "classes": 7,
+            "profile_sha256": "a385b1d5b8a2f6ee27114ed2dc5d532c223bf8cb2f353df2fa6707b7e1c869ce"
+          }
+        },
+        "same": {
+          "after": 5,
+          "lost": 2,
+          "available": 4,
+          "scores": {
+            "original": [
+              3,
+              17,
+              32,
+              0
+            ],
+            "readings": [
+              3,
+              17,
+              29,
+              0
+            ],
+            "landings": [
+              3,
+              17,
+              29,
+              0
+            ]
+          },
+          "comparison": {
+            "fewer_landings": 5,
+            "same_landings": 0,
+            "more_landings": 2,
+            "more_readings": 2
+          },
+          "profile_sha256": "b1bededce1b73307c6d2a60c4f7d5508e78049d26983628ddfaf024f0978038f",
+          "fixed": {
+            "hold": [
+              "A2.1",
+              1
+            ],
+            "classes": 4,
+            "profile_sha256": "33fcbf548e7bf3ad7dc80f60dd86b69d68863b0a3854530800c35ae27eb6a9ee"
+          }
+        },
+        "top": {
+          "after": 4,
+          "lost": 6,
+          "available": 3,
+          "scores": {
+            "original": [
+              2,
+              14,
+              21,
+              0
+            ],
+            "readings": [
+              2,
+              14,
+              21,
+              0
+            ],
+            "landings": [
+              2,
+              14,
+              21,
+              0
+            ]
+          },
+          "comparison": {
+            "fewer_landings": 0,
+            "same_landings": 7,
+            "more_landings": 0,
+            "more_readings": 0
+          },
+          "profile_sha256": "bb6409224eff47c61a2e9081fda37eb9ee09e45f79fe2abe9af3b2236871630e",
+          "fixed": {
+            "hold": [
+              "A2.1",
+              1
+            ],
+            "classes": 4,
+            "profile_sha256": "6f9edf4eac30924204d73d20329c18d2ff13461eddb4e9869309da9db838f652"
+          }
+        },
+        "bottom": {
+          "after": 2,
+          "lost": 11,
+          "available": 1,
+          "scores": {
+            "original": [
+              1,
+              7,
+              14,
+              0
+            ],
+            "readings": [
+              1,
+              7,
+              14,
+              0
+            ],
+            "landings": [
+              1,
+              7,
+              14,
+              0
+            ]
+          },
+          "comparison": {
+            "fewer_landings": 0,
+            "same_landings": 7,
+            "more_landings": 0,
+            "more_readings": 0
+          },
+          "profile_sha256": "6e65e9b15c24cf89a30fc49ac7693a6e2a23be45c6b5f3172d405c463b8db660",
+          "fixed": {
+            "hold": [
+              "C2.1",
+              2
+            ],
+            "classes": 2,
+            "profile_sha256": "63f1c29cc4264cddf14bcc09579cc29e24720ca72f03ef0f1709f28ad4a28fad"
+          }
+        }
+      }
+    },
+    {
+      "title": "BAT · 新增反例 T2",
+      "model": "4280d167d4e9785fb5e532bf04c0f2e74dd6824316b1d5a5c4ecbb1a42a654a4",
+      "hypotheses": 8,
+      "before": 7,
+      "access": {
+        "both": {
+          "after": 7,
+          "lost": 0,
+          "available": 19,
+          "scores": {
+            "original": [
+              3,
+              23,
+              31,
+              0
+            ],
+            "readings": [
+              3,
+              23,
+              31,
+              0
+            ],
+            "landings": [
+              3,
+              23,
+              31,
+              0
+            ]
+          },
+          "comparison": {
+            "fewer_landings": 1,
+            "same_landings": 6,
+            "more_landings": 1,
+            "more_readings": 1
+          },
+          "profile_sha256": "078fc40c352cddde3c5e42d9918619221054c5b28b2cc2fe2e4d8629b27ba917",
+          "fixed": {
+            "hold": [
+              "C2.1",
+              1
+            ],
+            "classes": 7,
+            "profile_sha256": "d9c6f522ca86bd982447ecd46a0d35977a6ed86b2cc2cd70645dcd476ec07a9a"
+          }
+        },
+        "same": {
+          "after": 7,
+          "lost": 0,
+          "available": 11,
+          "scores": {
+            "original": [
+              3,
+              23,
+              31,
+              0
+            ],
+            "readings": [
+              3,
+              23,
+              31,
+              0
+            ],
+            "landings": [
+              3,
+              23,
+              31,
+              0
+            ]
+          },
+          "comparison": {
+            "fewer_landings": 1,
+            "same_landings": 6,
+            "more_landings": 1,
+            "more_readings": 1
+          },
+          "profile_sha256": "a6da26c3e2e4332586b5a83b882a9722bf4b00df6461f31c3a4e4ae6aedd0bc6",
+          "fixed": {
+            "hold": [
+              "C2.1",
+              1
+            ],
+            "classes": 7,
+            "profile_sha256": "3fe650aa2f08b76d100d473d99617314f2a42a992b6fe9275ed65a6f8d4985af"
+          }
+        },
+        "top": {
+          "after": 7,
+          "lost": 0,
+          "available": 10,
+          "scores": {
+            "original": [
+              3,
+              23,
+              31,
+              0
+            ],
+            "readings": [
+              3,
+              23,
+              31,
+              0
+            ],
+            "landings": [
+              3,
+              23,
+              31,
+              0
+            ]
+          },
+          "comparison": {
+            "fewer_landings": 1,
+            "same_landings": 6,
+            "more_landings": 1,
+            "more_readings": 1
+          },
+          "profile_sha256": "7539c9cb1ff92c001b37285c48ae67c2c0ce855cf4943b2f11da0af69a00d816",
+          "fixed": {
+            "hold": [
+              "C2.1",
+              1
+            ],
+            "classes": 7,
+            "profile_sha256": "964e63e34baeb75ae1bbb52b31b66caa73e5bfb13fd5bb8c7d0926e88d10c759"
+          }
+        },
+        "bottom": {
+          "after": 2,
+          "lost": 15,
+          "available": 1,
+          "scores": {
+            "original": [
+              1,
+              8,
+              16,
+              0
+            ],
+            "readings": [
+              1,
+              8,
+              16,
+              0
+            ],
+            "landings": [
+              1,
+              8,
+              16,
+              0
+            ]
+          },
+          "comparison": {
+            "fewer_landings": 0,
+            "same_landings": 8,
+            "more_landings": 0,
+            "more_readings": 0
+          },
+          "profile_sha256": "9d3e44b6aa446c288d3b8c811a9a966d8c544ea7c1cf60c8e5533fb2515f0069",
+          "fixed": {
+            "hold": [
+              "J2.1",
+              2
+            ],
+            "classes": 2,
+            "profile_sha256": "db830c882cfbf2210773d4a504868565339fb0cd843526547650b68eeee17508"
+          }
+        }
+      }
+    },
+    {
+      "title": "BUF · 自动取样",
+      "model": "e48c4c90f013d3d56bffda21742050cee942cdf3648fd7d6d9967f6920c67d72",
+      "hypotheses": 7,
+      "before": 4,
+      "access": {
+        "both": {
+          "after": 4,
+          "lost": 0,
+          "available": 3,
+          "scores": {
+            "original": [
+              2,
+              14,
+              21,
+              0
+            ],
+            "readings": [
+              2,
+              14,
+              21,
+              0
+            ],
+            "landings": [
+              2,
+              14,
+              21,
+              0
+            ]
+          },
+          "comparison": {
+            "fewer_landings": 0,
+            "same_landings": 7,
+            "more_landings": 0,
+            "more_readings": 0
+          },
+          "profile_sha256": "d05eb352a475fa78f8e298bf2408b28cd8206d6de1417cfbd3aa166d3029e52b",
+          "fixed": {
+            "hold": [
+              "R6.1",
+              1
+            ],
+            "classes": 4,
+            "profile_sha256": "02f32d98fc0196efdbaf2c06d673d7754759353dc18d8f2460a349e6b0a07bc4"
+          }
+        },
+        "same": {
+          "after": 4,
+          "lost": 0,
+          "available": 3,
+          "scores": {
+            "original": [
+              2,
+              14,
+              21,
+              0
+            ],
+            "readings": [
+              2,
+              14,
+              21,
+              0
+            ],
+            "landings": [
+              2,
+              14,
+              21,
+              0
+            ]
+          },
+          "comparison": {
+            "fewer_landings": 0,
+            "same_landings": 7,
+            "more_landings": 0,
+            "more_readings": 0
+          },
+          "profile_sha256": "90ac53acec32aea6cbc862c71b6add0061ebea98b405bed012d1e0d4397fe47b",
+          "fixed": {
+            "hold": [
+              "R6.1",
+              1
+            ],
+            "classes": 4,
+            "profile_sha256": "78a6a9a2a752b0cc3ce67a6551f203cda1c04f08b80796040c9d8292a48616f5"
+          }
+        },
+        "top": {
+          "after": 4,
+          "lost": 0,
+          "available": 3,
+          "scores": {
+            "original": [
+              2,
+              14,
+              21,
+              0
+            ],
+            "readings": [
+              2,
+              14,
+              21,
+              0
+            ],
+            "landings": [
+              2,
+              14,
+              21,
+              0
+            ]
+          },
+          "comparison": {
+            "fewer_landings": 0,
+            "same_landings": 7,
+            "more_landings": 0,
+            "more_readings": 0
+          },
+          "profile_sha256": "541b920adb7053679bb6ae651c95e284a0ce9c28ec1f3a1069ce6886388cfc48",
+          "fixed": {
+            "hold": [
+              "R6.1",
+              1
+            ],
+            "classes": 4,
+            "profile_sha256": "d239ffcc8e25df800c4adcb8e77db56f9cbdce59c7178608197cb1498b889e6d"
+          }
+        },
+        "bottom": {
+          "after": 1,
+          "lost": 15,
+          "available": 0,
+          "scores": {
+            "original": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "readings": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "landings": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "comparison": {
+            "fewer_landings": 0,
+            "same_landings": 7,
+            "more_landings": 0,
+            "more_readings": 0
+          },
+          "profile_sha256": "b05a135ff9319073d5891e5cc37aeb4b680e84d0dbd3d72c20459b059c3d9eeb"
+        }
+      }
+    },
+    {
+      "title": "CC1 · 自动取样",
+      "model": "15fb84ed8f6b23cd26bd6230242ff37d1be44280b881327e58c57178125870bd",
+      "hypotheses": 2,
+      "before": 2,
+      "access": {
+        "both": {
+          "after": 2,
+          "lost": 0,
+          "available": 1,
+          "scores": {
+            "original": [
+              1,
+              2,
+              4,
+              0
+            ],
+            "readings": [
+              1,
+              2,
+              4,
+              0
+            ],
+            "landings": [
+              1,
+              2,
+              4,
+              0
+            ]
+          },
+          "comparison": {
+            "fewer_landings": 0,
+            "same_landings": 2,
+            "more_landings": 0,
+            "more_readings": 0
+          },
+          "profile_sha256": "f56e7531695cb2c655dfad30eea368984f85232441e0d88e65d274a7ab30a335",
+          "fixed": {
+            "hold": [
+              "J1.A5",
+              1
+            ],
+            "classes": 2,
+            "profile_sha256": "5f79a5efebf5488d8dba9f126ce375661bda6c1409c2e09180e6791396bdd964"
+          }
+        },
+        "same": {
+          "after": 2,
+          "lost": 0,
+          "available": 1,
+          "scores": {
+            "original": [
+              1,
+              2,
+              4,
+              0
+            ],
+            "readings": [
+              1,
+              2,
+              4,
+              0
+            ],
+            "landings": [
+              1,
+              2,
+              4,
+              0
+            ]
+          },
+          "comparison": {
+            "fewer_landings": 0,
+            "same_landings": 2,
+            "more_landings": 0,
+            "more_readings": 0
+          },
+          "profile_sha256": "340284dff4031b3fdc3764b143c0fd7f17e9f2b6e567e9e03f491c7e5744359c",
+          "fixed": {
+            "hold": [
+              "J1.A5",
+              1
+            ],
+            "classes": 2,
+            "profile_sha256": "b3962a659964ff9d54602dbb42ac51052ccfe2fc0f591d2c7efc8969f162e80c"
+          }
+        },
+        "top": {
+          "after": 2,
+          "lost": 0,
+          "available": 1,
+          "scores": {
+            "original": [
+              1,
+              2,
+              4,
+              0
+            ],
+            "readings": [
+              1,
+              2,
+              4,
+              0
+            ],
+            "landings": [
+              1,
+              2,
+              4,
+              0
+            ]
+          },
+          "comparison": {
+            "fewer_landings": 0,
+            "same_landings": 2,
+            "more_landings": 0,
+            "more_readings": 0
+          },
+          "profile_sha256": "be0c5fab65dac43d50b3aaffa2cd55b477c8a83a6f55bbdeead714c15f80a540",
+          "fixed": {
+            "hold": [
+              "J1.A5",
+              1
+            ],
+            "classes": 2,
+            "profile_sha256": "6173f154053a60f4c1f9fd3ea46fac2a7e67226bbc73f82ab827c0a0d9d8dff4"
+          }
+        },
+        "bottom": {
+          "after": 1,
+          "lost": 1,
+          "available": 0,
+          "scores": {
+            "original": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "readings": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "landings": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "comparison": {
+            "fewer_landings": 0,
+            "same_landings": 2,
+            "more_landings": 0,
+            "more_readings": 0
+          },
+          "profile_sha256": "a7df8e3b309b6f07bd482f013ac47f44d489b72e609563b09a689feea992708f"
+        }
+      }
+    },
+    {
+      "title": "CC2 · 自动取样",
+      "model": "56a1df7547d7f4005ecd52300264d45e7491bf85c5c8d7de2ab3967697feeb19",
+      "hypotheses": 2,
+      "before": 2,
+      "access": {
+        "both": {
+          "after": 2,
+          "lost": 0,
+          "available": 1,
+          "scores": {
+            "original": [
+              1,
+              2,
+              4,
+              0
+            ],
+            "readings": [
+              1,
+              2,
+              4,
+              0
+            ],
+            "landings": [
+              1,
+              2,
+              4,
+              0
+            ]
+          },
+          "comparison": {
+            "fewer_landings": 0,
+            "same_landings": 2,
+            "more_landings": 0,
+            "more_readings": 0
+          },
+          "profile_sha256": "f56e7531695cb2c655dfad30eea368984f85232441e0d88e65d274a7ab30a335",
+          "fixed": {
+            "hold": [
+              "J1.B5",
+              1
+            ],
+            "classes": 2,
+            "profile_sha256": "0938a9a018ae2331889d31180cf2218b6a032cea42d99da94049b9c26749896d"
+          }
+        },
+        "same": {
+          "after": 2,
+          "lost": 0,
+          "available": 1,
+          "scores": {
+            "original": [
+              1,
+              2,
+              4,
+              0
+            ],
+            "readings": [
+              1,
+              2,
+              4,
+              0
+            ],
+            "landings": [
+              1,
+              2,
+              4,
+              0
+            ]
+          },
+          "comparison": {
+            "fewer_landings": 0,
+            "same_landings": 2,
+            "more_landings": 0,
+            "more_readings": 0
+          },
+          "profile_sha256": "340284dff4031b3fdc3764b143c0fd7f17e9f2b6e567e9e03f491c7e5744359c",
+          "fixed": {
+            "hold": [
+              "J1.B5",
+              1
+            ],
+            "classes": 2,
+            "profile_sha256": "251f5b85bd884db6fb00366a04efe80436c744f42971c13621db27bdd59ca673"
+          }
+        },
+        "top": {
+          "after": 2,
+          "lost": 0,
+          "available": 1,
+          "scores": {
+            "original": [
+              1,
+              2,
+              4,
+              0
+            ],
+            "readings": [
+              1,
+              2,
+              4,
+              0
+            ],
+            "landings": [
+              1,
+              2,
+              4,
+              0
+            ]
+          },
+          "comparison": {
+            "fewer_landings": 0,
+            "same_landings": 2,
+            "more_landings": 0,
+            "more_readings": 0
+          },
+          "profile_sha256": "be0c5fab65dac43d50b3aaffa2cd55b477c8a83a6f55bbdeead714c15f80a540",
+          "fixed": {
+            "hold": [
+              "J1.B5",
+              1
+            ],
+            "classes": 2,
+            "profile_sha256": "5b5e86dc425e3cb3338a67f6f87099145d30a7db36ed840165a64c10e97fa9b1"
+          }
+        },
+        "bottom": {
+          "after": 1,
+          "lost": 1,
+          "available": 0,
+          "scores": {
+            "original": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "readings": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "landings": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "comparison": {
+            "fewer_landings": 0,
+            "same_landings": 2,
+            "more_landings": 0,
+            "more_readings": 0
+          },
+          "profile_sha256": "a7df8e3b309b6f07bd482f013ac47f44d489b72e609563b09a689feea992708f"
+        }
+      }
+    },
+    {
+      "title": "CLK · 自动取样",
+      "model": "5285a3cbc4c9020e692cd12788cae7d365e8eca3c70d4d1e9e30a809baa1d779",
+      "hypotheses": 2,
+      "before": 2,
+      "access": {
+        "both": {
+          "after": 2,
+          "lost": 0,
+          "available": 1,
+          "scores": {
+            "original": [
+              1,
+              2,
+              4,
+              0
+            ],
+            "readings": [
+              1,
+              2,
+              4,
+              0
+            ],
+            "landings": [
+              1,
+              2,
+              4,
+              0
+            ]
+          },
+          "comparison": {
+            "fewer_landings": 0,
+            "same_landings": 2,
+            "more_landings": 0,
+            "more_readings": 0
+          },
+          "profile_sha256": "f56e7531695cb2c655dfad30eea368984f85232441e0d88e65d274a7ab30a335",
+          "fixed": {
+            "hold": [
+              "R5.1",
+              1
+            ],
+            "classes": 2,
+            "profile_sha256": "a58170552b8691ec94a5c6164a8f374c3cbe176db9c981bbefadcfd1d4403bde"
+          }
+        },
+        "same": {
+          "after": 2,
+          "lost": 0,
+          "available": 1,
+          "scores": {
+            "original": [
+              1,
+              2,
+              4,
+              0
+            ],
+            "readings": [
+              1,
+              2,
+              4,
+              0
+            ],
+            "landings": [
+              1,
+              2,
+              4,
+              0
+            ]
+          },
+          "comparison": {
+            "fewer_landings": 0,
+            "same_landings": 2,
+            "more_landings": 0,
+            "more_readings": 0
+          },
+          "profile_sha256": "340284dff4031b3fdc3764b143c0fd7f17e9f2b6e567e9e03f491c7e5744359c",
+          "fixed": {
+            "hold": [
+              "R5.1",
+              1
+            ],
+            "classes": 2,
+            "profile_sha256": "208841eb33666920ec2ba51b488b24868da3275c18bbe99b1b6f343ff0f69562"
+          }
+        },
+        "top": {
+          "after": 2,
+          "lost": 0,
+          "available": 1,
+          "scores": {
+            "original": [
+              1,
+              2,
+              4,
+              0
+            ],
+            "readings": [
+              1,
+              2,
+              4,
+              0
+            ],
+            "landings": [
+              1,
+              2,
+              4,
+              0
+            ]
+          },
+          "comparison": {
+            "fewer_landings": 0,
+            "same_landings": 2,
+            "more_landings": 0,
+            "more_readings": 0
+          },
+          "profile_sha256": "be0c5fab65dac43d50b3aaffa2cd55b477c8a83a6f55bbdeead714c15f80a540",
+          "fixed": {
+            "hold": [
+              "R5.1",
+              1
+            ],
+            "classes": 2,
+            "profile_sha256": "d14123d71cb4bd6e26bf92921c2580dfa7cd15cbb515713cee8f094138ef4c0b"
+          }
+        },
+        "bottom": {
+          "after": 1,
+          "lost": 1,
+          "available": 0,
+          "scores": {
+            "original": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "readings": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "landings": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "comparison": {
+            "fewer_landings": 0,
+            "same_landings": 2,
+            "more_landings": 0,
+            "more_readings": 0
+          },
+          "profile_sha256": "a7df8e3b309b6f07bd482f013ac47f44d489b72e609563b09a689feea992708f"
+        }
+      }
+    },
+    {
+      "title": "CTRL · 自动取样",
+      "model": "1f0bcc0e4f5c436ee72b8e98e2283d5d917732cc46d7bacf3c99feea48b76edd",
+      "hypotheses": 2,
+      "before": 2,
+      "access": {
+        "both": {
+          "after": 2,
+          "lost": 0,
+          "available": 1,
+          "scores": {
+            "original": [
+              1,
+              2,
+              4,
+              0
+            ],
+            "readings": [
+              1,
+              2,
+              4,
+              0
+            ],
+            "landings": [
+              1,
+              2,
+              4,
+              0
+            ]
+          },
+          "comparison": {
+            "fewer_landings": 0,
+            "same_landings": 2,
+            "more_landings": 0,
+            "more_readings": 0
+          },
+          "profile_sha256": "f56e7531695cb2c655dfad30eea368984f85232441e0d88e65d274a7ab30a335",
+          "fixed": {
+            "hold": [
+              "C4.1",
+              1
+            ],
+            "classes": 2,
+            "profile_sha256": "564e0a6a9e9eb6925fb5e9681f1c74a54e329a00031f2443bf405b9c5dee1440"
+          }
+        },
+        "same": {
+          "after": 2,
+          "lost": 0,
+          "available": 1,
+          "scores": {
+            "original": [
+              1,
+              2,
+              4,
+              0
+            ],
+            "readings": [
+              1,
+              2,
+              4,
+              0
+            ],
+            "landings": [
+              1,
+              2,
+              4,
+              0
+            ]
+          },
+          "comparison": {
+            "fewer_landings": 0,
+            "same_landings": 2,
+            "more_landings": 0,
+            "more_readings": 0
+          },
+          "profile_sha256": "340284dff4031b3fdc3764b143c0fd7f17e9f2b6e567e9e03f491c7e5744359c",
+          "fixed": {
+            "hold": [
+              "C4.1",
+              1
+            ],
+            "classes": 2,
+            "profile_sha256": "48d791ee9640b05116f3980d066a8af2d31e5bface61091f084d1f53c3e3cbcf"
+          }
+        },
+        "top": {
+          "after": 2,
+          "lost": 0,
+          "available": 1,
+          "scores": {
+            "original": [
+              1,
+              2,
+              4,
+              0
+            ],
+            "readings": [
+              1,
+              2,
+              4,
+              0
+            ],
+            "landings": [
+              1,
+              2,
+              4,
+              0
+            ]
+          },
+          "comparison": {
+            "fewer_landings": 0,
+            "same_landings": 2,
+            "more_landings": 0,
+            "more_readings": 0
+          },
+          "profile_sha256": "be0c5fab65dac43d50b3aaffa2cd55b477c8a83a6f55bbdeead714c15f80a540",
+          "fixed": {
+            "hold": [
+              "C4.1",
+              1
+            ],
+            "classes": 2,
+            "profile_sha256": "87fd86dd1de4ba0ec9e73a8043e1863f2d057d713061a6c7512fee6f221f1d6a"
+          }
+        },
+        "bottom": {
+          "after": 1,
+          "lost": 1,
+          "available": 0,
+          "scores": {
+            "original": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "readings": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "landings": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "comparison": {
+            "fewer_landings": 0,
+            "same_landings": 2,
+            "more_landings": 0,
+            "more_readings": 0
+          },
+          "profile_sha256": "a7df8e3b309b6f07bd482f013ac47f44d489b72e609563b09a689feea992708f"
+        }
+      }
+    },
+    {
+      "title": "LIGHT · 自动取样",
+      "model": "33326c0ab1180f8ab522d12acaf7daaf3e5c14dd83a5461658a3002afc54fa43",
+      "hypotheses": 2,
+      "before": 2,
+      "access": {
+        "both": {
+          "after": 2,
+          "lost": 0,
+          "available": 1,
+          "scores": {
+            "original": [
+              1,
+              2,
+              4,
+              0
+            ],
+            "readings": [
+              1,
+              2,
+              4,
+              0
+            ],
+            "landings": [
+              1,
+              2,
+              4,
+              0
+            ]
+          },
+          "comparison": {
+            "fewer_landings": 0,
+            "same_landings": 2,
+            "more_landings": 0,
+            "more_readings": 0
+          },
+          "profile_sha256": "f56e7531695cb2c655dfad30eea368984f85232441e0d88e65d274a7ab30a335",
+          "fixed": {
+            "hold": [
+              "D2.2",
+              1
+            ],
+            "classes": 2,
+            "profile_sha256": "91f4f6038100210b6835f76605f670779fcc78369aeb413745a95b7b6870ff89"
+          }
+        },
+        "same": {
+          "after": 2,
+          "lost": 0,
+          "available": 1,
+          "scores": {
+            "original": [
+              1,
+              2,
+              4,
+              0
+            ],
+            "readings": [
+              1,
+              2,
+              4,
+              0
+            ],
+            "landings": [
+              1,
+              2,
+              4,
+              0
+            ]
+          },
+          "comparison": {
+            "fewer_landings": 0,
+            "same_landings": 2,
+            "more_landings": 0,
+            "more_readings": 0
+          },
+          "profile_sha256": "340284dff4031b3fdc3764b143c0fd7f17e9f2b6e567e9e03f491c7e5744359c",
+          "fixed": {
+            "hold": [
+              "D2.2",
+              1
+            ],
+            "classes": 2,
+            "profile_sha256": "009d5f564eb4cc53db7cab4e067a93c8c4f8b0ef57040fa6fa1914219af2e7d8"
+          }
+        },
+        "top": {
+          "after": 2,
+          "lost": 0,
+          "available": 1,
+          "scores": {
+            "original": [
+              1,
+              2,
+              4,
+              0
+            ],
+            "readings": [
+              1,
+              2,
+              4,
+              0
+            ],
+            "landings": [
+              1,
+              2,
+              4,
+              0
+            ]
+          },
+          "comparison": {
+            "fewer_landings": 0,
+            "same_landings": 2,
+            "more_landings": 0,
+            "more_readings": 0
+          },
+          "profile_sha256": "be0c5fab65dac43d50b3aaffa2cd55b477c8a83a6f55bbdeead714c15f80a540",
+          "fixed": {
+            "hold": [
+              "D2.2",
+              1
+            ],
+            "classes": 2,
+            "profile_sha256": "dfd133a4ec3f4c2d77d4c1f562a467596da228260bd79489a342f4abe278fb4b"
+          }
+        },
+        "bottom": {
+          "after": 1,
+          "lost": 1,
+          "available": 0,
+          "scores": {
+            "original": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "readings": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "landings": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "comparison": {
+            "fewer_landings": 0,
+            "same_landings": 2,
+            "more_landings": 0,
+            "more_readings": 0
+          },
+          "profile_sha256": "a7df8e3b309b6f07bd482f013ac47f44d489b72e609563b09a689feea992708f"
+        }
+      }
+    },
+    {
+      "title": "PROG · 自动取样",
+      "model": "5ef9ee94b6a64fd0870b5343c2a28b503f90e5f78186ec966906a869e9bac993",
+      "hypotheses": 2,
+      "before": 2,
+      "access": {
+        "both": {
+          "after": 2,
+          "lost": 0,
+          "available": 1,
+          "scores": {
+            "original": [
+              1,
+              2,
+              4,
+              0
+            ],
+            "readings": [
+              1,
+              2,
+              4,
+              0
+            ],
+            "landings": [
+              1,
+              2,
+              4,
+              0
+            ]
+          },
+          "comparison": {
+            "fewer_landings": 0,
+            "same_landings": 2,
+            "more_landings": 0,
+            "more_readings": 0
+          },
+          "profile_sha256": "f56e7531695cb2c655dfad30eea368984f85232441e0d88e65d274a7ab30a335",
+          "fixed": {
+            "hold": [
+              "R3.1",
+              1
+            ],
+            "classes": 2,
+            "profile_sha256": "664b2e7e10a7a98b29be3b9481daa1705b64ee6785402b4b0012a093959bc48f"
+          }
+        },
+        "same": {
+          "after": 2,
+          "lost": 0,
+          "available": 1,
+          "scores": {
+            "original": [
+              1,
+              2,
+              4,
+              0
+            ],
+            "readings": [
+              1,
+              2,
+              4,
+              0
+            ],
+            "landings": [
+              1,
+              2,
+              4,
+              0
+            ]
+          },
+          "comparison": {
+            "fewer_landings": 0,
+            "same_landings": 2,
+            "more_landings": 0,
+            "more_readings": 0
+          },
+          "profile_sha256": "340284dff4031b3fdc3764b143c0fd7f17e9f2b6e567e9e03f491c7e5744359c",
+          "fixed": {
+            "hold": [
+              "R3.1",
+              1
+            ],
+            "classes": 2,
+            "profile_sha256": "023d2d3eb7bf507250e5c6a6187f4dd3e64193438e013428da298298fd38a5d5"
+          }
+        },
+        "top": {
+          "after": 2,
+          "lost": 0,
+          "available": 1,
+          "scores": {
+            "original": [
+              1,
+              2,
+              4,
+              0
+            ],
+            "readings": [
+              1,
+              2,
+              4,
+              0
+            ],
+            "landings": [
+              1,
+              2,
+              4,
+              0
+            ]
+          },
+          "comparison": {
+            "fewer_landings": 0,
+            "same_landings": 2,
+            "more_landings": 0,
+            "more_readings": 0
+          },
+          "profile_sha256": "be0c5fab65dac43d50b3aaffa2cd55b477c8a83a6f55bbdeead714c15f80a540",
+          "fixed": {
+            "hold": [
+              "R3.1",
+              1
+            ],
+            "classes": 2,
+            "profile_sha256": "60256ace45ac9641aaa405cd8ab4f3ccc237cf46c381d17f39ea9d41aafb4fd6"
+          }
+        },
+        "bottom": {
+          "after": 1,
+          "lost": 1,
+          "available": 0,
+          "scores": {
+            "original": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "readings": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "landings": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "comparison": {
+            "fewer_landings": 0,
+            "same_landings": 2,
+            "more_landings": 0,
+            "more_readings": 0
+          },
+          "profile_sha256": "a7df8e3b309b6f07bd482f013ac47f44d489b72e609563b09a689feea992708f"
+        }
+      }
+    },
+    {
+      "title": "RAMP · 自动取样",
+      "model": "ebb3f42779e6661f9d0a2f5c8f47296f715bdad6ded282b4a70245aa5bb8eb7a",
+      "hypotheses": 11,
+      "before": 6,
+      "access": {
+        "both": {
+          "after": 6,
+          "lost": 0,
+          "available": 10,
+          "scores": {
+            "original": [
+              3,
+              27,
+              44,
+              0
+            ],
+            "readings": [
+              3,
+              27,
+              38,
+              0
+            ],
+            "landings": [
+              3,
+              27,
+              38,
+              0
+            ]
+          },
+          "comparison": {
+            "fewer_landings": 6,
+            "same_landings": 5,
+            "more_landings": 0,
+            "more_readings": 0
+          },
+          "profile_sha256": "989a21ef2c3b2fae939da2ae387400cf00c018abfd2531786e20c73f411070b1",
+          "fixed": {
+            "hold": [
+              "C5.1",
+              1
+            ],
+            "classes": 6,
+            "profile_sha256": "addea345b78478ca565617170192422ae2b21b8bfaf1edfc92421c2f21c24e3b"
+          }
+        },
+        "same": {
+          "after": 6,
+          "lost": 0,
+          "available": 10,
+          "scores": {
+            "original": [
+              3,
+              27,
+              44,
+              0
+            ],
+            "readings": [
+              3,
+              27,
+              38,
+              0
+            ],
+            "landings": [
+              3,
+              27,
+              38,
+              0
+            ]
+          },
+          "comparison": {
+            "fewer_landings": 6,
+            "same_landings": 5,
+            "more_landings": 0,
+            "more_readings": 0
+          },
+          "profile_sha256": "93cad121d82cacce1212df2c75a96f34a5b35a1f5ac495336a9f7d6629961b61",
+          "fixed": {
+            "hold": [
+              "C5.1",
+              1
+            ],
+            "classes": 6,
+            "profile_sha256": "3e197765e35721eb62a8204047629810dec5f15e2f7cc0477e68da4963757272"
+          }
+        },
+        "top": {
+          "after": 6,
+          "lost": 0,
+          "available": 10,
+          "scores": {
+            "original": [
+              3,
+              27,
+              44,
+              0
+            ],
+            "readings": [
+              3,
+              27,
+              38,
+              0
+            ],
+            "landings": [
+              3,
+              27,
+              38,
+              0
+            ]
+          },
+          "comparison": {
+            "fewer_landings": 6,
+            "same_landings": 5,
+            "more_landings": 0,
+            "more_readings": 0
+          },
+          "profile_sha256": "c6f9631ca4b71f5c6b467b7653e73fdf8604f14061ac26375bb39c99dea4f133",
+          "fixed": {
+            "hold": [
+              "C5.1",
+              1
+            ],
+            "classes": 6,
+            "profile_sha256": "44d456c86434a2b7bf8a0d9bf6d6531366b12daada021400e4034968c0fd9f07"
+          }
+        },
+        "bottom": {
+          "after": 1,
+          "lost": 48,
+          "available": 0,
+          "scores": {
+            "original": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "readings": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "landings": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "comparison": {
+            "fewer_landings": 0,
+            "same_landings": 11,
+            "more_landings": 0,
+            "more_readings": 0
+          },
+          "profile_sha256": "d08606c4a95ab289698b4071c5e99babf9ae95162e85312f21eb2b03c7551a91"
+        }
+      }
+    },
+    {
+      "title": "RED · 自动取样",
+      "model": "fe8dc3bde0c8b485b309b645adf78c6f0ebd81ea647eabe55bcf8a14e5ffc5a8",
+      "hypotheses": 2,
+      "before": 2,
+      "access": {
+        "both": {
+          "after": 2,
+          "lost": 0,
+          "available": 1,
+          "scores": {
+            "original": [
+              1,
+              2,
+              4,
+              0
+            ],
+            "readings": [
+              1,
+              2,
+              4,
+              0
+            ],
+            "landings": [
+              1,
+              2,
+              4,
+              0
+            ]
+          },
+          "comparison": {
+            "fewer_landings": 0,
+            "same_landings": 2,
+            "more_landings": 0,
+            "more_readings": 0
+          },
+          "profile_sha256": "f56e7531695cb2c655dfad30eea368984f85232441e0d88e65d274a7ab30a335",
+          "fixed": {
+            "hold": [
+              "D1.2",
+              1
+            ],
+            "classes": 2,
+            "profile_sha256": "149436aeac0c16c4c8735cd22300b995fde9d5c9cee247762224be60dff11973"
+          }
+        },
+        "same": {
+          "after": 2,
+          "lost": 0,
+          "available": 1,
+          "scores": {
+            "original": [
+              1,
+              2,
+              4,
+              0
+            ],
+            "readings": [
+              1,
+              2,
+              4,
+              0
+            ],
+            "landings": [
+              1,
+              2,
+              4,
+              0
+            ]
+          },
+          "comparison": {
+            "fewer_landings": 0,
+            "same_landings": 2,
+            "more_landings": 0,
+            "more_readings": 0
+          },
+          "profile_sha256": "340284dff4031b3fdc3764b143c0fd7f17e9f2b6e567e9e03f491c7e5744359c",
+          "fixed": {
+            "hold": [
+              "D1.2",
+              1
+            ],
+            "classes": 2,
+            "profile_sha256": "dad8277edddab018d538d63069b175e12d305374d7b486c118dd2a62b6f2108a"
+          }
+        },
+        "top": {
+          "after": 2,
+          "lost": 0,
+          "available": 1,
+          "scores": {
+            "original": [
+              1,
+              2,
+              4,
+              0
+            ],
+            "readings": [
+              1,
+              2,
+              4,
+              0
+            ],
+            "landings": [
+              1,
+              2,
+              4,
+              0
+            ]
+          },
+          "comparison": {
+            "fewer_landings": 0,
+            "same_landings": 2,
+            "more_landings": 0,
+            "more_readings": 0
+          },
+          "profile_sha256": "be0c5fab65dac43d50b3aaffa2cd55b477c8a83a6f55bbdeead714c15f80a540",
+          "fixed": {
+            "hold": [
+              "D1.2",
+              1
+            ],
+            "classes": 2,
+            "profile_sha256": "ee50e5df198efb0a62fb6c321c152a0bfcefa07062c7b4dc0101a7f6f2234f2b"
+          }
+        },
+        "bottom": {
+          "after": 1,
+          "lost": 1,
+          "available": 0,
+          "scores": {
+            "original": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "readings": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "landings": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "comparison": {
+            "fewer_landings": 0,
+            "same_landings": 2,
+            "more_landings": 0,
+            "more_readings": 0
+          },
+          "profile_sha256": "a7df8e3b309b6f07bd482f013ac47f44d489b72e609563b09a689feea992708f"
+        }
+      }
+    },
+    {
+      "title": "STAT · 自动取样",
+      "model": "513a779442508015fe237a124ba202a7e07dd56332b6430f76fb7d8a347bedc7",
+      "hypotheses": 6,
+      "before": 2,
+      "access": {
+        "both": {
+          "after": 2,
+          "lost": 0,
+          "available": 1,
+          "scores": {
+            "original": [
+              1,
+              6,
+              12,
+              0
+            ],
+            "readings": [
+              1,
+              6,
+              12,
+              0
+            ],
+            "landings": [
+              1,
+              6,
+              12,
+              0
+            ]
+          },
+          "comparison": {
+            "fewer_landings": 0,
+            "same_landings": 6,
+            "more_landings": 0,
+            "more_readings": 0
+          },
+          "profile_sha256": "062ed8d85eb4febaa0a3af8a0c0714cf8ea46b0a6f55842370a64e854088428f",
+          "fixed": {
+            "hold": [
+              "D1.1",
+              1
+            ],
+            "classes": 2,
+            "profile_sha256": "036e87ceb9c55a538b5411b946728f2946ee409a51356e75d5f6e1eda91f6f32"
+          }
+        },
+        "same": {
+          "after": 2,
+          "lost": 0,
+          "available": 1,
+          "scores": {
+            "original": [
+              1,
+              6,
+              12,
+              0
+            ],
+            "readings": [
+              1,
+              6,
+              12,
+              0
+            ],
+            "landings": [
+              1,
+              6,
+              12,
+              0
+            ]
+          },
+          "comparison": {
+            "fewer_landings": 0,
+            "same_landings": 6,
+            "more_landings": 0,
+            "more_readings": 0
+          },
+          "profile_sha256": "e043c284741da13eb4700d1f919a7398d3283e9d148a2baa52423ee5e28cc436",
+          "fixed": {
+            "hold": [
+              "D1.1",
+              1
+            ],
+            "classes": 2,
+            "profile_sha256": "24fb64e182aa5a8cf46cc4c2e9fa35b0f3e81aaded572851d24ac839524d383d"
+          }
+        },
+        "top": {
+          "after": 2,
+          "lost": 0,
+          "available": 1,
+          "scores": {
+            "original": [
+              1,
+              6,
+              12,
+              0
+            ],
+            "readings": [
+              1,
+              6,
+              12,
+              0
+            ],
+            "landings": [
+              1,
+              6,
+              12,
+              0
+            ]
+          },
+          "comparison": {
+            "fewer_landings": 0,
+            "same_landings": 6,
+            "more_landings": 0,
+            "more_readings": 0
+          },
+          "profile_sha256": "dc3723bfa2d5c74da80a305ed1c921ef01e60ac675b51b6e07026a0024018890",
+          "fixed": {
+            "hold": [
+              "D1.1",
+              1
+            ],
+            "classes": 2,
+            "profile_sha256": "4b864771badb7979d19576dbebc602e64c9097446a3227caedc203fdcf656b09"
+          }
+        },
+        "bottom": {
+          "after": 1,
+          "lost": 5,
+          "available": 0,
+          "scores": {
+            "original": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "readings": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "landings": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "comparison": {
+            "fewer_landings": 0,
+            "same_landings": 6,
+            "more_landings": 0,
+            "more_readings": 0
+          },
+          "profile_sha256": "ba8520a89b89eb9d61e7f8f78f437de958f5a1a928c332ef937b0018ad8f71cb"
+        }
+      }
+    },
+    {
+      "title": "VBUS · 自动取样",
+      "model": "56aa3c2b83349d2849fa7ec2e1cee00f4c7560f5a509688fb8df09cd850e4a6b",
+      "hypotheses": 12,
+      "before": 6,
+      "access": {
+        "both": {
+          "after": 6,
+          "lost": 0,
+          "available": 10,
+          "scores": {
+            "original": [
+              3,
+              30,
+              42,
+              0
+            ],
+            "readings": [
+              3,
+              30,
+              42,
+              0
+            ],
+            "landings": [
+              3,
+              30,
+              42,
+              0
+            ]
+          },
+          "comparison": {
+            "fewer_landings": 0,
+            "same_landings": 12,
+            "more_landings": 0,
+            "more_readings": 0
+          },
+          "profile_sha256": "60c96f1b11c737b78599cd34e030553e7b84c0c88c0db2fb68d17d69e98b86a9",
+          "fixed": {
+            "hold": [
+              "C1.1",
+              1
+            ],
+            "classes": 6,
+            "profile_sha256": "0d27dab659956cca81de7bdac773630be53e7dab3e0fbcd936aafec7dd01d6f9"
+          }
+        },
+        "same": {
+          "after": 6,
+          "lost": 0,
+          "available": 10,
+          "scores": {
+            "original": [
+              3,
+              30,
+              42,
+              0
+            ],
+            "readings": [
+              3,
+              30,
+              42,
+              0
+            ],
+            "landings": [
+              3,
+              30,
+              42,
+              0
+            ]
+          },
+          "comparison": {
+            "fewer_landings": 0,
+            "same_landings": 12,
+            "more_landings": 0,
+            "more_readings": 0
+          },
+          "profile_sha256": "70534ca486ff33748fec55cbf314f74962a2f64c7a2917b1489c12dcad5c9666",
+          "fixed": {
+            "hold": [
+              "C1.1",
+              1
+            ],
+            "classes": 6,
+            "profile_sha256": "c3146577475bff555eef262fb4eba902a67d2f9fada2b7a167d6fdee7d3c26b5"
+          }
+        },
+        "top": {
+          "after": 6,
+          "lost": 0,
+          "available": 10,
+          "scores": {
+            "original": [
+              3,
+              30,
+              42,
+              0
+            ],
+            "readings": [
+              3,
+              30,
+              42,
+              0
+            ],
+            "landings": [
+              3,
+              30,
+              42,
+              0
+            ]
+          },
+          "comparison": {
+            "fewer_landings": 0,
+            "same_landings": 12,
+            "more_landings": 0,
+            "more_readings": 0
+          },
+          "profile_sha256": "6c23ff048969d2ed5d5ae1330c8c074815eab38867beb2820efe8b6bbadc6a1f",
+          "fixed": {
+            "hold": [
+              "C1.1",
+              1
+            ],
+            "classes": 6,
+            "profile_sha256": "be5f5c0ee0972b608a51462eafdc229a6341dddfb764f4eb9a6d56d61e028b8a"
+          }
+        },
+        "bottom": {
+          "after": 1,
+          "lost": 57,
+          "available": 0,
+          "scores": {
+            "original": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "readings": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "landings": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "comparison": {
+            "fewer_landings": 0,
+            "same_landings": 12,
+            "more_landings": 0,
+            "more_readings": 0
+          },
+          "profile_sha256": "6571a87912ee22718e7033ee99ad12c1d233991a3babdd482f0cadea560b0914"
+        }
+      }
+    },
+    {
+      "title": "VCC · 自动取样",
+      "model": "264f4cdae2f14495149223f5790ce824a78e14605b47caa6bf5a8e3da46b0268",
+      "hypotheses": 9,
+      "before": 9,
+      "access": {
+        "both": {
+          "after": 9,
+          "lost": 0,
+          "available": 20,
+          "scores": {
+            "original": [
+              4,
+              29,
+              44,
+              0
+            ],
+            "readings": [
+              4,
+              29,
+              38,
+              0
+            ],
+            "landings": [
+              4,
+              29,
+              38,
+              0
+            ]
+          },
+          "comparison": {
+            "fewer_landings": 6,
+            "same_landings": 3,
+            "more_landings": 0,
+            "more_readings": 2
+          },
+          "profile_sha256": "d5334f16a0a6ed5303972526c67bb9c3067c7abaad88ef0c740be7e4d36251cf",
+          "fixed": {
+            "hold": [
+              "C3.1",
+              1
+            ],
+            "classes": 9,
+            "profile_sha256": "5f08d34e98129fa02a8bc1486d9d69402a7c892d159dc4c69adcb53784f36dcb"
+          }
+        },
+        "same": {
+          "after": 9,
+          "lost": 0,
+          "available": 15,
+          "scores": {
+            "original": [
+              4,
+              29,
+              44,
+              0
+            ],
+            "readings": [
+              4,
+              29,
+              38,
+              0
+            ],
+            "landings": [
+              4,
+              29,
+              38,
+              0
+            ]
+          },
+          "comparison": {
+            "fewer_landings": 6,
+            "same_landings": 3,
+            "more_landings": 0,
+            "more_readings": 2
+          },
+          "profile_sha256": "45b4a53da0e448ee20bb02fd73deefab9ed133cd4afbbc7b245c3baa560e4175",
+          "fixed": {
+            "hold": [
+              "C3.1",
+              1
+            ],
+            "classes": 9,
+            "profile_sha256": "f320d06966fabeb2efda1eefb66f70e935bdfa14fefe8518a4eb55a9e2b08463"
+          }
+        },
+        "top": {
+          "after": 9,
+          "lost": 0,
+          "available": 15,
+          "scores": {
+            "original": [
+              4,
+              29,
+              44,
+              0
+            ],
+            "readings": [
+              4,
+              29,
+              38,
+              0
+            ],
+            "landings": [
+              4,
+              29,
+              38,
+              0
+            ]
+          },
+          "comparison": {
+            "fewer_landings": 6,
+            "same_landings": 3,
+            "more_landings": 0,
+            "more_readings": 2
+          },
+          "profile_sha256": "17e99d7ac91c056d9bbdbc29630500e0d44ad0d5cfcb453f51116bd63fb26b27",
+          "fixed": {
+            "hold": [
+              "C3.1",
+              1
+            ],
+            "classes": 9,
+            "profile_sha256": "d61fd08696aba7b8f02bed0d8a62beb19ca275dc2cd612fdbe5ea35017d6b578"
+          }
+        },
+        "bottom": {
+          "after": 1,
+          "lost": 36,
+          "available": 0,
+          "scores": {
+            "original": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "readings": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "landings": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "comparison": {
+            "fewer_landings": 0,
+            "same_landings": 9,
+            "more_landings": 0,
+            "more_readings": 0
+          },
+          "profile_sha256": "dbcbd0d5de0a2641ec8139485fa1046f8532a45f1e84f51cd796ae3f2ed9154d"
+        }
+      }
+    },
+    {
+      "title": "GND · 20 个原测点",
+      "model": "b2b848ac0da502250d858b18df2c4d1d89f244ad2ba7d7a32f7f065bb2ba1e4d",
+      "hypotheses": 32,
+      "before": 22,
+      "access": {
+        "both": {
+          "after": 22,
+          "lost": 0,
+          "available": 295,
+          "scores": {
+            "original": [
+              5,
+              134,
+              241,
+              0
+            ],
+            "readings": [
+              5,
+              133,
+              203,
+              0
+            ],
+            "landings": [
+              5,
+              136,
+              180,
+              0
+            ]
+          },
+          "comparison": {
+            "fewer_landings": 30,
+            "same_landings": 1,
+            "more_landings": 1,
+            "more_readings": 7
+          },
+          "profile_sha256": "99e295b1998e3235a4f904a23c857422f9e48fdcc2222d863a541515539ce07f",
+          "fixed": {
+            "hold": [
+              "C1.2",
+              1
+            ],
+            "classes": 22,
+            "profile_sha256": "c5dcbbd32a041f416de9688ae5fc923f6dd5f88478c8e42ab248177f348a64e4"
+          }
+        },
+        "same": {
+          "after": 22,
+          "lost": 0,
+          "available": 200,
+          "scores": {
+            "original": [
+              5,
+              134,
+              241,
+              0
+            ],
+            "readings": [
+              5,
+              133,
+              203,
+              0
+            ],
+            "landings": [
+              5,
+              136,
+              180,
+              0
+            ]
+          },
+          "comparison": {
+            "fewer_landings": 30,
+            "same_landings": 1,
+            "more_landings": 1,
+            "more_readings": 7
+          },
+          "profile_sha256": "1eac4160cf4c4aafb70af1c0c9f35355df7b74539b309c9293fdb8568afee627",
+          "fixed": {
+            "hold": [
+              "C1.2",
+              1
+            ],
+            "classes": 22,
+            "profile_sha256": "91c344b83849d07453c98a45b72835a007a870a034f70f2e7155b36203649e4a"
+          }
+        },
+        "top": {
+          "after": 22,
+          "lost": 0,
+          "available": 190,
+          "scores": {
+            "original": [
+              5,
+              134,
+              241,
+              0
+            ],
+            "readings": [
+              5,
+              133,
+              203,
+              0
+            ],
+            "landings": [
+              5,
+              136,
+              180,
+              0
+            ]
+          },
+          "comparison": {
+            "fewer_landings": 30,
+            "same_landings": 1,
+            "more_landings": 1,
+            "more_readings": 7
+          },
+          "profile_sha256": "a594b0396115aa9223c889c35492bf04cff8112d5f94d9cac1ed0cb508e5fb64",
+          "fixed": {
+            "hold": [
+              "C1.2",
+              1
+            ],
+            "classes": 22,
+            "profile_sha256": "5e3beb4de9899e5ea403ac0fffd3a3aeb6bba2c6844952d9822d93c68ca20726"
+          }
+        },
+        "bottom": {
+          "after": 6,
+          "lost": 139,
+          "available": 10,
+          "scores": {
+            "original": [
+              3,
+              73,
+              105,
+              0
+            ],
+            "readings": [
+              3,
+              73,
+              105,
+              0
+            ],
+            "landings": [
+              3,
+              73,
+              105,
+              0
+            ]
+          },
+          "comparison": {
+            "fewer_landings": 0,
+            "same_landings": 32,
+            "more_landings": 0,
+            "more_readings": 0
+          },
+          "profile_sha256": "b2d06ddb527e10bac333e313cda4c46a9e0645f9abaf66a934ef941af07509b8",
+          "fixed": {
+            "hold": [
+              "J1.7~1",
+              2
+            ],
+            "classes": 6,
+            "profile_sha256": "3eeb14d3e59257459c97407691fd5f0a27a752558ef8e3325ff255335b3221f0"
+          }
+        }
+      }
+    },
+    {
+      "title": "GND · 增加 3 个底层点",
+      "model": "8a66346e8a10bcdf7e1d6ad8f6912da9d5d974a8f74d404fbc347e301ff3df3b",
+      "hypotheses": 32,
+      "before": 25,
+      "access": {
+        "both": {
+          "after": 25,
+          "lost": 0,
+          "available": 373,
+          "scores": {
+            "original": [
+              5,
+              143,
+              245,
+              16
+            ],
+            "readings": [
+              5,
+              143,
+              208,
+              12
+            ],
+            "landings": [
+              5,
+              147,
+              191,
+              8
+            ]
+          },
+          "comparison": {
+            "fewer_landings": 28,
+            "same_landings": 4,
+            "more_landings": 0,
+            "more_readings": 8
+          },
+          "profile_sha256": "6e18ae7a5df76d9b9132962848e079d30a32177bb18dd29c2a1a1e28dba08d9c",
+          "fixed": {
+            "hold": [
+              "C1.2",
+              1
+            ],
+            "classes": 25,
+            "profile_sha256": "58530eb46f114e41268e8044871486473219f546f053ef19e223d96270818fb0"
+          }
+        },
+        "same": {
+          "after": 25,
+          "lost": 0,
+          "available": 218,
+          "scores": {
+            "original": [
+              5,
+              144,
+              241,
+              0
+            ],
+            "readings": [
+              5,
+              143,
+              226,
+              0
+            ],
+            "landings": [
+              5,
+              147,
+              199,
+              0
+            ]
+          },
+          "comparison": {
+            "fewer_landings": 28,
+            "same_landings": 4,
+            "more_landings": 0,
+            "more_readings": 6
+          },
+          "profile_sha256": "944ee57431199397df98e390254a6d94963654a2ca15d4ade1aa9f0ee3b62206",
+          "fixed": {
+            "hold": [
+              "C1.2",
+              1
+            ],
+            "classes": 22,
+            "profile_sha256": "df5a20009d7912f21361151501b879343302e26425bc16dd64e3cb56056f15c0"
+          }
+        },
+        "top": {
+          "after": 22,
+          "lost": 10,
+          "available": 190,
+          "scores": {
+            "original": [
+              5,
+              134,
+              241,
+              0
+            ],
+            "readings": [
+              5,
+              133,
+              203,
+              0
+            ],
+            "landings": [
+              5,
+              136,
+              180,
+              0
+            ]
+          },
+          "comparison": {
+            "fewer_landings": 30,
+            "same_landings": 1,
+            "more_landings": 1,
+            "more_readings": 7
+          },
+          "profile_sha256": "47bfb300f4201bf723eacb7aea9f9d7457133bcc945e8481dbeeb0b29b1d62eb",
+          "fixed": {
+            "hold": [
+              "C1.2",
+              1
+            ],
+            "classes": 22,
+            "profile_sha256": "16dde7a7de23a6dbb7f2a127c394e4aae90d3575959e32dbbd0c577226cd8d65"
+          }
+        },
+        "bottom": {
+          "after": 10,
+          "lost": 65,
+          "available": 28,
+          "scores": {
+            "original": [
+              4,
+              94,
+              158,
+              0
+            ],
+            "readings": [
+              4,
+              94,
+              150,
+              0
+            ],
+            "landings": [
+              4,
+              99,
+              131,
+              0
+            ]
+          },
+          "comparison": {
+            "fewer_landings": 20,
+            "same_landings": 12,
+            "more_landings": 0,
+            "more_readings": 12
+          },
+          "profile_sha256": "5122b4dd03537909ebd329272f39968f3fcab6520142ef18e9b843e759eefac0",
+          "fixed": {
+            "hold": [
+              "J1.7~1",
+              2
+            ],
+            "classes": 10,
+            "profile_sha256": "f67b11a9cb28ed66f8e525a1035ae058657e765a1722752c4bb0e33c3b1eec69"
+          }
+        }
+      }
+    }
+  ]
+}

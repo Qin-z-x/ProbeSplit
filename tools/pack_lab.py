@@ -15,10 +15,9 @@ from tools.pack_windows import FILES, ROOT
 
 EXTRA = (
     "plan/audit.md",
-    "docs/case.html",
-    "docs/01-copper.png",
-    "docs/02-matrix.png",
-    "docs/03-loop.png",
+    "plan/motion.md",
+    "evidence/motion.json",
+    "tools/check_motion.cjs",
     "examples/cross/origin.json",
     "examples/client148/origin.json",
     "examples/client148/board.json",
@@ -45,6 +44,7 @@ EXTRA = (
     "tests/test_compare_exports.py",
     "tests/test_motion.py",
     "tests/test_motion_cli.py",
+    "tests/test_motion_page.py",
 )
 # The original SHA list for practice-cam also includes the non-electrical
 # layers. The four required members suffice for the audit run in this kit.
@@ -70,13 +70,15 @@ python -m pip install .
 python -m probesplit audit examples/splitlab.json examples/cross/K04 --html K04.html
 python -m tools.cross_score
 python -m tools.compare_exports
-python -m unittest tests.test_audit tests.test_audit_page
+python -m probesplit motion examples/splitlab.json -n LINK --access same --html Workbench.html
+python -m unittest tests.test_audit tests.test_audit_page tests.test_compare_exports tests.test_motion tests.test_motion_cli tests.test_motion_page
 ```
 
 K04 检出 3 对应通未通和 3 对意外连通，退出码应为 1。K01 对照样本返回 0。输入不支持或失败返回 2。
 可选 Node.js 用于网页互验，在本目录运行 `python -c "from tools.cross_web import verify;print(verify(True))"`。
 两版各含八份样本，旧版保留四个相关文件，新版多保留过孔分表。复现方法、分组枚举口径和来源在 [实验笔记](plan/audit.md)。
-限定用途的源码包只带该实验需要的测试和数据。包内样本含故意的断线、短接，不可用于生产。
+打开 `docs/move.html` 可比较读数和落针。可选 `node tools/check_motion.cjs --page` 执行附带页面的路径互验。
+复现包只带上述实验需要的测试和数据。21 个模型的完整数据生成脚本位于主仓库。包内样本含故意的断线、短接，不可用于生产。
 
 文件分析没有测量真实工件，不能证明制造合格。个人报告含网名和布局，请按权限保管。
 如要交流，建议只发样本编号、实际点过的端点对及读数。不要提交自己的制版文件或联系方式。

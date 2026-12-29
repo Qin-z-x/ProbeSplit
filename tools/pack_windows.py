@@ -31,6 +31,7 @@ MODULES = [
     "gerber",
     "landings",
     "motion",
+    "motion_page",
     "motion_run",
     "partition",
     "planner",
@@ -55,6 +56,11 @@ STATIC = [
     "insights.js",
     "lab.css",
     "lab.js",
+    "motion.html",
+    "motion.css",
+    "motion-core.js",
+    "motion-map.js",
+    "motion-view.js",
     "style.css",
     "tips.js",
 ]
@@ -78,6 +84,11 @@ FILES = (
     "docs/index.html",
     "docs/practice.html",
     "docs/check.html",
+    "docs/move.html",
+    "docs/case.html",
+    "docs/01-copper.png",
+    "docs/02-matrix.png",
+    "docs/03-loop.png",
 )
 
 

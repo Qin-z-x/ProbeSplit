@@ -135,6 +135,16 @@ def plan_report(case, access, *, strategy=None, truth=None, readings=()):
 
 
 def process(args, board, copper, study):
+    if args.html:
+        require(
+            not args.html.exists() and args.html.suffix.lower() == ".html", "请指定新的 .html 文件"
+        )
+        require(
+            not args.output
+            or not args.output.exists()
+            and args.html.resolve() != args.output.resolve(),
+            "请使用两个未占用的输出路径",
+        )
     if args.hold:
         require(args.hold[1] in ("1", "2"), "固定表笔的板面须为 1 或 2")
     access = Access(
@@ -147,4 +157,10 @@ def process(args, board, copper, study):
     payload = plan_report(
         case, access, strategy=args.strategy, truth=args.truth, readings=args.read
     )
-    return payload, caption(payload)
+    message = caption(payload)
+    if args.html:
+        from .motion_page import write_page
+
+        write_page(args.html, board, case, payload)
+        message += "\n已生成本地工位页，含板图与读数，请按权限保管。"
+    return payload, message

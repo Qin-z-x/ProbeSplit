@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#102f30">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; font-src 'none'; img-src data:; object-src 'none'; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<!--head-->
+<style><!--motion.css--></style>
+</head>
+<body>
+<header>
+ <div class="wrap mast">
+  <div class="brand"><svg viewBox="0 0 40 40" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round"><path d="M20 3a17 17 0 1 0 17 17M20 3v4M3 20h4m13 13v4m13-17h4"/><path stroke="#e45427" d="M12 26l6-6V10m5 11 6-6v-5"/><circle stroke="#e45427" cx="29" cy="7" r="2.6"/><circle cx="11" cy="27" r="2.8"/></svg>断点罗盘 <span>ProbeSplit</span></div>
+  <div class="headerSide"><span id="version"></span><!--home--></div>
+ </div>
+</header>
+<main class="wrap">
+ <noscript>本页在浏览器内进行计算，需要启用 JavaScript。</noscript>
+ <section class="intro">
+  <div><h1 id="title">第二笔，哪支表笔不用挪？</h1>
+  <p id="lead">跟着两支表笔读通断，再用同一处故障比较三种测法。</p></div>
+  <nav id="tasks" aria-label="工位任务" hidden>
+   <button data-task="T13" type="button"><small>01</small> 少挪表笔</button>
+   <button data-task="T02" type="button"><small>02</small> 多落一针</button>
+   <button data-task="LINK" type="button"><small>03</small> 限制板面</button>
+  </nav>
+ </section>
+ <button type="button" id="settingsToggle" aria-controls="settings" aria-expanded="false"><span id="activeSettings"></span><b>调设置 ＋</b></button>
+ <section class="settings" id="settings" aria-label="测量条件">
+  <label id="modelRow">测量网络<select id="model"></select></label>
+  <label>接触条件<select id="access"></select></label>
+  <label>读数来源<select id="source"><option value="example">模拟 · 指定断点</option><option value="blind">模拟 · 随机盲测</option><option value="manual">手动输入读数</option></select></label>
+  <label id="truthRow">模拟假设<select id="truth"></select></label>
+  <label>测量方案<select id="method"></select></label>
+ </section>
+ <p id="alert" class="warning" role="status" hidden></p>
+ <section class="station" aria-label="工位">
+  <div class="viewer">
+   <div class="viewerTitle">
+    <div><span class="led"></span><b id="boardName"></b></div>
+    <div class="viewModes" role="group" aria-label="板图方向">
+     <button type="button" id="front" aria-pressed="true">顶视</button><button type="button" id="back" aria-pressed="false">底视</button>
+    </div>
+   </div>
+   <div class="map">
+    <svg id="board" role="img" aria-label="当前网络与建议落针位置，详细坐标见测量表"></svg>
+   </div>
+   <div class="viewerFoot">
+    <span class="tracks"><i></i>顶层 <i></i>底层</span>
+    <span id="viewNote"></span>
+   </div>
+  </div>
+  <div class="controls">
+   <div class="row readline"><span id="step" class="eyebrow"></span><span id="live" role="status"></span></div>
+   <div class="counters" aria-label="已完成测量">
+    <div><strong id="readCount">0</strong><span>笔读数</span></div>
+    <div><strong id="costCount">0</strong><span>次落针</span></div>
+    <div><strong id="leftCount">–</strong><span>种候选</span></div>
+   </div>
+   <div id="picking" hidden>
+    <div class="picks"><label>第一点<select id="first"></select></label><label>第二点<select id="second"></select></label></div>
+    <p>点板图或用列表选点。只列出能缩小候选范围的组合。</p>
+   </div>
+   <div id="needles"></div>
+   <div id="resolution" class="stop" hidden></div>
+   <p id="cue"></p>
+   <div class="operate">
+    <button type="button" id="next" class="primary">模拟读一笔</button>
+    <button type="button" id="closed" class="primary" hidden>通</button>
+    <button type="button" id="open" class="inverse" hidden>断</button>
+    <button type="button" id="undo">撤销</button>
+   </div>
+   <div class="row footlinks">
+    <button type="button" id="restart">重新开始</button>
+    <button type="button" id="swap">我来选点</button>
+    <button type="button" id="download" title="只包含读数和模型编号，须用同一模型回放">导出记录 ↓</button>
+   </div>
+  </div>
+ </section>
+ <div class="under"><span id="reach"></span><span id="provenance"></span></div>
+ <div class="gridLower">
+  <section class="ledger">
+   <div class="row blockHead"><h2>每一笔怎么测的</h2><span id="mixed"></span></div>
+   <ol id="history"></ol><p id="emptyLog">读完第一笔，这里会写下通断、落针次数和候选变化。</p>
+   <details id="candidateBox"><summary id="candidateTitle">查看候选</summary><p id="names"></p><p id="groups"></p></details>
+  </section>
+  <section class="compare">
+   <div class="row blockHead"><h2 id="comparison">同一网络，换个测法</h2><span id="basis"></span></div>
+   <p id="diff"></p>
+   <div id="scores"></div>
+   <p class="fine" id="anchor"></p>
+  </section>
+ </div>
+ <section id="series" hidden>
+  <div class="row blockHead"><h2>全部样例都算进去</h2><span id="summaryMode"></span></div>
+  <div class="seriesGrid"><p id="stats"></p><div id="spectrum"></div></div>
+ </section>
+ <details class="help" id="rules">
+  <summary>计数规则、使用范围与记录回放</summary>
+  <div>
+   <p><strong>先看能分几类。</strong>状态包括正常 OK 与清单中的单一开路。假设每次通断都正确。若几个位置在允许的全部测法下答案相同，工具会把它们一起留下。候选只剩一种也不能排除清单以外的故障。</p>
+   <p><strong>再数移动。</strong>首次摆放两支表笔算两次落针。接下来，同一端点同一面可保留一支，换面算新落针。两支表笔可交换。只计算理论上最少的新接触，不计翻板时间、探针移动距离、手抖、重试或接触压力。底视沿左右镜像，坐标始终是设计文件的顶视坐标，单位 mm。</p>
+   <p><strong>如何比较。</strong>原推荐沿用诊断台的测点对。另两种方案先保证最坏情况下的读数笔数最少，再分别优先减少总读数或总落针，每个假设等权。固定首点选用第一个可行组合的第一点。每笔同面允许两笔之间翻板。少分出几类时，不能用更低的计数宣称更好。</p>
+   <p><strong>手动记录。</strong>只适用于已断电、无外接、未装件的被动裸板，须自行核对接触条件和开窗。建议路径上的通和断都可能对应合法候选，输错一次未必能发现。需要排查误读时，把读数 JSON 导入相同模型的诊断台，开启一次误读复核。此文件只保留测点对、通断及来源，不保存表笔朝向或工位限制。</p>
+   <p><strong>隐私。</strong>本页在本机运行，不会自动收集或上传读数。切换条件或刷新会清空本轮。自己工程的报告和记录可能包含网名、端点和板图，请按权限保管。</p>
+  </div>
+ </details>
+ <!--public-->
+ <footer>ProbeSplit · AI 辅助开发与文档整理 · 文件复算与模拟，无实物电测</footer>
+</main>
+<script id="motion-data" type="application/json"><!--data--></script>
+<script><!--motion-core.js--></script>
+<script><!--motion-map.js--></script>
+<script><!--motion-view.js--></script>
+</body>
+</html>

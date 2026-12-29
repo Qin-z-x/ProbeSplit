@@ -19,6 +19,7 @@ from tools import (
     compare_exports,
     cross_score,
     cross_web,
+    motion_score,
     omission_score,
     pack_lab,
     pair_score,
@@ -97,7 +98,7 @@ def metrics(bundle):
 
 def verify(require_web=False):
     def stage(i, title):
-        print(f"[{i}/8] {title}", flush=True)
+        print(f"[{i}/9] {title}", flush=True)
 
     require(not sys.flags.optimize, "请关闭 -O 优化再验收")
     stage(1, "单元测试、反例与输入保护")
@@ -136,7 +137,9 @@ def verify(require_web=False):
     cross = cross_score.replay()
     clients = compare_exports.replay()
     pack_lab.check(ROOT / "docs/ProbeSplit-lab.zip")
-    stage(8, "用 Node.js 比较网页端与 Python 的每一步决策")
+    stage(8, "复算工位规划，独立核对四种板面限制与固定表笔")
+    motion, paths = motion_score.verify(bundle, with_node=bool(shutil.which("node")))
+    stage(9, "用 Node.js 比较网页端与 Python 的每一步决策")
     book = sheet_web.verify(with_node=bool(shutil.which("node")))
     table = cross_web.verify(with_node=bool(shutil.which("node")))
     web = None
@@ -144,6 +147,7 @@ def verify(require_web=False):
         web = check_web.main(bundle)
         web["practice"] = book
         web["cross"] = table
+        web["motion"] = paths
         print(
             f"练习板 {book['zones']} 区，{book['subsets']:,} 种测量集合，{book['manual']} 项手工输入与回放检查"
         )
@@ -169,6 +173,7 @@ def verify(require_web=False):
         "paired_trials": pairs["summary"],
         "cross_checks": cross["summary"],
         "client_checks": clients["summary"],
+        "motion_checks": motion,
         "web": web,
         "summary": {
             k: sum(r[k] for r in rows)

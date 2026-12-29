@@ -49,9 +49,10 @@ LINKS = """
     <h2>把题带回工位</h2>
     <p>八份制版文件来自嘉立创 EDA 专业版 4.1.140。练习板故意带错，请勿下单生产。</p>
     <div class="links">
-      <a href="ProbeSplit-lab.zip" download>下载样本与源码</a>
+      <a href="https://qin-z-x.github.io/ProbeSplit/ProbeSplit-lab.zip" download rel="noreferrer">在线下载样本与源码</a>
       <a href="check.html" download>离线保存此页</a>
       <a href="case.html">看图解与复算方法</a>
+      <a href="move.html#T13">换两支表笔，试试少挪几次 ↗</a>
       <a href="index.html#lab-M17">再试单网断点题 ↗</a>
     </div>
   </div>

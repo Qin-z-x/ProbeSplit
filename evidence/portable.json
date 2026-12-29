@@ -1,11 +1,11 @@
 {
   "schema": "probesplit.verification/1",
-  "version": "0.7.0",
+  "version": "0.8.0",
   "method": "saved inputs and simulation",
   "physical_test": false,
   "eda_reopened": false,
-  "unit_tests": 147,
-  "html_sha256_lf": "557c109148f363d851516e82339cf2ec10e5246b99e425b2f6c31ca5d6fb0bec",
+  "unit_tests": 171,
+  "html_sha256_lf": "840dfb8a4e5beec3e73cd93b1922df66ccb11e1d7de6df4832d2e1eda9bb9ec5",
   "manufacturing_bits": 29802,
   "recorded_native_omissions": [
     {
@@ -193,6 +193,137 @@
       "independent_pair_checks": 761292
     }
   },
+  "client_checks": {
+    "matched_exports": 8,
+    "matched_pairs": 288,
+    "layers_with_unused_D13_change": 16
+  },
+  "motion_checks": {
+    "models": 21,
+    "access_profiles": 84,
+    "fixed_profiles": 70,
+    "guided_paths": 1992,
+    "fixed_paths": 1794,
+    "dense_cost_states": 31616,
+    "by_mode": {
+      "both": {
+        "models": 21,
+        "paths_per_strategy": 166,
+        "models_losing_distinctions": 0,
+        "models_without_split": 1,
+        "totals": {
+          "original": {
+            "readings": 504,
+            "landings": 832,
+            "mixed": 40
+          },
+          "readings": {
+            "readings": 503,
+            "landings": 745,
+            "mixed": 36
+          },
+          "landings": {
+            "readings": 512,
+            "landings": 699,
+            "mixed": 26
+          }
+        },
+        "landings_vs_original": {
+          "fewer_landings": 77,
+          "same_landings": 85,
+          "more_landings": 4,
+          "more_readings": 24
+        }
+      },
+      "same": {
+        "models": 21,
+        "paths_per_strategy": 166,
+        "models_losing_distinctions": 2,
+        "models_without_split": 1,
+        "totals": {
+          "original": {
+            "readings": 496,
+            "landings": 828,
+            "mixed": 0
+          },
+          "readings": {
+            "readings": 494,
+            "landings": 760,
+            "mixed": 0
+          },
+          "landings": {
+            "readings": 502,
+            "landings": 707,
+            "mixed": 0
+          }
+        },
+        "landings_vs_original": {
+          "fewer_landings": 80,
+          "same_landings": 80,
+          "more_landings": 6,
+          "more_readings": 22
+        }
+      },
+      "top": {
+        "models": 21,
+        "paths_per_strategy": 166,
+        "models_losing_distinctions": 3,
+        "models_without_split": 1,
+        "totals": {
+          "original": {
+            "readings": 478,
+            "landings": 807,
+            "mixed": 0
+          },
+          "readings": {
+            "readings": 476,
+            "landings": 719,
+            "mixed": 0
+          },
+          "landings": {
+            "readings": 483,
+            "landings": 670,
+            "mixed": 0
+          }
+        },
+        "landings_vs_original": {
+          "fewer_landings": 77,
+          "same_landings": 84,
+          "more_landings": 5,
+          "more_readings": 21
+        }
+      },
+      "bottom": {
+        "models": 21,
+        "paths_per_strategy": 166,
+        "models_losing_distinctions": 20,
+        "models_without_split": 14,
+        "totals": {
+          "original": {
+            "readings": 203,
+            "landings": 335,
+            "mixed": 0
+          },
+          "readings": {
+            "readings": 203,
+            "landings": 327,
+            "mixed": 0
+          },
+          "landings": {
+            "readings": 208,
+            "landings": 308,
+            "mixed": 0
+          }
+        },
+        "landings_vs_original": {
+          "fewer_landings": 20,
+          "same_landings": 146,
+          "more_landings": 0,
+          "more_readings": 12
+        }
+      }
+    }
+  },
   "web": {
     "lab": {
       "samples": 28,
@@ -223,6 +354,13 @@
       "samples": 8,
       "pairs": 288,
       "witnesses": 9
+    },
+    "motion": {
+      "profiles": 154,
+      "guided": 3786,
+      "custom": 1262,
+      "measurements": 10240,
+      "kept": 5798
     }
   },
   "summary": {

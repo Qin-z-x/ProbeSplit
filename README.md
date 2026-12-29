@@ -1,5 +1,9 @@
 # 断点罗盘 ProbeSplit
 
+**[第二笔，哪支表笔不用挪？](https://qin-z-x.github.io/ProbeSplit/move.html#T13)**　20 个 GND 测点，连续点四次“模拟读一笔”。第一笔断，A 笔留在 D2.1，B 笔移到 C3.2。走完再换[同板另一处断点](https://qin-z-x.github.io/ProbeSplit/move.html#T02)，看看为什么这次反而多落一针。
+
+v0.8 把落针和读数分开算。可以固定一支表笔、限制接触面、自己选点或做盲测。Windows 菜单 9 打开样例，10 选自己的快照。[逐笔记录与全部结果](plan/motion.md)　·　[测一下跨面限制](https://qin-z-x.github.io/ProbeSplit/move.html#LINK)　·　[反馈实际试用](https://github.com/Qin-z-x/ProbeSplit/issues/new?template=motion.md)
+
 [![九焊盘挑战。设计和制造图都有十对导通，能看出哪里接错了吗？](docs/pair.jpg)](https://qin-z-x.github.io/ProbeSplit/check.html)
 
 **[点两个焊盘，试试这道题](https://qin-z-x.github.io/ProbeSplit/check.html)**　九个焊盘，三条网，十对导通。两份文件的总数完全相同，A2 却换了一条网。先查 A2–B2，再查 A2–B1，就能看到一对该通未通，另一对意外连通。再试 K05，看环路断了一边时为什么所有端点的读数都没变。
@@ -88,9 +92,18 @@ python3 -m venv .venv
 python -m pip install .
 ```
 
-实际验证平台为 Windows x64，命令行使用 Python 3.13，便携版使用嵌入式 Python 3.14.11。桌面版 `desktop` 命令需要 Tk，便携版使用 Windows 文件选择器。浏览器脚本与 Python 互验还需要 Node.js。原生工程接入需要[嘉立创 EDA 专业版](https://lceda.cn/page/download)，本项目使用 4.1.140。运行快照案例无须启动客户端，无须配置模型密钥。
+实际验证平台为 Windows x64，命令行使用 Python 3.13，便携版使用嵌入式 Python 3.14.11。桌面版 `desktop` 命令需要 Tk，便携版使用 Windows 文件选择器。浏览器脚本与 Python 互验还需要 Node.js。原生工程接入需要[嘉立创 EDA 专业版](https://lceda.cn/page/download)。在 4.1.140 和 4.1.148 上复查过同一原板与八份变体，[288 对端点关系一致](plan/audit.md#同样的八套输入换个客户端)。运行快照案例无须启动客户端或配置模型密钥。
 
 ## 可直接运行的案例
+
+### 这两支表笔必须放在同一面，能确定断在哪里吗
+
+```sh
+python -m probesplit motion examples/splitlab.json -n LINK --access same --html Workbench.html
+python -m probesplit motion examples/splitlab.json -n LINK --access both --truth V01
+```
+
+打开本地 Workbench.html，连续点两次“通”，保留 OK、T03 和 V01。第二条命令允许跨面，模拟 V01 时排除了 OK，仍保留 T03 和 V01。这是单开路模型的推演。生成的个人报告含板图，默认不联网。
 
 ### 先问一件事，拿到的制版图和设计还一致吗
 

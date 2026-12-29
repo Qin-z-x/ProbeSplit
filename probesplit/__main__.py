@@ -122,6 +122,7 @@ def parser():
     )
     analysis("freeze", "导出固定物理故障清单")
     motion = analysis("motion", "按可用板面对照测量笔数与表笔落针次数")
+    motion.add_argument("--html", type=Path, help="另存独立工位页，包含网名、布局与已输入读数")
     motion.add_argument(
         "--access",
         choices=("both", "same", "top", "bottom"),
