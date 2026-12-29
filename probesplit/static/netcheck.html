@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0a282d">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; font-src 'none'; img-src data:; object-src 'none'; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<!--head-->
+<style><!--netcheck.css--></style>
+</head>
+<body>
+<header><div class="wrap bar">
+  <div class="brand"><svg aria-hidden="true" width="36" height="36" viewBox="0 0 40 40">
+    <rect width="40" height="40" rx="10" fill="#7deaca"/>
+    <g fill="none" stroke="#0a2b2e" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 25l8-8h6m-5 8 9-8h4"/><circle cx="9" cy="25" r="2.3"/><circle cx="31" cy="17" r="2.3"/></g>
+  </svg><span>断点罗盘<small>PROBESPLIT</small></span></div>
+  <nav aria-label="项目导航"><!--links--></nav>
+</div></header>
+<main class="wrap">
+  <noscript>请启用本地 JavaScript。所有计算都在浏览器内完成。</noscript>
+  <p id="failed" role="alert" hidden></p>
+  <section class="intro">
+    <div><p class="eyebrow" id="stamp"><!--stamp--></p>
+      <h1><!--title--></h1>
+      <p id="summary"></p>
+    </div>
+    <div class="pickers">
+      <label id="sheetOption" for="policy">测量条件<select id="policy"></select></label>
+      <label id="fileOption" for="sample">样板文件<select id="sample"></select></label>
+    </div>
+  </section>
+  <div class="switcher" id="mode"><div>
+    <button id="record" aria-pressed="true">逐笔核对</button>
+    <button id="drop" aria-pressed="false">试删一笔</button>
+  </div><span id="hint"></span></div>
+  <section id="work" class="layout" aria-label="板图和当前读数">
+    <figure class="plot">
+      <div class="toolbar"><strong id="design">设计图 · 顶视</strong>
+        <div><button id="smaller" aria-label="缩小">−</button><button id="home" aria-label="复位板图">复位</button><button id="larger" aria-label="放大">＋</button></div>
+      </div>
+      <svg id="pcb" role="group" aria-label="设计端点和走线，选择焊盘可查看相关测量行" viewBox="0 0 920 520"></svg>
+      <figcaption><span class="legend"><i></i>顶面<i></i>底面</span><span id="dimensions"></span></figcaption>
+    </figure>
+    <div class="instrument" id="panel">
+      <div class="counter"><strong id="count"></strong><span id="source"></span></div>
+      <div id="gauge"><div id="progress"></div></div>
+      <div id="focus" aria-live="polite" aria-atomic="true"><div id="pair"></div><div id="contacts"></div></div>
+      <div id="regular">
+        <div id="fileActions" hidden>
+          <div class="buttons"><button id="read" class="primary">读取这一笔</button>
+             <button id="finish">读完余下</button></div>
+          <label class="invert" id="invert"><input id="wrong" type="checkbox"> 把下一笔故意记反一次 <span>模拟</span></label>
+        </div>
+        <div class="buttons" id="manualActions" hidden>
+           <button id="closed" class="primary">录入通</button><button id="open">录入断</button>
+        </div>
+        <div class="buttons" id="resume" hidden>
+          <button class="primary" id="continue">回到下一笔</button>
+        </div>
+        <div class="minor"><button id="undo">撤销</button><button id="reset">从头开始</button>
+           <button id="download">导出记录</button><button id="load">导入</button>
+           <input type="file" id="input" accept=".json,application/json" hidden>
+        </div>
+      </div>
+      <div id="trial" hidden>
+        <div class="buttons"><button id="back" aria-label="上一行">←</button>
+          <label for="omit">删第 <input id="omit" inputmode="numeric" type="number" min="1"> 笔</label>
+          <button id="next" aria-label="下一行">→</button>
+        </div>
+      </div>
+      <div id="result" aria-live="polite" aria-atomic="true">
+        <strong id="finding"></strong><p id="explain"></p>
+        <div id="witnesses"></div>
+      </div>
+      <div id="geo" hidden></div>
+      <p id="notice" role="status"></p>
+    </div>
+  </section>
+  <section class="ledger" id="ledger" aria-labelledby="titleRows">
+    <div class="heading"><div><h2 id="titleRows">测量表</h2><p id="detail"></p></div>
+      <div class="lineButtons">
+        <button id="current">看当前行</button><button id="print">打印表格</button>
+      </div>
+    </div>
+    <div id="groups"></div>
+    <div id="key"></div>
+    <div class="pageBar" id="paging"><button id="prevPage">上一页</button><span id="range"></span><button id="nextPage">下一页</button></div>
+    <table aria-labelledby="titleRows"><thead id="thead"></thead><tbody id="rows"></tbody></table>
+    <p id="rowNote"></p>
+  </section>
+  <div class="limits">
+     <strong>只核对端点分组</strong>
+     <p>整轮内，通断必须稳定且可传递。每个焊盘只选一个固定点和一个面。容错指整张表至多一笔记反。漏电、接触不良、冗余铜损伤和工艺缺陷需要另查。只适用于断电、无外接、未装件的双层裸板。</p>
+     <p id="specific"></p>
+  </div>
+  <!--more-->
+  <footer><span id="version"></span><span>AI 辅助开发　/　无实物电测结论</span></footer>
+</main>
+<script id="nettable" type="application/json"><!--data--></script>
+<script><!--engine.js--></script>
+<script><!--audit-draw.js--></script>
+<script><!--netcheck-core.js--></script>
+<script><!--netcheck-view.js--></script>
+</body>
+</html>

@@ -105,6 +105,7 @@ def render(bundle: Bundle) -> str:
     page = page.replace(
         "<!--cross-link-->",
         '<a class="cross-link" href="check.html" target="_blank" rel="noreferrer">九焊盘挑战 ↗</a>'
+        '<a class="cross-link" href="netcheck.html" target="_blank" rel="noreferrer">整板测量表 ↗</a>'
         '<a class="cross-link" href="move.html" target="_blank" rel="noreferrer">工位测量 ↗</a>'
         if bundle.lab is not None
         else "",

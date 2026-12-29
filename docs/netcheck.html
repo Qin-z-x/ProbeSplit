@@ -1,0 +1,2741 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0a282d">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; font-src 'none'; img-src data:; object-src 'none'; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<title>九个焊盘，最少测几笔？ · 断点罗盘 ProbeSplit</title><meta name="description" content="删除任意一次测量，看看哪种开路或短接能躲过去。从嘉立创 EDA 双层板的八份制版文件复算，比较 9 笔和 23 笔。"><meta property="og:title" content="九个焊盘，最少测几笔？"><meta property="og:image" content="https://qin-z-x.github.io/ProbeSplit/pair.jpg"><meta property="og:url" content="https://qin-z-x.github.io/ProbeSplit/netcheck.html">
+<style>* {
+  box-sizing: border-box;
+}
+:root {
+  --ink: #102f32;
+  --night: #09282c;
+  --mid: #375e5a;
+  --green: #096858;
+  --mint: #86e9cb;
+  --rule: #c5d4ca;
+  --paper: #f6f5ef;
+  --mono: Consolas, "Courier New", monospace;
+}
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font:
+    16px/1.58 system-ui,
+    "Microsoft YaHei",
+    sans-serif;
+}
+[hidden] {
+  display: none !important;
+}
+a {
+  color: var(--green);
+  font-weight: 650;
+  text-underline-offset: 4px;
+}
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+button,
+select {
+  cursor: pointer;
+}
+button,
+select,
+input[type="number"],
+textarea {
+  border: 1px solid #abc3b8;
+  background: #fffefa;
+  border-radius: 8px;
+  min-height: 42px;
+  padding: 6px 14px;
+  font-weight: 650;
+}
+button:disabled {
+  cursor: default;
+  opacity: 0.45;
+}
+button:not(:disabled):hover,
+select:hover {
+  border-color: var(--green);
+  background: #e4f1e8;
+}
+input[type="checkbox"] {
+  accent-color: var(--green);
+  width: 19px;
+  height: 19px;
+  margin: 0;
+}
+:focus-visible {
+  outline: 3px solid #c15d20;
+  outline-offset: 3px;
+}
+p,
+h1,
+h2,
+figure {
+  margin: 0;
+}
+h1 {
+  font-size: clamp(31px, 3.1vw, 44px);
+  line-height: 1.25;
+  letter-spacing: -0.04em;
+  margin: 4px 0 9px;
+  overflow-wrap: anywhere;
+}
+h2 {
+  font-size: 22px;
+  line-height: 1.35;
+  margin-bottom: 7px;
+}
+.wrap {
+  max-width: 1168px;
+  width: calc(100% - 68px);
+  margin: auto;
+}
+header {
+  background: var(--night);
+  color: #fffef2;
+}
+.bar,
+.brand,
+nav,
+.intro,
+.pickers,
+.switcher,
+.toolbar,
+figcaption,
+.heading,
+.buttons,
+.minor,
+.counter,
+.pageBar,
+.lineButtons,
+footer {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.bar,
+.intro,
+.switcher,
+.toolbar,
+figcaption,
+.heading,
+.counter,
+footer {
+  justify-content: space-between;
+}
+.counter {
+  flex-wrap: wrap;
+  row-gap: 3px;
+}
+.bar {
+  min-height: 64px;
+}
+.brand {
+  font-size: 19px;
+  line-height: 1.16;
+  gap: 10px;
+  font-weight: 700;
+}
+.brand small {
+  display: block;
+  font: 700 11px/1.42 var(--mono);
+  letter-spacing: 0.15em;
+  color: var(--mint);
+}
+nav a,
+nav span {
+  font-size: 15px;
+  color: #f3fbec;
+  text-decoration: none;
+}
+nav a:hover {
+  text-decoration: underline;
+}
+nav {
+  gap: 24px;
+}
+.intro {
+  margin: 27px 0 20px;
+  align-items: flex-end;
+}
+.intro > div {
+  min-width: 0;
+}
+.eyebrow,
+.pickers label {
+  font-size: 14px;
+  color: var(--green);
+  font-weight: 650;
+}
+#summary {
+  color: var(--mid);
+}
+.pickers {
+  gap: 10px;
+  align-items: end;
+}
+.pickers label {
+  display: grid;
+  gap: 6px;
+  white-space: nowrap;
+}
+select {
+  color: var(--ink);
+  font-size: 16px;
+  min-height: 44px;
+  max-width: 100%;
+}
+.switcher {
+  border-top: 1px solid var(--rule);
+  padding-top: 16px;
+  margin-bottom: 15px;
+}
+.switcher > div {
+  display: flex;
+  gap: 6px;
+  background: #e2e9e0;
+  padding: 4px;
+  border-radius: 11px;
+}
+.switcher button {
+  color: #365952;
+  border: 1px solid transparent;
+  background: transparent;
+  padding: 4px 19px;
+  min-height: 37px;
+}
+.switcher button[aria-pressed="true"],
+.switcher button[aria-pressed="true"]:hover {
+  background: var(--night);
+  color: #f9fbed;
+  box-shadow: 0 1px 3px #0b262332;
+}
+#hint,
+.heading p,
+#rowNote,
+.limits p,
+footer {
+  color: var(--mid);
+  font-size: 14px;
+}
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.36fr) minmax(0, 1fr);
+  align-items: start;
+  gap: 24px;
+}
+.plot {
+  overflow: hidden;
+  border-radius: 16px;
+  background: #092a2f;
+  color: #f7faed;
+  width: 100%;
+  box-shadow: 0 7px 16px -14px #0b2528;
+}
+.toolbar,
+figcaption {
+  padding: 13px 20px;
+}
+.toolbar > div {
+  display: flex;
+  gap: 5px;
+}
+.toolbar strong {
+  overflow-wrap: anywhere;
+  font-size: 16px;
+}
+.toolbar button {
+  color: #e4f6e8;
+  border: 1px solid #45716b;
+  background: #123b3f;
+  padding: 3px 9px;
+  min-height: 35px;
+  min-width: 37px;
+}
+.toolbar button:not(:disabled):hover {
+  background: #305353;
+  border-color: var(--mint);
+}
+#pcb {
+  display: block;
+  width: 100%;
+  aspect-ratio: 920/520;
+  user-select: none;
+}
+#pcb.movable {
+  touch-action: none;
+  cursor: grab;
+}
+#pcb.drag {
+  cursor: grabbing;
+}
+#pcb [role="button"] {
+  cursor: pointer;
+  outline: none;
+}
+#pcb [role="button"]:hover .hit,
+#pcb [role="button"]:focus-visible .hit {
+  fill: #fdfdfb36;
+  stroke: white;
+  stroke-width: 2;
+}
+#pcb text {
+  font-family: var(--mono);
+  paint-order: stroke;
+  stroke-linejoin: round;
+}
+figcaption {
+  font-size: 14px;
+  color: #d2ebe1;
+}
+.legend {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.legend i {
+  width: 22px;
+  height: 3px;
+  background: #f3b969;
+}
+.legend i + i {
+  background: #80cafa;
+  margin-left: 5px;
+}
+#dimensions {
+  font: 14px var(--mono);
+}
+.instrument {
+  background: #fffef9;
+  border: 1px solid var(--rule);
+  border-radius: 16px;
+  padding: 22px 25px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.counter {
+  font-size: 15px;
+  gap: 9px;
+}
+.counter span {
+  color: var(--green);
+  font-size: 14px;
+  text-align: right;
+}
+#gauge {
+  height: 6px;
+  border-radius: 4px;
+  background: #e0e7e0;
+  margin-top: 12px;
+  overflow: hidden;
+}
+#progress {
+  height: 100%;
+  background: var(--green);
+}
+#focus {
+  margin: 17px 0;
+}
+#pair {
+  font-size: clamp(22px, 2vw, 32px);
+  line-height: 1.25;
+  font-weight: 720;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+#pair b {
+  font-family: var(--mono);
+}
+#pair span {
+  color: #8da49e;
+  font-weight: 500;
+}
+#pair small {
+  font-size: 14px;
+  letter-spacing: 0;
+  color: var(--green);
+  font-weight: 620;
+}
+#contacts {
+  margin-top: 6px;
+  font-size: 14px;
+  color: var(--mid);
+}
+#contacts span {
+  display: block;
+}
+.buttons {
+  gap: 9px;
+}
+.buttons button {
+  min-height: 46px;
+  flex: 1 1 0;
+}
+button.primary {
+  color: #f7fcf1;
+  background: var(--green);
+  border-color: var(--green);
+}
+button.primary:not(:disabled):hover {
+  background: #064c41;
+  color: white;
+}
+.invert {
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  cursor: pointer;
+  min-height: 38px;
+  margin-top: 4px;
+}
+.invert span {
+  margin-left: 4px;
+  color: #84500d;
+  font-size: 13px;
+}
+.minor {
+  flex-wrap: wrap;
+  gap: 0 13px;
+}
+.minor button {
+  padding: 0;
+  min-height: 34px;
+  background: none;
+  border: none;
+  border-bottom: 1px solid transparent;
+  border-radius: 0;
+  font-size: 14px;
+  color: #32675d;
+}
+#trial label {
+  white-space: nowrap;
+}
+#omit {
+  min-width: 60px;
+  width: 5em;
+  text-align: center;
+  padding: 5px;
+}
+#result,
+#geo {
+  background: #e4f2e9;
+  border-radius: 10px;
+  padding: 15px 17px;
+  margin-top: 15px;
+}
+#result[data-kind="different"],
+#result[data-kind="blocked"],
+#geo,
+#result[data-kind="inconsistent"] {
+  background: #fff0db;
+  color: #773613;
+}
+#result strong {
+  font-size: 18px;
+}
+#witnesses:not(:empty) {
+  margin-top: 9px;
+  display: grid;
+  gap: 6px;
+}
+#witnesses button {
+  text-align: left;
+  font-size: 14px;
+  border-color: currentColor;
+  overflow-wrap: anywhere;
+}
+#witnesses button[aria-current] {
+  box-shadow: inset 4px 0 currentColor;
+}
+#witnesses span {
+  font-size: 14px;
+  font-weight: 680;
+}
+#pair small.flag {
+  color: #98390a;
+}
+#geo[data-kind="match"] {
+  background: #e4f2e9;
+  color: var(--ink);
+}
+#explain,
+#geo,
+#notice {
+  font-size: 14px;
+  line-height: 1.65;
+}
+#explain {
+  margin-top: 5px;
+  white-space: pre-line;
+}
+#explain:empty,
+#notice:empty {
+  display: none;
+}
+#notice:not(:empty) {
+  margin-top: 9px;
+  font-weight: bold;
+}
+#failed {
+  background: #ffe2c8;
+  color: #822319;
+  padding: 13px;
+  border-radius: 7px;
+}
+.ledger {
+  margin-top: 27px;
+}
+.heading {
+  margin-bottom: 15px;
+}
+.lineButtons {
+  gap: 7px;
+}
+.lineButtons button,
+.pageBar button {
+  font-size: 14px;
+  min-height: 38px;
+  white-space: nowrap;
+}
+#groups {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-size: 14px;
+  align-items: center;
+  margin: 6px 0 14px;
+}
+#groups > span {
+  padding: 5px 10px;
+  background: #e5ebe0;
+  border-radius: 7px;
+  overflow-wrap: anywhere;
+}
+#groups .warn {
+  color: #884015;
+  background: #ffe5d8;
+}
+#key {
+  font-weight: 600;
+  color: var(--green);
+  font-size: 15px;
+  margin: 6px 0;
+}
+#key:empty {
+  display: none;
+}
+.pageBar {
+  justify-content: end;
+  padding: 10px 0;
+  border-top: 1px solid var(--rule);
+}
+table {
+  border-collapse: collapse;
+  width: 100%;
+  table-layout: fixed;
+  font-size: 15px;
+}
+thead {
+  background: #dce7dd;
+  text-align: left;
+  font-size: 14px;
+}
+th,
+td {
+  padding: 9px;
+  border-top: 1px solid var(--rule);
+  overflow-wrap: anywhere;
+  vertical-align: middle;
+  text-align: center;
+}
+th:first-child,
+td:first-child {
+  width: 8%;
+  text-align: left;
+}
+th:nth-child(2),
+td:nth-child(2) {
+  text-align: left;
+  width: 31%;
+}
+td:nth-child(2) {
+  font-family: var(--mono);
+}
+th:last-child,
+td:last-child {
+  width: 16%;
+}
+td button {
+  font-size: 14px;
+  min-height: 36px;
+  padding: 3px 14px;
+}
+td small {
+  font-size: 12px;
+  font-family: system-ui;
+  display: block;
+  color: var(--mid);
+}
+tbody tr:last-child {
+  border-bottom: 1px solid var(--rule);
+}
+tbody tr.active {
+  background: #d2f0e4;
+  box-shadow: inset 4px 0 var(--green);
+}
+tbody tr.removed {
+  background: #f9e5ca;
+  box-shadow: inset 4px 0 #bc5419;
+}
+tr.fail td:nth-child(4),
+td.flag {
+  color: #9f341c;
+  font-weight: 800;
+}
+#rowNote {
+  margin: 10px 0 0;
+}
+.limits {
+  margin: 24px auto;
+  border-left: 4px solid #89ab9e;
+  padding: 3px 0 3px 15px;
+}
+.limits p {
+  margin: 4px 0;
+  overflow-wrap: anywhere;
+}
+.more {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  gap: 50px;
+  border-top: 1px solid var(--rule);
+  padding: 27px 0;
+}
+.more p {
+  margin: 11px 0;
+}
+.follow a {
+  display: block;
+  margin: 8px 0;
+}
+#share {
+  margin: 8px 9px 5px 0;
+}
+#copied {
+  display: block;
+  width: 100%;
+  font-size: 13px;
+  margin-top: 8px;
+}
+footer {
+  padding: 18px 0 30px;
+  border-top: 1px solid var(--rule);
+  flex-wrap: wrap;
+}
+@media (max-width: 990px) {
+  .wrap {
+    width: calc(100% - 42px);
+  }
+  .layout {
+    gap: 15px;
+    grid-template-columns: 1.12fr 1fr;
+  }
+  .instrument {
+    padding: 17px;
+  }
+  .intro {
+    align-items: start;
+    flex-wrap: wrap;
+  }
+  .intro h1 {
+    font-size: 33px;
+  }
+  .switcher {
+    align-items: center;
+  }
+  #hint {
+    max-width: 50%;
+    text-align: right;
+  }
+}
+@media (max-width: 760px) {
+  .wrap {
+    width: calc(100% - 28px);
+    max-width: 560px;
+  }
+  .bar {
+    min-height: 55px;
+  }
+  .brand {
+    font-size: 16px;
+    gap: 7px;
+  }
+  .brand svg {
+    width: 31px;
+  }
+  nav {
+    gap: 14px;
+  }
+  nav a,
+  nav span {
+    font-size: 14px;
+  }
+  .intro {
+    margin: 16px 0 9px;
+    gap: 10px;
+  }
+  .intro h1 {
+    font-size: clamp(23px, 6.8vw, 32px);
+    margin: 0 0 5px;
+  }
+  #summary,
+  .pickers label {
+    font-size: 14px;
+  }
+  .eyebrow {
+    font-size: 12px;
+    margin-bottom: 3px;
+  }
+  .pickers {
+    width: 100%;
+    gap: 8px;
+  }
+  .pickers label {
+    font-size: 0;
+    gap: 0;
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+  select {
+    font-size: 14px;
+    min-height: 39px;
+    padding: 5px 6px;
+  }
+  .switcher {
+    gap: 8px;
+    border: 0;
+    padding: 0;
+    margin: 9px 0;
+  }
+  .switcher > div {
+    gap: 2px;
+    padding: 3px;
+    flex-shrink: 0;
+  }
+  .switcher button {
+    padding: 3px 11px;
+    font-size: 14px;
+    min-height: 34px;
+  }
+  #hint {
+    font-size: 12px;
+    line-height: 1.4;
+  }
+  .layout,
+  .more {
+    grid-template-columns: 100%;
+    gap: 10px;
+  }
+  .plot,
+  .instrument {
+    border-radius: 11px;
+  }
+  .instrument {
+    padding: 13px;
+  }
+  .toolbar,
+  figcaption {
+    padding: 7px 12px;
+  }
+  .toolbar button {
+    font-size: 14px;
+    min-height: 31px;
+    min-width: 32px;
+    padding: 2px 7px;
+  }
+  .toolbar strong,
+  .counter,
+  .counter span {
+    font-size: 14px;
+  }
+  #dimensions,
+  figcaption {
+    font-size: 12px;
+  }
+  .legend i {
+    width: 14px;
+  }
+  #gauge {
+    height: 4px;
+    margin-top: 6px;
+  }
+  #pair {
+    font-size: 24px;
+    gap: 10px;
+  }
+  #focus {
+    margin: 11px 0;
+  }
+  #contacts {
+    font-size: 13px;
+  }
+  .buttons {
+    gap: 7px;
+  }
+  .buttons button {
+    font-size: 15px;
+    min-height: 43px;
+    padding: 5px;
+  }
+  .minor {
+    gap: 0 12px;
+  }
+  .minor button {
+    font-size: 13px;
+    min-height: 32px;
+  }
+  #result,
+  #geo {
+    margin-top: 9px;
+    padding: 12px;
+  }
+  #result strong {
+    font-size: 16px;
+  }
+  #explain,
+  #geo {
+    font-size: 14px;
+  }
+  .ledger {
+    margin-top: 22px;
+  }
+  .heading {
+    gap: 7px;
+    flex-wrap: wrap;
+  }
+  .heading p {
+    font-size: 13px;
+  }
+  h2 {
+    font-size: 20px;
+  }
+  .more {
+    padding: 22px 0;
+    font-size: 15px;
+  }
+  table {
+    font-size: 13px;
+  }
+  th,
+  td {
+    padding: 7px 4px;
+  }
+  th {
+    font-size: 13px;
+  }
+  th:first-child,
+  td:first-child {
+    width: 10%;
+    padding-left: 6px;
+  }
+  th:nth-child(2),
+  td:nth-child(2) {
+    width: 32%;
+  }
+  th:last-child,
+  td:last-child {
+    width: 17%;
+  }
+  td button {
+    font-size: 13px;
+    padding: 4px 6px;
+    min-width: 38px;
+  }
+  td small {
+    font-size: 11px;
+  }
+  .pageBar {
+    justify-content: space-between;
+    gap: 3px;
+    font-size: 13px;
+  }
+  .pageBar button {
+    padding: 4px 9px;
+  }
+  footer {
+    gap: 6px;
+    font-size: 13px;
+  }
+}
+@media (max-width: 370px) {
+  .wrap {
+    width: calc(100% - 22px);
+  }
+  .intro h1 {
+    font-size: 22px;
+  }
+  .switcher button {
+    padding: 3px 7px;
+  }
+  #hint {
+    font-size: 11px;
+  }
+  #summary {
+    font-size: 13px;
+  }
+  th,
+  td {
+    font-size: 12px;
+    padding: 6px 2px;
+  }
+  .lineButtons button {
+    padding: 5px 9px;
+  }
+}
+@media print {
+  header,
+  .pickers,
+  .switcher,
+  .plot,
+  .buttons,
+  .minor,
+  #regular,
+  #trial,
+  .lineButtons,
+  .pageBar,
+  .more,
+  footer,
+  #notice,
+  #focus,
+  #witnesses,
+  #progress,
+  .eyebrow,
+  #failed,
+  td button {
+    display: none !important;
+  }
+  body {
+    background: white;
+    color: black;
+    font-size: 10pt;
+  }
+  h1 {
+    font-size: 16pt;
+  }
+  h2 {
+    font-size: 13pt;
+  }
+  .wrap {
+    width: 100%;
+  }
+  .layout {
+    display: block;
+  }
+  .instrument,
+  #result,
+  #geo {
+    border: 0;
+    background: none;
+    padding: 0;
+    margin: 0;
+  }
+  table {
+    font-size: 10pt;
+  }
+  th,
+  td {
+    padding: 4px;
+  }
+  tr {
+    break-inside: avoid;
+  }
+  thead {
+    display: table-header-group;
+  }
+  h2,
+  .heading {
+    break-after: avoid;
+  }
+  #groups,
+  .limits {
+    font-size: 9pt;
+  }
+  .ledger {
+    margin: 12px 0;
+  }
+  .limits {
+    padding: 4px;
+    margin-top: 12px;
+  }
+}
+</style>
+</head>
+<body>
+<header><div class="wrap bar">
+  <div class="brand"><svg aria-hidden="true" width="36" height="36" viewBox="0 0 40 40">
+    <rect width="40" height="40" rx="10" fill="#7deaca"/>
+    <g fill="none" stroke="#0a2b2e" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 25l8-8h6m-5 8 9-8h4"/><circle cx="9" cy="25" r="2.3"/><circle cx="31" cy="17" r="2.3"/></g>
+  </svg><span>断点罗盘<small>PROBESPLIT</small></span></div>
+  <nav aria-label="项目导航"><a href="check.html#K04">看铜图</a><a href="index.html">诊断台</a></nav>
+</div></header>
+<main class="wrap">
+  <noscript>请启用本地 JavaScript。所有计算都在浏览器内完成。</noscript>
+  <p id="failed" role="alert" hidden></p>
+  <section class="intro">
+    <div><p class="eyebrow" id="stamp">示例 · 由制版文件复算</p>
+      <h1>九个焊盘，最少测几笔？</h1>
+      <p id="summary"></p>
+    </div>
+    <div class="pickers">
+      <label id="sheetOption" for="policy">测量条件<select id="policy"></select></label>
+      <label id="fileOption" for="sample">样板文件<select id="sample"></select></label>
+    </div>
+  </section>
+  <div class="switcher" id="mode"><div>
+    <button id="record" aria-pressed="true">逐笔核对</button>
+    <button id="drop" aria-pressed="false">试删一笔</button>
+  </div><span id="hint"></span></div>
+  <section id="work" class="layout" aria-label="板图和当前读数">
+    <figure class="plot">
+      <div class="toolbar"><strong id="design">设计图 · 顶视</strong>
+        <div><button id="smaller" aria-label="缩小">−</button><button id="home" aria-label="复位板图">复位</button><button id="larger" aria-label="放大">＋</button></div>
+      </div>
+      <svg id="pcb" role="group" aria-label="设计端点和走线，选择焊盘可查看相关测量行" viewBox="0 0 920 520"></svg>
+      <figcaption><span class="legend"><i></i>顶面<i></i>底面</span><span id="dimensions"></span></figcaption>
+    </figure>
+    <div class="instrument" id="panel">
+      <div class="counter"><strong id="count"></strong><span id="source"></span></div>
+      <div id="gauge"><div id="progress"></div></div>
+      <div id="focus" aria-live="polite" aria-atomic="true"><div id="pair"></div><div id="contacts"></div></div>
+      <div id="regular">
+        <div id="fileActions" hidden>
+          <div class="buttons"><button id="read" class="primary">读取这一笔</button>
+             <button id="finish">读完余下</button></div>
+          <label class="invert" id="invert"><input id="wrong" type="checkbox"> 把下一笔故意记反一次 <span>模拟</span></label>
+        </div>
+        <div class="buttons" id="manualActions" hidden>
+           <button id="closed" class="primary">录入通</button><button id="open">录入断</button>
+        </div>
+        <div class="buttons" id="resume" hidden>
+          <button class="primary" id="continue">回到下一笔</button>
+        </div>
+        <div class="minor"><button id="undo">撤销</button><button id="reset">从头开始</button>
+           <button id="download">导出记录</button><button id="load">导入</button>
+           <input type="file" id="input" accept=".json,application/json" hidden>
+        </div>
+      </div>
+      <div id="trial" hidden>
+        <div class="buttons"><button id="back" aria-label="上一行">←</button>
+          <label for="omit">删第 <input id="omit" inputmode="numeric" type="number" min="1"> 笔</label>
+          <button id="next" aria-label="下一行">→</button>
+        </div>
+      </div>
+      <div id="result" aria-live="polite" aria-atomic="true">
+        <strong id="finding"></strong><p id="explain"></p>
+        <div id="witnesses"></div>
+      </div>
+      <div id="geo" hidden></div>
+      <p id="notice" role="status"></p>
+    </div>
+  </section>
+  <section class="ledger" id="ledger" aria-labelledby="titleRows">
+    <div class="heading"><div><h2 id="titleRows">测量表</h2><p id="detail"></p></div>
+      <div class="lineButtons">
+        <button id="current">看当前行</button><button id="print">打印表格</button>
+      </div>
+    </div>
+    <div id="groups"></div>
+    <div id="key"></div>
+    <div class="pageBar" id="paging"><button id="prevPage">上一页</button><span id="range"></span><button id="nextPage">下一页</button></div>
+    <table aria-labelledby="titleRows"><thead id="thead"></thead><tbody id="rows"></tbody></table>
+    <p id="rowNote"></p>
+  </section>
+  <div class="limits">
+     <strong>只核对端点分组</strong>
+     <p>整轮内，通断必须稳定且可传递。每个焊盘只选一个固定点和一个面。容错指整张表至多一笔记反。漏电、接触不良、冗余铜损伤和工艺缺陷需要另查。只适用于断电、无外接、未装件的双层裸板。</p>
+     <p id="specific"></p>
+  </div>
+  <section class="more" aria-labelledby="method">
+<div>
+<h2 id="method">为什么是 9 笔？</h2>
+<p>九个点分三组。每组先用最少的边连成一棵树，共 6 笔。三组两两之间各测一次，再加 3 笔。漏一条树边，可能藏住断路。漏一对网络，可能藏住短接。</p>
+<p>如果整张表允许记反一笔，任何错误分组的正确读数必须与设计至少相差 3 笔。做到这点需要 23 笔，其中 4 笔复测。逐对读三遍需要 27 笔。</p>
+<p>九点的 21,147 种分组已全部枚举。23 笔表检查了 507,528 份记录，包含一笔都不错和每处各错一次。这里的数量都是软件输入，未做实物电测。</p>
+</div>
+<div class="follow">
+<h2>换块板试试</h2>
+<p>在 K04 看到第 3 笔和第 7 笔后，换到 K05。即使 36 对全测完，仍可能漏掉一段缺铜。</p>
+<a href="check.html#K05">翻开 K05 的铜层图 ↗</a>
+<a href="#K02-9-9-r3">把 K02 的 A2–B2 记反，看九笔表漏掉开路 ↑</a>
+<a href="#K02-23-23-r4">同一对仍记反，换用 23 笔表 ↑</a>
+<a href="https://github.com/Qin-z-x/ProbeSplit/blob/main/plan/netcheck.md" rel="noreferrer">笔数推导与复算方法 ↗</a>
+<a href="netcheck.html" download>保存离线单页 ↓</a>
+<a href="https://qin-z-x.github.io/ProbeSplit/watch.html" rel="noreferrer">两支表笔的 35 秒演示 ↗</a>
+<button id="share" type="button">复制这轮演练</button>
+<textarea id="copied" aria-label="可手动复制的演练文字" rows="5" readonly hidden></textarea>
+<span id="copyState" role="status"></span>
+<a href="https://github.com/Qin-z-x/ProbeSplit/issues/new?template=netcheck.md" rel="noreferrer" target="_blank">自愿反馈这轮试用 ↗</a>
+</div>
+</section>
+  <footer><span id="version"></span><span>AI 辅助开发　/　无实物电测结论</span></footer>
+</main>
+<script id="nettable" type="application/json">{"drawing":[[1,"line",33.782,26.67,33.782,16.51,0.3048],[1,"line",33.782,16.51,54.102,16.51,0.3048],[2,"line",54.102,26.67,54.102,16.51,0.3048],[1,"line",19.05,4.826,23.876,9.652,0.3048],[1,"line",19.05,14.478,23.876,9.652,0.3048],[1,"line",14.224,22.86,14.224,29.21,0.3048],[1,"line",4.572,9.652,9.398,4.826,0.3048],[2,"line",54.102,16.51,54.102,6.35,0.3048],[1,"line",9.398,4.826,19.05,4.826,0.3048],[1,"line",9.398,14.478,19.05,14.478,0.3048],[1,"line",33.782,16.51,33.782,6.35,0.3048],[1,"line",14.224,22.86,23.876,22.86,0.3048],[1,"line",4.572,22.86,14.224,22.86,0.3048],[1,"line",4.572,9.652,9.398,14.478,0.3048],[1,"C",4.572,22.86,1.4224,1.4224,0],[1,"C",33.782,26.67,1.4224,1.4224,0],[1,"C",4.572,9.652,1.4224,1.4224,0],[1,"C",23.876,22.86,1.4224,1.4224,0],[1,"C",33.782,6.35,1.4224,1.4224,0],[1,"C",23.876,9.652,1.4224,1.4224,0],[1,"C",14.224,29.21,1.4224,1.4224,0],[2,"C",54.102,26.67,1.4224,1.4224,0],[2,"C",54.102,6.35,1.4224,1.4224,0],[12,"C",54.102,16.51,0.6604,0.6604,0]],"entries":[{"files":{"K01":{"all_disagreements":0,"selected_disagreements":[],"status":"match","values":["closed","closed","closed","closed","closed","closed","open","open","open"],"verdict":"no_difference_found"},"K02":{"all_disagreements":3,"selected_disagreements":[3],"status":"different","values":["closed","closed","open","closed","closed","closed","open","open","open"],"verdict":"changed_connections"},"K03":{"all_disagreements":12,"selected_disagreements":[7],"status":"different","values":["closed","closed","closed","closed","closed","closed","closed","open","open"],"verdict":"changed_connections"},"K04":{"all_disagreements":6,"selected_disagreements":[3,7],"status":"different","values":["closed","closed","open","closed","closed","closed","closed","open","open"],"verdict":"changed_connections"},"K05":{"all_disagreements":0,"selected_disagreements":[],"status":"match","values":["closed","closed","closed","closed","closed","closed","open","open","open"],"verdict":"changed_copper"},"K06":{"all_disagreements":26,"selected_disagreements":[7,8,9],"status":"different","values":["closed","closed","closed","closed","closed","closed","closed","closed","closed"],"verdict":"changed_connections"},"K07":{"all_disagreements":0,"selected_disagreements":[],"status":"match","values":["closed","closed","closed","closed","closed","closed","open","open","open"],"verdict":"changed_copper"},"K08":{"all_disagreements":6,"selected_disagreements":[2,3,7],"status":"different","values":["closed","open","open","closed","closed","closed","closed","open","open"],"verdict":"changed_connections"}},"table":{"access":{"blocked":[],"hold":null,"min_diameter":0,"mode":"both"},"all_pairs":36,"blocked":null,"board_sha256":"e58ffe7aba1a9f63465e5ccbaba4084bc997be20de934d029446cead6db59df6","bound":{"between":3,"repeat_baseline":9,"total":9,"within":6},"errors":0,"expected":[true,true,true,true,true,true,false,false,false],"id":"4cd309d8629c481f19f715d822d07541ec6981ef2ba9d3cd080bcbf67187ae52","isolated":[],"name":"SplitLab","names":["STAR","LINK","LOOP"],"points":[{"face":1,"group":0,"label":"A1.1","radius":0.7062,"xy":[4.572,22.86]},{"face":1,"group":1,"label":"A2.1","radius":0.7062,"xy":[33.782,26.67]},{"face":1,"group":2,"label":"A3.1","radius":0.7062,"xy":[4.572,9.652]},{"face":1,"group":0,"label":"B1.1","radius":0.7062,"xy":[23.876,22.86]},{"face":1,"group":1,"label":"B2.1","radius":0.7062,"xy":[33.782,6.35]},{"face":1,"group":2,"label":"B3.1","radius":0.7062,"xy":[23.876,9.652]},{"face":1,"group":0,"label":"C1.1","radius":0.7062,"xy":[14.224,29.21]},{"face":2,"group":1,"label":"C2.1","radius":0.7062,"xy":[54.102,26.67]},{"face":2,"group":1,"label":"D2.1","radius":0.7062,"xy":[54.102,6.35]}],"schema":"probesplit.table/1","sets":[[0,3,6],[1,4,7,8],[2,5]],"tests":[[0,6],[3,6],[1,4],[4,8],[7,8],[2,5],[1,3],[0,2],[4,5]]}},{"files":{"K01":{"all_disagreements":0,"selected_disagreements":[],"status":"match","values":["closed","closed","closed","closed","closed","closed","closed","closed","closed","closed","open","open","open","closed","closed","closed","open","open","open","closed","open","open","open"],"verdict":"no_difference_found"},"K02":{"all_disagreements":3,"selected_disagreements":[4,7,8],"status":"different","values":["closed","closed","closed","open","closed","closed","open","open","closed","closed","open","open","open","closed","closed","closed","open","open","open","closed","open","open","open"],"verdict":"changed_connections"},"K03":{"all_disagreements":12,"selected_disagreements":[11,17,21],"status":"different","values":["closed","closed","closed","closed","closed","closed","closed","closed","closed","closed","closed","open","open","closed","closed","closed","closed","open","open","closed","closed","open","open"],"verdict":"changed_connections"},"K04":{"all_disagreements":6,"selected_disagreements":[4,7,8,11,21],"status":"different","values":["closed","closed","closed","open","closed","closed","open","open","closed","closed","closed","open","open","closed","closed","closed","open","open","open","closed","closed","open","open"],"verdict":"changed_connections"},"K05":{"all_disagreements":0,"selected_disagreements":[],"status":"match","values":["closed","closed","closed","closed","closed","closed","closed","closed","closed","closed","open","open","open","closed","closed","closed","open","open","open","closed","open","open","open"],"verdict":"changed_copper"},"K06":{"all_disagreements":26,"selected_disagreements":[11,12,13,17,18,19,21,22,23],"status":"different","values":["closed","closed","closed","closed","closed","closed","closed","closed","closed","closed","closed","closed","closed","closed","closed","closed","closed","closed","closed","closed","closed","closed","closed"],"verdict":"changed_connections"},"K07":{"all_disagreements":0,"selected_disagreements":[],"status":"match","values":["closed","closed","closed","closed","closed","closed","closed","closed","closed","closed","open","open","open","closed","closed","closed","open","open","open","closed","open","open","open"],"verdict":"changed_copper"},"K08":{"all_disagreements":6,"selected_disagreements":[2,3,4,7,8,11,15],"status":"different","values":["closed","open","open","open","closed","closed","open","open","closed","closed","closed","open","open","closed","open","closed","open","open","open","closed","open","open","open"],"verdict":"changed_connections"}},"table":{"access":{"blocked":[],"hold":null,"min_diameter":0,"mode":"both"},"all_pairs":36,"blocked":null,"board_sha256":"e58ffe7aba1a9f63465e5ccbaba4084bc997be20de934d029446cead6db59df6","bound":{"between":9,"repeat_baseline":27,"total":23,"within":14},"errors":1,"expected":[true,true,true,true,true,true,true,true,true,true,false,false,false,true,true,true,false,false,false,true,false,false,false],"id":"0888f56b0cb42912010e673006535268fdcaa583aa5bde6c50be01e53293ea66","isolated":[],"name":"SplitLab","names":["STAR","LINK","LOOP"],"points":[{"face":1,"group":0,"label":"A1.1","radius":0.7062,"xy":[4.572,22.86]},{"face":1,"group":1,"label":"A2.1","radius":0.7062,"xy":[33.782,26.67]},{"face":1,"group":2,"label":"A3.1","radius":0.7062,"xy":[4.572,9.652]},{"face":1,"group":0,"label":"B1.1","radius":0.7062,"xy":[23.876,22.86]},{"face":1,"group":1,"label":"B2.1","radius":0.7062,"xy":[33.782,6.35]},{"face":1,"group":2,"label":"B3.1","radius":0.7062,"xy":[23.876,9.652]},{"face":1,"group":0,"label":"C1.1","radius":0.7062,"xy":[14.224,29.21]},{"face":2,"group":1,"label":"C2.1","radius":0.7062,"xy":[54.102,26.67]},{"face":2,"group":1,"label":"D2.1","radius":0.7062,"xy":[54.102,6.35]}],"schema":"probesplit.table/1","sets":[[0,3,6],[1,4,7,8],[2,5]],"tests":[[0,6],[3,6],[0,3],[1,4],[4,8],[7,8],[1,7],[1,8],[4,7],[2,5],[1,3],[0,2],[4,5],[0,6],[3,6],[2,5],[3,4],[3,5],[1,5],[2,5],[1,6],[2,6],[2,4]]}},{"files":{},"table":{"access":{"blocked":[],"hold":null,"min_diameter":0,"mode":"same"},"all_pairs":36,"blocked":{"kind":"split","members":[1,4]},"board_sha256":"e58ffe7aba1a9f63465e5ccbaba4084bc997be20de934d029446cead6db59df6","bound":null,"errors":0,"expected":[],"id":"ed1d18041560778bb946010beaa1abf881b45e090b417de4efe4a5c0e532ebeb","isolated":[],"name":"SplitLab","names":["STAR","LINK","LOOP"],"points":[{"face":1,"group":0,"label":"A1.1","radius":0.7062,"xy":[4.572,22.86]},{"face":1,"group":1,"label":"A2.1","radius":0.7062,"xy":[33.782,26.67]},{"face":1,"group":2,"label":"A3.1","radius":0.7062,"xy":[4.572,9.652]},{"face":1,"group":0,"label":"B1.1","radius":0.7062,"xy":[23.876,22.86]},{"face":1,"group":1,"label":"B2.1","radius":0.7062,"xy":[33.782,6.35]},{"face":1,"group":2,"label":"B3.1","radius":0.7062,"xy":[23.876,9.652]},{"face":1,"group":0,"label":"C1.1","radius":0.7062,"xy":[14.224,29.21]},{"face":2,"group":1,"label":"C2.1","radius":0.7062,"xy":[54.102,26.67]},{"face":2,"group":1,"label":"D2.1","radius":0.7062,"xy":[54.102,6.35]}],"schema":"probesplit.table/1","sets":[[0,3,6],[1,4,7,8],[2,5]],"tests":[]}}],"holes":[[54.102,16.51,54.102,16.51,0.3048]],"initial":{},"outline":[[0,0],[0,33.020066040132086],[60.96012192024385,33.020066040132086],[60.96012192024385,0],[0,0]],"pads":[["A1.1",4.572,22.86,1],["A2.1",33.782,26.67,1],["A3.1",4.572,9.652,1],["B1.1",23.876,22.86,1],["B2.1",33.782,6.35,1],["B3.1",23.876,9.652,1],["C1.1",14.224,29.21,1],["C2.1",54.102,26.67,2],["D2.1",54.102,6.35,2]],"public":true,"schema":"probesplit.netcheck-page/1","share":"https://qin-z-x.github.io/ProbeSplit/netcheck.html","version":"0.9.0"}</script>
+<script>/* Offline policy. Inputs are only observable columns, history and access rules.
+   The hidden fault used in a training run is never passed to recommend(). */
+const ProbeEngine = (() => {
+  "use strict";
+  const bit = (n) => 1n << BigInt(n);
+  function count(mask) {
+    let n = 0;
+    while (mask) {
+      mask &= mask - 1n;
+      n++;
+    }
+    return n;
+  }
+  function partition(bits, columns) {
+    let groups = bits ? [bits] : [];
+    for (const col of columns) {
+      const next = [];
+      for (const g of groups) {
+        const no = g & col;
+        const yes = g ^ no;
+        if (yes) next.push(yes);
+        if (no) next.push(no);
+      }
+      groups = next;
+    }
+    return groups.sort((a, b) => ((a & -a) < (b & -b) ? -1 : 1));
+  }
+  function recommend(bits, available, exact) {
+    const effective = new Map();
+    for (const [idx, mask] of available) {
+      const left = mask & bits,
+        right = bits ^ left;
+      if (!left || !right) continue;
+      const key = left < right ? left : right;
+      if (!effective.has(key)) effective.set(key, idx);
+    }
+    if (!effective.size) return null;
+    const classes = partition(bits, effective.keys());
+    if (classes.length > exact) {
+      let diff = Infinity,
+        imbalance = Infinity,
+        picked;
+      for (const [mask, idx] of effective) {
+        const n = classes.filter((g) => g & mask).length;
+        const d = Math.abs(classes.length - 2 * n);
+        const h = Math.abs(count(bits) - 2 * count(mask));
+        if (d < diff || (d === diff && h < imbalance)) {
+          picked = idx;
+          diff = d;
+          imbalance = h;
+        }
+      }
+      return { idx: picked, policy: "balanced", worst: null };
+    }
+    const memo = new Map();
+    function solve(subset) {
+      if (memo.has(subset)) return memo.get(subset);
+      let best = null;
+      const seen = new Set();
+      for (const [mask, idx] of effective) {
+        const left = mask & subset,
+          right = subset ^ left;
+        const key = left < right ? left : right;
+        if (!key || seen.has(key)) continue;
+        seen.add(key);
+        const a = solve(left),
+          b = solve(right);
+        const worst = 1 + Math.max(a.worst, b.worst);
+        const cost = count(subset) + a.cost + b.cost;
+        if (!best || worst < best.worst || (worst === best.worst && cost < best.cost)) {
+          best = { idx, worst, cost };
+        }
+      }
+      best ??= { worst: 0, cost: 0 };
+      memo.set(subset, best);
+      return best;
+    }
+    const { idx, worst } = solve(bits);
+    return { idx, policy: "minimax", worst };
+  }
+
+  // Plan on reachable signature classes. The candidate list is never compressed.
+  function recheckPlan(classes, clean, available, uses) {
+    const n = classes.length;
+    if (n < 2) return null;
+    const full = bit(n) - 1n;
+    const compact = (mask) =>
+      classes.reduce((out, group, i) => (group & mask ? out | bit(i) : out), 0n);
+    const fresh = compact(clean);
+    const cuts = new Map();
+    for (const [idx, mask] of available) {
+      const a = compact(mask),
+        b = full ^ a,
+        cut = a < b ? a : b;
+      if (cut && (!cuts.has(cut) || uses[idx] < uses[cuts.get(cut)])) cuts.set(cut, idx);
+    }
+    const memo = new Map();
+    function cost(a, b, mask) {
+      return (
+        1 +
+        Math.max(depth(a & mask, (b & mask) | (a & ~mask)), depth(a & ~mask, (b & ~mask) | (a & mask)))
+      );
+    }
+    function depth(a, b) {
+      const alive = a | b;
+      if (!(alive & (alive - 1n))) return 0;
+      const state = (a << BigInt(n)) | b;
+      if (memo.has(state)) return memo.get(state);
+      let best = Infinity;
+      const seen = new Set();
+      for (const col of cuts.keys()) {
+        const left = alive & col,
+          right = alive ^ left;
+        const k = left < right ? left : right;
+        if (!k || seen.has(k)) continue;
+        seen.add(k);
+        best = Math.min(best, cost(a, b, k));
+      }
+      memo.set(state, best);
+      return best;
+    }
+    const small = n <= 7;
+    let best = null;
+    for (const [mask, idx] of cuts) {
+      const width = small ? cost(fresh, full ^ fresh, mask) : 0;
+      const gap = Math.abs(n - 2 * count(mask));
+      if (
+        !best ||
+        width < best.width ||
+        (width === best.width && (gap < best.gap || (gap === best.gap && uses[idx] < uses[best.idx])))
+      ) {
+        best = { idx, width, gap };
+      }
+    }
+    if (!best) throw Error("无法选择复核测点");
+    return {
+      idx: best.idx,
+      worst: small ? best.width : null,
+      policy: small ? "recheck-minimax" : "recheck-balanced",
+    };
+  }
+
+  function create(model, exact = 12) {
+    const { hypotheses: keys, signature, terminals, tests } = model.matrix;
+    const columns = tests.map((_, i) =>
+      keys.reduce((out, key, j) => (signature[key][i] === "0" ? out | bit(j) : out), 0n),
+    );
+    const all = bit(keys.length) - 1n;
+    const names = (mask) => keys.filter((_, i) => mask & bit(i));
+    function pairIndex(pair) {
+      if (!Array.isArray(pair) || pair.length !== 2) throw Error("测量对格式错误");
+      const i = tests.findIndex(
+        ([a, b]) => (a === pair[0] && b === pair[1]) || (a === pair[1] && b === pair[0]),
+      );
+      if (i < 0) throw Error("需要同网的两个不同可测焊盘");
+      return i;
+    }
+    function valueAt(key, pair) {
+      if (!keys.includes(key)) throw Error("未找到该假设");
+      return signature[key][pairIndex(pair)] === "1" ? "closed" : "open";
+    }
+    function split(remaining, pair, exactKeys = []) {
+      const i = pairIndex(pair);
+      const fresh = new Set(exactKeys);
+      const closed = remaining.filter((key) => fresh.has(key) || signature[key][i] === "1");
+      return { closed, open: remaining.filter((key) => fresh.has(key) || signature[key][i] === "0") };
+    }
+    // Mirror witness.py. A strict single-edge result has at most two blocks.
+    // Directly measured connections are the only positive evidence here.
+    function confirmPartition(bits, history, available) {
+      const parent = new Map(terminals.map((p, i) => [p, i]));
+      const leader = terminals.map((_, i) => i);
+      function root(p) {
+        let i = parent.get(p);
+        while (leader[i] !== i) {
+          leader[i] = leader[leader[i]];
+          i = leader[i];
+        }
+        return i;
+      }
+      function join(a, b) {
+        const i = root(a),
+          j = root(b);
+        if (i === j) return false;
+        leader[j] = i;
+        return true;
+      }
+      const direct = new Set(),
+        opens = [];
+      for (const { pair, value } of history) {
+        if (value === "skip") continue;
+        direct.add(pair);
+        if (value === "closed") join(...pair);
+        else opens.push(pair);
+      }
+      function key(a, b) {
+        const i = root(a),
+          j = root(b);
+        return Math.min(i, j) * terminals.length + Math.max(i, j);
+      }
+      const negative = new Set(opens.map((p) => key(...p)));
+      const known = tests.filter(([a, b]) => root(a) === root(b) || negative.has(key(a, b))).length;
+      const blocks = terminals.length ? 1 + Number(columns.some((c) => c & bits)) : 0;
+      let needOpen = blocks === 2 && !opens.length;
+      const needed = new Set(terminals.map(root)).size - blocks + Number(needOpen);
+      const checks = [];
+      for (const [i, col] of available) {
+        const pair = tests[i];
+        if (!(col & bits) && join(...pair)) checks.push({ pair, value: "closed" });
+        else if (col & bits && needOpen) {
+          checks.push({ pair, value: "open" });
+          needOpen = false;
+        }
+      }
+      if (checks.length > needed) throw Error("终端分组与单开路模型不符");
+      return {
+        total: tests.length,
+        direct: direct.size,
+        known,
+        needed,
+        unavailable: needed - checks.length,
+        checks,
+      };
+    }
+    function analyze(rows = [], blocked = [], recheck = false) {
+      if (!Array.isArray(blocked) || blocked.some((k) => !terminals.includes(k))) {
+        throw Error("禁测列表有未知测点");
+      }
+      if (!Array.isArray(rows) || rows.length > 512) throw Error("最多 512 条读数");
+      let bits = all,
+        clean = all,
+        spent = 0n;
+      const uses = Array(tests.length).fill(0);
+      const equations = [],
+        skipped = new Set(),
+        history = [];
+      rows.forEach((row, n) => {
+        const value = row?.value;
+        const idx = pairIndex(row?.pair);
+        if (value === "skip") skipped.add(idx);
+        else {
+          if (value !== "open" && value !== "closed") throw Error("读数只能是通、断或跳过");
+          const allowed = value === "open" ? columns[idx] : all ^ columns[idx];
+          equations.push({ n: n + 1, allowed });
+          uses[idx]++;
+          spent = (spent & allowed) | (clean & ~allowed);
+          clean &= allowed;
+          bits = recheck ? clean | spent : clean;
+        }
+        history.push({ pair: tests[idx], value, remaining: count(bits) });
+      });
+      const available = new Map();
+      tests.forEach((pair, i) => {
+        if (!skipped.has(i) && !pair.some((x) => blocked.includes(x))) available.set(i, columns[i]);
+      });
+      const groups = partition(bits, columns).map(names);
+      const classes = partition(bits, available.values());
+      const reachable = classes.map(names);
+      const remaining = names(bits);
+      const choice = recheck
+        ? recheckPlan(classes, clean, available, uses)
+        : recommend(bits, available, exact);
+      const exactKeys = names(clean);
+      const exceptions = [];
+      if (recheck)
+        for (const { n, allowed } of equations) {
+          const misses = spent & ~allowed;
+          if (misses) exceptions.push({ row: n, hypotheses: names(misses) });
+        }
+      let state,
+        next = null,
+        conflict = [];
+      if (!bits) {
+        state = "conflict";
+        let core = [...equations];
+        if (!recheck) {
+          const impossible = equations.find((x) => !x.allowed);
+          if (impossible) core = [impossible];
+          else
+            for (const [idx, a] of equations.entries()) {
+              const opposed = equations.slice(idx + 1).find((b) => !(a.allowed & b.allowed));
+              if (opposed) {
+                core = [a, opposed];
+                break;
+              }
+            }
+        }
+        for (const item of [...core].reverse()) {
+          const rest = core.filter((x) => x !== item);
+          let ok = all,
+            near = 0n;
+          for (const { allowed } of rest) {
+            near = (near & allowed) | (ok & ~allowed);
+            ok &= allowed;
+            if (!ok && !near) break;
+          }
+          if (!ok && !(recheck && near)) core = rest;
+        }
+        conflict = core.map((x) => x.n);
+      } else if (choice) {
+        state = "continue";
+        const pair = tests[choice.idx];
+        next = {
+          pair,
+          ...split(remaining, pair, recheck ? exactKeys : []),
+          policy: choice.policy,
+          worst: choice.worst,
+        };
+      } else if (remaining.length === 1) state = "unique";
+      else if (groups.length === 1) state = "indistinguishable";
+      else state = "blocked";
+      return {
+        state,
+        witness:
+          !recheck && (state === "unique" || state === "indistinguishable")
+            ? confirmPartition(bits, history, available)
+            : null,
+        history,
+        remaining,
+        conflict,
+        groups,
+        reachable,
+        next,
+        recheck,
+        exact: exactKeys,
+        additional: count(spent),
+        exceptions,
+      };
+    }
+    function parse(log) {
+      const recheck = log?.schema === "probesplit.log/2" && log?.policy === "one-error";
+      const ordinary = log?.schema === "probesplit.log/1" && log?.policy === undefined;
+      if ((!recheck && !ordinary) || log?.model !== model.model || log?.net !== model.net) {
+        throw Error("记录与板卡、端点顺序或故障清单不符");
+      }
+      if (!Array.isArray(log.readings) || !Array.isArray(log.blocked)) throw Error("记录格式错误");
+      const result = analyze(log.readings, log.blocked, recheck);
+      return {
+        recheck,
+        blocked: [...new Set(log.blocked)],
+        rows: result.history.map(({ pair, value }, i) => {
+          const row = log.readings[i];
+          if (row.source !== undefined && !["simulation", "manual", "import"].includes(row.source))
+            throw Error("未知读数来源");
+          const source = row.source === "simulation" ? "simulation" : "import";
+          if (
+            row.inverted !== undefined &&
+            (typeof row.inverted !== "boolean" ||
+              (row.inverted && (source !== "simulation" || value === "skip")))
+          )
+            throw Error("模拟翻转标识不符");
+          return { pair, value, source, ...(row.inverted ? { inverted: true } : {}) };
+        }),
+      };
+    }
+    return { analyze, split, valueAt, parse, pairIndex };
+  }
+  function decodeLog(text) {
+    // Validate syntax with the platform parser. Then check object member names
+    // before trusting any value. JSON.parse alone silently keeps the final copy.
+    const log = JSON.parse(text);
+    const nesting = [];
+    for (const match of text.matchAll(/"(?:\\.|[^"\\])*"(?:\s*:)?|[{}\[\]]/g)) {
+      const s = match[0];
+      if (s === "{" || s === "[") {
+        if (nesting.length >= 64) throw Error("记录嵌套过深");
+        nesting.push(s === "{" ? new Set() : null);
+      } else if (s === "}" || s === "]") nesting.pop();
+      else if (s.endsWith(":")) {
+        const key = JSON.parse(s.slice(0, -1));
+        const names = nesting.at(-1);
+        if (names.has(key)) throw Error("记录有重复字段，无法判断应使用哪个值");
+        names.add(key);
+      }
+    }
+    return log;
+  }
+  return { create, decodeLog };
+})();
+if (typeof module !== "undefined") module.exports = ProbeEngine;
+</script>
+<script>/* All coordinates stay in the top-view design frame. No mirrored bottom layer. */
+const AuditDrawing = (() => {
+  "use strict";
+  const W = 920,
+    H = 520,
+    NS = "http://www.w3.org/2000/svg";
+  const colors = { 1: "#f3b969", 2: "#80cafa", 12: "#f5d693" };
+  const clamp = (n, low, high) => Math.min(high, Math.max(low, n));
+  function add(parent, tag, attributes, text) {
+    const node = document.createElementNS(NS, tag);
+    for (const [key, value] of Object.entries(attributes)) node.setAttribute(key, String(value));
+    if (text != null) node.textContent = text;
+    parent.append(node);
+    return node;
+  }
+  function create(svg, packet, select) {
+    const axis = [0, 1].map((index) => packet.outline.map((p) => p[index]));
+    const xmin = Math.min(...axis[0]),
+      xmax = Math.max(...axis[0]);
+    const ymin = Math.min(...axis[1]),
+      ymax = Math.max(...axis[1]);
+    const unit = Math.min((W - 86) / (xmax - xmin), (H - 68) / (ymax - ymin));
+    const at = (x, y) => [
+      W / 2 + (x - (xmin + xmax) / 2) * unit,
+      H / 2 - (y - (ymin + ymax) / 2) * unit,
+    ];
+    const format = (label) => (packet.public ? label.replace(/\.1$/, "") : label);
+    const locations = new Map(packet.pads.map(([id, x, y]) => [id, at(x, y)]));
+    const sparse =
+      packet.pads.length <= 16 &&
+      packet.pads.every(([id]) =>
+        packet.pads.every(
+          ([other]) =>
+            id === other ||
+            Math.hypot(
+              locations.get(id)[0] - locations.get(other)[0],
+              locations.get(id)[1] - locations.get(other)[1],
+            ) > 88,
+        ),
+      );
+    const path = packet.outline
+      .map((p) =>
+        at(...p)
+          .map((n) => n.toFixed(3))
+          .join(","),
+      )
+      .join(" ");
+    const scale = (xmax - xmin).toFixed(2) + " × " + (ymax - ymin).toFixed(2) + " mm";
+    let zoom = 1,
+      center = [W / 2, H / 2],
+      start = null,
+      ignore = false;
+    let active = [],
+      mode,
+      scene;
+
+    function frame() {
+      const w = W / zoom,
+        h = H / zoom;
+      center = [clamp(center[0], w / 2, W - w / 2), clamp(center[1], h / 2, H - h / 2)];
+      svg.setAttribute("viewBox", [center[0] - w / 2, center[1] - h / 2, w, h].join(" "));
+      svg.classList.toggle("movable", zoom > 1);
+      document.getElementById("smaller").disabled = zoom <= 1;
+      document.getElementById("larger").disabled = zoom >= 10;
+    }
+    function adjust(factor) {
+      if (!factor) {
+        zoom = 1;
+        center = [W / 2, H / 2];
+      } else {
+        if (zoom === 1 && active.length) center = locations.get(active.at(-1)).slice();
+        zoom = clamp(zoom * factor, 1, 10);
+      }
+      draw();
+    }
+    function target(bounds) {
+      const [x, y, z, t] = bounds;
+      center = at((x + z) / 2, (y + t) / 2);
+      zoom = clamp(Math.min(W / ((z - x) * unit + 95), H / ((t - y) * unit + 95)), 1.25, 6);
+      draw();
+    }
+
+    function mark(parent, m, ghost = false) {
+      const [face, shape, x, y, a, b, v] = m;
+      const [cx, cy] = at(x, y),
+        c = ghost ? "#ff9477" : colors[face];
+      if (shape === "line") {
+        const [ex, ey] = at(a, b);
+        add(parent, "line", {
+          x1: cx,
+          y1: cy,
+          x2: ex,
+          y2: ey,
+          stroke: c,
+          "stroke-width": v * unit,
+          "stroke-linecap": "round",
+          ...(ghost ? { "stroke-dasharray": "5 7" } : {}),
+        });
+        return;
+      }
+      const w = a * unit,
+        h = b * unit;
+      const attrs = { fill: c, transform: "rotate(" + -v + " " + cx + " " + cy + ")" };
+      if (shape === "C") add(parent, "ellipse", { cx, cy, rx: w / 2, ry: h / 2, ...attrs });
+      else
+        add(parent, "rect", {
+          x: cx - w / 2,
+          y: cy - h / 2,
+          width: w,
+          height: h,
+          rx: shape === "O" ? Math.min(w, h) / 2 : 0,
+          ...attrs,
+        });
+    }
+
+    function pin(parent, row) {
+      const [label, , , face] = row;
+      const [x, y] = locations.get(label);
+      const picked = active.indexOf(label);
+      const selected = picked >= 0;
+      const pad = add(parent, "g", {
+        role: "button",
+        tabindex: 0,
+        "aria-pressed": String(selected),
+        "aria-label": label + " " + { 1: "顶层", 2: "底层", 12: "通孔" }[face],
+        "data-pin": label,
+      });
+      add(
+        pad,
+        "title",
+        {},
+        label +
+          " · " +
+          row
+            .slice(1, 3)
+            .map((n) => n.toFixed(3))
+            .join(", ") +
+          " mm",
+      );
+      const radius = sparse
+        ? 44 / Math.sqrt(zoom)
+        : Math.max(2.7, Math.min(10, unit * 0.48)) / Math.sqrt(zoom);
+      if (sparse || selected) {
+        const r = sparse ? 18 / Math.sqrt(zoom) : Math.max(9 / zoom, Math.min(18, unit * 0.54));
+        add(pad, "circle", {
+          cx: x,
+          cy: y,
+          r,
+          fill: "none",
+          stroke: colors[face],
+          "stroke-width": 1.6 / zoom,
+          opacity: 0.8,
+        });
+        if (selected) {
+          const edge = picked === 0 ? "#fff6c5" : "#a3ffe7";
+          add(pad, "circle", {
+            cx: x,
+            cy: y,
+            r: r + 7 / zoom,
+            stroke: edge,
+            "stroke-width": 3 / zoom,
+            fill: "none",
+          });
+          add(pad, "path", {
+            d:
+              "M" +
+              (x - r - 13 / zoom) +
+              " " +
+              y +
+              "h" +
+              7 / zoom +
+              " M" +
+              (x + r + 6 / zoom) +
+              " " +
+              y +
+              "h" +
+              7 / zoom,
+            stroke: edge,
+            "stroke-width": 3 / zoom,
+          });
+        }
+        const textScale = sparse ? 1 / Math.sqrt(zoom) : 0.82 / zoom;
+        const beside = sparse && y < 100;
+        const dy = beside ? 10 : sparse ? (y > H * 0.6 ? 58 : -34) : y > 80 ? -34 : 46;
+        const fs = (packet.public ? 32 : 26) * textScale;
+        const name = format(label);
+        const short = name.length > 17 ? name.slice(0, 15) + "…" : name;
+        const space = fs * 0.32 * short.length;
+        const tx = beside ? x + (x > W / 2 ? -1 : 1) * (32 * textScale + space) : x;
+        add(
+          pad,
+          "text",
+          {
+            x: clamp(tx, space + 8, W - space - 8),
+            y: y + dy * textScale,
+            "font-size": fs,
+            "text-anchor": "middle",
+            "font-weight": selected ? 800 : 600,
+            fill: selected ? "#fcffec" : "#e8f2ee",
+            stroke: "#0b3439",
+            "stroke-width": 6 * textScale,
+          },
+          short,
+        );
+      }
+      add(pad, "circle", { cx: x, cy: y, r: radius, class: "hit", fill: "transparent" });
+      function choose() {
+        select(label);
+      }
+      pad.addEventListener("click", () => {
+        if (!ignore) choose();
+      });
+      pad.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          choose();
+          const next = [...svg.querySelectorAll("[data-pin]")].find(
+            (n) => n.getAttribute("data-pin") === label,
+          );
+          if (next) next.focus({ preventScroll: true });
+        }
+      });
+    }
+
+    function draw() {
+      if (!scene) return;
+      svg.replaceChildren();
+      frame();
+      const defs = add(svg, "defs", {});
+      const pattern = add(defs, "pattern", {
+        id: "points",
+        width: 22,
+        height: 22,
+        patternUnits: "userSpaceOnUse",
+      });
+      add(pattern, "circle", { cx: 2, cy: 2, r: 1.1, fill: "#589092", opacity: 0.36 });
+      const clip = add(defs, "clipPath", { id: "pcbEdge" });
+      add(clip, "polygon", { points: path });
+      const gradient = add(defs, "linearGradient", {
+        id: "mask",
+        x1: "0%",
+        y1: "0%",
+        x2: "95%",
+        y2: "85%",
+      });
+      add(gradient, "stop", { offset: 0, "stop-color": "#124b49" });
+      add(gradient, "stop", { offset: 1, "stop-color": "#0b373f" });
+      add(svg, "polygon", { points: path, fill: "#041b20", transform: "translate(0,6)" });
+      add(svg, "polygon", { points: path, fill: "url(#mask)", stroke: "#529089", "stroke-width": 1.5 });
+      add(svg, "polygon", { points: path, fill: "url(#points)" });
+      const copper = add(svg, "g", { "clip-path": "url(#pcbEdge)" });
+      const marks = mode === "design" ? packet.drawing : scene.drawing;
+      if (mode === "diff") {
+        const ghost = add(copper, "g", { opacity: 0.95 });
+        for (const m of packet.drawing) if (m[1] === "line") mark(ghost, m, true);
+      }
+      for (const face of [2, 1, 12]) {
+        const group = add(copper, "g", { opacity: face === 2 ? 0.94 : 1 });
+        for (const m of marks) if (m[0] === face) mark(group, m);
+      }
+      for (const [x, y, z, t, d] of mode === "design" ? packet.holes : scene.holes) {
+        const [ax, ay] = at(x, y),
+          [bx, by] = at(z, t);
+        add(copper, "line", {
+          x1: ax,
+          y1: ay,
+          x2: bx,
+          y2: by,
+          stroke: "#02191f",
+          "stroke-width": d * unit,
+          "stroke-linecap": "round",
+        });
+      }
+      if (mode === "diff") {
+        for (const change of scene.report.positive_copper_changes) {
+          for (const [x, y, z, t] of change.largest_bounds_mm) {
+            const [left, top] = at(x, t),
+              [right, bottom] = at(z, y);
+            const missing = change.kind === "missing";
+            const color = missing ? "#ff9877" : "#a8fa94",
+              offset = (packet.public ? 10 : 5) / Math.sqrt(zoom);
+            add(svg, "rect", {
+              x: left - offset,
+              y: top - offset,
+              width: right - left + 2 * offset,
+              height: bottom - top + 2 * offset,
+              rx: offset * 0.6,
+              fill: color,
+              "fill-opacity": 0.1,
+              stroke: color,
+              "stroke-width": 2.7 / zoom,
+              "stroke-dasharray": missing ? 7 / zoom + " " + 5 / zoom : "none",
+            });
+          }
+        }
+      }
+      for (const row of packet.pads) if (!active.includes(row[0])) pin(svg, row);
+      for (const row of packet.pads) if (active.includes(row[0])) pin(svg, row);
+    }
+
+    svg.addEventListener("pointerdown", (e) => {
+      ignore = false;
+      if (zoom <= 1 || !e.isPrimary || e.button !== 0) return;
+      start = { x: e.clientX, y: e.clientY, center: [...center], id: e.pointerId };
+    });
+    svg.addEventListener("pointermove", (e) => {
+      if (!start || e.pointerId !== start.id) return;
+      const dx = e.clientX - start.x,
+        dy = e.clientY - start.y;
+      if (!ignore && Math.hypot(dx, dy) < 5) return;
+      if (!ignore) {
+        svg.setPointerCapture(e.pointerId);
+        svg.classList.add("drag");
+      }
+      ignore = true;
+      const rect = svg.getBoundingClientRect();
+      const factor = Math.max(W / rect.width, H / rect.height) / zoom;
+      center = [start.center[0] - dx * factor, start.center[1] - dy * factor];
+      frame();
+    });
+    const stop = () => {
+      start = null;
+      svg.classList.remove("drag");
+    };
+    for (const event of ["pointerup", "pointercancel", "lostpointercapture"])
+      svg.addEventListener(event, stop);
+    svg.addEventListener("pointerleave", () => {
+      if (!ignore) stop();
+    });
+    function show(data, view, chosen) {
+      scene = data;
+      mode = view;
+      active = chosen;
+      draw();
+    }
+    return { show, adjust, target, scale, format };
+  }
+  return { create };
+})();
+</script>
+<script>/* Verify observed terminal equivalence without trusting any predicted fault.
+   Point indices start at zero. Row numbers shown to people start at one. */
+const NetTable = (() => {
+  "use strict";
+  function check(test, message) {
+    if (!test) throw new Error(message);
+  }
+  const word = (v) => (v ? "closed" : "open");
+  const opposite = (v) => (v === "closed" ? "open" : "closed");
+  function valid(table, answers) {
+    check(
+      Array.isArray(answers) &&
+        answers.length <= table.tests.length &&
+        answers.every((v) => v === "closed" || v === "open"),
+      "读数格式或笔数与当前表不符",
+    );
+  }
+  function encode(table, answers) {
+    valid(table, answers);
+    return {
+      schema: "probesplit.readings/1",
+      source: "manual",
+      table: table.id,
+      readings: answers.slice(),
+    };
+  }
+  function decode(table, record) {
+    check(
+      record &&
+        typeof record === "object" &&
+        !Array.isArray(record) &&
+        Object.keys(record).sort().join(",") === "readings,schema,source,table" &&
+        record.schema === "probesplit.readings/1" &&
+        record.source === "manual" &&
+        record.table === table.id,
+      "只读取同一版测量表的手动记录。请核对工程、板面和容错选项。",
+    );
+    valid(table, record.readings);
+    return record.readings.slice();
+  }
+  function components(links) {
+    const owner = links.map(() => -1);
+    for (let i = 0; i < links.length; i++)
+      if (owner[i] === -1) {
+        owner[i] = i;
+        const stack = [i];
+        while (stack.length) {
+          const at = stack.pop();
+          for (const [other] of links[at])
+            if (owner[other] === -1) {
+              owner[other] = i;
+              stack.push(other);
+            }
+        }
+      }
+    return owner;
+  }
+  function path(links, a, b) {
+    const back = new Map([[a, null]]);
+    const todo = [a];
+    for (let i = 0; i < todo.length && !back.has(b); i++) {
+      const x = todo[i];
+      for (const [y, row] of links[x])
+        if (!back.has(y)) {
+          todo.push(y);
+          back.set(y, [x, row]);
+        }
+    }
+    const rows = [];
+    for (let next = b; next !== a; ) {
+      const [prev, row] = back.get(next);
+      rows.push(row);
+      next = prev;
+    }
+    return rows.reverse();
+  }
+  function fit(table, answers, flipped = 0) {
+    const links = table.points.map(() => []);
+    const opened = [];
+    answers.forEach((value, index) => {
+      const row = index + 1,
+        [i, j] = table.tests[index];
+      const closed = (value === "closed") !== (flipped === row);
+      if (closed) {
+        links[i].push([j, row]);
+        links[j].push([i, row]);
+      } else opened.push([i, j, row]);
+    });
+    const groups = components(links);
+    for (const [i, j, row] of opened)
+      if (groups[i] === groups[j]) {
+        return { cycle: [...path(links, i, j), row], example: null };
+      }
+    return { cycle: [], example: groups };
+  }
+  function assess(table, answers) {
+    valid(table, answers);
+    if (table.blocked) return { status: "blocked", complete: false, disagreements: [] };
+    const disagree = [];
+    answers.forEach((v, index) => {
+      if (v !== word(table.expected[index])) disagree.push(index + 1);
+    });
+    const complete = answers.length === table.tests.length;
+    const common = { complete, disagreements: disagree };
+    if (disagree.length <= table.errors)
+      return { ...common, status: complete ? "match" : "partial" };
+    const { cycle, example } = fit(table, answers);
+    if (example) return { ...common, status: "different", cycle, example, flip: null };
+    if (table.errors) {
+      // Any single correction must touch this contradictory cycle.
+      for (const row of [...cycle].sort((a, b) => a - b)) {
+        const result = fit(table, answers, row);
+        if (result.example)
+          return { ...common, status: "different", cycle, example: result.example, flip: row };
+      }
+    }
+    return { ...common, status: "inconsistent", cycle, example: null, flip: null };
+  }
+  function omission(table, row) {
+    const n = table.tests.length;
+    check(Number.isInteger(row) && row > 0 && row <= n, "没有这个行号");
+    const [a, b] = table.tests[row - 1];
+    const original = table.points.map((p) => p.group);
+    const other = original.slice();
+    const part = original[a];
+    let change;
+    if (part !== original[b]) {
+      change = { kind: "merge", nets: [part, original[b]] };
+      for (const node of table.sets[original[b]]) other[node] = part;
+    } else {
+      let members;
+      const links = original.map(() => []);
+      table.tests.forEach(([i, j], id) => {
+        if (table.expected[id] && id !== row - 1) {
+          links[i].push([j, id + 1]);
+          links[j].push([i, id + 1]);
+        }
+      });
+      if (table.errors) {
+        members = [links[a].length <= links[b].length ? a : b];
+      } else {
+        const block = components(links);
+        members = table.sets[part].filter((i) => block[i] === block[a]);
+      }
+      for (const i of members) other[i] = table.sets.length;
+      change = { kind: "split", members };
+    }
+    const different = [];
+    table.tests.forEach(([i, j], id) => {
+      if ((other[i] === other[j]) !== table.expected[id]) different.push(id + 1);
+    });
+    check(different.includes(row) && different.length === 2 * table.errors + 1, "未能核实删行反例");
+    const rest = different.filter((k) => k !== row);
+    return {
+      omitted: row,
+      change,
+      other,
+      different,
+      flip_design: rest.slice(0, 1),
+      flip_other: rest.slice(1),
+    };
+  }
+  function fileValues(table, file, flipped = []) {
+    valid(table, file.values);
+    check(
+      file.values.length === table.tests.length &&
+        Array.isArray(flipped) &&
+        flipped.every((k) => Number.isInteger(k) && k >= 1 && k <= file.values.length),
+      "文件演练的行号或长度有误",
+    );
+    const changed = new Set(flipped);
+    return file.values.map((v, j) => (changed.has(j + 1) ? opposite(v) : v));
+  }
+  return { word, opposite, assess, omission, encode, decode, fileValues };
+})();
+if (typeof module !== "undefined" && module.exports) module.exports = NetTable;
+</script>
+<script>/* All labels are plain text. No plan, click, board or reading leaves this file. */
+(() => {
+  "use strict";
+  const id = (key) => document.getElementById(key);
+  const text = (key, value) => {
+    id(key).textContent = value;
+  };
+  const show = (key, visible) => {
+    id(key).hidden = !visible;
+  };
+  function element(type, value, style) {
+    const node = document.createElement(type);
+    if (value !== undefined) node.textContent = value;
+    if (style) node.className = style;
+    return node;
+  }
+  const word = (val) => (val === "closed" ? "通" : val === "open" ? "断" : "—");
+  const state = (val) => (val ? "通" : "断");
+  const sheet = JSON.parse(id("nettable").textContent);
+  const demo = sheet.public;
+  const entries = sheet.entries;
+  const PER_PAGE = 18;
+  let entry, table, drawing, sample, file, answers, changed, selected, page, removed, dropping;
+  const shorten = (name) => (demo ? name.replace(/\.1$/, "") : name);
+  const point = (i) => shorten(table.points[i].label);
+  const face = (p) => (p.face === 1 ? "顶" : p.face === 2 ? "底" : "不可测");
+  const coord = (p) => (p.xy ? p.xy.map((a) => a.toFixed(3)).join(", ") : "无可用坐标");
+  const rowName = (row) => table.tests[row - 1].map(point).join("  ·  ");
+  const current = () => Math.min(table.tests.length, answers.length + 1);
+  const desired = () => (dropping ? removed : selected || current());
+  const total = () => table.tests.length;
+  function focusReview() {
+    selected = null;
+    if (!dropping && total() && answers.length === total()) {
+      const row = answers.findIndex((v, i) => v !== NetTable.word(table.expected[i]));
+      selected = changed[0] || (row >= 0 ? row + 1 : null);
+    }
+    page = Math.max(0, Math.floor((desired() - 1) / PER_PAGE));
+  }
+  function info(key, msg, kind = "partial") {
+    id("result").dataset.kind = kind;
+    text("finding", key);
+    text("explain", msg);
+  }
+  function labelChange(change) {
+    if (change.kind === "merge")
+      return "让 " + change.nets.map((g) => table.names[g]).join(" 与 ") + " 整组合并";
+    return (
+      "让 " +
+      change.members.map(point).join("、") +
+      " 从 " +
+      table.names[table.points[change.members[0]].group] +
+      " 单独分开"
+    );
+  }
+  function message(msg = "") {
+    text("notice", msg);
+    if (demo) {
+      show("copied", false);
+      text("copyState", "");
+    }
+  }
+  function protectedReset() {
+    return (
+      file ||
+      !answers.length ||
+      window.confirm("这会清除当前手动记录。需要保留时请先取消，再选择“导出记录”。是否继续？")
+    );
+  }
+  function initBoard() {
+    drawing = AuditDrawing.create(id("pcb"), sheet, (name) => {
+      const i = table.points.findIndex((p) => p.label === name);
+      const hits = [];
+      table.tests.forEach(([a, b], num) => {
+        if (a === i || b === i) hits.push(num + 1);
+      });
+      if (hits.length) {
+        const next = hits.find((j) => j > desired()) || hits[0];
+        visit(next, false);
+        message(
+          shorten(name) + " 涉及 " + hits.length + " 笔，当前是第 " + next + " 笔。再点可切换。",
+        );
+      } else message(shorten(name) + " 所在的整表无法覆盖。");
+    });
+    text("dimensions", drawing.scale);
+  }
+  function reset() {
+    answers = [];
+    changed = [];
+    selected = null;
+    page = 0;
+    removed = Math.min(3, total());
+    dropping = false;
+    message();
+  }
+  function populate(index, wanted) {
+    entry = entries[index];
+    table = entry.table;
+    id("policy").value = String(index);
+    const files = Object.keys(entry.files);
+    sample = files.includes(wanted) ? wanted : files.includes("K04") ? "K04" : files[0];
+    file = sample ? entry.files[sample] : null;
+    id("sample").replaceChildren();
+    for (const code of files) id("sample").add(new Option(code, code));
+    if (sample) id("sample").value = sample;
+    show("sheetOption", entries.length > 1);
+    show("fileOption", files.length > 1);
+    if (!drawing) initBoard();
+    reset();
+    const n = table.points.length,
+      g = table.sets.length;
+    const bound = table.bound;
+    text(
+      "summary",
+      bound
+        ? g +
+            " 组 · " +
+            table.all_pairs +
+            " 对。网内 " +
+            bound.within +
+            " 笔，网间 " +
+            bound.between +
+            " 笔，共 " +
+            bound.total +
+            " 笔。"
+        : n + " 个点 · " + g + " 组。可测的组合不足以验证全部端点。",
+    );
+    text(
+      "stamp",
+      demo ? table.name + "  /  制版文件复算" : table.name + "  /  本地报告 · 请勿公开",
+    );
+    text("version", "ProbeSplit v" + sheet.version + "　/　端点分组");
+    const a = table.access;
+    const conditions = [
+      ["允许跨面", "每笔同面", "仅顶面", "仅底面"][
+        ["both", "same", "top", "bottom"].indexOf(a.mode)
+      ],
+      "整表最多 " + table.errors + " 笔读反",
+    ];
+    if (a.hold) conditions.push("固定 " + a.hold[0] + " " + (a.hold[1] === 1 ? "顶面" : "底面"));
+    if (a.blocked.length) conditions.push("禁测 " + a.blocked.join("、"));
+    if (a.min_diameter) conditions.push("接触直径至少 " + a.min_diameter + " mm");
+    if (table.isolated.length) conditions.push("按使用者声明各自隔离 " + table.isolated.join("、"));
+    text("specific", conditions.join(" · ") + "。");
+    id("omit").max = String(total());
+  }
+  function visit(row, scroll) {
+    if (!Number.isInteger(row) || row < 1 || row > total()) return;
+    if (dropping) removed = row;
+    else selected = row;
+    page = Math.floor((row - 1) / PER_PAGE);
+    message();
+    render();
+    if (scroll) id("work").scrollIntoView({ block: "start" });
+  }
+  function updatePair(row) {
+    const pair = table.tests[row - 1];
+    const [a, b] = pair;
+    const toggle = table.expected[row - 1];
+    id("pair").replaceChildren(
+      element("b", point(a)),
+      element("span", "↔"),
+      element("b", point(b)),
+    );
+    const seen = row <= answers.length;
+    const role = dropping || file || seen ? (toggle ? "网内 · 应通" : "网间 · 应断") : "待录入";
+    const answer = seen && !dropping ? answers[row - 1] : null;
+    const differs = answer && answer !== NetTable.word(toggle);
+    id("pair").append(
+      element("small", role + (answer ? " · 记录为" + word(answer) : ""), differs ? "flag" : ""),
+    );
+    const caption = pair.map((i) => {
+      const p = table.points[i];
+      return point(i) + " " + face(p) + "面" + (!demo ? " (" + coord(p) + ") mm" : "");
+    });
+    const contacts = id("contacts");
+    if (demo) contacts.textContent = caption.join("　/　");
+    else contacts.replaceChildren(...caption.map((note) => element("span", note)));
+    const chosen = pair.map((i) => table.points[i].label);
+    drawing.show({}, "design", chosen);
+  }
+  function showWitnesses(result) {
+    // Keep file values, simulated reversals and operator entries distinguishable.
+    if (changed.length) {
+      const row = changed[0];
+      id("witnesses").append(
+        element(
+          "span",
+          "第 " +
+            row +
+            " 笔　" +
+            rowName(row) +
+            "　文件为" +
+            word(file.values[row - 1]) +
+            "，记成" +
+            word(answers[row - 1]),
+        ),
+      );
+    }
+    const rows = result.status === "inconsistent" ? result.cycle : result.disagreements;
+    for (const row of rows.slice(0, 3)) {
+      const actual = word(answers[row - 1]);
+      const expected = state(table.expected[row - 1]);
+      const note = changed.includes(row) ? "模拟" : file ? "复算" : "手录";
+      const label =
+        "第 " + row + " 笔　" + rowName(row) + "　应" + expected + "，" + note + "为" + actual;
+      const button = element("button", label);
+      if (row === desired()) button.setAttribute("aria-current", "true");
+      button.addEventListener("click", () => visit(row, true));
+      id("witnesses").append(button);
+    }
+    if (
+      demo &&
+      sample === "K02" &&
+      result.complete &&
+      changed.length === 1 &&
+      changed[0] === (table.errors ? 4 : 3)
+    ) {
+      const retry = element(
+        "a",
+        table.errors ? "回看同一处开路怎样躲过九笔表" : "仍把 A2 与 B2 记反，改用 23 笔表",
+      );
+      retry.href = table.errors ? "#K02-9-9-r3" : "#K02-23-23-r4";
+      id("witnesses").append(retry);
+    }
+  }
+  function describeReview(result) {
+    const d = result.disagreements;
+    const extra = table.errors ? "已按整表最多一笔记反计算。" : "本表要求每笔都准确。";
+    const full = result.complete;
+    if (selected && selected !== current() && !full) {
+      const rowValue = answers[selected - 1];
+      return info(
+        "正在查看第 " + selected + " 笔",
+        rowValue
+          ? "已录入" + word(rowValue) + "，原始记录保持不变。"
+          : "还没读到这一行。继续时会回到第 " + current() + " 笔。",
+      );
+    }
+    if (!answers.length) {
+      return info(
+        file ? "先读一笔，再和设计对照" : "先记通断，再看设计",
+        file
+          ? demo
+            ? "读数来自 " + sample + " 的铜层和钻孔文件。板图始终显示原设计。"
+            : "读数来自你选择的制造包。板图始终显示原设计。"
+          : "按表顺序输入，未测行的预期值暂时隐藏。手动录入不代表已核验实物。",
+      );
+    }
+    const lastRow = answers.length;
+    const recent = rowName(lastRow) + " 读到" + word(answers[lastRow - 1]) + "。";
+    const numbers = d.slice(0, 6).join("、") + (d.length > 6 ? " 等" : "");
+    if (result.status === "inconsistent") {
+      return info(
+        "读数有冲突，请复测",
+        "第 " +
+          result.cycle.join("、") +
+          " 笔构成冲突环。" +
+          extra +
+          "找不到符合条件的分组，不能靠自动改值继续判定。",
+        "inconsistent",
+      );
+    }
+    if (result.status === "different") {
+      const flip = result.flip
+        ? " 若把第 " + result.flip + " 笔反过来，能找到一种解释。原记录未改。"
+        : "";
+      return info(
+        (full ? "" : "目前") + "与设计分组不同",
+        "第 " +
+          numbers +
+          " 笔和设计不符。" +
+          extra +
+          flip +
+          (full ? "差异行数不能当作故障数。" : "仍可继续读完。"),
+        "different",
+      );
+    }
+    if (full) {
+      return info(
+        "在本表假设下，分组相同",
+        (d.length
+          ? "第 " + numbers + " 笔与设计不符，须按一笔误读假设理解。请复测原行。"
+          : "这 " + total() + " 笔都符合设计。") + "不能排除冗余支路缺铜。",
+        "match",
+      );
+    }
+    const todo = total() - lastRow;
+    return info(
+      recent + "还剩 " + todo + " 笔",
+      d.length
+        ? "第 " + numbers + " 笔和设计不同。" + extra + "须完成全表才能判为相同。"
+        : "前 " + lastRow + " 笔符合设计，尚不能判为相同。",
+    );
+  }
+  function explainDrop(proof) {
+    const action = labelChange(proof.change) + "。";
+    const rest = table.errors
+      ? "原设计把第 " +
+        proof.flip_design[0] +
+        " 笔记反，另一种接法把第 " +
+        proof.flip_other[0] +
+        " 笔记反。余下 " +
+        (total() - 1) +
+        " 行会完全相同。"
+      : "这样接，余下 " + (total() - 1) + " 笔和设计完全一样。";
+    info("少这一笔，就分不清了", action + rest + "下表可以逐行对照。", "different");
+  }
+
+  function rows(proof = null, printing = false) {
+    const n = total();
+    const limit = Math.ceil(n / PER_PAGE);
+    page = Math.max(0, Math.min(limit - 1, page));
+    const from = printing ? 1 : page * PER_PAGE + 1,
+      to = printing ? n : Math.min(n, from + PER_PAGE - 1);
+    show("paging", limit > 1);
+    id("prevPage").disabled = !page;
+    id("nextPage").disabled = page >= limit - 1;
+    text("range", from + "–" + to + " / " + n);
+    const rowHeaders = dropping
+      ? ["行", "端点", "设计", "另接", "观察"]
+      : ["行", "端点", "设计", file ? "复算" : "手录", "检查"];
+    const heading = element("tr");
+    rowHeaders.forEach((name) => {
+      const th = element("th", name);
+      th.scope = "col";
+      heading.append(th);
+    });
+    id("thead").replaceChildren(heading);
+    const control = element("th", printing ? "备注" : "定位");
+    control.scope = "col";
+    heading.append(control);
+    const frag = document.createDocumentFragment();
+    const active = desired();
+    const count = new Map();
+    for (let row = 1; row <= to; row++) {
+      const ix = row - 1;
+      const [a, b] = table.tests[ix];
+      const name = a + "-" + b;
+      const run = (count.get(name) || 0) + 1;
+      count.set(name, run);
+      if (row < from) continue;
+      const tr = element("tr");
+      const head = element("th", String(row).padStart(2, "0"));
+      head.scope = "row";
+      const cell = element("td", rowName(row));
+      const sides = table.tests[ix].map((k) => face(table.points[k])).join(" / ");
+      cell.append(element("small", sides + (run > 1 ? " · 复测 " + (run - 1) : "")));
+      if (printing && !demo)
+        for (const k of [a, b]) cell.append(element("small", coord(table.points[k])));
+      const expected = table.expected[ix];
+      const ready = ix < answers.length;
+      tr.append(head, cell, element("td", dropping || file || ready ? state(expected) : "·"));
+      if (dropping) {
+        const changed = proof.other[a] === proof.other[b];
+        const missing = row === removed;
+        const x = proof.flip_design.includes(row);
+        const y = proof.flip_other.includes(row);
+        const v = element("td", state(changed), expected !== changed ? "flag" : "");
+        const observed = element("td", missing ? "删去" : state(expected !== x));
+        if (x || y) observed.append(element("small", x ? "设计反读" : "另接反读"));
+        if (missing) tr.className = "removed";
+        tr.append(v, observed);
+      } else {
+        const mismatch = ready && answers[ix] !== NetTable.word(expected);
+        const v = element("td", ready ? word(answers[ix]) : "—");
+        if (changed.includes(row)) v.append(element("small", "模拟反读"));
+        tr.append(
+          v,
+          element("td", ready ? (mismatch ? "不符" : "一致") : "", mismatch ? "flag" : ""),
+        );
+        if (mismatch) tr.classList.add("fail");
+        if (row === active) tr.classList.add("active");
+      }
+      const last = element("td");
+      if (!printing) {
+        const button = element("button", dropping ? (removed === row ? "已删" : "试删") : "查看");
+        button.setAttribute(
+          "aria-label",
+          (dropping ? "试删第 " : "查看第 ") + row + " 笔 " + rowName(row),
+        );
+        if (row === active) button.setAttribute("aria-current", "step");
+        button.addEventListener("click", () => visit(row, true));
+        last.append(button);
+      }
+      tr.append(last);
+      frag.append(tr);
+    }
+    id("rows").replaceChildren(frag);
+    text(
+      "rowNote",
+      dropping
+        ? "“观察”是两种接法在删去该行后都可能提交的同一份记录。行号保持不变。"
+        : "测点按顶视图定位。复测时先抬起再重新接触。" + (!file ? "未读行不预填通断。" : ""),
+    );
+  }
+  function render() {
+    const row = desired();
+    const limited = !!table.blocked;
+    show("mode", !limited);
+    show("gauge", !limited && !dropping);
+    show("ledger", !limited);
+    show("focus", !limited);
+    show("trial", !limited && dropping);
+    show("regular", !limited && !dropping);
+    show("geo", false);
+    id("witnesses").replaceChildren();
+    show("fileOption", !dropping && Object.keys(entry.files).length > 1);
+    id("wrong").checked = false;
+    if (limited) {
+      text("count", "条件受限");
+      text("source", "保留全部端点");
+      drawing.show({}, "design", []);
+      info(
+        "无法核对全部端点",
+        labelChange(table.blocked) +
+          "。在允许测量的每一对上，都能得到和设计相同的通断。" +
+          (demo
+            ? "切回允许跨面，才能补上 LINK 的两面之间那一笔。"
+            : "检查不可用的面、探头、禁测或固定条件。"),
+        "blocked",
+      );
+      return;
+    }
+    id("record").setAttribute("aria-pressed", String(!dropping));
+    id("drop").setAttribute("aria-pressed", String(dropping));
+    id("progress").style.width = (100 * answers.length) / total() + "%";
+    const full = answers.length === total();
+    const viewing = !!selected && selected !== current();
+    updatePair(row);
+    text(
+      "source",
+      dropping
+        ? "数学反例"
+        : file
+          ? (demo ? sample + " · 文件复算" : "制版文件复算") + (changed.length ? " + 模拟反读" : "")
+          : "手动录入",
+    );
+    const counter = NetTable.assess(table, answers);
+    const proof = dropping ? NetTable.omission(table, removed) : null;
+    if (dropping) {
+      id("omit").value = removed;
+      id("back").disabled = removed <= 1;
+      id("next").disabled = removed >= total();
+      text("count", "暂时删去第 " + removed + " 笔");
+      text("hint", "仅比较两种接法，保留原记录");
+      explainDrop(proof);
+    } else {
+      text(
+        "count",
+        full
+          ? total() + " 笔已读完 · 查看第 " + row + " 笔"
+          : viewing
+            ? "查看第 " + row + " 笔"
+            : "第 " + row + " / " + total() + " 笔",
+      );
+      text("hint", table.errors ? "整张表最多一笔记反" : "此表要求每一笔准确");
+      show("fileActions", !!file && !full && !viewing);
+      show("invert", demo);
+      show("manualActions", !file && !full && !viewing);
+      show("resume", viewing && !full);
+      show("download", !file);
+      show("load", !file);
+      for (const key of ["reset", "undo", "download"]) id(key).disabled = !answers.length;
+      id("wrong").disabled = changed.length >= 1;
+      text("finish", answers.length ? "读完余下" : "读完整表");
+      describeReview(counter);
+      if (changed.length > table.errors) {
+        const hint =
+          "模拟记录把第 " +
+          changed.join("、") +
+          " 笔记反，已超过本表允许的 " +
+          table.errors +
+          " 笔。";
+        if (full && counter.status === "match" && file.verdict === "changed_connections")
+          info(
+            "这一笔把接错的板藏住了",
+            hint + "记录表面符合设计，完整文件却显示分组不同。请换允许一笔记反的表再试。",
+            "different",
+          );
+        else
+          info(
+            "模拟反读已超出保证范围",
+            hint + "保留记录供比较，不能据此确认真实接法。",
+            "different",
+          );
+      }
+      showWitnesses(counter);
+      if (file && full) {
+        const verdict = {
+          no_difference_found: "端点和铜图均未发现差异",
+          changed_connections: "端点分组有变化",
+          changed_copper: "端点分组相同，但铜图有变化",
+        }[file.verdict];
+        show("geo", true);
+        id("geo").dataset.kind = file.verdict === "no_difference_found" ? "match" : "different";
+        text(
+          "geo",
+          "独立全图检查 · " +
+            verdict +
+            "。" +
+            (changed.length ? "这项检查使用原文件，未加入模拟反读。" : ""),
+        );
+      }
+    }
+    text("titleRows", dropping ? "让两份记录重合" : "测量表");
+    text(
+      "detail",
+      dropping
+        ? "“设计”和“另接”显示未记反的通断。对照删行后仍能看到的记录。"
+        : "点行末查看落点。点板图里的焊盘也能找到相关行。",
+    );
+    text("key", dropping ? "反例 · " + labelChange(proof.change) : "");
+    id("groups").replaceChildren();
+    if (table.sets.length <= 5 && table.points.length <= 16) {
+      for (const [i, net] of table.sets.entries()) {
+        id("groups").append(element("span", table.names[i] + "　" + net.map(point).join(" · ")));
+      }
+    }
+    rows(proof);
+  }
+  function act(input) {
+    if (dropping || table.blocked || answers.length === total()) return;
+    if (file) {
+      const on = answers.length;
+      if (demo && id("wrong").checked && !id("wrong").disabled) changed.push(on + 1);
+      const observed = NetTable.fileValues(table, file, changed);
+      answers = observed.slice(0, input === "all" ? observed.length : on + 1);
+    } else {
+      if (input !== "open" && input !== "closed") return;
+      answers.push(input);
+    }
+    focusReview();
+    message();
+    render();
+  }
+  function printRows(on) {
+    if (on && total() > 2500) {
+      text("rowNote", "此表超过 2,500 行，仅打印当前页。完整清单请查看 JSON 报告。");
+      return;
+    }
+    if (total()) rows(dropping ? NetTable.omission(table, removed) : null, on);
+  }
+  function toggle(mode) {
+    if (!total()) return;
+    dropping = mode;
+    selected = null;
+    if (dropping) visit(removed, false);
+    else visit(current(), false);
+  }
+
+  function download() {
+    if (file || dropping || !answers.length) return;
+    const record = NetTable.encode(table, answers);
+    const link = element("a");
+    const blob = new Blob([JSON.stringify(record, null, 2) + "\n"], { type: "application/json" });
+    link.href = URL.createObjectURL(blob);
+    link.download = "ProbeSplit-netcheck-" + table.id.slice(0, 10) + ".json";
+    document.body.append(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(link.href), 60000);
+    message("已请求保存手动记录。文件包含表的标识和读数，请按权限保管。");
+  }
+  async function load() {
+    const pick = id("input").files[0];
+    id("input").value = "";
+    if (!pick || file || dropping) return;
+    try {
+      if (pick.size > 1048576) throw Error("读数文件请控制在 1 MiB 内。");
+      const decoded = new TextDecoder("utf-8", { fatal: true }).decode(await pick.arrayBuffer());
+      const record = ProbeEngine.decodeLog(decoded);
+      const values = NetTable.decode(table, record);
+      if (!protectedReset()) return;
+      reset();
+      answers = values;
+      focusReview();
+      render();
+      message("已读入 " + answers.length + " 笔手动记录，未核验实物来源。");
+    } catch (err) {
+      message("导入失败。请使用与当前表相同的手动记录 JSON，原记录仍在。");
+    }
+  }
+  async function share() {
+    if (!demo) return;
+    const info = ["断点罗盘 / " + table.name + " / 制版文件与数学演示"];
+    let fragment = "";
+    if (table.blocked) {
+      info.push("同面限制。" + labelChange(table.blocked) + "后，允许的读数仍然一样。");
+      fragment = "same";
+    } else if (dropping) {
+      const demo = NetTable.omission(table, removed);
+      info.push(
+        total() +
+          " 笔表，删第 " +
+          removed +
+          " 笔。" +
+          labelChange(demo.change) +
+          "，可以得到相同的剩余记录。",
+      );
+      fragment = "drop-" + total() + "-" + removed;
+    } else {
+      info.push(sample + " / " + total() + " 笔表，已读取 " + answers.length + " 笔。");
+      info.push(changed.length ? "故意记反第 " + changed.join("、") + " 笔。" : "未设置反读。");
+      info.push("记录　" + answers.map(word).join(" ") + "。");
+      fragment =
+        sample +
+        "-" +
+        total() +
+        "-" +
+        answers.length +
+        (changed.length ? "-r" + changed.join(".") : "");
+    }
+    info.push(sheet.share + "#" + fragment);
+    const note = info.join("\n");
+    id("copied").value = note;
+    show("copied", true);
+    try {
+      await navigator.clipboard.writeText(note);
+      text("copyState", "已复制。是否分享由你决定。");
+    } catch {
+      id("copied").focus();
+      id("copied").select();
+      text("copyState", "请自行复制文本。");
+    }
+  }
+  function first() {
+    // The only public link data accepted are indices of these fixed fixtures.
+    const hash = demo ? location.hash.slice(1) : "";
+    const seek = /^(K0[1-8])(?:-(9|23)(?:-([0-9]{1,2})(?:-r([0-9.]{1,60}))?)?)?$/.exec(hash);
+    const drop = /^drop-(9|23)-([0-9]{1,2})$/.exec(hash);
+    const index = hash === "same" ? 2 : (drop?.[1] || seek?.[2]) === "23" ? 1 : 0;
+    populate(index, seek?.[1]);
+    if (sheet.initial.filled && file) answers = file.values.slice();
+    if (sheet.initial.manual) {
+      NetTable.encode(table, sheet.initial.manual);
+      answers = sheet.initial.manual.slice();
+    }
+    const omit = drop ? Number(drop[2]) : sheet.initial.omit;
+    if (omit >= 1 && omit <= total()) {
+      dropping = true;
+      removed = omit;
+    }
+    if (seek && seek[3] && file) {
+      const size = Number(seek[3]);
+      const flips = seek[4] ? seek[4].split(".").map(Number) : [];
+      if (
+        size <= total() &&
+        flips.every((n, i) => n > 0 && n <= size && (!i || flips[i - 1] < n)) &&
+        flips.length <= 1
+      ) {
+        changed = flips;
+        answers = NetTable.fileValues(table, file, changed).slice(0, size);
+      }
+    }
+    focusReview();
+    render();
+  }
+  function start() {
+    entries.forEach(({ table: t }, index) => {
+      const title = t.blocked
+        ? "限制同面"
+        : t.tests.length + " 笔 · " + (t.errors ? "容错一次" : "准确读数");
+      id("policy").add(new Option(title, String(index)));
+    });
+    first();
+    if (demo) {
+      window.addEventListener("hashchange", () => {
+        first();
+        id("work").scrollIntoView({ block: "start" });
+      });
+      id("share").onclick = share;
+    }
+    id("policy").onchange = () => {
+      if (!protectedReset()) {
+        id("policy").value = String(entries.indexOf(entry));
+        return;
+      }
+      populate(Number(id("policy").value), sample);
+      render();
+    };
+    id("sample").onchange = () => {
+      populate(entries.indexOf(entry), id("sample").value);
+      render();
+    };
+    id("larger").onclick = () => drawing.adjust(1.55);
+    id("smaller").onclick = () => drawing.adjust(1 / 1.55);
+    id("home").onclick = () => drawing.adjust(0);
+    id("read").onclick = () => act("one");
+    id("finish").onclick = () => act("all");
+    id("open").onclick = () => act("open");
+    id("closed").onclick = () => act("closed");
+    id("undo").onclick = () => {
+      answers.pop();
+      changed = changed.filter((n) => n <= answers.length);
+      selected = null;
+      page = Math.floor((current() - 1) / PER_PAGE);
+      message();
+      render();
+    };
+    id("reset").onclick = () => {
+      if (protectedReset()) {
+        reset();
+        render();
+      }
+    };
+    id("continue").onclick = () => visit(current(), false);
+    id("record").onclick = () => toggle(false);
+    id("drop").onclick = () => toggle(true);
+    id("next").onclick = () => visit(removed + 1, false);
+    id("back").onclick = () => visit(removed - 1, false);
+    id("omit").onchange = () => {
+      const num = id("omit").valueAsNumber;
+      if (Number.isInteger(num) && num >= 1 && num <= total()) visit(num, false);
+      else id("omit").value = removed;
+    };
+    id("current").onclick = () => {
+      page = Math.floor((desired() - 1) / PER_PAGE);
+      render();
+      id("rows").querySelector("button[aria-current]")?.scrollIntoView({ block: "center" });
+    };
+    id("prevPage").onclick = () => {
+      page--;
+      render();
+    };
+    id("nextPage").onclick = () => {
+      page++;
+      render();
+    };
+    id("print").onclick = () => window.print();
+    window.addEventListener("beforeprint", () => printRows(true));
+    window.addEventListener("afterprint", () => printRows(false));
+    id("load").onclick = () => id("input").click();
+    id("input").onchange = load;
+    id("download").onclick = download;
+  }
+  try {
+    start();
+  } catch {
+    show("failed", true);
+    text("failed", "页面没有完整载入，不能判定。请用完整的离线文件或命令行重新核对。");
+    for (const button of document.querySelectorAll("button,input,select")) button.disabled = true;
+  }
+})();
+</script>
+</body>
+</html>

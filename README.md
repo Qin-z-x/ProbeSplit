@@ -1,16 +1,28 @@
 # 断点罗盘 ProbeSplit
 
-**[第二笔，哪支表笔不用挪？](https://qin-z-x.github.io/ProbeSplit/move.html#T13)**　20 个 GND 测点，连续点四次“模拟读一笔”。第一笔断，A 笔留在 D2.1，B 笔移到 C3.2。走完再换[同板另一处断点](https://qin-z-x.github.io/ProbeSplit/move.html#T02)，看看为什么这次反而多落一针。
+用嘉立创 EDA 专业版的设计和制版文件，解决裸板调试里的三个问题。整板先测哪几对？发现不通，下一笔落在哪？如果全部测完仍分不清，改板时在哪里加测试点？
 
-**[看 35 秒短片，点一行定格一笔](https://qin-z-x.github.io/ProbeSplit/watch.html)**　·　[逐笔记录与全部结果](plan/motion.md)　·　[测一下跨面限制](https://qin-z-x.github.io/ProbeSplit/move.html#LINK)　·　[反馈实际试用](https://github.com/Qin-z-x/ProbeSplit/issues/new?template=motion.md)
+## [九个焊盘，最少测几笔？](https://qin-z-x.github.io/ProbeSplit/netcheck.html)
 
-v0.8 把落针和读数分开算。可以固定一支表笔、限制接触面、自己选点或做盲测。Windows 菜单 9 打开样例，10 选自己的快照。
+1. 打开 K04，点 **读完整表**。九笔里第 3 笔应通却断，第 7 笔应断却通。点任一条就能看到两支表笔的位置。
+2. [试删第 3 笔](https://qin-z-x.github.io/ProbeSplit/netcheck.html#drop-9-3)。A2 单独断开，剩下八笔看起来全对。
+3. 换一块有开路的 K02，故意把 A2–B2 的断记成通。[九笔表漏掉了](https://qin-z-x.github.io/ProbeSplit/netcheck.html#K02-9-9-r3)，[23 笔表仍能发现异常](https://qin-z-x.github.io/ProbeSplit/netcheck.html#K02-23-23-r4)。同一处开路、同一处记反，还能信哪条记录？
+
+v0.9 比较的是端点分组。九笔表要求每笔准确，23 笔表允许整张表至多记反一笔。两者都要求通断关系稳定且可传递。只用这两张表看不出所有并联支路缺铜。演示使用工程文件复算和软件模拟，未做实物电测。
+
+**[笔数推导、命令和复算记录](plan/netcheck.md)　·　[Windows 菜单 11 / 12](plan/windows.md)　·　[报告样例中遇到的问题](https://github.com/Qin-z-x/ProbeSplit/issues/new?template=netcheck.md)**
 
 [![九焊盘挑战。设计和制造图都有十对导通，能看出哪里接错了吗？](docs/pair.jpg)](https://qin-z-x.github.io/ProbeSplit/check.html)
 
 **[点两个焊盘，试试这道题](https://qin-z-x.github.io/ProbeSplit/check.html)**　九个焊盘，三条网，十对导通。两份文件的总数完全相同，A2 却换了一条网。先查 A2–B2，再查 A2–B1，就能看到一对该通未通，另一对意外连通。再试 K05，看环路断了一边时为什么所有端点的读数都没变。
 
-v0.7 增加整板文件核对。把嘉立创 EDA 的设计快照和单独导出的双层制版 ZIP 交给工具，它会列出通断有变化的端点对，并在顶底铜图上框出差异。[三张图看懂这道题](https://qin-z-x.github.io/ProbeSplit/case.html)　·　[八份原生实验与适用范围](plan/audit.md)　·　[带源码的复现包](https://qin-z-x.github.io/ProbeSplit/ProbeSplit-lab.zip)
+把设计快照和单独导出的双层制版 ZIP 交给工具，它会列出通断有变化的端点对，并在顶底铜图上框出差异。[三张图看懂这道题](https://qin-z-x.github.io/ProbeSplit/case.html)　·　[八份原生实验与适用范围](plan/audit.md)　·　[带源码的复现包](https://qin-z-x.github.io/ProbeSplit/ProbeSplit-lab.zip)
+
+## 第二笔，哪支表笔不用挪？
+
+[试试 20 个 GND 测点的工位页](https://qin-z-x.github.io/ProbeSplit/move.html#T13)，连续点四次“模拟读一笔”。第一笔断，A 笔留在 D2.1，B 笔移到 C3.2。走完再换[同板另一处断点](https://qin-z-x.github.io/ProbeSplit/move.html#T02)，看看为什么这次反而多落一针。Windows 菜单 9 打开样例，10 选自己的快照。
+
+**[看 35 秒短片，点一行定格一笔](https://qin-z-x.github.io/ProbeSplit/watch.html)**　·　[逐笔记录与全部结果](plan/motion.md)　·　[测一下跨面限制](https://qin-z-x.github.io/ProbeSplit/move.html#LINK)　·　[反馈实际试用](https://github.com/Qin-z-x/ProbeSplit/issues/new?template=motion.md)
 
 **四个焊盘，六对全测完，为什么还是分不清主干断线和过孔失联？**
 

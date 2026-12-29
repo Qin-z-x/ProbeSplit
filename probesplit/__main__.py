@@ -53,9 +53,12 @@ def rules_from(args):
 
 
 def parser():
-    p = ArgumentParser(prog="probesplit", description="断点罗盘 · 断电、未装件裸板的单开路诊断")
+    from .netcheck_cli import configure
+
+    p = ArgumentParser(prog="probesplit", description="断点罗盘 · 裸板通断核对、单开路诊断与测试点规划")
     p.add_argument("--version", action="version", version=__version__)
     s = p.add_subparsers(dest="action", required=True)
+    configure(s)
     audit = s.add_parser("audit", help="逐对核对设计与制造文件的通断、跨网连接及铜图变化")
     audit.add_argument("board", type=Path, help="独立保存的设计快照 JSON")
     audit.add_argument("artwork", type=Path, help="嘉立创双层制造 ZIP 或受支持的文件目录")
@@ -178,6 +181,10 @@ def parser():
 
 
 def execute(args):
+    if args.action == "netcheck":
+        from .netcheck_cli import run
+
+        return run(args)
     if args.action == "audit":
         from .audit import run
 

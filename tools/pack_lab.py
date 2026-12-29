@@ -18,6 +18,14 @@ EXTRA = (
     "plan/motion.md",
     "evidence/motion.json",
     "tools/check_motion.cjs",
+    "evidence/netcheck.json",
+    "tools/netcheck_score.py",
+    "tools/netcheck_web.py",
+    "tools/check_netcheck.cjs",
+    "tests/shapes.py",
+    "tests/test_netcheck.py",
+    "tests/test_netcheck_cli.py",
+    "tests/test_netcheck_page.py",
     "examples/cross/origin.json",
     "examples/client148/origin.json",
     "examples/client148/board.json",
@@ -70,13 +78,19 @@ python -m pip install .
 python -m probesplit audit examples/splitlab.json examples/cross/K04 --html K04.html
 python -m tools.cross_score
 python -m tools.compare_exports
+python -m probesplit netcheck examples/splitlab.json --html MySheet.html
+python -m probesplit netcheck examples/splitlab.json --one-error --omit 3
+python -m tools.netcheck_score
 python -m probesplit motion examples/splitlab.json -n LINK --access same --html Workbench.html
 python -m unittest tests.test_audit tests.test_audit_page tests.test_compare_exports tests.test_motion tests.test_motion_cli tests.test_motion_page
+python -m unittest tests.test_netcheck tests.test_netcheck_cli tests.test_netcheck_page
 ```
 
 K04 检出 3 对应通未通和 3 对意外连通，退出码应为 1。K01 对照样本返回 0。输入不支持或失败返回 2。
 可选 Node.js 用于网页互验，在本目录运行 `python -c "from tools.cross_web import verify;print(verify(True))"`。
 两版各含八份样本，旧版保留四个相关文件，新版多保留过孔分表。复现方法、分组枚举口径和来源在 [实验笔记](plan/audit.md)。
+打开 docs/netcheck.html，从 K04 读取九笔。试删第 3 笔，再切换到 23 笔表。Windows 菜单 11、12 分别对应示例和本机板。
+若装有 Node.js，可运行 python -m tools.netcheck_web，重算两张测量表、检查删行反例和网页读数。详见 [九笔推导](plan/netcheck.md)。
 打开 `docs/move.html` 可比较读数和落针。可选 `node tools/check_motion.cjs --page` 执行附带页面的路径互验。
 复现包只带上述实验需要的测试和数据。21 个模型的完整数据生成脚本位于主仓库。包内样本含故意的断线、短接，不可用于生产。
 

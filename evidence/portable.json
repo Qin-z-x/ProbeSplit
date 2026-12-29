@@ -1,11 +1,11 @@
 {
   "schema": "probesplit.verification/1",
-  "version": "0.8.0",
+  "version": "0.9.0",
   "method": "saved inputs and simulation",
   "physical_test": false,
   "eda_reopened": false,
-  "unit_tests": 171,
-  "html_sha256_lf": "840dfb8a4e5beec3e73cd93b1922df66ccb11e1d7de6df4832d2e1eda9bb9ec5",
+  "unit_tests": 198,
+  "html_sha256_lf": "b9ab509fbfcb59c2c3f7eb15571f185f19b4d4dcef1277345c52a43f2599ed41",
   "manufacturing_bits": 29802,
   "recorded_native_omissions": [
     {
@@ -324,6 +324,38 @@
       }
     }
   },
+  "netcheck": {
+    "fixtures": 8,
+    "other_boards": [
+      "pulse",
+      "pulse-ground",
+      "practice"
+    ],
+    "tables": [
+      {
+        "partitions": 21147,
+        "minimum_distance_from_design": 1,
+        "tested_records": 21147,
+        "single_flips": 0,
+        "false_agreements": 0,
+        "false_rejections": 0,
+        "spurious_conflicts": 0,
+        "tests": 9,
+        "omitted": 9
+      },
+      {
+        "partitions": 21147,
+        "minimum_distance_from_design": 3,
+        "tested_records": 507528,
+        "single_flips": 486381,
+        "false_agreements": 0,
+        "false_rejections": 0,
+        "spurious_conflicts": 0,
+        "tests": 23,
+        "omitted": 23
+      }
+    ]
+  },
   "web": {
     "lab": {
       "samples": 28,
@@ -361,6 +393,14 @@
       "custom": 1262,
       "measurements": 10240,
       "kept": 5798
+    },
+    "netcheck": {
+      "tables": 2,
+      "records": 528675,
+      "flipped": 486381,
+      "omissions": 32,
+      "file_replays": 16,
+      "prefixes": 272
     }
   },
   "summary": {

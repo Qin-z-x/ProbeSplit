@@ -4,7 +4,7 @@
 
 先看第三笔。A2 和 B2 应该相通。如果把这一笔从下表删掉，单独断开 A2，余下八笔的结果与好板完全相同。少测一笔的代价可以具体指出来。
 
-## 拿 K04 试一次
+## [拿 K04 试一次](https://qin-z-x.github.io/ProbeSplit/netcheck.html#K04)
 
 A1、B1、C1 属于 STAR，A2、B2、C2、D2 属于 LINK，A3、B3 属于 LOOP。每个器件只有一个焊盘，表中省略 `.1`。第 4 笔一支在顶面，一支在底面。表在读取 K04 之前已经排好。
 
@@ -68,6 +68,31 @@ K05 删掉了一条并联支路，K07 在另一层有改动。两块板的九笔
 - 固定一支表笔后，如果仍可覆盖，网内只能走星形。每条必需的星形边都要读一次或三次。未固定表笔的 23 笔下界不能直接套到这种情况。
 - 三次读同一对，真实结果为断，若两次接触或录入错误成了通，已超出保证。整组持续接触不良、漏电、临界电阻、间歇性故障、孔壁开裂和重复探测的机械可达性都需要其他检查。未做任何实物电测或工时测量。
 - 多网板的网间测量数增长很快。76 点分 27 组时，准确表中仅网间就有 351 笔。这里只比较人工逐对读取，不代表工厂飞针的测量策略或节拍。若只有某一网出现问题，可改用[网内的自适应诊断](motion.md)。
+
+## 在自己的设计上生成空表
+
+Windows 版打开菜单 12。命令行用法如下。在[安装依赖](../README.md#安装)后运行，输出路径要用新文件名。
+
+```sh
+python -m probesplit netcheck examples/splitlab.json --html blank.html -o table.json
+python -m probesplit netcheck examples/splitlab.json --one-error --html tolerant.html
+python -m probesplit netcheck examples/splitlab.json --one-error --omit 3 --html less.html
+python -m probesplit netcheck examples/splitlab.json --access same
+python -m probesplit netcheck examples/splitlab.json --artwork examples/cross/K04 --html k04.html
+```
+
+`blank.html` 在本地工作。按行号逐笔点“录入通”或“录入断”，每笔确认位置和接触面，重复测同一点时重新落针。点焊盘可轮换相关行。预览其他行时请先回到下一笔。可打印空表，或点“导出记录”写下当前进度。关闭或刷新前要先导出。报告含工程几何和网名，请勿公开。导入只接受同一版测量表的手动记录，读取记录不能证明真实工件来源。
+
+```sh
+python -m probesplit netcheck examples/splitlab.json --read closed --read closed --save-log two.json
+python -m probesplit netcheck examples/splitlab.json --log two.json --html resume.html
+python -m probesplit netcheck examples/pulse.json --isolate-unnamed --html pulse.html
+```
+
+- 仅在确认每个未命名焊盘都应各自隔离后才用 `--isolate-unnamed`。第三条是对随包 555 设计的明确约定。
+- 目前接受 2 至 128 个焊盘、至多 2,500 个过孔的受支持双层设计快照。可选 `--access same`、`--access top`、`--access bottom`、`--hold A2.1 1`、`--block A2.1` 或 `--min-diameter 0.5`。遇到覆盖缺口时，单独出表可查看不可区分的两种接法。不得丢掉未覆盖的焊盘后继续宣称整板一致。制版文件复算另受[制造包格式和栅格范围](audit.md)约束。
+- 退出码 0 表示生成测量计划或反例成功，或在约定内完成核对且没有检出差异。1 表示存在分组差异、读数冲突或制造复算的铜图变化。2 表示输入失败或接触条件不允许整板核对。3 表示仅录入了部分手动读数且尚未检出冲突或差异。上面的同面演示返回 2，K04 返回 1，前两笔返回 3。
+- [用九笔表把第三笔记反](https://qin-z-x.github.io/ProbeSplit/netcheck.html#K02-9-9-r3)，再选[允许一次记反的 23 笔表](https://qin-z-x.github.io/ProbeSplit/netcheck.html#K02-23-23-r4)。A2 与 B2 在后一张表里排第 4。程序保留原始记录，能举出一种可能的解释时也不自动改值。
 
 ## 怎样复算
 

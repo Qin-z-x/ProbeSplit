@@ -21,6 +21,7 @@ PUBLIC = """<section id="community" class="community" aria-label="复现与反�
  <div class="resources"><a href="move.html" download>离线保存本页 <b>↓</b></a>
  <a href="https://github.com/Qin-z-x/ProbeSplit/blob/main/plan/motion.md" rel="noreferrer" target="_blank">算法与完整数据 <b>↗</b></a>
  <a href="check.html#K04">九焊盘挑战 <b>→</b></a>
+ <a href="netcheck.html">整张表允许记反一笔 <b>→</b></a>
  <a href="index.html">打开诊断台 <b>→</b></a>
  </div></section>"""
 

@@ -305,6 +305,14 @@ def choose_comparison():
     )
 
 
+def choose_access():
+    from probesplit.motion import ACCESS
+
+    mode = input("  板面　1 可跨面　2 每笔同面　3 仅顶面　4 仅底面　回车默认 1   ").strip() or "1"
+    ensure(mode in ("1", "2", "3", "4"), "板面选项无效")
+    return ACCESS[int(mode) - 1]
+
+
 def choose_motion():
     """Build an offline workbench for a single net on a local snapshot."""
     source = choose("选择 ProbeSplit 板级快照 JSON", "*.json", ROOT / "examples")
@@ -313,7 +321,7 @@ def choose_motion():
     from probesplit.board import load, save_json
     from probesplit.copper import Copper
     from probesplit.desktop import Request
-    from probesplit.motion import ACCESS, Access
+    from probesplit.motion import Access
     from probesplit.motion_page import write_page
     from probesplit.motion_run import caption, case_for, plan_report
     from probesplit.session import study_for
@@ -331,10 +339,9 @@ def choose_motion():
     ensure(picked in {str(i) for i in range(1, len(names) + 1)}, "请输入列表中的编号")
     copper = Copper(board, names[int(picked) - 1])
     study = study_for(copper)
-    mode = input("  板面　1 可跨面　2 每笔同面　3 仅顶面　4 仅底面　回车默认 1   ").strip() or "1"
-    ensure(mode in ("1", "2", "3", "4"), "板面选项无效")
+    mode = choose_access()
     case = case_for(board, copper, study)
-    report = plan_report(case, Access(ACCESS[int(mode) - 1]))
+    report = plan_report(case, Access(mode))
     out = LOCAL / "reports"
     out.mkdir(exist_ok=True)
     regular(out, True)
@@ -348,6 +355,55 @@ def choose_motion():
     return dest / "index.html"
 
 
+def choose_netcheck():
+    """Manual worksheet or CAM replay, using the CLI's exact table and report."""
+    source = choose("选择原设计的 ProbeSplit 快照 JSON", "*.json", ROOT / "examples")
+    if source is None:
+        return None
+    from probesplit.__main__ import parser
+    from probesplit.board import load, save_json
+    from probesplit.desktop import Request
+    from probesplit.netcheck_cli import build_report, summary
+    from probesplit.netcheck_page import write_page
+
+    regular(source)
+    ensure(source.suffix.lower() == ".json", "请选择板级 JSON 快照")
+    board = load(source)
+    options = ["netcheck", str(source.resolve())]
+    unnamed = [p["label"] for p in board["pads"] if not p["net"]]
+    if unnamed:
+        print("  未命名端点", "、".join(unnamed))
+        if input("  确认每个未命名端点都应独立隔离？ [y/N] ").strip().lower() != "y":
+            return None
+        options.append("--isolate-unnamed")
+    print("  1 手动录入，读数准确　　　　2 手动录入，整表至多记反一笔")
+    print("  3 用双层制版 ZIP 复算准确表　4 用双层制版 ZIP 复算容错表")
+    mode = input("  选择 1–4，回车默认 1   ").strip() or "1"
+    ensure(mode in ("1", "2", "3", "4"), "测量表选项无效")
+    if mode in ("2", "4"):
+        options.append("--one-error")
+    if mode in ("3", "4"):
+        archive = choose("选择待查的嘉立创双层制版 ZIP", "*.zip", source.parent)
+        if archive is None:
+            return None
+        regular(archive)
+        ensure(archive.suffix.lower() == ".zip", "请选择原厂双层制版 ZIP")
+        options.extend(["--artwork", str(archive.resolve())])
+    options.extend(["--access", choose_access()])
+    report = build_report(board, parser().parse_args(options))
+    out = LOCAL / "reports"
+    out.mkdir(exist_ok=True)
+    regular(out, True)
+    dest = Request(source, out).destination()
+    dest.mkdir(exist_ok=False)
+    regular(dest, True)
+    save_json(dest / "netcheck.json", report)
+    write_page(dest / "index.html", board, report)
+    print(summary(report))
+    print("  报告含板图与网名。手动录入后请在关闭页面前导出记录。")
+    return dest / "index.html"
+
+
 def menu():
     print("""
   只使用可信的工程和官方客户端。原生文件须先在编辑器内保存、关闭。
@@ -358,24 +414,28 @@ def menu():
   5   打开离线诊断台            6   打开十六区练习板
   7   打开九焊盘挑战            8   核对设计快照与制版 ZIP
   9   试试两支表笔的测法       10   用自己的快照规划测量
+  11  九个焊盘最少测几笔       12   用自己的快照核对整板端点
   0   退出
 """)
     while True:
-        action = input("  请选择 0–10，回车默认 1   ").strip() or "1"
+        action = input("  请选择 0–12，回车默认 1   ").strip() or "1"
         if action == "0":
             return
         try:
-            if action in ("5", "6", "7", "9"):
+            if action in ("5", "6", "7", "9", "11"):
                 leaf = {
                     "5": "index.html",
                     "6": "practice.html",
                     "7": "check.html",
                     "9": "move.html",
+                    "11": "netcheck.html",
                 }[action]
                 os.startfile(ROOT / "docs" / leaf)
                 continue
-            if action in ("8", "10"):
-                path = choose_comparison() if action == "8" else choose_motion()
+            if action in ("8", "10", "12"):
+                path = {"8": choose_comparison, "10": choose_motion, "12": choose_netcheck}[
+                    action
+                ]()
                 if path is None:
                     continue
             else:
@@ -393,7 +453,7 @@ def menu():
                     }[action]
                     source = ROOT / "examples" / leaf
                 else:
-                    print("  请输入数字 0 到 10")
+                    print("  请输入数字 0 到 12")
                     continue
                 if source is None:
                     continue
