@@ -279,6 +279,44 @@ const ZipOpenSession = (() => {
     }
     return { rows, totals, worst, changes };
   }
-  return { start, create, sides, LIMIT, FILE, pairBoard, study };
+  // On a small board, hold a first reading fixed and try each possible
+  // second probe. The regular policy resumes after the forced observation.
+  function secondChoices(board, model, first) {
+    const mx = model.matrix;
+    check(mx.tests.length <= 15 && mx.hypotheses.length <= 32, "逐项比较只用于小网络。");
+    check(
+      first && !first.flip && ["open", "closed"].includes(first.value),
+      "第一笔必须有明确读数。",
+    );
+    const service = create(board, model);
+    const i = service.analyze(start()).suggested;
+    check(i !== null && textEqual(mx.tests[i], first.pair), "第一笔不是推荐测点。");
+    const s = service.record(start(), i, first.value);
+    const root = service.analyze(s);
+    check(root.next, "第一笔后已无需比较其他测点。");
+    const options = [];
+    for (const j of root.poses.keys()) {
+      if (j === i) continue;
+      const rows = root.remaining.map((k) => {
+        let trial = { ...s, fault: k };
+        trial = service.record(trial, j, "measure");
+        let result = service.analyze(trial);
+        while (result.next) {
+          trial = service.record(trial, result.suggested, "measure");
+          result = service.analyze(trial);
+        }
+        check(result.remaining.includes(k) && result.groups.length === 1, "顺序改变了可辨范围。");
+        return { key: k, steps: trial.rows.length, second: trial.rows[1].value };
+      });
+      options.push({
+        index: j,
+        rows,
+        worst: Math.max(...rows.map((t) => t.steps)),
+        total: rows.reduce((v, t) => v + t.steps, 0),
+      });
+    }
+    return { first: i, recommended: root.suggested, options };
+  }
+  return { start, create, sides, LIMIT, FILE, pairBoard, study, secondChoices };
 })();
 if (typeof module !== "undefined" && module.exports) module.exports = ZipOpenSession;

@@ -49,6 +49,16 @@ EXTRA = (
     "tests/test_eight.py",
     "tests/test_eight_page.py",
     "evidence/eight.json",
+    "tools/zipopen_web.py",
+    "tools/zipopen_score.py",
+    "tools/zipopen_windows.py",
+    "tools/zipopen_geometry.py",
+    "tools/zipopen_policy.py",
+    "tools/check_open_worker.cjs",
+    "tools/check_zipopen.cjs",
+    "tests/test_zipopen.py",
+    "tests/test_zipopen_page.py",
+    "evidence/zipopen.json",
     "evidence/netcheck.json",
     "tools/netcheck_score.py",
     "tools/netcheck_web.py",
@@ -96,7 +106,8 @@ SAMPLES = (
 )
 README = """# 断点罗盘 · 九焊盘复现包
 
-先用浏览器打开 docs/inspect.html。K04 有一对 A2 和 B2 应通却断，A2 和 B1 应断却通。
+打开 docs/open.html。从 K02 读三笔，放大铜图看断口，再改第二笔。也可直接在浏览器读自己的双层制版包，详见 plan/open.md。
+打开 docs/inspect.html。K04 有一对 A2 和 B2 应通却断，A2 和 B1 应断却通。
 点“环路缺口”再点“定位”，对照 K05 与 K01。点“改网名”，先查本包，再和 K01 比。
 单独一个 HTML 即可断网使用，还可以直接选择自己的双层制版 ZIP。支持范围见 plan/fab.md。
 点“555 间距”，试范围外第一对，再把 200 改为 250 µm。见 plan/gaps.md。
@@ -123,6 +134,7 @@ python -m unittest tests.test_audit tests.test_audit_page tests.test_compare_exp
 python -m unittest tests.test_netcheck tests.test_netcheck_cli tests.test_netcheck_page
 python -m unittest tests.test_fab tests.test_fab_page tests.test_gap
 python -m unittest tests.test_eight tests.test_eight_page
+python -m unittest tests.test_zipopen tests.test_zipopen_page
 ```
 
 K04 检出 3 对应通未通和 3 对意外连通，退出码应为 1。K01 对照样本返回 0。输入不支持或失败返回 2。
@@ -131,6 +143,7 @@ K04 检出 3 对应通未通和 3 对意外连通，退出码应为 1。K01 对�
 有新版 Node.js 可执行 `node tools/check_fab.cjs --page`，再用 `python -m tools.fab_web` 交叉核对 18 份导出的 5,196 对端点。
 同层间距可运行 `node tools/check_gap.cjs --page` 与 `python -m tools.gap_score`。105 条模拟直线均为在内存副本上单独加入，未实测。
 八对挑战可运行 `node tools/check_eight.cjs --page` 与 `python -m tools.eight_web`。更换条件时重用同样八对。
+用 python -m tools.zipopen_web 从文件重算开路表，交叉检查直线区间、孔环、测量顺序与副本缺铜。
 打开 docs/netcheck.html，从 K04 读取九笔。试删第 3 笔，再切换到 23 笔表。Windows 菜单 11、12 分别对应示例和本机板。
 若装有 Node.js，可运行 python -m tools.netcheck_web，重算两张测量表、检查删行反例和网页读数。详见 [九笔推导](plan/netcheck.md)。
 打开 `docs/move.html` 可比较读数和落针。可选 `node tools/check_motion.cjs --page` 执行附带页面的路径互验。

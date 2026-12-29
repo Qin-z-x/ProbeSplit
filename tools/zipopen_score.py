@@ -15,7 +15,7 @@ from probesplit.board import load, read_json, require, save_json
 from tools.fab_samples import BOARDS, ROOT, captures, encode, examples
 from tools.fab_score import _labels, _membership
 from tools.zipopen_geometry import GAP, SHIFTS, check_losses, check_model, copper, geometries
-from tools.zipopen_policy import MODES, PLANS, check_tree, summarize
+from tools.zipopen_policy import MODES, PLANS, check_tree, second_choices, summarize
 from tools.zipopen_windows import check_windows
 
 PROOF = ROOT / "evidence/zipopen.json"
@@ -116,7 +116,10 @@ def verify_pair(base, trial, board, art, observed):
                 and row["value"] == ("closed" if value else "open"),
                 "副本读数与独立几何不符",
             )
+        swap = second_choices(mx, data["rows"][0]) if net == "LINK" and counts["open"] else None
+        require(swap == data["swap"], "替换第二笔的路径与独立复算不符")
         records[net] = {
+            **({"second_probe": swap} if swap else {}),
             "readings": [[r["pair"], r["value"]] for r in data["rows"]],
             "matches": matches,
             "signature": read,

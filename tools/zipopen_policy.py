@@ -106,6 +106,47 @@ def summarize(items):
     }
 
 
+def second_choices(mx, first_reading):
+    """Force one alternative on the first branch. Resume adaptive selection thereafter."""
+    keys = mx["hypotheses"]
+    sig = mx["signature"]
+    tests = list(map(tuple, mx["tests"]))
+    first = tests.index(tuple(first_reading["pair"]))
+    bit = "1" if first_reading["value"] == "closed" else "0"
+    remaining = [k for k in keys if sig[k][first] == bit]
+    masks = {
+        p: sum(1 << j for j, k in enumerate(keys) if sig[k][i] == "0") for i, p in enumerate(tests)
+    }
+    live = sum(1 << j for j, k in enumerate(keys) if k in remaining)
+    normal = recommend(live, masks)
+    require(normal is not None, "不需要第二笔")
+    options = []
+    for j, test in enumerate(tests):
+        if j == first:
+            continue
+        rows = []
+        for key in remaining:
+            step = 2
+            closed = sig[key][j] == "1"
+            subset = live & (~masks[test] if closed else masks[test])
+            while choice := recommend(subset, masks):
+                subset = (
+                    choice.closed if sig[key][tests.index(choice.pair)] == "1" else choice.opened
+                )
+                step += 1
+            require(subset & 1 << keys.index(key), "改选后排除了真值")
+            rows.append({"key": key, "steps": step, "second": "closed" if closed else "open"})
+        options.append(
+            {
+                "index": j,
+                "rows": rows,
+                "total": sum(t["steps"] for t in rows),
+                "worst": max(t["steps"] for t in rows),
+            }
+        )
+    return {"first": first, "recommended": tests.index(normal.pair), "options": options}
+
+
 def aggregate(items):
     return {
         "pairs": sum(r["pairs"] for r in items),

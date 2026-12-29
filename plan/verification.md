@@ -27,6 +27,8 @@ python -m tools.verify --require-web --out out/verification.json
 
 第 13 步重建[八对挑战](eight.md)。`web.eight` 给出默认题库的八笔上限、分母与冻结方案在五组条件下的发现次数。Node.js 重放网页中的压缩包，Python 独立核对几何与组合搜索。另有 11,640 次换笔和 2,064 次后续选点检查。没有 Node.js 时仅核对页面重建，不宣称完成互验。
 
+第 14 步重建[制版包开路台](open.md)。`web.zip_open` 单列 18 份 ZIP 的可用性、铜边两次扰动的 708 次分组、236 棵决策树和 14 组副本对照。单独运行 `python -m tools.zipopen_web` 还会从生成页提取工作线程，在未提供网络接口的环境里重放导出、误读和换笔。未装 Node.js 时仅检查页面重建。
+
 ## 统计口径
 
 全板对照新增一步，见[九焊盘实验](audit.md)。输出中的 cross_checks 记录原生样本与抽象分组枚举，web.cross 逐对核验网页与文件。端点对、数学划分、模型中的步骤使用各自的分母，不合并统计。第 7 步也会逐文件核对发行的九焊盘复现包。改动源码后可运行 `python -m tools.pack_lab out.zip` 制作新的复现包，核对差异后再更新 docs/ProbeSplit-lab.zip。

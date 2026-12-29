@@ -5792,6 +5792,147 @@
       "open_pairs": 3,
       "nets": {
         "LINK": {
+          "second_probe": {
+            "first": 1,
+            "recommended": 4,
+            "options": [
+              {
+                "index": 0,
+                "rows": [
+                  {
+                    "key": "T02",
+                    "steps": 2,
+                    "second": "open"
+                  },
+                  {
+                    "key": "T03",
+                    "steps": 3,
+                    "second": "closed"
+                  },
+                  {
+                    "key": "T05",
+                    "steps": 3,
+                    "second": "closed"
+                  },
+                  {
+                    "key": "V01",
+                    "steps": 3,
+                    "second": "closed"
+                  }
+                ],
+                "total": 11,
+                "worst": 3
+              },
+              {
+                "index": 2,
+                "rows": [
+                  {
+                    "key": "T02",
+                    "steps": 3,
+                    "second": "open"
+                  },
+                  {
+                    "key": "T03",
+                    "steps": 3,
+                    "second": "open"
+                  },
+                  {
+                    "key": "T05",
+                    "steps": 2,
+                    "second": "closed"
+                  },
+                  {
+                    "key": "V01",
+                    "steps": 3,
+                    "second": "open"
+                  }
+                ],
+                "total": 11,
+                "worst": 3
+              },
+              {
+                "index": 3,
+                "rows": [
+                  {
+                    "key": "T02",
+                    "steps": 2,
+                    "second": "closed"
+                  },
+                  {
+                    "key": "T03",
+                    "steps": 3,
+                    "second": "open"
+                  },
+                  {
+                    "key": "T05",
+                    "steps": 3,
+                    "second": "open"
+                  },
+                  {
+                    "key": "V01",
+                    "steps": 3,
+                    "second": "open"
+                  }
+                ],
+                "total": 11,
+                "worst": 3
+              },
+              {
+                "index": 4,
+                "rows": [
+                  {
+                    "key": "T02",
+                    "steps": 3,
+                    "second": "closed"
+                  },
+                  {
+                    "key": "T03",
+                    "steps": 2,
+                    "second": "open"
+                  },
+                  {
+                    "key": "T05",
+                    "steps": 3,
+                    "second": "closed"
+                  },
+                  {
+                    "key": "V01",
+                    "steps": 2,
+                    "second": "open"
+                  }
+                ],
+                "total": 10,
+                "worst": 3
+              },
+              {
+                "index": 5,
+                "rows": [
+                  {
+                    "key": "T02",
+                    "steps": 3,
+                    "second": "closed"
+                  },
+                  {
+                    "key": "T03",
+                    "steps": 3,
+                    "second": "closed"
+                  },
+                  {
+                    "key": "T05",
+                    "steps": 2,
+                    "second": "open"
+                  },
+                  {
+                    "key": "V01",
+                    "steps": 3,
+                    "second": "closed"
+                  }
+                ],
+                "total": 11,
+                "worst": 3
+              }
+            ]
+          },
           "readings": [
             [
               [

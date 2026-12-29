@@ -2,7 +2,15 @@
 
 做裸板调试，拿到一份嘉立创 EDA 专业版的制版包，可以先查铜图有没有接错，再决定万用表测哪几对。碰到怎么测都分不清的断点，还可以算下一版在哪里加测试点。
 
-**[打开制版包自查](https://qin-z-x.github.io/ProbeSplit/inspect.html#K04)　·　[看 2 分 27 秒项目演示](https://qin-z-x.github.io/ProbeSplit/video.html)　·　[下载离线版](https://github.com/Qin-z-x/ProbeSplit/releases)　·　[目标验收表](plan/acceptance.md)**
+**[直接用 ZIP 查开路](https://qin-z-x.github.io/ProbeSplit/open.html)　·　[先查有没有错接](https://qin-z-x.github.io/ProbeSplit/inspect.html#K04)　·　[看 2 分 27 秒项目演示](https://qin-z-x.github.io/ProbeSplit/video.html)　·　[离线下载](https://github.com/Qin-z-x/ProbeSplit/releases)　·　[验收表](plan/acceptance.md)**
+
+## [三笔指向同一条支路，断口还差多远？](https://qin-z-x.github.io/ProbeSplit/open.html)
+
+拿 K01 当原版，按图在 K02 上依次读出断、通、断。最后只剩 T02。把两张铜图放大，标记下面居然还有铜。缺的那一截长 0.508 mm，中点在标记上方 **279.4 µm**。[直接看两张图](https://qin-z-x.github.io/ProbeSplit/open.html#offset)
+
+第二笔换成 A2 与 B2，能[提前一笔圈出 T02](https://qin-z-x.github.io/ProbeSplit/open.html#two)。代价是 T03 和 V01 都要晚一笔。再看[环路的漏测](https://qin-z-x.github.io/ProbeSplit/open.html#loop)和[555 板上多测四笔的反例](https://qin-z-x.github.io/ProbeSplit/open.html#cost)。
+
+**用自己的板**　[下载这一页](https://github.com/Qin-z-x/ProbeSplit/releases/latest/download/ProbeSplit-open.html)，双击后选「用我的 ZIP」。只给一份已核对的原版，可以手录或模拟。另给一份待查副本，可以逐笔读铜图。文件留在浏览器。支持专业版双层导出子集，不能从端点通断推出裂口坐标。样例均由文件计算，未做实物电测。[输入范围和逐项复算](plan/open.md)　·　[只用公开样板反馈](https://github.com/Qin-z-x/ProbeSplit/issues/new?template=open.md)
 
 ## [只测八对，敢换掉最近的一对吗？](https://qin-z-x.github.io/ProbeSplit/eight.html)
 
@@ -264,6 +272,7 @@ Windows 安装好依赖后也能双击 `verify.cmd`。没有 Node.js 时去掉 `
 | 问题 | 核对证据 | 本次观察 |
 |---|---|---|
 | 浏览器读 ZIP 能否重现文件结果 | [端点和铜区坐标核对](evidence/fab.json) | 18 份原生导出的保留成员，5,196 对与独立 Python 核对一致，24 个坐标在相应净铜增减区内。含同板不同导出版本，另有合成反例不计入 |
+| 只有制版包时能查到哪一步 | [开路台逐网复算](evidence/zipopen.json) | 18 份中 8 份可建立原版模型。剔除版本重复项后共 50 个网、299 种假设。相对固序跳过无效笔，动态推荐 96 种少测，165 种持平，38 种多测 |
 | 限定间距会漏掉哪些跨接 | [间距与搭桥逐条记录](evidence/gaps.json) | 8 份可排序输入、474 对网。在同一块 555 板上单独模拟 105 次，3 次拒绝判定。两种八对名单共同漏掉 33 次。未实测 |
 | 改版是否实际落盘 | [Pulse](evidence/pulse-verified.json) · [SplitLab](evidence/splitlab-verified.json) · [GND](evidence/pulse-ground-verified.json) | 三次改版共新增 5 个 TEST 焊盘，DRC 与飞线为 0。铜径 0.8 mm、阻焊开窗 0.9 mm，锡膏图形不覆盖测点 |
 | 原厂能否发现缺铜 | [四个原生缺陷副本](evidence/native) | 删去 STAR 一臂、LINK 主干或过孔各出现 1 条飞线。删去 LOOP 下支路仍为 0 |

@@ -33,6 +33,7 @@ from tools import (
     recheck_stencil,
     recheck_trials,
     sheet_web,
+    zipopen_web,
 )
 from tools.demo import EX, ROOT, build
 
@@ -102,7 +103,7 @@ def metrics(bundle):
 
 def verify(require_web=False):
     def stage(i, title):
-        print(f"[{i}/13] {title}", flush=True)
+        print(f"[{i}/14] {title}", flush=True)
 
     require(not sys.flags.optimize, "请关闭 -O 优化再验收")
     stage(1, "单元测试、反例与输入保护")
@@ -176,6 +177,12 @@ def verify(require_web=False):
         web["eight"] = budget
     else:
         print("部分验收 · 八对挑战已核对页面，试验与上限互验需要 Node.js")
+    stage(14, "重建开路台，交叉检查区间、钻孔后分组、所有测量路径和副本")
+    open_study = zipopen_web.verify(with_node=web is not None)
+    if web is not None:
+        web["zip_open"] = open_study
+    else:
+        print("部分验收 · 已重建开路台页面，其余几何与测量路径互验需要 Node.js")
     return {
         "schema": "probesplit.verification/1",
         "version": __version__,

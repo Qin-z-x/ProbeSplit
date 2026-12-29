@@ -286,7 +286,14 @@ async function replay(input, full = true) {
           session.analyze(S.start(S.FILE)).next,
           S.create(ref, model).analyze(S.start()).next,
         );
-        tests.push({ net, rows: data.s.rows, remaining: data.r.remaining, audit });
+        const swap =
+          end === "K02" && net === "LINK" ? S.secondChoices(ref, model, data.s.rows[0]) : null;
+        if (swap) {
+          assert.throws(() => S.secondChoices(ref, model, { ...data.s.rows[0], flip: true }));
+          assert.throws(() => S.secondChoices(ref, model, { ...data.s.rows[0], value: "skip" }));
+          assert.throws(() => S.secondChoices(ref, model, data.s.rows[1]));
+        }
+        tests.push({ net, rows: data.s.rows, remaining: data.r.remaining, audit, swap });
       }
       pairTrials[key] = { tests, opens: source.opens, sites: source.changes.examples };
     }

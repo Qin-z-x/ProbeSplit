@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f7f7f0">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src <!--scripts-->; worker-src blob:; style-src <!--styles-->; img-src data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>断在哪一段？制版包开路台 · 断点罗盘</title>
+  <meta name="description" content="在原版上选两个焊盘。按副本文件逐笔读通断，或手录自己的数据。把最后的候选与实际缺铜对照。自带 555 与分叉样例，下载单页可断网用。">
+  <style><!--zipopen.css--></style>
+</head>
+<body>
+  <header>
+    <div class="shell nav">
+      <a class="brand" href="https://qin-z-x.github.io/ProbeSplit/" target="_blank" rel="noopener noreferrer" aria-label="断点罗盘主页">
+        <svg width="39" height="39" viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" rx="10" fill="#0c3636"/>
+          <g stroke="#98f2c2" stroke-width="3.3" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M10 26l8-8h5m-3 8 8-8h6"/><circle cx="10" cy="26" r="2.5"/><circle cx="34" cy="18" r="2.5"/></g>
+        </svg>
+        <span>断点罗盘<small>PROBESPLIT</small></span>
+      </a>
+      <span class="navtitle">制版包开路台</span>
+      <a href="#how" class="howlink">适用范围</a>
+      <a class="offline" href="https://github.com/Qin-z-x/ProbeSplit/releases/latest/download/ProbeSplit-open.html" target="_blank" rel="noopener noreferrer">下载离线单页</a>
+      <button class="primary" id="mine" aria-controls="private" aria-expanded="false">
+        <svg width="17" height="17" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 15.5v-11a1 1 0 0 1 1-1h5l2.3 2.6h6.5A1.2 1.2 0 0 1 18 7.3v8.2a1.2 1.2 0 0 1-1.2 1.2H3.2A1.2 1.2 0 0 1 2 15.5Z M2 9h16" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+        <span id="mineLabel">用我的 ZIP</span>
+      </button>
+    </div>
+  </header>
+  <main class="shell">
+    <noscript>请用支持 JavaScript 和 Web Worker 的浏览器打开此单页。</noscript>
+    <section id="examples">
+      <div class="casebar">
+        <div><div class="kicker" id="kicker"></div><h1 id="title">找对了支路，断口在哪？</h1></div>
+        <div class="case-options"><div id="picks" role="group" aria-label="切换样例"></div>
+          <select id="which" aria-label="换一道题"></select>
+        </div>
+      </div>
+      <p class="lede" id="intro">正在读取单页内的公开制版图。</p>
+    </section>
+    <section id="private" hidden>
+      <div class="casebar"><div><div class="kicker">仅本机处理</div><h1>先选一份已核对的原版</h1></div>
+        <button id="forget">清空文件，回到样例</button>
+      </div>
+      <p class="lede">使用嘉立创 EDA 专业版一键导出的双层 Gerber ZIP。飞针表、板框、顶底铜和钻孔须能一一对齐。请先确认原版设计正确。</p>
+      <div class="upload">
+        <label for="basis">1　原版 ZIP <small>必选</small><input type="file" id="basis" accept=".zip,application/zip" autocomplete="off"></label>
+        <label for="second">2　待查副本 ZIP <small>可选</small><input type="file" id="second" accept=".zip,application/zip" autocomplete="off"></label>
+        <div><button class="primary" id="analyze" disabled>读取制版包</button><button class="linky" id="discard">清空选择</button></div>
+      </div>
+      <p class="muted">只选原版可手录或模拟。加副本可逐笔读图，图中已有跨网导通时会停下。单份上限 8 MiB。文件不上传，换板前可自行导出记录。</p>
+    </section>
+    <p id="notice" class="notice" role="alert" hidden></p>
+    <div id="loading" role="status" class="muted" hidden>正在本机复算…</div>
+    <section id="stopped" class="panel" hidden>
+      <div class="kicker">先查网络</div>
+      <h2 id="stopTitle">这份图不适合按单开路推演</h2>
+      <p id="stopWhy"></p>
+      <p id="stopHelp"></p>
+      <div class="line">
+        <a id="inspect" class="btn primary" target="_blank" rel="noopener noreferrer" href="https://qin-z-x.github.io/ProbeSplit/inspect.html">去制版包自查</a>
+        <button id="back">试一下断线题</button>
+      </div>
+    </section>
+    <section class="config" id="config" hidden aria-label="网络与读数来源">
+      <label>网络 <select id="net"></select></label>
+      <label id="srcWrap">读数 <select id="source"></select></label>
+      <span class="hint" id="version"></span>
+      <button id="clearBoard" hidden>移除文件</button>
+    </section>
+    <div id="work" hidden>
+      <div class="bench">
+        <div class="drawing">
+          <div class="strip"><span id="boardName"></span><div class="views" id="views">
+            <button id="near" aria-pressed="true">本网络</button><button id="all" aria-pressed="false">整板</button><button id="pairView" aria-pressed="false">测点</button>
+          </div><button id="backMap" hidden>回到原版</button></div>
+          <svg id="circuit" role="img" aria-label="根据制版铜图绘制的原版，上方为坐标正 Y 方向"></svg>
+          <div class="key" id="legend">
+            <span><i class="top"></i>顶层</span><span><i class="bottom"></i>底层</span>
+            <span><i class="point"></i>代表点</span><span id="scale"></span>
+          </div>
+          <div class="key compare" id="lensKey" hidden><span><i class="point"></i>代表点</span><span><i class="gap"></i>缺铜</span><span>等比例 · 沿线展开</span></div>
+          <p class="readout" id="caption"></p>
+        </div>
+        <section class="panel console" aria-label="读数和判断" id="console">
+          <div class="ctrltop"><span class="kicker" id="progress"></span><span id="counter"></span></div>
+          <div id="verdict" aria-live="polite" aria-atomic="true">
+            <h2 id="decision"></h2><p id="explain"></p>
+          </div>
+          <div id="probe">
+            <div class="pair">
+              <label><span><b>A</b><span id="faceA"></span></span><select id="a" aria-label="表笔 A"></select></label>
+              <label><span><b>B</b><span id="faceB"></span></span><select id="b" aria-label="表笔 B"></select></label>
+            </div>
+            <p id="split" class="muted"></p>
+            <div class="actions" id="buttons">
+              <button class="primary" id="read">读取这对</button>
+              <button class="primary" id="connected" hidden>通</button>
+              <button class="broken" id="disconnected" hidden>断</button>
+              <button id="skip">跳过</button>
+            </div>
+            <div class="options"><button class="linky" id="go">连读到停止</button><button class="linky" id="rec">用推荐对</button><button class="linky" id="invert">这笔故意记反</button></div>
+          </div>
+          <div id="endActions" hidden>
+            <button class="primary wide" id="reveal">揭开待查铜图</button>
+            <button class="wide" id="witness">再核一对</button>
+            <button class="linky" id="free">另选两点继续</button>
+          </div>
+          <div class="trail">
+            <div class="line"><h3>本轮读数</h3><button class="linky" id="undo">撤销</button><button class="linky" id="reset">重来</button></div>
+            <ol id="history" aria-live="polite"></ol><p id="empty">还没有读数。可改选焊盘。</p>
+          </div>
+        </section>
+        <section class="panel console" id="found" hidden>
+          <div class="kicker" id="revealTag"></div><h2 id="revealTitle"></h2>
+          <p id="revealNote"></p>
+          <div id="lossDetail"></div>
+          <p class="muted" id="comparisonNote"></p>
+          <div class="line"><button class="primary" id="again">看三笔记录</button><button id="tryNext">再试一题</button></div>
+        </section>
+      </div>
+      <p class="warning" id="scope"></p>
+      <section class="panel swap" id="swap" hidden>
+        <div class="line"><h2>换一对，能省下第三笔吗？</h2><a id="swapLink" target="_blank" rel="noreferrer noopener">打开这条公开路线</a></div>
+        <p class="muted" id="premise"></p>
+        <div class="switch"><label>改选第二笔 <select id="secondPair"></select></label>
+          <button id="playChoice" class="primary">用这条路线重读 K02</button></div>
+        <div id="trade"></div>
+        <p id="impact"></p><p class="tiny">每种假设各算一次，笔数包含第一笔。第三笔起继续按推荐走。这里只比较当前分支，不代表真实故障概率。</p>
+      </section>
+      <div class="rail">
+        <section class="panel pool">
+          <div class="line"><h2 id="poolTitle">还剩哪些可能</h2><span id="totals"></span></div>
+          <div id="chips" aria-label="候选列表"></div>
+          <p id="focusNote"></p>
+          <p id="facts" class="muted"></p>
+          <details id="except"><summary id="exceptTitle">未能抽样的走线</summary><div id="omitted"></div></details>
+          <div id="witnessText" class="hint"></div>
+        </section>
+        <section class="panel settings" aria-label="可用测点和记录">
+          <div class="line"><h2>测点与复核</h2><span class="muted" id="legal"></span></div>
+          <div class="adjust">
+            <label>板面 <select id="mode"><option value="both">可跨面</option><option value="same">每笔同面</option><option value="top">只测顶层</option><option value="bottom">只测底层</option></select></label>
+            <label><input id="recheck" type="checkbox">允许一笔记反</label>
+          </div>
+          <details id="forbid"><summary id="blockCount">禁用够不到的焊盘</summary><div id="pads"></div></details>
+          <p class="muted" id="recheckText"></p>
+          <div class="actions"><button id="save">导出记录</button><button id="loadLog">重放 JSON</button></div>
+          <input type="file" id="log" accept=".json,application/json" autocomplete="off" hidden>
+          <p class="tiny" id="localNote"></p>
+        </section>
+      </div>
+      <section class="panel cost" id="comparePlans">
+        <div class="line"><h2>按推荐测，每次都更快吗？</h2><button id="compare">比较三种顺序</button></div>
+        <div id="scores" hidden>
+          <p id="payoff"></p>
+          <div id="numbers"></div>
+          <label>逐项看 <select id="item"></select></label>
+          <div id="route"></div>
+          <p class="muted" id="costNote"></p>
+        </div>
+      </section>
+    </div>
+    <section id="how" class="notes">
+      <h2>什么时候能用</h2>
+      <div>
+        <div><h3>原版要可信</h3><p>支持已验证的 4.1.140 和 4.1.148 双层正片子集，矩形板框、圆头直线、实心焊盘与金属化贯通孔。缺少飞针表、铺铜、多层或复杂外形等情况会停止。错误的网表与铜图也可能彼此吻合。</p></div>
+        <div><h3>只能推到候选范围</h3><p>每个可独立开口的直线区间只取一个位置，尝试 0.12 mm 横断缺口。过孔只模拟层间连接失效。OK 表示原图未改。支路绕回时，全通也无法排除断线。多故障、接触电阻和间歇断路超出模型。</p></div>
+        <div><h3>只在无电裸板上手录</h3><p>板上未装元件，无外部连接或残余电荷。焊盘图只标端点，不核实阻焊开窗和接触空间。请自行确认可接触的金属，孔心、过孔和代表点不作为测点。文件和模拟读数均非实测。</p></div>
+      </div>
+      <p class="tiny">每网 2–32 个端点、至多 512 个铜图元和 384 个故障位置。每轮最多 200 条记录。对铜边做 ±5 µm 的敏感性检查，分组不稳就停止。该数值仅用于几何复核。</p>
+    </section>
+    <footer>
+      <span>ProbeSplit <!--version--> · AI 辅助开发 · 样例未实物电测</span>
+      <nav><a href="https://github.com/Qin-z-x/ProbeSplit/blob/main/plan/open.md" target="_blank" rel="noreferrer noopener">计算与复现</a>
+        <a href="https://qin-z-x.github.io/ProbeSplit/inspect.html" target="_blank" rel="noreferrer noopener">制版包自查</a>
+        <a href="https://qin-z-x.github.io/ProbeSplit/eight.html" target="_blank" rel="noreferrer noopener">只测八对</a>
+        <a id="feedback" href="https://github.com/Qin-z-x/ProbeSplit/issues/new?template=open.md" target="_blank" rel="noreferrer noopener">反馈公开样例</a></nav>
+    </footer>
+  </main>
+  <dialog id="confirm" aria-labelledby="prompt">
+    <h2 id="prompt">放下这轮记录？</h2><p id="question">切换后将清空当前读数。需要保留时，请先导出记录。</p>
+    <div class="actions"><button id="cancel">留在当前页</button><button id="ok" class="primary">继续切换</button></div>
+  </dialog>
+  <script id="zips" type="application/json"><!--zips--></script>
+  <script id="logic"><!--logic--></script>
+  <script id="job" type="text/plain"><!--zipopen-worker.js--></script>
+  <script><!--fab-map.js--></script>
+  <script><!--zipopen-map.js--></script>
+  <script><!--zipopen-view.js--></script>
+</body>
+</html>
