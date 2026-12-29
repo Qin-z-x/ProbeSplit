@@ -52,6 +52,7 @@ LINKS = """
       <a href="https://qin-z-x.github.io/ProbeSplit/ProbeSplit-lab.zip" download rel="noreferrer">在线下载样本与源码</a>
       <a href="check.html" download>离线保存此页</a>
       <a href="case.html">看图解与复算方法</a>
+      <a href="inspect.html#K04">试读自己的制版 ZIP ↗</a>
       <a href="netcheck.html">核对这九个焊盘，最少测几笔？ ↗</a>
       <a href="move.html#T13">换两支表笔，试试少挪几次 ↗</a>
       <a href="index.html#lab-M17">再试单网断点题 ↗</a>

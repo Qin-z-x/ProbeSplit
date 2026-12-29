@@ -1,11 +1,11 @@
 {
   "schema": "probesplit.verification/1",
-  "version": "0.9.0",
+  "version": "0.10.0",
   "method": "saved inputs and simulation",
   "physical_test": false,
   "eda_reopened": false,
-  "unit_tests": 199,
-  "html_sha256_lf": "b9ab509fbfcb59c2c3f7eb15571f185f19b4d4dcef1277345c52a43f2599ed41",
+  "unit_tests": 216,
+  "html_sha256_lf": "c0c3308afe79a82ffa906030f24008d415a16f3161e0351e0ad59a19cf2e8f1b",
   "manufacturing_bits": 29802,
   "recorded_native_omissions": [
     {
@@ -401,6 +401,29 @@
       "omissions": 32,
       "file_replays": 16,
       "prefixes": 272
+    },
+    "fabrication": {
+      "embedded": {
+        "examples": 11,
+        "pairs": 4944,
+        "refused": 61
+      },
+      "python_comparison": {
+        "captures": 18,
+        "pairs": 5196,
+        "trace_connected": 550,
+        "trace_uses_drill": 250,
+        "coordinates": 24,
+        "geometry_checks": 2304,
+        "geometry_overlaps": 684,
+        "negative_checks": 61,
+        "synthetic": {
+          "name": "K03X",
+          "renamed": 4,
+          "self_short": 0,
+          "separate_short": 12
+        }
+      }
     }
   },
   "summary": {

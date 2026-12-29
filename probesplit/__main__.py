@@ -55,7 +55,9 @@ def rules_from(args):
 def parser():
     from .netcheck_cli import configure
 
-    p = ArgumentParser(prog="probesplit", description="断点罗盘 · 裸板通断核对、单开路诊断与测试点规划")
+    p = ArgumentParser(
+        prog="probesplit", description="断点罗盘 · 裸板通断核对、单开路诊断与测试点规划"
+    )
     p.add_argument("--version", action="version", version=__version__)
     s = p.add_subparsers(dest="action", required=True)
     configure(s)

@@ -18,6 +18,25 @@ EXTRA = (
     "plan/motion.md",
     "evidence/motion.json",
     "tools/check_motion.cjs",
+    "evidence/fab.json",
+    "examples/fab/origin.json",
+    "examples/practice-cam/Gerber_BoardOutlineLayer.GKO",
+    *(
+        f"examples/fab/{v}-{key}/Gerber_BoardOutlineLayer.GKO"
+        for v in ("140", "148")
+        for key in SETTINGS
+    ),
+    *(f"examples/fab/140-{key}/{VIA}" for key in SETTINGS),
+    "examples/fab/Pulse/Gerber_BoardOutlineLayer.GKO",
+    f"examples/fab/Pulse/{VIA}",
+    f"examples/fab/Practice/{VIA}",
+    "tools/check_fab.cjs",
+    "tools/fab_cli.cjs",
+    "tools/fab_web.py",
+    "tools/fab_samples.py",
+    "tools/fab_score.py",
+    "tests/test_fab.py",
+    "tests/test_fab_page.py",
     "evidence/netcheck.json",
     "tools/netcheck_score.py",
     "tools/netcheck_web.py",
@@ -65,7 +84,11 @@ SAMPLES = (
 )
 README = """# 断点罗盘 · 九焊盘复现包
 
-先用浏览器打开 docs/check.html，点 A2 和 B2，再点 A2 和 B1。选择 K05，检查环路上的缺口。
+先用浏览器打开 docs/inspect.html。K04 有一对 A2 和 B2 应通却断，A2 和 B1 应断却通。
+点“环路缺口”再点“定位”，对照 K05 与 K01。点“改网名”，先查本包，再和 K01 比。
+单独一个 HTML 即可断网使用，还可以直接选择自己的双层制版 ZIP。支持范围见 plan/fab.md。
+
+另可打开 docs/check.html，点 A2 和 B2，再点 A2 和 B1。选择 K05，检查环路上的缺口。
 网页已内嵌八份样本，断网也能操作。打开 docs/case.html 读图解。若想用自己的快照与双层制版 ZIP，在 Windows x64 上
 可按 plan/windows.md 准备环境，然后用菜单 8。本包没有捆绑原厂编辑器、Python 或第三方依赖。
 
@@ -84,11 +107,13 @@ python -m tools.netcheck_score
 python -m probesplit motion examples/splitlab.json -n LINK --access same --html Workbench.html
 python -m unittest tests.test_audit tests.test_audit_page tests.test_compare_exports tests.test_motion tests.test_motion_cli tests.test_motion_page
 python -m unittest tests.test_netcheck tests.test_netcheck_cli tests.test_netcheck_page
+python -m unittest tests.test_fab tests.test_fab_page
 ```
 
 K04 检出 3 对应通未通和 3 对意外连通，退出码应为 1。K01 对照样本返回 0。输入不支持或失败返回 2。
 可选 Node.js 用于网页互验，在本目录运行 `python -c "from tools.cross_web import verify;print(verify(True))"`。
-两版各含八份样本，旧版保留四个相关文件，新版多保留过孔分表。复现方法、分组枚举口径和来源在 [实验笔记](plan/audit.md)。
+两版各含八份样本。配套板框、过孔分表和完整来源索引在 examples/fab 等目录。复现方法、分组枚举口径和来源在 [实验笔记](plan/audit.md)。
+有新版 Node.js 可执行 `node tools/check_fab.cjs --page`，再用 `python -m tools.fab_web` 交叉核对 18 份导出的 5,196 对端点。
 打开 docs/netcheck.html，从 K04 读取九笔。试删第 3 笔，再切换到 23 笔表。Windows 菜单 11、12 分别对应示例和本机板。
 若装有 Node.js，可运行 python -m tools.netcheck_web，重算两张测量表、检查删行反例和网页读数。详见 [九笔推导](plan/netcheck.md)。
 打开 `docs/move.html` 可比较读数和落针。可选 `node tools/check_motion.cjs --page` 执行附带页面的路径互验。

@@ -19,6 +19,7 @@ from tools import (
     compare_exports,
     cross_score,
     cross_web,
+    fab_web,
     motion_score,
     netcheck_web,
     omission_score,
@@ -99,7 +100,7 @@ def metrics(bundle):
 
 def verify(require_web=False):
     def stage(i, title):
-        print(f"[{i}/10] {title}", flush=True)
+        print(f"[{i}/11] {title}", flush=True)
 
     require(not sys.flags.optimize, "请关闭 -O 优化再验收")
     stage(1, "单元测试、反例与输入保护")
@@ -158,6 +159,10 @@ def verify(require_web=False):
     else:
         require(not require_web, "找不到 Node.js，不能运行必选的网页互验")
         print("部分验收 · 未发现 Node.js，已跳过网页脚本互验")
+    stage(11, "重建制版包自查页，使用 Node.js 时与原始设计和制造图逐对复核")
+    fab = fab_web.verify(with_node=web is not None)
+    if web is not None:
+        web["fabrication"] = fab
     return {
         "schema": "probesplit.verification/1",
         "version": __version__,

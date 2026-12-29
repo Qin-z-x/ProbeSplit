@@ -21,6 +21,8 @@ python -m tools.verify --require-web --out out/verification.json
 
 第 9 步对照[两张整板测量表](netcheck.md)，核验八份样板、三块更大的板和全部 32 个删行反例。`netcheck.tables` 是 Python 的结果，`web.netcheck` 用独立的 JavaScript 枚举过程核对同一批 528,675 份记录，不把两次计算相加。第 10 步检查原诊断台、十六区和九焊盘题。
 
+第 11 步重建[制版包自查页](fab.md)。有 Node.js 时还会对照制造输入和设计快照，对网页算法逐对、逐坐标复算。`web.fabrication.embedded` 核验 11 个可直接打开的例子，含 1 个合成反例。`web.fabrication.python_comparison` 对照 18 份原始导出中的相关文件，不计合成反例。两批输入重合，不相加。
+
 ## 统计口径
 
 全板对照新增一步，见[九焊盘实验](audit.md)。输出中的 cross_checks 记录原生样本与抽象分组枚举，web.cross 逐对核验网页与文件。端点对、数学划分、模型中的步骤使用各自的分母，不合并统计。第 7 步也会逐文件核对发行的九焊盘复现包。改动源码后可运行 `python -m tools.pack_lab out.zip` 制作新的复现包，核对差异后再更新 docs/ProbeSplit-lab.zip。
