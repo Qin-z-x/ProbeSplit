@@ -186,12 +186,43 @@ const FabCompare = (() => {
       "请选两个不同的端点。",
     );
     const chain = G.path(board, i, j);
-    if (chain) return { closed: true, red: chain.objects, blue: [], holes: chain.holes };
+    if (chain) {
+      // A segment crossing a drilled void is connected around the hole by
+      // its annulus. Include that copper even on a same-layer route.
+      const collars = new Set(),
+        route = new Set(chain.objects);
+      const voids = board.holes.map((h) => G.primitive(h));
+      for (const id of route) {
+        const obj = board.objects[id],
+          shape = G.primitive(obj);
+        for (const bridge of board.bridges) {
+          const pad = obj.face === 1 ? bridge.top : bridge.bottom;
+          if (!route.has(pad) && G.intersects(shape, voids[bridge.hole])) collars.add(pad);
+        }
+      }
+      return {
+        closed: true,
+        red: chain.objects,
+        blue: [],
+        collars: [...collars],
+        holes: chain.holes,
+      };
+    }
     function island(id) {
       const root = board.roots[board.pins[id].object];
       return board.objects.filter((m) => board.roots[m.id] === root).map((m) => m.id);
     }
-    return { closed: false, red: island(i), blue: island(j), holes: [] };
+    return { closed: false, red: island(i), blue: island(j), collars: [], holes: [] };
+  }
+  function contextSpan(data, spot) {
+    // Keep the nearest surviving copper in view, including at a long break.
+    const side = spot.kind === "missing" ? data.target : data.reference;
+    let distance = Infinity;
+    for (const obj of side.objects)
+      if (obj.face === spot.face) {
+        distance = Math.min(distance, -G.clearance(G.primitive(obj), spot.xy));
+      }
+    return Math.max(4, distance * 4);
   }
   function documentFor(data) {
     const { target, reference, report, local, renamed, declared, flags, changes } = data;
@@ -243,6 +274,9 @@ const FabCompare = (() => {
     return G.solve(A.parse(await Z.read(bytes)));
   }
   async function run(input, baseline = null) {
+    // Selecting a byte-for-byte duplicate adds no independent evidence.
+    if (baseline && input.length === baseline.length && input.every((b, i) => b === baseline[i]))
+      throw Error("两份 ZIP 内容完全相同。移除参考包可做同包核对。");
     const labeled = async (bytes, role) => {
       try {
         return await solve(bytes);
@@ -254,6 +288,6 @@ const FabCompare = (() => {
     if (!baseline) return compare(target);
     return compare(target, await labeled(baseline, "参考包"));
   }
-  return { pairs, compare, trace, documentFor, solve, run };
+  return { pairs, compare, trace, contextSpan, documentFor, solve, run };
 })();
 if (typeof module !== "undefined" && module.exports) module.exports = FabCompare;

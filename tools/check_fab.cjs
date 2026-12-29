@@ -6,6 +6,7 @@ const Z = require("../probesplit/static/fab-zip.js");
 const A = require("../probesplit/static/fab-parse.js");
 const G = require("../probesplit/static/fab-geometry.js");
 const C = require("../probesplit/static/fab-compare.js");
+const F = require("../probesplit/static/fab-facts.js");
 const { options, summary } = require("./fab_cli.cjs");
 
 function graphCheck(board) {
@@ -36,6 +37,10 @@ function graphCheck(board) {
         assert.equal(route[0], pins[i].object);
         assert.equal(route.at(-1), pins[j].object);
         assert.equal(new Set(route).size, route.length);
+        for (const pad of answer.collars) {
+          assert.ok(!route.includes(pad));
+          assert.equal(board.roots[pad], board.roots[route[0]]);
+        }
         const holes = [];
         for (let k = 1; k < route.length; k++) {
           const next = graph[route[k - 1]].find(([id]) => id === route[k]);
@@ -210,7 +215,8 @@ async function controls(bytes) {
   await reject(broken);
   await assert.rejects(() => C.run(broken), /^Error: 待查包/);
   await assert.rejects(() => C.run(bytes, broken), /^Error: 参考包/);
-  refused += 2;
+  await assert.rejects(() => C.run(bytes, Buffer.from(bytes)), /内容完全相同/);
+  refused += 3;
   assert.deepEqual(options(["a.zip", "--reference", "b.zip", "--json"]), {
     input: "a.zip",
     reference: "b.zip",
@@ -221,6 +227,30 @@ async function controls(bytes) {
   invalid(() => options(["--json", "--json", "a.zip"]));
   assert.ok(summary(C.documentFor(equal)).includes("不能判定加工合格"));
   return refused;
+}
+function checkDisplay(data) {
+  const { report, target } = data;
+  const labels = F.labeler(target.pins, true);
+  assert.equal(new Set(target.pins.map((_, i) => labels(i))).size, target.pins.length);
+  assert.ok(F.notices(data).includes("未做实物电测"));
+  const headline = F.headline(data);
+  assert.ok(headline && !headline.includes("undefined"));
+  const groups = F.categories(data);
+  assert.ok(groups.some((g) => g.rows.length));
+  for (const g of groups) {
+    if (g.key === "copper") continue;
+    for (const pair of g.rows) {
+      const verdict = F.decision(data, pair);
+      assert.equal(verdict.closed, C.trace(target, ...pair).closed);
+      assert.equal(verdict.expected, g.key === "explore" ? verdict.closed : g.key === "open");
+      if (g.key !== "explore") assert.notEqual(verdict.expected, verdict.closed);
+      assert.ok(Number.isFinite(Number(verdict.distance)));
+    }
+  }
+  if (report.opens + report.shorts === 0 && data.changes?.examples.length)
+    assert.ok(headline.includes("铜区有变化"));
+  if (report.opens + report.shorts > 0 && F.count(data.local) === 0)
+    assert.ok(headline.includes("单包核对一致"));
 }
 async function verify(samples) {
   const zip = Object.fromEntries(
@@ -235,6 +265,8 @@ async function verify(samples) {
     const key = name.replace(/^1(40|48)-/, "");
     const input = key.startsWith("K") ? base : null;
     const data = C.compare(board, input);
+    checkDisplay(data);
+    if (input) checkDisplay(C.compare(board));
     const doc = C.documentFor(data);
     const stats = graphCheck(board);
     if (key === "K03X") {
@@ -248,6 +280,7 @@ async function verify(samples) {
     if (key === "K05" || key === "K07") {
       assert.deepEqual(doc.flags, ["copper"]);
       assert.ok(doc.changes.examples.length);
+      if (key === "K05") assert.ok(C.contextSpan(data, doc.changes.examples[0]) >= 18);
     }
     if (key === "K04") {
       assert.deepEqual([doc.report.opens, doc.report.shorts], [3, 3]);

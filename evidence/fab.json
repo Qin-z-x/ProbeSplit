@@ -10,7 +10,7 @@
     "coordinates": 24,
     "geometry_checks": 2304,
     "geometry_overlaps": 684,
-    "negative_checks": 60,
+    "negative_checks": 61,
     "synthetic": {
       "name": "K03X",
       "renamed": 4,

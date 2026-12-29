@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f5f5ee">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src <!--scripts-->; worker-src blob:; style-src <!--styles-->; img-src data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>制版包自查 · 断点罗盘 ProbeSplit</title>
+<meta name="description" content="嘉立创 EDA 专业版双层样板。浏览器本机读取 ZIP，核对飞针表与铜图，标出接错的焊盘对。可另选参考原版。">
+<style><!--fab.css--></style>
+</head>
+<body>
+<header>
+  <div class="shell heading">
+    <div class="wordmark">
+      <svg width="42" height="42" viewBox="0 0 44 44" aria-hidden="true">
+        <rect width="44" height="44" rx="10" fill="#0a3736"/>
+        <g stroke="#93f1c9" stroke-width="3.3" fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M10 26l8-8h5m-3 8 8-8h6"/>
+          <circle cx="10" cy="26" r="2.5"/><circle cx="34" cy="18" r="2.5"/>
+        </g>
+      </svg>
+      <strong>断点罗盘<small>PROBESPLIT</small></strong>
+      <span>制版包自查</span>
+    </div>
+    <nav aria-label="文件操作">
+      <a id="offline" download="ProbeSplit-inspect.html" hidden>下载离线页</a>
+      <button class="primary" id="useFiles" aria-controls="imports" aria-expanded="false">
+        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round">
+          <path d="M3 18V5h6l2 2h9v3M3 19l3-9h16l-3 9z"/>
+        </svg><span>打开<span class="localOnly">本机</span> ZIP</span>
+      </button>
+    </nav>
+  </div>
+</header>
+<main class="shell">
+  <noscript>请启用浏览器的 JavaScript。此工具只在本机读取文件。</noscript>
+  <div class="bar" id="samples">
+    <label class="choose" for="sample">样例
+      <select id="sample">
+        <optgroup label="9 个端点 · SplitLab">
+          <option value="K04">K04　换接</option>
+          <option value="K05">K05　环路缺口</option>
+          <option value="K03X">K03X　改网名〔合成〕</option>
+          <option value="K01">K01　参考原版</option>
+          <option value="K02">K02　断线</option>
+          <option value="K03">K03　跨网连线</option>
+          <option value="K06">K06　两处跨接</option>
+          <option value="K07">K07　底面加线</option>
+          <option value="K08">K08　多处断接</option>
+        </optgroup>
+        <optgroup label="只看本包">
+          <option value="Pulse">555　60 个端点</option>
+          <option value="Practice">练习板　76 个端点</option>
+        </optgroup>
+      </select>
+    </label>
+    <div class="shortcuts" aria-label="快速换题">
+      <button data-demo="K04">换接</button><button data-demo="K05">环路缺口</button><button data-demo="K03X-single">改网名</button><button data-demo="Pulse">555 板</button>
+    </div>
+    <span class="scope">嘉立创 EDA 专业版 · 双层正片 · 本机计算</span>
+  </div>
+
+  <section id="imports" aria-label="本机制版包" hidden>
+    <h2 tabindex="-1" id="pickHeader">选择一键导出的制版文件</h2>
+    <p>本页只在浏览器内读 ZIP，不上传、不保存。可先断网，或下载离线页后打开。每份 ≤ 8 MiB。</p>
+    <div class="inputs">
+      <label>待查包 <input type="file" id="userZip" accept=".zip,application/zip"></label>
+      <label>参考原版 <small>可选，须同板框、同端点</small><input type="file" id="refZip" accept=".zip,application/zip"></label>
+    </div>
+    <div class="buttons">
+      <button class="primary" id="read" disabled>在本机核对</button>
+      <button id="remove" hidden>移除参考包</button>
+      <button id="clear">清空并回到样例</button>
+    </div>
+  </section>
+  <p id="status" role="status" hidden></p>
+  <div role="alert" id="error" hidden></div>
+  <article id="results" hidden>
+    <div class="intro">
+      <div aria-live="polite" aria-atomic="true">
+        <h1 id="headline"></h1>
+        <p id="tally"></p>
+      </div>
+      <div class="compare" id="compare">
+        <div class="seg" aria-label="选择判据">
+          <button id="alone">只看本包</button>
+          <button id="against">对照 K01</button>
+        </div>
+        <p id="modeHelp"></p>
+      </div>
+    </div>
+    <div id="teaching" hidden></div>
+
+    <div class="work">
+      <figure>
+        <div class="tools">
+          <div class="boards seg" aria-label="显示的铜图">
+            <button id="target">待查</button><button id="reference">参考</button>
+          </div>
+          <select id="face" aria-label="显示板面">
+            <option value="0">双面叠看</option>
+            <option value="1">只看顶面</option>
+            <option value="2">只看底面</option>
+          </select>
+          <div class="zoom">
+            <button id="minus" aria-label="缩小">−</button>
+            <button id="whole">全板</button>
+            <button id="locate">定位</button>
+            <button id="plus" aria-label="放大">＋</button>
+          </div>
+        </div>
+        <svg id="pcb" aria-label="铜图，始终从顶面看。可点选焊盘或使用图下的两个菜单。" role="img"></svg>
+        <figcaption><span id="key"></span><span id="size"></span></figcaption>
+        <div class="probe">
+          <div class="contacts">
+            <label><span>①</span><select id="pinA" aria-label="第一端点"></select></label>
+            <label><span>②</span><select id="pinB" aria-label="第二端点"></select></label>
+          </div>
+          <div class="live" aria-live="polite" aria-atomic="true">
+            <strong id="meter"></strong><span id="route"></span>
+          </div>
+        </div>
+      </figure>
+      <section class="list" aria-label="差异与定位">
+        <div class="switches" id="categories"></div>
+        <div class="explain" id="detail" aria-live="polite"></div>
+        <div class="rows" id="rows"></div>
+        <p class="cue" id="cue"></p>
+      </section>
+    </div>
+    <p id="notes"></p>
+    <details id="proof">
+      <summary>看文件明细、坐标和复查依据</summary>
+      <div id="facts"></div>
+      <div class="buttons">
+        <button id="json">导出核对结果 JSON</button>
+        <button id="exampleFile">下载样例 ZIP</button>
+        <button id="basisFile">下载 K01 原版 ZIP</button>
+      </div>
+      <p>JSON 含端点名、网名、坐标和文件校验值。请按工程权限保管。制版样例含故意断线和短接，只用来复算。</p>
+    </details>
+  </article>
+  <details id="limits">
+    <summary>能核对哪些文件？为什么要另选原版？</summary>
+    <div class="limits">
+      <div><h3>打开什么包</h3><p>在嘉立创 EDA 专业版用“一键导出”生成双层制版包，保留原始文件名和目录结构。需要顶、底铜层、矩形板框和 FlyingProbeTesting.json。通孔板需完整金属化钻孔表。已用 4.1.140、4.1.148 的样例复核。</p></div>
+      <div><h3>什么时候会停</h3><p>目前限 2 至 512 个端点、2,048 个铜图元和 512 个孔。仅处理实心圆、轴对齐矩形或长圆焊盘，圆形光圈的直线，圆孔及轴对齐的金属化直槽。铺铜、内层、挖槽、负片、圆弧、宏、非金属化孔等须另行复查。</p></div>
+      <div><h3>怎么读结果</h3><p>同包只比较飞针表与铜图。两者一起改动，仍可能完全相符。另选你确认过的原版，用它的端点分组作基准，另查正片铜区增减。每类最多列出 48 对和 8 个差异点。未找到坐标也不能排除差异。</p></div>
+    </div>
+    <p>只读已识别的文件。端点按飞针表中的完整网名分组，不推定命名意图。导通按理想铜连接和孔壁金属化推算，不考虑接触电阻、阻焊开窗、工艺公差或器件。未实测，不给加工合格结论。</p>
+  </details>
+  <section id="trial" class="trial">
+    <div><h2>试一个能推翻结论的例子</h2>
+      <p>选 K03X，先只看本包，再对照 K01。若判断和你预想不同，欢迎只写样例编号、端点对和观察。请勿附工程文件、私人报告或联系方式。</p>
+    </div>
+    <a href="https://github.com/Qin-z-x/ProbeSplit/issues/new?template=fab.md" rel="noreferrer noopener" target="_blank">提交试用反馈 ↗</a>
+  </section>
+</main>
+<footer class="shell">
+  <div id="links">
+    <a href="https://qin-z-x.github.io/ProbeSplit/case.html" target="_blank" rel="noreferrer noopener">读 K04 图解 ↗</a>
+    <a href="https://qin-z-x.github.io/ProbeSplit/netcheck.html#K04" target="_blank" rel="noreferrer noopener">选 9 笔或 23 笔 ↗</a>
+    <a href="https://github.com/Qin-z-x/ProbeSplit/blob/main/plan/fab.md" target="_blank" rel="noopener noreferrer">复算方法与源码 ↗</a>
+  </div>
+  <span>ProbeSplit <!--version--> · AI 辅助开发和文档整理 · #嘉立创EDA AI生态热身赛</span>
+</footer>
+<script id="zips" type="application/json"><!--zips--></script>
+<script id="logic"><!--logic--></script>
+<script id="task" type="text/plain"><!--fab-worker.js--></script>
+<script><!--fab-map.js--></script>
+<script><!--fab-view.js--></script>
+</body>
+</html>
