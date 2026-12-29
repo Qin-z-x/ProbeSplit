@@ -16,6 +16,7 @@ from probesplit.report import render
 from tools import (
     check_practice,
     check_web,
+    cross_score,
     omission_score,
     pair_score,
     recheck_cam,
@@ -93,7 +94,7 @@ def metrics(bundle):
 
 def verify(require_web=False):
     def stage(i, title):
-        print(f"[{i}/7] {title}", flush=True)
+        print(f"[{i}/8] {title}", flush=True)
 
     require(not sys.flags.optimize, "请关闭 -O 优化再验收")
     stage(1, "单元测试、反例与输入保护")
@@ -128,7 +129,9 @@ def verify(require_web=False):
     pairs = pair_score.replay()
     confirmations = recheck_partitions.run(bundle)
     require(confirmations == read_json(ROOT / "evidence/partitions.json"), "端点核对复算不一致")
-    stage(7, "用 Node.js 比较网页端与 Python 的每一步决策")
+    stage(7, "复算八份整板对照，枚举九端点分组并逐对核验")
+    cross = cross_score.replay()
+    stage(8, "用 Node.js 比较网页端与 Python 的每一步决策")
     book = sheet_web.verify(with_node=bool(shutil.which("node")))
     web = None
     if shutil.which("node"):
@@ -157,6 +160,7 @@ def verify(require_web=False):
         "partition_checks": confirmations["summary"],
         "omission_trials": omissions["summary"],
         "paired_trials": pairs["summary"],
+        "cross_checks": cross["summary"],
         "web": web,
         "summary": {
             k: sum(r[k] for r in rows)

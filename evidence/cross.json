@@ -1,0 +1,396 @@
+{
+  "schema": "probesplit.cross_check/1",
+  "physical_test": false,
+  "reference_sha256": "e58ffe7aba1a9f63465e5ccbaba4084bc997be20de934d029446cead6db59df6",
+  "origin_sha256": "dce5046024376655f405619d7ac46bfa781719cf8f5c6e9a539815292545355f",
+  "summary": {
+    "native_exports": 8,
+    "pair_checks": 288,
+    "by_verdict": {
+      "no_difference_found": 1,
+      "changed_connections": 5,
+      "changed_copper": 2
+    },
+    "abstract_enumeration": {
+      "all_partitions": 21147,
+      "same_component_and_connected_counts": 1260,
+      "different_despite_equal_counts": 1259,
+      "identical_partitions": 1,
+      "independent_pair_checks": 761292
+    }
+  },
+  "samples": {
+    "K01": {
+      "counts": {
+        "terminals": 9,
+        "networks": 3,
+        "components": 3,
+        "pairs": 36,
+        "design_connected": 10,
+        "artwork_connected": 10,
+        "open": 0,
+        "short": 0,
+        "both_connected": 10,
+        "both_separate": 26
+      },
+      "verdict": "no_difference_found",
+      "findings": [],
+      "changes": {},
+      "pair_sha256": "1d46aea4dd16af71af2b6d47f28d4f4e6f18b041cedfb441bee921e7d5b111cd",
+      "ratlines": 0,
+      "drc_categories": []
+    },
+    "K02": {
+      "counts": {
+        "terminals": 9,
+        "networks": 3,
+        "components": 4,
+        "pairs": 36,
+        "design_connected": 10,
+        "artwork_connected": 7,
+        "open": 3,
+        "short": 0,
+        "both_connected": 7,
+        "both_separate": 26
+      },
+      "verdict": "changed_connections",
+      "findings": [
+        {
+          "kind": "open",
+          "group": "LINK",
+          "parts": [
+            [
+              "B2.1",
+              "C2.1",
+              "D2.1"
+            ],
+            [
+              "A2.1"
+            ]
+          ],
+          "affected": 3,
+          "witnesses": [
+            [
+              "A2.1",
+              "B2.1"
+            ]
+          ]
+        }
+      ],
+      "changes": {
+        "missing": 1
+      },
+      "pair_sha256": "cce399b71368b5e4e4127f74ec9bef3f4d83b6953172de3319f9a241611e93ca",
+      "ratlines": 1,
+      "drc_categories": [
+        "Connection Error"
+      ]
+    },
+    "K03": {
+      "counts": {
+        "terminals": 9,
+        "networks": 3,
+        "components": 2,
+        "pairs": 36,
+        "design_connected": 10,
+        "artwork_connected": 22,
+        "open": 0,
+        "short": 12,
+        "both_connected": 10,
+        "both_separate": 14
+      },
+      "verdict": "changed_connections",
+      "findings": [
+        {
+          "kind": "short",
+          "group": "C001",
+          "parts": [
+            [
+              "A2.1",
+              "B2.1",
+              "C2.1",
+              "D2.1"
+            ],
+            [
+              "A1.1",
+              "B1.1",
+              "C1.1"
+            ]
+          ],
+          "affected": 12,
+          "witnesses": [
+            [
+              "A2.1",
+              "B1.1"
+            ]
+          ]
+        }
+      ],
+      "changes": {
+        "extra": 1
+      },
+      "pair_sha256": "c1153ab7213aecb6cbd43d0f2806730e0baa31af5f08e82584837ecd1ed55bf1",
+      "ratlines": 0,
+      "drc_categories": [
+        "Clearance Error"
+      ]
+    },
+    "K04": {
+      "counts": {
+        "terminals": 9,
+        "networks": 3,
+        "components": 3,
+        "pairs": 36,
+        "design_connected": 10,
+        "artwork_connected": 10,
+        "open": 3,
+        "short": 3,
+        "both_connected": 7,
+        "both_separate": 23
+      },
+      "verdict": "changed_connections",
+      "findings": [
+        {
+          "kind": "open",
+          "group": "LINK",
+          "parts": [
+            [
+              "B2.1",
+              "C2.1",
+              "D2.1"
+            ],
+            [
+              "A2.1"
+            ]
+          ],
+          "affected": 3,
+          "witnesses": [
+            [
+              "A2.1",
+              "B2.1"
+            ]
+          ]
+        },
+        {
+          "kind": "short",
+          "group": "C001",
+          "parts": [
+            [
+              "A1.1",
+              "B1.1",
+              "C1.1"
+            ],
+            [
+              "A2.1"
+            ]
+          ],
+          "affected": 3,
+          "witnesses": [
+            [
+              "A2.1",
+              "B1.1"
+            ]
+          ]
+        }
+      ],
+      "changes": {
+        "missing": 1,
+        "extra": 1
+      },
+      "pair_sha256": "e8c5240c78529b096628f7b034b2ae0473bd048107505ef230b66660cea298be",
+      "ratlines": 1,
+      "drc_categories": [
+        "Clearance Error",
+        "Connection Error"
+      ]
+    },
+    "K05": {
+      "counts": {
+        "terminals": 9,
+        "networks": 3,
+        "components": 3,
+        "pairs": 36,
+        "design_connected": 10,
+        "artwork_connected": 10,
+        "open": 0,
+        "short": 0,
+        "both_connected": 10,
+        "both_separate": 26
+      },
+      "verdict": "changed_copper",
+      "findings": [],
+      "changes": {
+        "missing": 1
+      },
+      "pair_sha256": "1d46aea4dd16af71af2b6d47f28d4f4e6f18b041cedfb441bee921e7d5b111cd",
+      "ratlines": 0,
+      "drc_categories": []
+    },
+    "K06": {
+      "counts": {
+        "terminals": 9,
+        "networks": 3,
+        "components": 1,
+        "pairs": 36,
+        "design_connected": 10,
+        "artwork_connected": 36,
+        "open": 0,
+        "short": 26,
+        "both_connected": 10,
+        "both_separate": 0
+      },
+      "verdict": "changed_connections",
+      "findings": [
+        {
+          "kind": "short",
+          "group": "C001",
+          "parts": [
+            [
+              "A2.1",
+              "B2.1",
+              "C2.1",
+              "D2.1"
+            ],
+            [
+              "A1.1",
+              "B1.1",
+              "C1.1"
+            ],
+            [
+              "A3.1",
+              "B3.1"
+            ]
+          ],
+          "affected": 26,
+          "witnesses": [
+            [
+              "A2.1",
+              "B1.1"
+            ],
+            [
+              "B2.1",
+              "B3.1"
+            ]
+          ]
+        }
+      ],
+      "changes": {
+        "extra": 1
+      },
+      "pair_sha256": "e30bcb90cbd179dd57a258f45b43642c2879a43da9ce1cadea17ebe80223a01d",
+      "ratlines": 0,
+      "drc_categories": [
+        "Clearance Error"
+      ]
+    },
+    "K07": {
+      "counts": {
+        "terminals": 9,
+        "networks": 3,
+        "components": 3,
+        "pairs": 36,
+        "design_connected": 10,
+        "artwork_connected": 10,
+        "open": 0,
+        "short": 0,
+        "both_connected": 10,
+        "both_separate": 26
+      },
+      "verdict": "changed_copper",
+      "findings": [],
+      "changes": {
+        "extra": 2
+      },
+      "pair_sha256": "1d46aea4dd16af71af2b6d47f28d4f4e6f18b041cedfb441bee921e7d5b111cd",
+      "ratlines": 0,
+      "drc_categories": []
+    },
+    "K08": {
+      "counts": {
+        "terminals": 9,
+        "networks": 3,
+        "components": 4,
+        "pairs": 36,
+        "design_connected": 10,
+        "artwork_connected": 6,
+        "open": 5,
+        "short": 1,
+        "both_connected": 5,
+        "both_separate": 25
+      },
+      "verdict": "changed_connections",
+      "findings": [
+        {
+          "kind": "open",
+          "group": "LINK",
+          "parts": [
+            [
+              "B2.1",
+              "C2.1",
+              "D2.1"
+            ],
+            [
+              "A2.1"
+            ]
+          ],
+          "affected": 3,
+          "witnesses": [
+            [
+              "A2.1",
+              "B2.1"
+            ]
+          ]
+        },
+        {
+          "kind": "open",
+          "group": "STAR",
+          "parts": [
+            [
+              "A1.1",
+              "C1.1"
+            ],
+            [
+              "B1.1"
+            ]
+          ],
+          "affected": 2,
+          "witnesses": [
+            [
+              "B1.1",
+              "C1.1"
+            ]
+          ]
+        },
+        {
+          "kind": "short",
+          "group": "C002",
+          "parts": [
+            [
+              "A2.1"
+            ],
+            [
+              "B1.1"
+            ]
+          ],
+          "affected": 1,
+          "witnesses": [
+            [
+              "A2.1",
+              "B1.1"
+            ]
+          ]
+        }
+      ],
+      "changes": {
+        "missing": 1,
+        "extra": 1
+      },
+      "pair_sha256": "058037c3be95da46dc9177ee4c30928b8c778018c66ac13239c4579fb4450be9",
+      "ratlines": 2,
+      "drc_categories": [
+        "Clearance Error",
+        "Connection Error"
+      ]
+    }
+  }
+}

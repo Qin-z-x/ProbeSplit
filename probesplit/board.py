@@ -54,6 +54,11 @@ def _finite(raw):
     return value
 
 
+def parse_json(raw: str):
+    """Unambiguous objects, including the fly-probe file read from a ZIP."""
+    return json.loads(raw, object_pairs_hook=_unique, parse_float=_finite, parse_constant=_finite)
+
+
 def read_json(path: Path):
     require(path.is_file(), f"找不到 JSON 文件 {path.name}")
     size = path.stat().st_size
@@ -62,12 +67,7 @@ def read_json(path: Path):
         with path.open("rb") as f:
             raw = f.read(size + 1)
         require(len(raw) == size, "读取时文件大小变化，请保存后重试")
-        return json.loads(
-            raw.decode("utf-8-sig"),
-            object_pairs_hook=_unique,
-            parse_float=_finite,
-            parse_constant=_finite,
-        )
+        return parse_json(raw.decode("utf-8-sig"))
     except ProbeError:
         raise
     except (UnicodeError, ValueError, RecursionError) as exc:

@@ -56,6 +56,13 @@ def parser():
     p = ArgumentParser(prog="probesplit", description="断点罗盘 · 断电、未装件裸板的单开路诊断")
     p.add_argument("--version", action="version", version=__version__)
     s = p.add_subparsers(dest="action", required=True)
+    audit = s.add_parser("audit", help="逐对核对设计与制造文件的通断、跨网连接及铜图变化")
+    audit.add_argument("board", type=Path, help="独立保存的设计快照 JSON")
+    audit.add_argument("artwork", type=Path, help="嘉立创双层制造 ZIP 或受支持的文件目录")
+    audit.add_argument("--pitch-um", type=int, default=10, help="首档栅格 10–20 µm，另一档加 10")
+    audit.add_argument("--isolate-unnamed", action="store_true", help="逐个视未命名端点为独立单点")
+    audit.add_argument("--json", action="store_true", help="打印完整的机器可读结果")
+    audit.add_argument("--output", "-o", type=Path, help="另存新的 JSON 结果文件")
     desktop = s.add_parser("desktop", help="打开本地选板窗口，生成离线诊断台")
     desktop.add_argument("source", type=Path, nargs="?", help="预选原生工程或快照，不自动执行")
     desktop.add_argument("--folder", type=Path, default=Path("out"), help="每次检查的输出父目录")
@@ -143,6 +150,10 @@ def parser():
 
 
 def execute(args):
+    if args.action == "audit":
+        from .audit import run
+
+        return run(args)
     if args.action == "desktop":
         from .desktop import launch
 
@@ -316,11 +327,10 @@ def execute(args):
 def main(argv=None):
     args = parser().parse_args(argv)
     try:
-        execute(args)
+        return execute(args) or 0
     except (ProbeError, OSError) as exc:
         print(f"无法继续 · {exc}", file=sys.stderr)
         return 2
-    return 0
 
 
 if __name__ == "__main__":

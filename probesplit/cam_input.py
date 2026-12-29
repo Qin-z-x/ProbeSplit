@@ -7,7 +7,6 @@ All resulting geometry is in millimetres. No snapshot geometry is used to draw i
 from __future__ import annotations
 
 import hashlib
-import json
 import re
 import zipfile
 import zlib
@@ -15,7 +14,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from . import ProbeError
-from .board import XY, number, require, text
+from .board import XY, number, parse_json, require, text
 
 NAMES = (
     "Gerber_TopLayer.GTL",
@@ -204,7 +203,7 @@ def parse_mask(raw: str):
 def parse_holes(raw: str):
     lines = [s.strip() for s in raw.splitlines() if s.strip() and not s.strip().startswith(";")]
     require(
-        ";TYPE=PLATED" in raw.splitlines()
+        [s.strip() for s in raw.splitlines() if s.strip().startswith(";TYPE=")] == [";TYPE=PLATED"]
         and lines[:2] == ["M48", "METRIC,LZ,0000.00000"]
         and lines[-1:] == ["M30"]
         and lines.count("%") == 1,
@@ -236,8 +235,8 @@ def parse_holes(raw: str):
     return holes
 
 
-def parse_probes(raw: str):
-    source = json.loads(raw)
+def parse_probes(raw: str, *, strict_duplicates=False):
+    source = parse_json(raw)
     require(source["lengthUnit"] == "mil", "暂只核对 mil 飞针表")
     fields = source["pins"]["fields"]
     rows = source["pins"]["rows"]
@@ -249,7 +248,9 @@ def parse_probes(raw: str):
         "飞针表格式或规模不支持",
     )
     pins = set()
+    repeated = {}
     for entry in rows:
+        require(isinstance(entry, list), "飞针表行无效")
         r = dict(zip(fields, entry, strict=True))
         x, y = r["PIN_X"], r["PIN_Y"]
         require(
@@ -262,16 +263,24 @@ def parse_probes(raw: str):
             "飞针类型、网名或坐标无效",
         )
         # Some clients duplicate a through-hole record. Physical position and side matter.
-        pins.add(
-            Contact(
-                r["PIN_NAME"],
-                r["NET_NAME"],
-                (x * 0.0254, y * 0.0254),
-                1 if r["LAYER"] == "T" else 2,
-                r["PIN_TYPE"] == "DIP",
-                r["PIN_TYPE"] == "TP",
-            )
+        contact = Contact(
+            r["PIN_NAME"],
+            r["NET_NAME"],
+            (x * 0.0254, y * 0.0254),
+            1 if r["LAYER"] == "T" else 2,
+            r["PIN_TYPE"] == "DIP",
+            r["PIN_TYPE"] == "TP",
         )
+        if strict_duplicates:
+            payload = {key: value for key, value in r.items() if key != "PIN_NO"}
+            if contact in pins:
+                require(
+                    contact.through and repeated.pop(contact, None) == payload,
+                    "飞针表有意外重复或通孔记录不一致",
+                )
+            else:
+                repeated[contact] = payload
+        pins.add(contact)
     return pins
 
 

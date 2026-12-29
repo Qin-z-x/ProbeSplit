@@ -14,6 +14,9 @@ ROOT = Path(__file__).resolve().parents[1]
 MODULES = [
     "__init__",
     "__main__",
+    "audit",
+    "audit_geometry",
+    "audit_input",
     "benchmark",
     "board",
     "bridge",
@@ -26,6 +29,7 @@ MODULES = [
     "eco",
     "gerber",
     "landings",
+    "partition",
     "planner",
     "recheck",
     "reference",
