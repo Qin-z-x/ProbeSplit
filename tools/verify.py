@@ -17,6 +17,7 @@ from tools import (
     check_practice,
     check_web,
     compare_exports,
+    contact_web,
     cross_score,
     cross_web,
     eight_web,
@@ -103,13 +104,22 @@ def metrics(bundle):
 
 def verify(require_web=False):
     def stage(i, title):
-        print(f"[{i}/14] {title}", flush=True)
+        print(f"[{i}/15] {title}", flush=True)
 
     require(not sys.flags.optimize, "请关闭 -O 优化再验收")
     stage(1, "单元测试、反例与输入保护")
     suite = unittest.defaultTestLoader.discover(str(ROOT / "tests"), top_level_dir=str(ROOT))
     result = unittest.TextTestRunner(verbosity=1).run(suite)
-    require(result.testsRun > 0 and result.wasSuccessful() and not result.skipped, "测试未完整通过")
+    if result.skipped:
+        require(
+            not require_web
+            and not shutil.which("node")
+            and all(reason == "requires Node.js" for _, reason in result.skipped),
+            "有必测项被跳过，请检查 Node.js 环境",
+        )
+        print(f"部分验收 · 未安装 Node.js，跳过 {len(result.skipped)} 个浏览器互验用例")
+    passed = result.testsRun - len(result.skipped)
+    require(passed > 0 and result.wasSuccessful(), "测试未完整通过")
     stage(2, "从原厂快照重建演示，核对网页和每步真值")
     bundle = build()
     html = render(bundle)
@@ -183,13 +193,19 @@ def verify(require_web=False):
         web["zip_open"] = open_study
     else:
         print("部分验收 · 已重建开路台页面，其余几何与测量路径互验需要 Node.js")
+    stage(15, "复核双面开窗、孔边、可放半径、临界假设和测量路径")
+    contact = contact_web.verify(with_node=web is not None)
+    if web is not None:
+        web["contact"] = contact
+    else:
+        print("部分验收 · 仅重建落针页面，几何与路径复算需要 Node.js")
     return {
         "schema": "probesplit.verification/1",
         "version": __version__,
         "method": "saved inputs and simulation",
         "physical_test": False,
         "eda_reopened": False,
-        "unit_tests": result.testsRun,
+        "unit_tests": passed,
         "html_sha256_lf": hashlib.sha256(html.encode()).hexdigest(),
         "manufacturing_bits": manufacturing["total_bits"],
         "recorded_native_omissions": native,

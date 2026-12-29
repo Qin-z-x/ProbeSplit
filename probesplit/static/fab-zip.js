@@ -11,11 +11,14 @@ const FabZip = (() => {
     holes: "Drill_PTH_Through.DRL",
     vias: "Drill_PTH_Through_Via.DRL",
   });
+  const maskKeys = new Map([
+    ["Gerber_TopSolderMaskLayer.GTS", "topMask"],
+    ["Gerber_BottomSolderMaskLayer.GBS", "bottomMask"],
+  ]);
   const optional = new Set([
     "Gerber_TopSilkscreenLayer.GTO",
     "Gerber_BottomSilkscreenLayer.GBO",
-    "Gerber_TopSolderMaskLayer.GTS",
-    "Gerber_BottomSolderMaskLayer.GBS",
+    ...maskKeys.keys(),
     "Gerber_TopPasteMaskLayer.GTP",
     "Gerber_BottomPasteMaskLayer.GBP",
     "Gerber_DrillDrawingLayer.GDD",
@@ -200,14 +203,14 @@ const FabZip = (() => {
     }
     return out;
   }
-  async function read(input) {
+  async function read(input, withMasks = false) {
     const index = directory(input);
     const text = {},
       digests = {};
     for (const [name, row] of index) {
       const bytes = await inflate(row);
       check(crc32(bytes) === row.crc, "ZIP 成员的 CRC 不符，不能使用这份文件。");
-      const key = accepted.get(name);
+      const key = accepted.get(name) ?? (withMasks === true && maskKeys.get(name));
       if (key) {
         text[key] = decode(bytes);
         digests[key] = row.crc.toString(16).padStart(8, "0");

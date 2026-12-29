@@ -1,8 +1,16 @@
 # 断点罗盘 ProbeSplit
 
-做裸板调试，拿到一份嘉立创 EDA 专业版的制版包，可以先查铜图有没有接错，再决定万用表测哪几对。碰到怎么测都分不清的断点，还可以算下一版在哪里加测试点。
+拿到嘉立创 EDA 专业版的双层裸板制版包，先对照铜图和飞针表，再看表笔能放在哪儿、下一笔该量哪一对。断点实在分不开，还能算下一版在哪里加测试点。
 
-**[直接用 ZIP 查开路](https://qin-z-x.github.io/ProbeSplit/open.html)　·　[先查有没有错接](https://qin-z-x.github.io/ProbeSplit/inspect.html#K04)　·　[看 2 分 27 秒项目演示](https://qin-z-x.github.io/ProbeSplit/video.html)　·　[离线下载](https://github.com/Qin-z-x/ProbeSplit/releases)　·　[验收表](plan/acceptance.md)**
+**[补一笔试试](https://qin-z-x.github.io/ProbeSplit/contact.html#bat)　·　[用 ZIP 查开路](https://qin-z-x.github.io/ProbeSplit/open.html)　·　[先查错接](https://qin-z-x.github.io/ProbeSplit/inspect.html#K04)　·　[项目演示](https://qin-z-x.github.io/ProbeSplit/video.html)　·　[离线下载](https://github.com/Qin-z-x/ProbeSplit/releases)　·　[验收表](plan/acceptance.md)**
+
+## [两笔都通，能判好板吗？](https://qin-z-x.github.io/ProbeSplit/contact.html#bat)
+
+555 样板的电池网上，C2_1 到 JP1_1、C2_1 到 U1_3 都通。还有一种可能，接头 J2 那一路断了。放大 J2 的焊环，0.30 mm 的接触圆加上偏移和预留，两边都挤不下。点 **「保留 2 笔，模拟补一笔」**，换成 0.20 mm 看第三笔。
+
+换个例子，铜和钻孔都不动，[只缩小 A2 的开窗](https://qin-z-x.github.io/ProbeSplit/contact.html#mask)，6 组就变成 4 组。再试[双路径](https://qin-z-x.github.io/ProbeSplit/contact.html#loop)，看看为什么换细也没用。
+
+[下载落针单页](https://github.com/Qin-z-x/ProbeSplit/releases/latest/download/ProbeSplit-contact.html)　·　[几何条件与复算](plan/contact.md)　·　[反馈一条公开样板上的读数](https://github.com/Qin-z-x/ProbeSplit/issues/new?template=contact.md)。浏览器本地计算。示例来自制版图与单开路模拟，未做实物电测。项目使用 AI 辅助开发。
 
 ## [三笔指向同一条支路，断口还差多远？](https://qin-z-x.github.io/ProbeSplit/open.html)
 
@@ -272,6 +280,7 @@ Windows 安装好依赖后也能双击 `verify.cmd`。没有 Node.js 时去掉 `
 | 问题 | 核对证据 | 本次观察 |
 |---|---|---|
 | 浏览器读 ZIP 能否重现文件结果 | [端点和铜区坐标核对](evidence/fab.json) | 18 份原生导出的保留成员，5,196 对与独立 Python 核对一致，24 个坐标在相应净铜增减区内。含同板不同导出版本，另有合成反例不计入 |
+| 能落针的位置够不够定位 | [落针与补测复算](evidence/contact.json) | 18 份导出的 288 个焊盘面。只对通过正常板检查的 8 份建树，四种板面限制 × 四个接触直径。45 条路径在保留读数、减小直径后还能分辨更多情况 |
 | 只有制版包时能查到哪一步 | [开路台逐网复算](evidence/zipopen.json) | 18 份中 8 份可建立原版模型。剔除版本重复项后共 50 个网、299 种假设。相对固序跳过无效笔，动态推荐 96 种少测，165 种持平，38 种多测 |
 | 限定间距会漏掉哪些跨接 | [间距与搭桥逐条记录](evidence/gaps.json) | 8 份可排序输入、474 对网。在同一块 555 板上单独模拟 105 次，3 次拒绝判定。两种八对名单共同漏掉 33 次。未实测 |
 | 改版是否实际落盘 | [Pulse](evidence/pulse-verified.json) · [SplitLab](evidence/splitlab-verified.json) · [GND](evidence/pulse-ground-verified.json) | 三次改版共新增 5 个 TEST 焊盘，DRC 与飞线为 0。铜径 0.8 mm、阻焊开窗 0.9 mm，锡膏图形不覆盖测点 |

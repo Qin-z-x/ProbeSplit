@@ -1,11 +1,11 @@
 {
   "schema": "probesplit.verification/1",
-  "version": "0.13.0",
+  "version": "0.14.0",
   "method": "saved inputs and simulation",
   "physical_test": false,
   "eda_reopened": false,
-  "unit_tests": 267,
-  "html_sha256_lf": "23a37944228dfa6490818d650709598d112e4f3f5e86e340924c0b37a43ea862",
+  "unit_tests": 283,
+  "html_sha256_lf": "62f906bf56161bd51d6420aebe4ab99d5746c8a336cfd652f848df50b8784f78",
   "manufacturing_bits": 29802,
   "recorded_native_omissions": [
     {
@@ -513,6 +513,24 @@
         "flips": 33,
         "badLogs": 14
       }
+    },
+    "contact": {
+      "faces": 288,
+      "ranked_pairs": 9242,
+      "thresholds": 508,
+      "witnesses": 175,
+      "readings": 4422,
+      "leaves": 2482,
+      "trees": 944,
+      "nets": 59,
+      "hypotheses": 354,
+      "rejected": 10,
+      "supplement_outcomes": 90,
+      "supplement_unique_outcomes": 24,
+      "supplements": 45,
+      "exports": 18,
+      "unique_nets": 50,
+      "unique_hypotheses": 299
     }
   },
   "summary": {

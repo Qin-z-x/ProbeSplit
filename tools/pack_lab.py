@@ -9,7 +9,7 @@ from pathlib import Path
 
 from probesplit.audit_input import VIA
 from probesplit.board import require
-from probesplit.cam_input import NAMES
+from probesplit.cam_input import MASK_NAMES, NAMES
 from tools.native_cross import SETTINGS
 from tools.pack_windows import FILES, ROOT
 
@@ -59,6 +59,28 @@ EXTRA = (
     "tests/test_zipopen.py",
     "tests/test_zipopen_page.py",
     "evidence/zipopen.json",
+    "tools/contact_geometry.py",
+    "tools/contact_score.py",
+    "tools/contact_web.py",
+    "tools/contact_samples.py",
+    "tools/check_contact.cjs",
+    "tools/check_contact_worker.cjs",
+    "tools/check_contact_edges.cjs",
+    "evidence/contact.json",
+    "tests/test_contact.py",
+    "tests/test_contact_page.py",
+    "examples/contact/masks.json",
+    *(
+        f"examples/contact/{v}-{key}/{name}"
+        for v in ("140", "148")
+        for key in SETTINGS
+        for name in MASK_NAMES
+    ),
+    *(
+        f"examples/{folder}/{name}"
+        for folder in ("practice-cam", "cam/pulse")
+        for name in MASK_NAMES
+    ),
     "evidence/netcheck.json",
     "tools/netcheck_score.py",
     "tools/netcheck_web.py",
@@ -95,8 +117,7 @@ EXTRA = (
     "tests/test_motion_cli.py",
     "tests/test_motion_page.py",
 )
-# The original SHA list for practice-cam also includes the non-electrical
-# layers. The four required members suffice for the audit run in this kit.
+# Basic audit members. The extras above add e.g. board outlines and both mask layers.
 SAMPLES = (
     *(f"cross/{case}" for case in SETTINGS),
     *(f"client148/{case}" for case in SETTINGS),
@@ -106,6 +127,7 @@ SAMPLES = (
 )
 README = """# 断点罗盘 · 九焊盘复现包
 
+打开 docs/contact.html。在电池网上把接触直径从 0.30 换成 0.20 mm，看看多出的读数能否排除正常板。再看「缩小开窗」。详见 plan/contact.md。
 打开 docs/open.html。从 K02 读三笔，放大铜图看断口，再改第二笔。也可直接在浏览器读自己的双层制版包，详见 plan/open.md。
 打开 docs/inspect.html。K04 有一对 A2 和 B2 应通却断，A2 和 B1 应断却通。
 点“环路缺口”再点“定位”，对照 K05 与 K01。点“改网名”，先查本包，再和 K01 比。
@@ -135,6 +157,7 @@ python -m unittest tests.test_netcheck tests.test_netcheck_cli tests.test_netche
 python -m unittest tests.test_fab tests.test_fab_page tests.test_gap
 python -m unittest tests.test_eight tests.test_eight_page
 python -m unittest tests.test_zipopen tests.test_zipopen_page
+python -m unittest tests.test_contact tests.test_contact_page
 ```
 
 K04 检出 3 对应通未通和 3 对意外连通，退出码应为 1。K01 对照样本返回 0。输入不支持或失败返回 2。
@@ -144,6 +167,7 @@ K04 检出 3 对应通未通和 3 对意外连通，退出码应为 1。K01 对�
 同层间距可运行 `node tools/check_gap.cjs --page` 与 `python -m tools.gap_score`。105 条模拟直线均为在内存副本上单独加入，未实测。
 八对挑战可运行 `node tools/check_eight.cjs --page` 与 `python -m tools.eight_web`。更换条件时重用同样八对。
 用 python -m tools.zipopen_web 从文件重算开路表，交叉检查直线区间、孔环、测量顺序与副本缺铜。
+用 python -m tools.contact_web 复算 18 份导出的焊盘、开窗、圆孔与长槽，再按四种板面条件核对可辨组和全部测量路径。
 打开 docs/netcheck.html，从 K04 读取九笔。试删第 3 笔，再切换到 23 笔表。Windows 菜单 11、12 分别对应示例和本机板。
 若装有 Node.js，可运行 python -m tools.netcheck_web，重算两张测量表、检查删行反例和网页读数。详见 [九笔推导](plan/netcheck.md)。
 打开 `docs/move.html` 可比较读数和落针。可选 `node tools/check_motion.cjs --page` 执行附带页面的路径互验。

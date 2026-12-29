@@ -417,14 +417,15 @@ def menu():
   11  九个焊盘最少测几笔       12   用自己的快照核对整板端点
   13  浏览器本机自查制版 ZIP     14   只测八对，换掉最近的一对？
   15  直接用制版 ZIP 查开路
+  16  落针余量 · 焊盘、阻焊与孔边
   0   退出
 """)
     while True:
-        action = input("  请选择 0–15，回车默认 1   ").strip() or "1"
+        action = input("  请选择 0–16，回车默认 1   ").strip() or "1"
         if action == "0":
             return
         try:
-            if action in ("5", "6", "7", "9", "11", "13", "14", "15"):
+            if action in ("5", "6", "7", "9", "11", "13", "14", "15", "16"):
                 leaf = {
                     "5": "index.html",
                     "6": "practice.html",
@@ -434,6 +435,7 @@ def menu():
                     "13": "inspect.html",
                     "14": "eight.html",
                     "15": "open.html",
+                    "16": "contact.html",
                 }[action]
                 os.startfile(ROOT / "docs" / leaf)
                 continue
@@ -458,7 +460,7 @@ def menu():
                     }[action]
                     source = ROOT / "examples" / leaf
                 else:
-                    print("  请输入数字 0 到 15")
+                    print("  请输入数字 0 到 16")
                     continue
                 if source is None:
                     continue

@@ -7,9 +7,17 @@ const FabInput = (() => {
   const layerNames = {
     top: ["TOP", "TopLayer"],
     bottom: ["BOTTOM", "BottomLayer"],
+    topMask: ["TOP_SOLDER_MASK", "TopSolderMaskLayer"],
+    bottomMask: ["BOT_SOLDER_MASK", "BottomSolderMaskLayer"],
     outline: ["OUTLINE", "BoardOutlineLayer"],
   };
-  const regionNames = { top: "顶层", bottom: "底层", outline: "板框" };
+  const regionNames = {
+    top: "顶层",
+    bottom: "底层",
+    outline: "板框",
+    topMask: "顶层阻焊",
+    bottomMask: "底层阻焊",
+  };
   function check(ok, msg) {
     if (!ok) throw Error(msg);
   }
@@ -34,11 +42,43 @@ const FabInput = (() => {
     return m;
   };
   const equal = (a, b) => a[0] === b[0] && a[1] === b[1];
+  // Closed, axis-aligned RoundRect definition in the exported solder mask.
+  // Compare literal bytes. No macro evaluation, variable expansion or code execution.
+  const rounded =
+    "%AMRoundRect*1,1,$1,$2,$3*1,1,$1,$4,$5*1,1,$1,0-$2,0-$3*1,1,$1,0-$4,0-$5" +
+    "*20,1,$1,$2,$3,$4,$5,0*20,1,$1,$4,$5,0-$2,0-$3,0*20,1,$1,0-$2,0-$3,0-$4,0-$5" +
+    ",0*20,1,$1,0-$4,0-$5,$2,$3,0*4,1,4,$2,$3,$4,$5,0-$2,0-$3,0-$4,0-$5,$2,$3,0*%";
+  function roundedAperture(s, defs) {
+    const m = matches(
+      s,
+      /^%ADD([1-9]\d{1,3})RoundRect,(\d{1,3}(?:\.\d{1,5})?(?:X-?\d{1,3}(?:\.\d{1,5})?){4})\*%$/,
+      "阻焊圆角参数不支持。",
+    );
+    const [d, x, y, u, v] = m[2].split("X").map(Number);
+    check(
+      !defs.has(m[1]) &&
+        defs.size < 512 &&
+        d >= 0.001 &&
+        d <= 50 &&
+        Math.max(Math.abs(x), Math.abs(y)) <= 25 &&
+        x !== 0 &&
+        y !== 0 &&
+        ((x === -u && y === v) || (x === u && y === -v)),
+      "仅支持轴向圆角矩形开窗，光圈不能重定义。",
+    );
+    defs.set(m[1], {
+      shape: "RoundRect",
+      w: 2 * Math.abs(x) + d,
+      h: 2 * Math.abs(y) + d,
+      corner: d / 2,
+    });
+  }
   function layer(text, role) {
     const lines = list(text);
     const note = regionNames[role] + "文件";
     const frame = role === "outline";
-    const label = matches(lines[0], /^G04 Layer: ([a-zA-Z]+)\*$/, note + "缺少原厂层名。");
+    const mask = role === "topMask" || role === "bottomMask";
+    const label = matches(lines[0], /^G04 Layer: ([a-zA-Z_]+)\*$/, note + "缺少原厂层名。");
     check(
       layerNames[role].includes(label[1]) &&
         lines.filter((s) => s.startsWith("G04 Layer:")).length === 1,
@@ -82,7 +122,13 @@ const FabInput = (() => {
       note + "仅支持毫米、绝对坐标及 4.5 格式。",
     );
     const apertures = new Map();
+    const known = mask && lines[at] === rounded;
+    if (known) at++;
     while (lines[at]?.startsWith("%ADD")) {
+      if (known && lines[at].includes("RoundRect,")) {
+        roundedAperture(lines[at++], apertures);
+        continue;
+      }
       const m = matches(
         lines[at++],
         /^%ADD([1-9]\d{1,3})([CRO]),(\d{1,3}(?:\.\d{1,5})?)(?:X(\d{1,3}(?:\.\d{1,5})?))?\*%$/,
@@ -113,6 +159,7 @@ const FabInput = (() => {
       const section = /^G04 (Pad|Via|Track|Rect) (Start|End)\*$/.exec(line);
       if (section) {
         const [, name, phase] = section;
+        check(!mask || name === "Pad", note + "只读取焊盘开窗，未知的开窗来源请先复核。");
         check(frame === (name === "Rect"), note + "图元区域类型不支持。");
         if (phase === "Start") {
           check(!group && !seen.has(name), note + "区域重复或重叠。");
@@ -130,6 +177,7 @@ const FabInput = (() => {
       if (pick) {
         tool = apertures.get(pick[1]);
         check(group && tool, note + "光圈未定义或区域缺失。");
+        check(!mask || Math.min(tool.w, tool.h) >= 0.02, note + "选用的阻焊光圈过小。");
         current = null;
         continue;
       }
@@ -145,6 +193,7 @@ const FabInput = (() => {
         check(!draw && (group !== "Via" || tool.shape === "C"), note + "出现未支持的闪绘图形。");
         marks.push({ ...tool, group, a: q, b: q });
       } else {
+        check(!mask, note + "仅支持 D03 闪绘。");
         check(draw && tool.shape === "C", note + "线段需使用圆形光圈。");
         if (m[3] === "1") {
           check(current && !equal(current, q), note + "出现零长线或缺少线段起点。");
@@ -154,6 +203,11 @@ const FabInput = (() => {
       current = q;
     }
     check(!group, note + "图元区域未结束。");
+    if (mask)
+      check(
+        [...apertures.values()].every((a) => Math.max(a.w, a.h) <= 50),
+        note + "开窗尺寸超过 50 mm。",
+      );
     return { version, marks };
   }
   function rectangle(marks) {
