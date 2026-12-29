@@ -7,6 +7,8 @@ import os
 import re
 import shlex
 import stat
+import subprocess
+import sys
 import tempfile
 import unittest
 import zipfile
@@ -17,7 +19,7 @@ from pathlib import Path, PureWindowsPath
 from unittest.mock import patch
 from urllib.parse import urlsplit
 
-from tools import pack_windows
+from tools import pack_lab, pack_windows
 from windows import start
 
 
@@ -33,6 +35,32 @@ def wheel(name="lib/read.py", payload=b"# module", link=False):
 
 
 class WindowsTests(unittest.TestCase):
+    def test_replication_kit_can_import_its_tests_outside_the_source_tree(self):
+        # A test that imports a helper omitted from the public ZIP can still
+        # pass inside a checkout. Use just the allow-listed, freshly built kit.
+        kit = self.root / "kit.zip"
+        pack_lab.build(kit)
+        with zipfile.ZipFile(kit) as z:
+            z.extractall(self.fresh)
+        probe = """
+import sys, unittest
+from pathlib import Path
+sys.path.insert(0, str(Path.cwd()))
+loader = unittest.TestLoader()
+discovered = loader.discover("tests", top_level_dir=".")
+if loader.errors or not discovered.countTestCases():
+    raise RuntimeError(loader.errors)
+"""
+        loaded = subprocess.run(
+            [sys.executable, "-I", "-B", "-X", "utf8", "-c", probe],
+            check=False,
+            cwd=self.fresh,
+            capture_output=True,
+            encoding="utf8",
+            timeout=60,
+        )
+        self.assertEqual(loaded.returncode, 0, loaded.stderr)
+
     def test_quickstart_and_netcheck_can_run_in_the_same_directory(self):
         # K04.html and k04.html refer to the same file under normal Windows rules.
         destinations = {}

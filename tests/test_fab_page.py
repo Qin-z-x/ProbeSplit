@@ -95,7 +95,7 @@ class FabricationPage(unittest.TestCase):
 
     def test_page_contains_exact_logic_and_worker(self):
         script = self.doc.script
-        self.assertEqual(len(script), 6)
+        self.assertEqual(len(script), 7)
 
         def read(name):
             return (STATIC / name).read_text("utf8")
@@ -103,8 +103,9 @@ class FabricationPage(unittest.TestCase):
         self.assertEqual(script[1], ["logic", "\n".join(map(read, CORE))])
         self.assertEqual(script[2], ["task", read("fab-worker.js")])
         self.assertEqual(script[3], [None, read("fab-map.js")])
-        self.assertEqual(script[4], [None, read("fab-gap-view.js")])
-        self.assertEqual(script[5], [None, read("fab-view.js")])
+        self.assertEqual(script[4], [None, read("fab-gap-map.js")])
+        self.assertEqual(script[5], [None, read("fab-gap-view.js")])
+        self.assertEqual(script[6], [None, read("fab-view.js")])
 
     def test_csp_only_authorizes_the_embedded_code(self):
         p = self.doc.policy

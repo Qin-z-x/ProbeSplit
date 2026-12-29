@@ -229,6 +229,7 @@ nav button.on:after {
 }
 .context {
   min-height: 78px;
+  flex-wrap: wrap;
   gap: 22px;
   justify-content: flex-start;
   padding: 13px 0;
@@ -271,6 +272,14 @@ nav button.on:after {
   padding-left: 16px;
   border-left: 1px solid #c8d4cf;
 }
+.more-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+  margin-left: auto;
+  max-width: 100%;
+}
 .cross-link {
   white-space: nowrap;
   text-decoration: none;
@@ -280,13 +289,22 @@ nav button.on:after {
   padding: 6px 9px;
   border-radius: 6px;
   background: #e2eee8;
-  margin-left: auto;
 }
 .cross-link:hover {
   text-decoration: underline;
 }
-.context .cross-link + .hint {
+.context .more-tools + .hint {
   margin-left: 0;
+}
+@media (max-width: 1260px) {
+  .context .more-tools {
+    order: 1;
+    margin-left: 0;
+    width: 100%;
+  }
+  .context .more-tools + .hint {
+    margin-left: auto;
+  }
 }
 @media (max-width: 480px) {
   .cross-link {

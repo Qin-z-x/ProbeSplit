@@ -4,11 +4,20 @@
 
 **[打开制版包自查](https://qin-z-x.github.io/ProbeSplit/inspect.html#K04)　·　[看 2 分 27 秒项目演示](https://qin-z-x.github.io/ProbeSplit/video.html)　·　[下载离线版](https://github.com/Qin-z-x/ProbeSplit/releases)　·　[目标验收表](plan/acceptance.md)**
 
-## 只够查 8 对网，你会先查哪 8 对？
+## [只测八对，敢换掉最近的一对吗？](https://qin-z-x.github.io/ProbeSplit/eight.html)
 
-[看这条红线](https://qin-z-x.github.io/ProbeSplit/inspect.html#Pulse-miss)。在 555 样板的内存副本里连上 BAT 和 GND，80 对端点从断开变成连通。按铜边间距先查最近的 8 对网，竟然一对也看不出来。点 **试 222 µm**，再切换「只看焊盘」和 500 µm，留意同一条线在两份名单里分别排第几。
+555 样板的 105 对网里，GND 和 RED 挨得最近，只差 169 µm。量完最近的八对，能发现 102 次可判定模拟短接中的 50 次。如果换掉第一对，改查排第九的 BAT 和 GND，另外七笔不动，会多发现还是少发现？
 
-[另一条线还穿过 VBUS](https://qin-z-x.github.io/ProbeSplit/inspect.html#Pulse-third)　·　[看 105 次搭桥的交叉验证](plan/gaps.md)　·　[换自己的网对](https://qin-z-x.github.io/ProbeSplit/inspect.html#Pulse-gap)
+[先猜一次](https://qin-z-x.github.io/ProbeSplit/eight.html)　·　[直接看换笔的代价](https://qin-z-x.github.io/ProbeSplit/eight.html#swap)　·　[看第九题的 80 对端点](https://qin-z-x.github.io/ProbeSplit/inspect.html#Pulse-miss)　·　[上限怎么证](plan/eight.md)
+
+<details>
+<summary>展开答案。为什么发现了短接，还得多量一笔？</summary>
+
+从 50 次变成 58 次。新发现 9 次，另漏掉原来能看到的第 1 题。更麻烦的是，新增的 9 次读数完全相同。展开图下的「第九笔查哪里」，试试怎么把它们分成两组。
+
+同一题库里八笔最多能发现 71 次。如果只合并指定的两张网，不再画可能穿过其他网的直线，任意八对就都只能发现 105 种变化中的 8 种。这是同一份文件上的软件试验，未做实物电测。
+
+</details>
 
 ## 飞针表和铜图都同意，就能放心了吗？
 

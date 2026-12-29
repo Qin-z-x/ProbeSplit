@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f7f7f0">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src <!--scripts-->; worker-src blob:; style-src <!--styles-->; img-src data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>只测八对，换掉最近的一对？ · 断点罗盘</title>
+  <meta name="description" content="在 555 板上选 8 对网，找出模拟跨接。改一笔，看多发现了哪几次，又漏了哪一次。所有题目由本机制版图复算。">
+  <style><!--eight.css--></style>
+</head>
+<body>
+<header>
+  <div class="shell nav">
+    <a class="brand" href="https://qin-z-x.github.io/ProbeSplit/" target="_blank" rel="noreferrer noopener" aria-label="断点罗盘诊断台">
+      <svg width="41" height="41" viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" rx="10" fill="#0c3636"/>
+        <g stroke="#98f2c2" stroke-width="3.3" fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M10 26l8-8h5m-3 8 8-8h6"/><circle cx="10" cy="26" r="2.5"/><circle cx="34" cy="18" r="2.5"/>
+        </g>
+      </svg>
+      <span>断点罗盘<small>PROBESPLIT</small></span>
+    </a>
+    <b>八对挑战</b>
+    <nav aria-label="相关内容">
+      <a id="offline" download="ProbeSplit-eight.html" hidden>离线单页</a>
+      <a href="https://qin-z-x.github.io/ProbeSplit/inspect.html#Pulse-gap" target="_blank" rel="noreferrer noopener">看间距图 ↗</a>
+      <button id="restart" hidden>重新开始</button>
+    </nav>
+  </div>
+</header>
+<main class="shell">
+  <noscript>请启用 JavaScript，以便从这份网页内的制版成员重新计算。</noscript>
+  <section id="loading" aria-live="polite" class="loading">
+    <div class="label">555 样板　/　浏览器本机复算</div>
+    <h1>正在读取铜层、孔位和飞针表</h1>
+    <p id="stage">每次加线都用独立的副本。</p>
+    <progress id="loadProgress" max="5" value="0" aria-label="题目计算进度"></progress>
+  </section>
+  <p id="failure" role="alert" hidden></p>
+  <p id="notice" role="status" hidden></p>
+  <div id="exercise" hidden>
+    <div id="opening" class="opening">
+      <section class="question">
+        <span class="label">555 样板　/　模拟短接</span>
+        <h1>只测八对，<br>换掉最近的一对？</h1>
+        <p>这块板有 <b id="fullCount"></b> 对网。按铜边距离从近到远，只查前八对，能发现 <b id="initialScore"></b> 次模拟短接。</p>
+        <div class="switchProposal">
+          <div><span>换出 · 第 1 对</span><strong id="outgoing"></strong><small id="outLength"></small></div>
+          <svg viewBox="0 0 46 23" width="40" height="23" aria-hidden="true"><path d="M2 11.5h39M32 3l9 8.5-9 8.5" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <div><span>换入 · 第 9 对</span><strong id="incoming"></strong><small id="inLength"></small></div>
+        </div>
+        <h2>另外七笔不动，能发现的短接会怎样？</h2>
+        <div class="answers">
+          <button data-guess="more">变多</button>
+          <button data-guess="same">不变</button>
+          <button data-guess="less">变少</button>
+        </div>
+        <button id="skip" class="textBtn">自己选八对 →</button>
+      </section>
+      <div id="firstDock"></div>
+    </div>
+    <section id="reveal" hidden>
+      <div class="resultHead">
+        <div>
+          <span id="source" class="label"></span>
+          <h1 id="resultTitle" tabindex="-1"></h1>
+          <p id="resultNote"></p>
+        </div>
+        <div class="grade" aria-live="polite">
+          <span id="compared"></span>
+          <strong><b id="found"></b><small id="total"></small></strong>
+          <span id="unseen"></span>
+        </div>
+      </div>
+      <div class="station">
+        <section id="scope" aria-label="逐次查看模拟搭桥">
+          <div id="resultDock"></div>
+          <div class="switchBar" id="filters" aria-label="筛选试题">
+            <button data-filter="gained"></button>
+            <button data-filter="lost"></button>
+            <button data-filter="missed"></button>
+            <button data-filter="unsure"></button>
+            <button data-filter="every"></button>
+          </div>
+          <div id="numbers" class="numbers" aria-label="选择模拟题号"></div>
+          <p id="caption"></p>
+          <details id="ninth" class="ninth">
+            <summary id="whyNinth"></summary>
+            <p id="nextExplanation"></p>
+            <div id="nextGroups"></div>
+            <small>多查这一对只讨论如何区分候选，不计入八笔成绩。选择能让最坏情况剩下的候选数最少的一对，同分取铜边排名靠前的。</small>
+          </details>
+        </section>
+        <section class="editor">
+          <div class="between"><h2>你的八笔</h2><button class="textBtn" id="undo">撤销</button></div>
+          <div class="switchBar preset" aria-label="换一份名单">
+            <button data-preset="all">铜边前八</button><button data-preset="pads">焊盘前八</button><button data-preset="fixed">默认题上限</button>
+          </div>
+          <p id="slotLegend">选一笔替换。圆点标出当前题里从断开变成连通的网对。</p>
+          <div id="slots" class="slots"></div>
+          <div class="swapArea">
+            <strong id="currentScore" role="status"></strong>
+            <div class="between"><label id="slotTitle" for="choice"></label><button id="hint" class="textBtn">给个提示</button></div>
+            <div class="inputs">
+              <select id="choice" aria-label="准备换入的网对"></select>
+              <button class="solid" id="apply">替换</button>
+            </div>
+            <p id="preview" role="status"></p>
+          </div>
+          <small id="pattern"></small>
+        </section>
+      </div>
+      <section class="variants">
+        <div><span class="label">保持你的八笔不动</span><h2>改一个条件，再试一次</h2></div>
+        <p>点任一条件看同一题。前三组在最近铜边之间加不同宽度的线。第四组改在最近焊盘边之间加线。最后一组只合并两张网，不画线。</p>
+        <div id="conditions" aria-label="切换加线条件"></div>
+        <p id="conditionText"></p>
+      </section>
+      <section class="share">
+        <div>
+          <h2>把这八笔交给另一位工程师</h2>
+          <p>链接只含这块公开样板的题号、八对选择和试验条件。对方在本机复算。无需上传文件、注册或登录。</p>
+        </div>
+        <div class="actions"><button id="share" class="solid">复制复算链接</button><button id="save">保存试验记录</button></div>
+        <div id="fallback" hidden><label for="publicUrl">复制以下地址</label><input type="text" id="publicUrl" readonly></div>
+        <p id="copied" role="status"></p>
+      </section>
+    </section>
+    <figure id="figure">
+      <div class="topLine">
+        <span class="tag" id="caseTag"></span>
+        <strong id="caseName" tabindex="-1"></strong>
+        <div class="switchBar" id="introChoices">
+          <button id="case1">第 1 对</button><button id="case9">第 9 对</button>
+        </div>
+        <div class="switchBar" id="steps" hidden>
+          <button id="prev" aria-label="上一题">←</button>
+          <button id="next" aria-label="下一题">→</button>
+        </div>
+      </div>
+      <div class="diagram">
+        <svg id="board" role="img" aria-label="按制版图绘制的同层铜边与模拟直线"></svg>
+        <div id="abstract" hidden></div>
+      </div>
+      <div class="legend">
+        <span id="mapNames"></span>
+        <button id="zoom">看全板</button>
+      </div>
+      <figcaption>
+        <div class="between">
+          <strong id="verdict"></strong><button id="wire">隐去红线</button>
+        </div>
+        <p id="explain"></p>
+      </figcaption>
+    </figure>
+    <div class="limits">
+      <p id="caution"></p>
+      <details id="principle">
+        <summary>怎么算发现？八笔最多能发现几次？</summary>
+        <section>
+          <p>一笔只核对两张网之间是否连通。原来各网内部已经连成一体，不同网互相断开。每道题单独模拟一次短接。八笔里任一笔变通，就记为发现一次。全都不变则记为漏掉。同一题多笔变通也只记一次。</p>
+          <p id="proof"></p>
+          <div id="curve" aria-label="每种预算下的最大可见条数"></div>
+          <p>先逐笔选新增发现最多的网对，再按剩余各列最多能新增的条数剪去不可能超过当前成绩的分支。在这块板的默认题里，两者恰好一致。贪心选择在其他数据上可能达不到上限。其余条件只重放同一清单。</p>
+          <p>检测到变化仍可能分不清原因。八笔给出相同读数的题不能靠这八笔区分。只有一道题给出某个非零读数时，也只代表在本题库中唯一。</p>
+          <a href="https://github.com/Qin-z-x/ProbeSplit/blob/main/plan/eight.md" target="_blank" rel="noreferrer noopener">阅读复算方法、负例和代码 ↗</a>
+        </section>
+      </details>
+      <details>
+        <summary>题目从哪里来？为什么有的题不计分？</summary>
+        <section>
+          <p>输入是嘉立创 EDA 专业版导出的 555 样板制版成员，15 张网、60 个端点。网页从压缩包读取铜层、板框、孔和飞针表，重新找两网同面最近的边界位置。网对题号按铜边的微米数升序，同值按网名。其他条件沿用题号。</p>
+          <p>红线只加在内存副本上。加线后各按铜边内缩、外扩 5 µm 核对，若两次分组不同，那题不进分母。线越长，越可能穿过其他铜区。题库没有按实际制造概率加权，未实物电测。图上的坐标不能当落针点。</p>
+          <p>本页仅用公开样例。想查看自己文件的通断、间距或限制，请用<a href="https://qin-z-x.github.io/ProbeSplit/inspect.html#Pulse-gap" target="_blank" rel="noreferrer noopener">制版包自查</a>。请勿把工程文件、网名和私人记录发到公开反馈区。</p>
+        </section>
+      </details>
+    </div>
+  </div>
+</main>
+<footer class="shell">
+  <div><a href="https://github.com/Qin-z-x/ProbeSplit/issues/new?template=eight.md" target="_blank" rel="noreferrer noopener">反馈这道题 ↗</a>
+  <a href="https://github.com/Qin-z-x/ProbeSplit" target="_blank" rel="noreferrer noopener">源码 ↗</a>
+  <a href="https://qin-z-x.github.io/ProbeSplit/video.html" target="_blank" rel="noreferrer noopener">项目演示 ↗</a></div>
+  <span>ProbeSplit <!--version--> · AI 辅助开发和文档整理 · #嘉立创EDA AI生态热身赛</span>
+</footer>
+<script id="zip" type="application/json"><!--zip--></script>
+<script id="logic"><!--logic--></script>
+<script id="task" type="text/plain"><!--eight-worker.js--></script>
+<script><!--fab-map.js--></script>
+<script><!--fab-gap-map.js--></script>
+<script><!--eight-view.js--></script>
+</body>
+</html>

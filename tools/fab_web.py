@@ -43,7 +43,13 @@ def render() -> str:
     logic = "\n".join(map(asset, CORE))
     ui = {
         file: asset(file)
-        for file in ("fab-worker.js", "fab-map.js", "fab-gap-view.js", "fab-view.js")
+        for file in (
+            "fab-worker.js",
+            "fab-map.js",
+            "fab-gap-map.js",
+            "fab-gap-view.js",
+            "fab-view.js",
+        )
     }
     css = asset("fab.css") + "\n" + asset("fab-gap.css")
     values = {

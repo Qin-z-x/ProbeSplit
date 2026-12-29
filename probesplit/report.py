@@ -104,10 +104,13 @@ def render(bundle: Bundle) -> str:
     # Keep external navigation out of private reports.
     page = page.replace(
         "<!--cross-link-->",
+        '<div class="more-tools" role="group" aria-label="公开样例与制版工具">'
         '<a class="cross-link" href="inspect.html" target="_blank" rel="noreferrer">查制版 ZIP ↗</a>'
+        '<a class="cross-link" href="eight.html" target="_blank" rel="noreferrer">八对挑战 ↗</a>'
         '<a class="cross-link" href="check.html" target="_blank" rel="noreferrer">九焊盘挑战 ↗</a>'
         '<a class="cross-link" href="netcheck.html" target="_blank" rel="noreferrer">整板测量表 ↗</a>'
         '<a class="cross-link" href="move.html" target="_blank" rel="noreferrer">工位测量 ↗</a>'
+        "</div>"
         if bundle.lab is not None
         else "",
     )

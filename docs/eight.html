@@ -1,0 +1,4995 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f7f7f0">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-qUF+ssrCtnI06l4JAf9a1krP1d2LznkFB6BG+75YSpU=' 'sha256-LYshJV32j9G5PtN31vZYC6FTFUT7gMtnXhpM6zTaZiA=' 'sha256-6itS9C5n56x4qpdkMinoUZJvpz+dhIhWCrhkDLjqa3s=' 'sha256-uuv68FRdqIxMBsg7lmWusmfe2JFNeltIzXZUkVm3sHE=' 'sha256-oPyCKbKNUCuQZd4FRzpm6cF+v5kGHdVjlChRX0dqMT0='; worker-src blob:; style-src 'sha256-8aTm9eQcpLTSP/eIqlNHzS6JImW71pDtpQ3JBTaC4sk='; img-src data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>只测八对，换掉最近的一对？ · 断点罗盘</title>
+  <meta name="description" content="在 555 板上选 8 对网，找出模拟跨接。改一笔，看多发现了哪几次，又漏了哪一次。所有题目由本机制版图复算。">
+  <style>* {
+  box-sizing: border-box;
+}
+:root {
+  --ink: #103436;
+  --muted: #506a63;
+  --main: #036346;
+  --deep: #0b2b30;
+  --paper: #f6f6ef;
+  --card: #fffefa;
+  --line: #c9d5cc;
+  --pale: #def3e4;
+  --red: #a64121;
+  --warm: #ffebdb;
+  --mono: Consolas, "Liberation Mono", monospace;
+}
+[hidden] {
+  display: none !important;
+}
+body {
+  font:
+    16px/1.58 system-ui,
+    "Microsoft YaHei",
+    sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+  margin: 0;
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
+}
+p,
+h1,
+h2,
+figure {
+  margin: 0;
+}
+h1 {
+  font-size: clamp(30px, 3.05vw, 48px);
+  letter-spacing: -0.026em;
+  line-height: 1.22;
+}
+h2 {
+  font-size: 21px;
+  line-height: 1.4;
+}
+a {
+  color: var(--main);
+  font-weight: 640;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+a:hover {
+  text-decoration-thickness: 2px;
+}
+input,
+button,
+select {
+  font: inherit;
+  color: inherit;
+  border: 1px solid #aec4b9;
+  border-radius: 8px;
+  background: var(--card);
+  padding: 7px 12px;
+  line-height: 1.4;
+  max-width: 100%;
+}
+button,
+select,
+summary {
+  cursor: pointer;
+}
+button {
+  font-weight: 650;
+  min-height: 39px;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+}
+button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+button[aria-pressed="true"],
+.solid {
+  background: var(--main);
+  border-color: var(--main);
+  color: white;
+}
+button:not(:disabled):hover,
+select:hover {
+  border-color: var(--main);
+  background: #e6f6ea;
+  color: #154f3b;
+}
+button:active:not(:disabled) {
+  transform: translateY(1px);
+}
+:focus-visible {
+  outline: 3px solid #f27b38;
+  outline-offset: 3px;
+}
+.textBtn {
+  background: transparent;
+  border: 0;
+  color: var(--main);
+  font-size: 14px;
+  padding: 4px 6px;
+  min-height: 34px;
+}
+.shell {
+  width: min(92%, 1190px);
+  margin: auto;
+}
+header {
+  border-bottom: 1px solid var(--line);
+}
+.nav,
+.brand,
+nav,
+.between,
+.switchProposal,
+.answers,
+.topLine,
+.legend,
+.switchBar,
+.resultHead,
+.share,
+.actions,
+footer,
+footer div,
+.inputs {
+  display: flex;
+  align-items: center;
+}
+.between,
+.legend,
+.resultHead,
+.share,
+footer {
+  justify-content: space-between;
+  gap: 12px;
+}
+.nav {
+  min-height: 74px;
+  gap: 21px;
+}
+.brand {
+  gap: 11px;
+  color: var(--ink);
+  text-decoration: none;
+  font-weight: 770;
+  line-height: 1.26;
+  font-size: 19px;
+}
+.brand small {
+  display: block;
+  font: 700 10px/1.6 var(--mono);
+  letter-spacing: 0.18em;
+}
+.nav b {
+  border-left: 1px solid #bacdc3;
+  padding-left: 21px;
+  font-size: 17px;
+}
+nav {
+  margin-left: auto;
+  gap: 23px;
+  font-size: 14px;
+}
+nav button {
+  min-height: 35px;
+  padding: 6px 12px;
+}
+.loading,
+#failure,
+#notice {
+  background: var(--pale);
+  padding: 24px;
+  border-radius: 15px;
+  margin: 24px 0;
+}
+.loading h1 {
+  font-size: 25px;
+  margin: 9px 0;
+}
+.loading progress {
+  width: min(100%, 450px);
+  accent-color: var(--main);
+}
+#failure,
+#notice {
+  background: var(--warm);
+  color: var(--red);
+}
+.opening,
+.station {
+  display: grid;
+  align-items: center;
+  gap: clamp(30px, 5vw, 76px);
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+}
+.opening {
+  margin: clamp(35px, 4.6vw, 78px) 0 clamp(26px, 3.1vw, 48px);
+}
+.question {
+  padding-left: 3px;
+}
+.label {
+  font-size: 13px;
+  letter-spacing: 0.09em;
+  font-weight: 730;
+  color: var(--main);
+}
+.question h1 {
+  font-size: clamp(36px, 4vw, 61px);
+  letter-spacing: -0.045em;
+  line-height: 1.19;
+  margin: 12px 0 16px;
+}
+.question p,
+.resultHead p,
+.limits p,
+.variants p,
+.share p,
+#caption,
+#slotLegend {
+  color: var(--muted);
+}
+.question p {
+  line-height: 1.75;
+  max-width: 31em;
+}
+.question p b {
+  color: var(--ink);
+  white-space: nowrap;
+}
+.question h2 {
+  font-size: 18px;
+  margin: 22px 0 12px;
+}
+.switchProposal {
+  margin: 23px 0;
+  padding: 16px 0;
+  border-block: 1px solid var(--line);
+  gap: clamp(14px, 2vw, 37px);
+}
+.switchProposal div {
+  display: grid;
+  gap: 1px;
+  min-width: 0;
+  flex: 1;
+}
+.switchProposal svg {
+  color: #78928a;
+  flex-shrink: 0;
+}
+.switchProposal span,
+.switchProposal small {
+  font-size: 13px;
+  color: var(--muted);
+}
+.switchProposal strong {
+  font: 700 clamp(17px, 1.55vw, 23px) / 1.5 var(--mono);
+  white-space: nowrap;
+}
+.switchProposal div + svg + div strong {
+  color: var(--main);
+}
+.answers {
+  gap: 10px;
+}
+.answers button {
+  flex: 1;
+  min-height: 49px;
+  font-size: 17px;
+  border-color: #6e9481;
+  color: #0d503b;
+}
+.answers button:not(:disabled):hover {
+  color: white;
+  background: var(--main);
+}
+#skip {
+  margin: 11px 0 0 -4px;
+}
+figure {
+  background: var(--deep);
+  border-radius: 18px;
+  overflow: hidden;
+  color: #edf8f0;
+  box-shadow: 0 10px 25px #0a373618;
+}
+.topLine {
+  padding: 14px 19px;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.tag {
+  font: 700 15px var(--mono);
+  color: #92efc0;
+}
+.topLine strong {
+  font: 700 19px/1.3 var(--mono);
+}
+.topLine .switchBar {
+  margin-left: auto;
+  gap: 4px;
+}
+figure button {
+  background: transparent;
+  border-color: #46746f;
+  color: #ecf7f2;
+  min-height: 32px;
+  font-size: 13px;
+  padding: 5px 11px;
+  font-weight: 540;
+}
+figure button[aria-pressed="true"] {
+  background: #9befc9;
+  color: var(--deep);
+  border-color: #9befc9;
+  font-weight: 730;
+}
+figure button:not(:disabled):hover {
+  background: #e3ffea;
+}
+.diagram {
+  background: #0b2528;
+}
+#board,
+#abstract {
+  width: 100%;
+  height: clamp(270px, 27vw, 410px);
+  display: block;
+  user-select: none;
+  touch-action: pan-y;
+}
+#board text {
+  font-family: var(--mono);
+  font-weight: bold;
+}
+#abstract {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 19px;
+  background: #143c3d;
+  font: 700 30px var(--mono);
+  color: #ffda79;
+}
+#abstract span:last-child {
+  color: #82dcff;
+}
+#abstract strong {
+  color: #eaf6e8;
+}
+.legend {
+  padding: 9px 18px 10px;
+  font-size: 13px;
+  color: #bfdbce;
+}
+.legend button {
+  flex-shrink: 0;
+}
+figcaption {
+  padding: 15px 19px 19px;
+  background: #12393b;
+  border-top: 1px solid #41615e;
+}
+figcaption strong {
+  font-size: 17px;
+  line-height: 1.45;
+}
+figcaption p {
+  font-size: 14px;
+  color: #c0ddd2;
+  margin-top: 5px;
+}
+figcaption button {
+  flex-shrink: 0;
+}
+.resultHead {
+  margin: 27px 0 22px;
+  align-items: center;
+}
+#resultTitle {
+  font-size: clamp(28px, 2.88vw, 42px);
+  margin: 6px 0 7px;
+  outline: none;
+}
+.grade {
+  min-width: 190px;
+  text-align: right;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  line-height: 1.32;
+  font-size: 14px;
+  color: var(--muted);
+}
+.grade strong {
+  font-size: 24px;
+  margin: 0 0 3px;
+  color: var(--ink);
+}
+.grade b {
+  font-size: 46px;
+  color: var(--main);
+  letter-spacing: -0.04em;
+}
+.grade small {
+  font-weight: 540;
+}
+.station {
+  grid-template-columns: minmax(0, 1.55fr) minmax(385px, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+#resultDock #board,
+#resultDock #abstract {
+  height: clamp(228px, 19vw, 340px);
+}
+#resultDock figcaption {
+  padding: 12px 17px 14px;
+  min-height: 104px;
+}
+#steps button {
+  font-size: 18px;
+  min-width: 39px;
+  padding-block: 3px;
+}
+#filters {
+  margin: 10px 0;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+#filters button,
+.preset button {
+  font-size: 13px;
+  min-height: 35px;
+  padding: 5px 10px;
+}
+.numbers {
+  display: flex;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+.numbers .number {
+  font: 600 14px var(--mono);
+  width: 41px;
+  min-height: 35px;
+  padding: 3px 1px;
+  border-color: transparent;
+  background: #deebe1;
+  color: #154238;
+}
+.numbers .number.gain {
+  background: #b8ebce;
+  color: #034c36;
+}
+.numbers .number.loss {
+  background: #fbc9aa;
+  color: #762b0d;
+}
+.numbers .number.miss {
+  background: #f8e4d1;
+  color: #7a331a;
+}
+.numbers .number.uncertain {
+  background: repeating-linear-gradient(120deg, #e6eae5, #e6eae5 5px, #d4dfd8 5px, #d4dfd8 8px);
+  color: #344b49;
+}
+.numbers .number[aria-pressed="true"] {
+  outline: 2px solid var(--deep);
+  outline-offset: -2px;
+}
+.numbers button:focus-visible {
+  box-shadow: 0 0 0 2px #f07f48;
+}
+#caption,
+#slotLegend,
+.editor small {
+  font-size: 13px;
+  line-height: 1.5;
+  margin-top: 8px;
+}
+.editor {
+  padding: 17px 19px 16px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 17px;
+}
+.preset {
+  gap: 6px;
+  margin-top: 9px;
+}
+.preset button {
+  flex: 1;
+  white-space: nowrap;
+}
+.slots {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 7px;
+  margin: 13px 0;
+}
+.slot {
+  display: grid;
+  grid-template-columns: 20px 1fr;
+  align-items: center;
+  gap: 2px 6px;
+  min-width: 0;
+  text-align: left;
+  padding: 8px 10px;
+  border-color: #d5dfd7;
+  line-height: 1.25;
+}
+.slot span {
+  font: 13px var(--mono);
+  color: #55746a;
+}
+.slot strong {
+  font: 700 14px/1.4 var(--mono);
+  white-space: nowrap;
+  letter-spacing: -0.035em;
+}
+.slot small {
+  margin: 0;
+  grid-column: 2;
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  font-size: 11px;
+  color: #5a756d;
+  font-weight: 500;
+}
+.slot small::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  box-sizing: border-box;
+  border: 1px solid #83a095;
+  border-radius: 50%;
+}
+.slot.lit small::before {
+  background: #078754;
+  border-color: #078754;
+}
+.slot.lit small {
+  color: #027549;
+  font-weight: 700;
+}
+.slot[aria-pressed="true"] {
+  color: #113d30;
+  background: #e0f5e6;
+  border-color: #167255;
+  box-shadow: 0 0 0 1px #167255;
+}
+.swapArea {
+  padding: 11px 15px 13px;
+  background: #edf3ed;
+  border-radius: 10px;
+}
+.swapArea label,
+.swapArea p {
+  font-size: 14px;
+}
+.swapArea label {
+  font-weight: 660;
+}
+#currentScore {
+  display: block;
+  color: var(--main);
+  font-size: 15px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--line);
+}
+#ninth {
+  background: var(--card);
+  margin-top: 13px;
+  padding: 11px 14px;
+  border-radius: 11px;
+  border: 1px solid var(--line);
+  font-size: 15px;
+}
+#ninth summary {
+  font-weight: 660;
+  color: var(--main);
+  padding-block: 3px;
+}
+#ninth p {
+  margin-block: 8px;
+}
+#ninth small {
+  display: block;
+  color: var(--muted);
+  font-size: 13px;
+  margin-top: 9px;
+}
+.candidates {
+  display: flex;
+  gap: 5px;
+  flex-wrap: wrap;
+  align-items: center;
+  margin-block: 6px;
+}
+.candidates > strong {
+  font-size: 14px;
+  margin-right: 10px;
+}
+.candidates button {
+  padding: 6px;
+  font: 600 14px var(--mono);
+  min-height: 35px;
+  min-width: 36px;
+}
+#figure {
+  scroll-margin-block-start: 12px;
+}
+.inputs {
+  gap: 7px;
+  margin: 6px 0;
+}
+.inputs select {
+  min-width: 0;
+  flex: 1;
+  font-size: 14px;
+  text-overflow: ellipsis;
+  padding: 8px;
+}
+.inputs .solid {
+  font-size: 14px;
+}
+#preview {
+  color: #315e4f;
+  line-height: 1.52;
+}
+#pattern {
+  color: var(--muted);
+  display: block;
+  margin-top: 11px;
+}
+
+.variants,
+.share {
+  margin: 24px 0;
+  padding: 22px 25px;
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  background: var(--card);
+}
+.variants h2 {
+  margin-top: 5px;
+}
+.variants p,
+.share p {
+  max-width: 68em;
+  font-size: 14px;
+  margin-top: 6px;
+}
+#conditions,
+.share {
+  display: grid;
+  gap: 12px;
+}
+#conditions {
+  grid-template-columns: repeat(5, 1fr);
+  margin: 16px 0;
+}
+#conditions button {
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  gap: 4px;
+  border-color: #cfddd3;
+  padding: 13px;
+  font-size: 14px;
+}
+#conditions strong {
+  font: 700 25px/1.3 var(--mono);
+}
+#conditions small {
+  font-size: 13px;
+  opacity: 0.9;
+  font-weight: 480;
+}
+.share {
+  background: #e5efe5;
+  grid-template-columns: 1fr auto;
+}
+.share p {
+  max-width: 49em;
+}
+#fallback,
+#copied {
+  grid-column: 1/-1;
+}
+#publicUrl {
+  width: 100%;
+  font-size: 14px;
+  margin-top: 6px;
+}
+#copied:empty {
+  display: none;
+}
+.actions {
+  gap: 7px;
+  font-size: 14px;
+}
+.limits {
+  margin: 24px 0 36px;
+}
+.limits p {
+  font-size: 14px;
+  line-height: 1.75;
+  margin-bottom: 9px;
+}
+details {
+  border-bottom: 1px solid var(--line);
+  padding: 13px 0;
+}
+summary {
+  font-weight: 680;
+  color: #1e4d43;
+}
+summary::marker {
+  color: var(--main);
+}
+details section {
+  margin: 16px 0 8px;
+  max-width: 65em;
+}
+details a {
+  font-size: 14px;
+}
+#curve {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 7px;
+  margin: 14px 0 17px;
+}
+#curve div {
+  padding: 10px 3px;
+  background: #e6efe5;
+  border-radius: 7px;
+  text-align: center;
+}
+#curve span {
+  display: block;
+  font-size: 13px;
+}
+#curve b {
+  font-size: 18px;
+}
+footer.shell {
+  border-top: 1px solid var(--line);
+  padding: 20px 0 44px;
+  font-size: 13px;
+  color: var(--muted);
+  flex-wrap: wrap;
+}
+footer div {
+  gap: 20px;
+}
+@media (max-width: 1100px) {
+  .shell {
+    width: 94%;
+  }
+  .opening {
+    gap: 32px;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  }
+  .question h1 {
+    font-size: clamp(34px, 4.3vw, 48px);
+  }
+  .question p,
+  .resultHead p {
+    font-size: 15px;
+  }
+  .question h2 {
+    font-size: 17px;
+  }
+  .switchProposal {
+    padding: 13px 0;
+    margin: 18px 0;
+    gap: 16px;
+  }
+  .switchProposal strong {
+    font-size: 17px;
+  }
+  #filters {
+    gap: 4px;
+  }
+  #filters button {
+    padding: 5px 8px;
+  }
+  .station {
+    gap: 14px;
+    grid-template-columns: minmax(0, 1.36fr) minmax(363px, 1fr);
+  }
+  .editor {
+    padding: 13px;
+  }
+  .slot {
+    padding: 8px 7px;
+    gap: 2px 4px;
+  }
+  .slot strong {
+    font-size: 13px;
+  }
+  #conditions button {
+    padding: 9px;
+  }
+  #conditions strong {
+    font-size: 21px;
+  }
+}
+@media (max-width: 920px) {
+  .opening {
+    gap: 20px;
+  }
+  .switchProposal svg {
+    width: 26px;
+  }
+  .switchProposal {
+    gap: 9px;
+  }
+  .switchProposal strong {
+    font-size: 16px;
+  }
+  .topLine {
+    padding: 12px;
+    gap: 7px;
+  }
+  .topLine strong {
+    font-size: 16px;
+  }
+  .topLine .switchBar button {
+    padding-inline: 7px;
+    font-size: 13px;
+  }
+  .legend,
+  figcaption,
+  #resultDock figcaption {
+    padding: 10px 13px;
+  }
+  .grade {
+    font-size: 13px;
+    min-width: 154px;
+  }
+  .station {
+    grid-template-columns: minmax(0, 1.18fr) minmax(310px, 1fr);
+  }
+  .slot {
+    grid-template-columns: 17px 1fr;
+    padding-inline: 6px;
+  }
+  .slot strong {
+    font-size: 12px;
+  }
+  .preset button {
+    padding-inline: 6px;
+  }
+  #conditions {
+    gap: 6px;
+  }
+  #conditions button {
+    font-size: 13px;
+  }
+}
+@media (max-width: 785px) {
+  .shell {
+    max-width: 660px;
+    width: 92%;
+  }
+  .nav {
+    min-height: 65px;
+    gap: 14px;
+  }
+  .nav b {
+    padding-left: 14px;
+  }
+  nav {
+    gap: 12px;
+    font-size: 13px;
+  }
+  #offline {
+    display: none;
+  }
+  .question {
+    padding-left: 0;
+  }
+  .opening,
+  .station {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 17px;
+  }
+  .opening {
+    margin: 25px 0 20px;
+  }
+  .question h1 br {
+    display: none;
+  }
+  .question h1 {
+    font-size: clamp(26px, 5.1vw, 36px);
+    margin: 7px 0 10px;
+  }
+  .question p {
+    max-width: none;
+  }
+  .question h2 {
+    margin: 12px 0 9px;
+  }
+  .answers button {
+    min-height: 42px;
+  }
+  #skip {
+    margin-top: 6px;
+  }
+  .switchProposal {
+    max-width: 465px;
+    margin: 13px 0 0;
+    padding: 9px 0;
+    gap: 16px;
+  }
+  .switchProposal strong {
+    font-size: 18px;
+  }
+  .switchProposal span,
+  .switchProposal small {
+    font-size: 12px;
+  }
+  #board,
+  #abstract,
+  #resultDock #board,
+  #resultDock #abstract {
+    height: clamp(186px, 50vw, 300px);
+  }
+  .topLine,
+  .legend,
+  figcaption,
+  #resultDock figcaption {
+    padding-inline: 16px;
+  }
+  .topLine strong {
+    font-size: 18px;
+  }
+  .resultHead {
+    align-items: flex-start;
+    flex-wrap: wrap;
+    margin: 20px 0 15px;
+  }
+  .grade {
+    width: 100%;
+    align-items: baseline;
+    flex-direction: row;
+    gap: 10px;
+    text-align: left;
+    flex-wrap: wrap;
+  }
+  .grade strong {
+    order: -1;
+    font-size: 20px;
+  }
+  .grade b {
+    font-size: 32px;
+  }
+  #filters button {
+    flex: auto;
+    min-height: 35px;
+  }
+  .editor {
+    padding: 15px;
+  }
+  .slots {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .slot {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    padding-inline: 3px;
+  }
+  .slot strong {
+    font-size: 13px;
+  }
+  .slot small {
+    margin: 0;
+  }
+  .inputs select {
+    font-size: 16px;
+  }
+  #conditions {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  #conditions button {
+    padding: 10px 12px;
+  }
+  .share {
+    grid-template-columns: auto;
+  }
+  .variants,
+  .share {
+    padding: 16px;
+    margin: 16px 0;
+  }
+  #curve {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+@media (max-width: 605px) {
+  .nav {
+    gap: 9px;
+    min-height: 58px;
+  }
+  .nav b {
+    font-size: 15px;
+    padding-left: 10px;
+  }
+  .brand {
+    gap: 7px;
+    font-size: 16px;
+  }
+  .brand svg {
+    width: 33px;
+    height: 33px;
+  }
+  .brand small {
+    letter-spacing: 0.12em;
+    font-size: 9px;
+  }
+  nav {
+    gap: 8px;
+    font-size: 12px;
+  }
+  nav button {
+    padding: 5px 7px;
+    min-height: 32px;
+  }
+  .opening {
+    margin-top: 17px;
+    gap: 10px;
+  }
+  .question p,
+  .resultHead p {
+    font-size: 14px;
+    line-height: 1.6;
+  }
+  .label {
+    font-size: 12px;
+    letter-spacing: 0.055em;
+  }
+  .question h1 {
+    letter-spacing: -0.02em;
+  }
+  .question h2 {
+    font-size: 16px;
+  }
+  .switchProposal strong {
+    font-size: 16px;
+  }
+  .switchProposal svg {
+    width: 26px;
+  }
+  .answers {
+    gap: 7px;
+  }
+  .answers button {
+    font-size: 16px;
+    min-height: 40px;
+  }
+  .textBtn {
+    font-size: 13px;
+  }
+  .topLine,
+  .legend,
+  figcaption,
+  #resultDock figcaption {
+    padding: 10px 12px;
+  }
+  .topLine strong {
+    font-size: 16px;
+  }
+  .legend {
+    font-size: 12px;
+  }
+  figcaption strong {
+    font-size: 15px;
+  }
+  figcaption p {
+    font-size: 13px;
+  }
+  figure button {
+    font-size: 12px;
+    padding: 5px 8px;
+  }
+  #resultTitle {
+    font-size: 25px;
+  }
+  .resultHead {
+    gap: 7px;
+  }
+  .grade {
+    gap: 7px;
+    font-size: 12px;
+  }
+  .grade strong {
+    font-size: 17px;
+  }
+  .grade b {
+    font-size: 28px;
+  }
+  #compared {
+    display: none;
+  }
+  #filters button {
+    font-size: 12px;
+    padding: 5px 6px;
+  }
+  .numbers .number {
+    width: 36px;
+    min-height: 34px;
+    font-size: 13px;
+  }
+  .slots {
+    grid-template-columns: 1fr 1fr;
+  }
+  .slot {
+    display: grid;
+    grid-template-columns: 17px 1fr;
+    gap: 2px 6px;
+    padding: 7px;
+  }
+  .swapArea {
+    padding: 9px 12px;
+  }
+  .inputs select {
+    font-size: 14px;
+  }
+  .editor,
+  .variants,
+  .share {
+    padding: 12px;
+  }
+  .limits p,
+  .variants p,
+  .share p {
+    font-size: 13px;
+  }
+  h2 {
+    font-size: 19px;
+  }
+  #conditions {
+    grid-template-columns: 1fr 1fr;
+  }
+  #conditions button {
+    padding: 8px 11px;
+  }
+  #conditions button:last-child {
+    grid-column: span 2;
+    align-items: center;
+    flex-direction: row;
+    justify-content: space-between;
+  }
+  #conditions strong {
+    font-size: 19px;
+  }
+  .actions {
+    flex-wrap: wrap;
+  }
+  .actions button {
+    font-size: 13px;
+  }
+  summary {
+    font-size: 15px;
+  }
+  footer div {
+    gap: 14px;
+  }
+}
+@media (max-width: 410px) {
+  .shell {
+    width: 94%;
+  }
+  .nav {
+    gap: 6px;
+  }
+  .nav b {
+    font-size: 13px;
+    padding-left: 7px;
+  }
+  .brand svg {
+    width: 30px;
+    height: 30px;
+  }
+  .brand {
+    font-size: 14px;
+    gap: 5px;
+  }
+  nav {
+    gap: 6px;
+  }
+  nav button {
+    font-size: 12px;
+    padding: 4px 6px;
+  }
+  .question h1 {
+    font-size: clamp(21px, 6.45vw, 26px);
+  }
+  .question h2 {
+    font-size: 15px;
+  }
+  .switchProposal {
+    gap: 9px;
+  }
+  .switchProposal strong {
+    font-size: 15px;
+  }
+  .topLine,
+  .legend,
+  figcaption,
+  #resultDock figcaption {
+    padding: 9px;
+  }
+  .topLine strong {
+    font-size: 14px;
+  }
+  .topLine .switchBar button {
+    padding: 5px 6px;
+    font-size: 12px;
+  }
+  #resultTitle {
+    font-size: 22px;
+  }
+  .label {
+    font-size: 11px;
+  }
+  .editor,
+  .share,
+  .variants {
+    padding: 11px;
+  }
+  .slot {
+    padding: 6px 5px;
+    gap: 1px 4px;
+  }
+  .slot strong {
+    font-size: 12px;
+  }
+  .slot span {
+    font-size: 11px;
+  }
+  #filters button {
+    padding: 5px;
+  }
+  .preset button {
+    padding-inline: 5px;
+    font-size: 12px;
+  }
+  .numbers .number {
+    width: 34px;
+  }
+  #conditions button {
+    padding: 7px;
+  }
+  #conditions strong {
+    font-size: 17px;
+  }
+}
+@media (max-width: 353px) {
+  .nav b {
+    display: none;
+  }
+  .switchProposal strong {
+    font-size: 14px;
+  }
+  .switchProposal {
+    gap: 5px;
+  }
+  .tag {
+    font-size: 12px;
+  }
+  .question h2 {
+    font-size: 14px;
+  }
+  .topLine {
+    gap: 4px;
+  }
+  .topLine strong {
+    font-size: 13px;
+  }
+  .slot {
+    display: flex;
+    flex-direction: column;
+  }
+  .slot small {
+    font-size: 11px;
+  }
+  .editor .slot span {
+    font-size: 12px;
+  }
+  .preset {
+    flex-wrap: wrap;
+  }
+  #abstract {
+    font-size: 21px;
+  }
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="shell nav">
+    <a class="brand" href="https://qin-z-x.github.io/ProbeSplit/" target="_blank" rel="noreferrer noopener" aria-label="断点罗盘诊断台">
+      <svg width="41" height="41" viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" rx="10" fill="#0c3636"/>
+        <g stroke="#98f2c2" stroke-width="3.3" fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M10 26l8-8h5m-3 8 8-8h6"/><circle cx="10" cy="26" r="2.5"/><circle cx="34" cy="18" r="2.5"/>
+        </g>
+      </svg>
+      <span>断点罗盘<small>PROBESPLIT</small></span>
+    </a>
+    <b>八对挑战</b>
+    <nav aria-label="相关内容">
+      <a id="offline" download="ProbeSplit-eight.html" hidden>离线单页</a>
+      <a href="https://qin-z-x.github.io/ProbeSplit/inspect.html#Pulse-gap" target="_blank" rel="noreferrer noopener">看间距图 ↗</a>
+      <button id="restart" hidden>重新开始</button>
+    </nav>
+  </div>
+</header>
+<main class="shell">
+  <noscript>请启用 JavaScript，以便从这份网页内的制版成员重新计算。</noscript>
+  <section id="loading" aria-live="polite" class="loading">
+    <div class="label">555 样板　/　浏览器本机复算</div>
+    <h1>正在读取铜层、孔位和飞针表</h1>
+    <p id="stage">每次加线都用独立的副本。</p>
+    <progress id="loadProgress" max="5" value="0" aria-label="题目计算进度"></progress>
+  </section>
+  <p id="failure" role="alert" hidden></p>
+  <p id="notice" role="status" hidden></p>
+  <div id="exercise" hidden>
+    <div id="opening" class="opening">
+      <section class="question">
+        <span class="label">555 样板　/　模拟短接</span>
+        <h1>只测八对，<br>换掉最近的一对？</h1>
+        <p>这块板有 <b id="fullCount"></b> 对网。按铜边距离从近到远，只查前八对，能发现 <b id="initialScore"></b> 次模拟短接。</p>
+        <div class="switchProposal">
+          <div><span>换出 · 第 1 对</span><strong id="outgoing"></strong><small id="outLength"></small></div>
+          <svg viewBox="0 0 46 23" width="40" height="23" aria-hidden="true"><path d="M2 11.5h39M32 3l9 8.5-9 8.5" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <div><span>换入 · 第 9 对</span><strong id="incoming"></strong><small id="inLength"></small></div>
+        </div>
+        <h2>另外七笔不动，能发现的短接会怎样？</h2>
+        <div class="answers">
+          <button data-guess="more">变多</button>
+          <button data-guess="same">不变</button>
+          <button data-guess="less">变少</button>
+        </div>
+        <button id="skip" class="textBtn">自己选八对 →</button>
+      </section>
+      <div id="firstDock"></div>
+    </div>
+    <section id="reveal" hidden>
+      <div class="resultHead">
+        <div>
+          <span id="source" class="label"></span>
+          <h1 id="resultTitle" tabindex="-1"></h1>
+          <p id="resultNote"></p>
+        </div>
+        <div class="grade" aria-live="polite">
+          <span id="compared"></span>
+          <strong><b id="found"></b><small id="total"></small></strong>
+          <span id="unseen"></span>
+        </div>
+      </div>
+      <div class="station">
+        <section id="scope" aria-label="逐次查看模拟搭桥">
+          <div id="resultDock"></div>
+          <div class="switchBar" id="filters" aria-label="筛选试题">
+            <button data-filter="gained"></button>
+            <button data-filter="lost"></button>
+            <button data-filter="missed"></button>
+            <button data-filter="unsure"></button>
+            <button data-filter="every"></button>
+          </div>
+          <div id="numbers" class="numbers" aria-label="选择模拟题号"></div>
+          <p id="caption"></p>
+          <details id="ninth" class="ninth">
+            <summary id="whyNinth"></summary>
+            <p id="nextExplanation"></p>
+            <div id="nextGroups"></div>
+            <small>多查这一对只讨论如何区分候选，不计入八笔成绩。选择能让最坏情况剩下的候选数最少的一对，同分取铜边排名靠前的。</small>
+          </details>
+        </section>
+        <section class="editor">
+          <div class="between"><h2>你的八笔</h2><button class="textBtn" id="undo">撤销</button></div>
+          <div class="switchBar preset" aria-label="换一份名单">
+            <button data-preset="all">铜边前八</button><button data-preset="pads">焊盘前八</button><button data-preset="fixed">默认题上限</button>
+          </div>
+          <p id="slotLegend">选一笔替换。圆点标出当前题里从断开变成连通的网对。</p>
+          <div id="slots" class="slots"></div>
+          <div class="swapArea">
+            <strong id="currentScore" role="status"></strong>
+            <div class="between"><label id="slotTitle" for="choice"></label><button id="hint" class="textBtn">给个提示</button></div>
+            <div class="inputs">
+              <select id="choice" aria-label="准备换入的网对"></select>
+              <button class="solid" id="apply">替换</button>
+            </div>
+            <p id="preview" role="status"></p>
+          </div>
+          <small id="pattern"></small>
+        </section>
+      </div>
+      <section class="variants">
+        <div><span class="label">保持你的八笔不动</span><h2>改一个条件，再试一次</h2></div>
+        <p>点任一条件看同一题。前三组在最近铜边之间加不同宽度的线。第四组改在最近焊盘边之间加线。最后一组只合并两张网，不画线。</p>
+        <div id="conditions" aria-label="切换加线条件"></div>
+        <p id="conditionText"></p>
+      </section>
+      <section class="share">
+        <div>
+          <h2>把这八笔交给另一位工程师</h2>
+          <p>链接只含这块公开样板的题号、八对选择和试验条件。对方在本机复算。无需上传文件、注册或登录。</p>
+        </div>
+        <div class="actions"><button id="share" class="solid">复制复算链接</button><button id="save">保存试验记录</button></div>
+        <div id="fallback" hidden><label for="publicUrl">复制以下地址</label><input type="text" id="publicUrl" readonly></div>
+        <p id="copied" role="status"></p>
+      </section>
+    </section>
+    <figure id="figure">
+      <div class="topLine">
+        <span class="tag" id="caseTag"></span>
+        <strong id="caseName" tabindex="-1"></strong>
+        <div class="switchBar" id="introChoices">
+          <button id="case1">第 1 对</button><button id="case9">第 9 对</button>
+        </div>
+        <div class="switchBar" id="steps" hidden>
+          <button id="prev" aria-label="上一题">←</button>
+          <button id="next" aria-label="下一题">→</button>
+        </div>
+      </div>
+      <div class="diagram">
+        <svg id="board" role="img" aria-label="按制版图绘制的同层铜边与模拟直线"></svg>
+        <div id="abstract" hidden></div>
+      </div>
+      <div class="legend">
+        <span id="mapNames"></span>
+        <button id="zoom">看全板</button>
+      </div>
+      <figcaption>
+        <div class="between">
+          <strong id="verdict"></strong><button id="wire">隐去红线</button>
+        </div>
+        <p id="explain"></p>
+      </figcaption>
+    </figure>
+    <div class="limits">
+      <p id="caution"></p>
+      <details id="principle">
+        <summary>怎么算发现？八笔最多能发现几次？</summary>
+        <section>
+          <p>一笔只核对两张网之间是否连通。原来各网内部已经连成一体，不同网互相断开。每道题单独模拟一次短接。八笔里任一笔变通，就记为发现一次。全都不变则记为漏掉。同一题多笔变通也只记一次。</p>
+          <p id="proof"></p>
+          <div id="curve" aria-label="每种预算下的最大可见条数"></div>
+          <p>先逐笔选新增发现最多的网对，再按剩余各列最多能新增的条数剪去不可能超过当前成绩的分支。在这块板的默认题里，两者恰好一致。贪心选择在其他数据上可能达不到上限。其余条件只重放同一清单。</p>
+          <p>检测到变化仍可能分不清原因。八笔给出相同读数的题不能靠这八笔区分。只有一道题给出某个非零读数时，也只代表在本题库中唯一。</p>
+          <a href="https://github.com/Qin-z-x/ProbeSplit/blob/main/plan/eight.md" target="_blank" rel="noreferrer noopener">阅读复算方法、负例和代码 ↗</a>
+        </section>
+      </details>
+      <details>
+        <summary>题目从哪里来？为什么有的题不计分？</summary>
+        <section>
+          <p>输入是嘉立创 EDA 专业版导出的 555 样板制版成员，15 张网、60 个端点。网页从压缩包读取铜层、板框、孔和飞针表，重新找两网同面最近的边界位置。网对题号按铜边的微米数升序，同值按网名。其他条件沿用题号。</p>
+          <p>红线只加在内存副本上。加线后各按铜边内缩、外扩 5 µm 核对，若两次分组不同，那题不进分母。线越长，越可能穿过其他铜区。题库没有按实际制造概率加权，未实物电测。图上的坐标不能当落针点。</p>
+          <p>本页仅用公开样例。想查看自己文件的通断、间距或限制，请用<a href="https://qin-z-x.github.io/ProbeSplit/inspect.html#Pulse-gap" target="_blank" rel="noreferrer noopener">制版包自查</a>。请勿把工程文件、网名和私人记录发到公开反馈区。</p>
+        </section>
+      </details>
+    </div>
+  </div>
+</main>
+<footer class="shell">
+  <div><a href="https://github.com/Qin-z-x/ProbeSplit/issues/new?template=eight.md" target="_blank" rel="noreferrer noopener">反馈这道题 ↗</a>
+  <a href="https://github.com/Qin-z-x/ProbeSplit" target="_blank" rel="noreferrer noopener">源码 ↗</a>
+  <a href="https://qin-z-x.github.io/ProbeSplit/video.html" target="_blank" rel="noreferrer noopener">项目演示 ↗</a></div>
+  <span>ProbeSplit 0.12.0 · AI 辅助开发和文档整理 · #嘉立创EDA AI生态热身赛</span>
+</footer>
+<script id="zip" type="application/json">"UEsDBBQAAAAAAAAAIQB5n/G1TgMAAE4DAAAVAAAARHJpbGxfUFRIX1Rocm91Z2guRFJMO1RZUEU9UExBVEVECjtMYXllcjogUFRIX1Rocm91Z2gKO0Vhc3lFREEgUHJvIENsaWVudCB2NC4xLjE0MCwgMjAyNi0xMi0yNiAxNDo0NzowNAo7R2VyYmVyIEdlbmVyYXRvciB2ZXJzaW9uIDAuMwpNNDgKTUVUUklDLExaLDAwMDAuMDAwMDAKO0hvbGUgc2l6ZSAxID0gMC4zMDUwMCBNRVRSSUMKVDAxQzAuMzA1MDAKO0hvbGUgc2l6ZSAyID0gMC41MDAwMiBNRVRSSUMKVDAyQzAuNTAwMDIKO0hvbGUgc2l6ZSAzID0gMC45MDAwMiBNRVRSSUMKVDAzQzAuOTAwMDIKO0hvbGUgc2l6ZSA0ID0gMS4xMDAwMiBNRVRSSUMKVDA0QzEuMTAwMDIKJQpHMDUKRzkwClQwMQpYMTEuNDAyMDFZMjAuNTcxNgpYMzAuNzUxOTdZMTMuMDIxNjEKWDMzLjM1MTk3WTExLjA3MTYyClgyNC4xNTE5OFkyMS4yMjE2ClgxNy4zNTJZMTguMTIxNgpYNC40MDIwMlkxMy4wMjE2MQpYNC40MDIwMlkxMS4zMjE2MgpYNC44NTIwMlk5LjMyMTYyClg5LjY1MjAxWTkuMzIxNjIKWDIyLjM1MTk5WTE1LjA3MTYxClgyMS4xMDE5OVkxMy44MjE2MQpYMjcuMTAxOThZMTEuMTIxNjIKWDcuNjUyMDJZOS45NzE2MgpYMy43NTIwMlk5Ljk3MTYyClgxMC42MDIwMVkxNy42MjE2MQpYMTIuMTAyMDFZMTcuMjIxNjEKWDYuMjUyMDJZMTIuNDcxNjIKVDAyClgzLjMwMDA0WTUuNzMzNDRHODVYMy4zMDAwNFk1LjAzMzQ3ClgxMS45NDAwMVk1LjczMzQ0Rzg1WDExLjk0MDAxWTUuMDMzNDcKWDMuMzAwMDRZMS45MzM0NUc4NVgzLjMwMDA0WTEuMjMzNDcKWDExLjk0MDAxWTEuOTMzNDVHODVYMTEuOTQwMDFZMS4yMzM0NwpUMDMKWDUuMzVZMjAuNTc0Clg3LjM1WTIwLjU3NApUMDQKWDE1Ljc0OFkyMC45NTUKWDEzLjIwOFkyMC45NTUKTTMwUEsDBBQAAAAAAAAAIQDBaGPx/AEAAPwBAAAZAAAARHJpbGxfUFRIX1Rocm91Z2hfVmlhLkRSTDtUWVBFPVBMQVRFRAo7TGF5ZXI6IFBUSF9UaHJvdWdoX1ZpYQo7RWFzeUVEQSBQcm8gQ2xpZW50IHY0LjEuMTQwLCAyMDI2LTEyLTI2IDE0OjQ3OjA0CjtHZXJiZXIgR2VuZXJhdG9yIHZlcnNpb24gMC4zCk00OApNRVRSSUMsTFosMDAwMC4wMDAwMAo7SG9sZSBzaXplIDEgPSAwLjMwNTAwIE1FVFJJQwpUMDFDMC4zMDUwMAolCkcwNQpHOTAKVDAxClgxMS40MDIwMVkyMC41NzE2ClgzMC43NTE5N1kxMy4wMjE2MQpYMzMuMzUxOTdZMTEuMDcxNjIKWDI0LjE1MTk4WTIxLjIyMTYKWDE3LjM1MlkxOC4xMjE2Clg0LjQwMjAyWTEzLjAyMTYxClg0LjQwMjAyWTExLjMyMTYyClg0Ljg1MjAyWTkuMzIxNjIKWDkuNjUyMDFZOS4zMjE2MgpYMjIuMzUxOTlZMTUuMDcxNjEKWDIxLjEwMTk5WTEzLjgyMTYxClgyNy4xMDE5OFkxMS4xMjE2MgpYNy42NTIwMlk5Ljk3MTYyClgzLjc1MjAyWTkuOTcxNjIKWDEwLjYwMjAxWTE3LjYyMTYxClgxMi4xMDIwMVkxNy4yMjE2MQpYNi4yNTIwMlkxMi40NzE2MgpNMzBQSwMEFAAAAAAAAAAhAHz6WlJAGwAAQBsAABcAAABGbHlpbmdQcm9iZVRlc3RpbmcuanNvbnsKImxlbmd0aFVuaXQiOiAibWlsIiwKInJlbWFyayI6IFtdLAoiY29tcG9uZW50cyI6IHsKCSJmaWVsZHMiOiBbIkNPTVBPTkVOVF9OTyIsICJDT01QT05FTlRfTkFNRSIsICJMQVlFUiIsICJYX0NPT1JESU5BVEUiLCAiWV9DT09SRElOQVRFIiwgIkFOR0xFIl0sCgkicm93cyI6IFsKCQlbMSwgIkMxIiwgIlQiLCA1MjUsIDU3MCwgMF0sCgkJWzIsICJDMiIsICJUIiwgNTEwLCA0NDUsIDBdLAoJCVszLCAiQzMiLCAiVCIsIDY1NSwgNjgwLCAwXSwKCQlbNCwgIkM0IiwgIlQiLCA5NTAsIDgwNCwgMF0sCgkJWzUsICJDNSIsICJUIiwgNjUwLCA0MzUsIDE4MF0sCgkJWzYsICJDNiIsICJUIiwgMTM0MCwgNjIwLCAwXSwKCQlbNywgIkQxIiwgIlQiLCAxMTUsIDQyNSwgOTBdLAoJCVs4LCAiRDIiLCAiVCIsIDE0NzAsIDI1MCwgMTgwXSwKCQlbOSwgIkoxIiwgIlQiLCAzMDAsIDE0NiwgMF0sCgkJWzEwLCAiSjIiLCAiVCIsIDI1MCwgODEwLCAwXSwKCQlbMTEsICJKUDEiLCAiVCIsIDU3MCwgODI1LCAwXSwKCQlbMTIsICJSMSIsICJUIiwgMjQwLCAzMzUsIDE4MF0sCgkJWzEzLCAiUjIiLCAiVCIsIDM3MCwgMzM1LCAwXSwKCQlbMTQsICJSMyIsICJUIiwgMjM1LCA2MDAsIDE4MF0sCgkJWzE1LCAiUjQiLCAiVCIsIDIxMCwgNDY1LCA5MF0sCgkJWzE2LCAiUjUiLCAiVCIsIDg2NSwgMzQ1LCAxODBdLAoJCVsxNywgIlI2IiwgIlQiLCAxMzc1LCA0MDUsIDBdLAoJCVsxOCwgIlUxIiwgIlQiLCAzODAsIDU0MCwgMF0sCgkJWzE5LCAiVTIiLCAiVCIsIDg1NSwgNTcwLCAwXSwKCQlbMjAsICJVMyIsICJUIiwgMTIyNSwgNDc1LCAxODBdCgldCn0sCiJwaW5zIjogewoJImZpZWxkcyI6IFsiUElOX05PIiwgIlBJTl9OQU1FIiwgIlBJTl9YIiwgIlBJTl9ZIiwgIkxBWUVSIiwgIlBJTl9UWVBFIiwgIk5FVF9OQU1FIiwgIk5FVF9UWVBFIiwgIlBBRF9TSEFQRSIsICJQQURfU0laRVgiLCAiUEFEX1NJWkVZIiwgIkhPTEVfU0laRSIsICJIT0xFX0xFTiIsICJQQURfQU5HTEUiXSwKCSJyb3dzIjogWwoJCVsxLCAiQzFfMSIsIDQ5Ny40NCwgNTcwLCAiVCIsICJTTUQiLCAiVkJVUyIsICIiLCAiUiIsIDMxLjQ5NiwgMzUuNDMzLCAwLCAwLCAwXSwKCQlbMiwgIkMxXzIiLCA1NTIuNTYsIDU3MCwgIlQiLCAiU01EIiwgIkdORCIsICJHTkQiLCAiUiIsIDMxLjQ5NiwgMzUuNDMzLCAwLCAwLCAwXSwKCQlbMywgIkMyXzEiLCA0ODIuNDQsIDQ0NSwgIlQiLCAiU01EIiwgIkJBVCIsICIiLCAiUiIsIDMxLjQ5NiwgMzUuNDMzLCAwLCAwLCAwXSwKCQlbNCwgIkMyXzIiLCA1MzcuNTYsIDQ0NSwgIlQiLCAiU01EIiwgIkdORCIsICJHTkQiLCAiUiIsIDMxLjQ5NiwgMzUuNDMzLCAwLCAwLCAwXSwKCQlbNSwgIkMzXzEiLCA2MjcuNDQsIDY4MCwgIlQiLCAiU01EIiwgIlZDQyIsICIiLCAiUiIsIDMxLjQ5NiwgMzUuNDMzLCAwLCAwLCAwXSwKCQlbNiwgIkMzXzIiLCA2ODIuNTYsIDY4MCwgIlQiLCAiU01EIiwgIkdORCIsICJHTkQiLCAiUiIsIDMxLjQ5NiwgMzUuNDMzLCAwLCAwLCAwXSwKCQlbNywgIkM0XzEiLCA5MjIuNDQsIDgwNCwgIlQiLCAiU01EIiwgIkNUUkwiLCAiIiwgIlIiLCAzMS40OTYsIDM1LjQzMywgMCwgMCwgMF0sCgkJWzgsICJDNF8yIiwgOTc3LjU2LCA4MDQsICJUIiwgIlNNRCIsICJHTkQiLCAiR05EIiwgIlIiLCAzMS40OTYsIDM1LjQzMywgMCwgMCwgMF0sCgkJWzksICJDNV8xIiwgNjc3LjU2LCA0MzUsICJUIiwgIlNNRCIsICJSQU1QIiwgIiIsICJSIiwgMzEuNDk2LCAzNS40MzMsIDAsIDAsIDE4MF0sCgkJWzEwLCAiQzVfMiIsIDYyMi40NCwgNDM1LCAiVCIsICJTTUQiLCAiR05EIiwgIkdORCIsICJSIiwgMzEuNDk2LCAzNS40MzMsIDAsIDAsIDE4MF0sCgkJWzExLCAiQzZfMSIsIDEzMTIuNDQsIDYyMCwgIlQiLCAiU01EIiwgIlZDQyIsICIiLCAiUiIsIDMxLjQ5NiwgMzUuNDMzLCAwLCAwLCAwXSwKCQlbMTIsICJDNl8yIiwgMTM2Ny41NiwgNjIwLCAiVCIsICJTTUQiLCAiR05EIiwgIkdORCIsICJSIiwgMzEuNDk2LCAzNS40MzMsIDAsIDAsIDBdLAoJCVsxMywgIkQxXzEiLCAxMTUuMDA1LCAzOTUuNTEyLCAiVCIsICJTTUQiLCAiU1RBVCIsICIiLCAiUiIsIDMxLjQ5NiwgMzEuNDk2LCAwLCAwLCAxODBdLAoJCVsxNCwgIkQxXzIiLCAxMTQuOTk1LCA0NTQuNDg4LCAiVCIsICJTTUQiLCAiUkVEIiwgIiIsICJSIiwgMzEuNDk2LCAzMS40OTYsIDAsIDAsIDE4MF0sCgkJWzE1LCAiRDJfMSIsIDE0OTkuNDg4LCAyNTAuMDA1LCAiVCIsICJTTUQiLCAiR05EIiwgIkdORCIsICJSIiwgMzEuNDk2LCAzMS40OTYsIDAsIDAsIDI3MF0sCgkJWzE2LCAiRDJfMiIsIDE0NDAuNTEyLCAyNDkuOTk1LCAiVCIsICJTTUQiLCAiTElHSFQiLCAiIiwgIlIiLCAzMS40OTYsIDMxLjQ5NiwgMCwgMCwgMjcwXSwKCQlbMTcsICJKMV83IiwgMTI5LjkyNSwgMjExLjk0NSwgIlQiLCAiRElQIiwgIkdORCIsICJHTkQiLCAiTyIsIDM5LjM3LCA2Ni45MjksIDE5LjY4NiwgNDcuMjQ0LCAwXSwKCQlbMTgsICJKMV83IiwgMTI5LjkyNSwgMjExLjk0NSwgIlQiLCAiRElQIiwgIkdORCIsICJHTkQiLCAiTyIsIDM5LjM3LCA2Ni45MjksIDE5LjY4NiwgNDcuMjQ0LCAwXSwKCQlbMTksICJKMV83IiwgNDcwLjA3NSwgMjExLjk0NSwgIlQiLCAiRElQIiwgIkdORCIsICJHTkQiLCAiTyIsIDM5LjM3LCA2Ni45MjksIDE5LjY4NiwgNDcuMjQ0LCAwXSwKCQlbMjAsICJKMV83IiwgNDcwLjA3NSwgMjExLjk0NSwgIlQiLCAiRElQIiwgIkdORCIsICJHTkQiLCAiTyIsIDM5LjM3LCA2Ni45MjksIDE5LjY4NiwgNDcuMjQ0LCAwXSwKCQlbMjEsICJKMV83IiwgMTI5LjkyNSwgNjIuMzM1LCAiVCIsICJESVAiLCAiR05EIiwgIkdORCIsICJPIiwgMzkuMzcsIDY2LjkyOSwgMTkuNjg2LCA0Ny4yNDQsIDBdLAoJCVsyMiwgIkoxXzciLCAxMjkuOTI1LCA2Mi4zMzUsICJUIiwgIkRJUCIsICJHTkQiLCAiR05EIiwgIk8iLCAzOS4zNywgNjYuOTI5LCAxOS42ODYsIDQ3LjI0NCwgMF0sCgkJWzIzLCAiSjFfNyIsIDQ3MC4wNzUsIDYyLjMzNSwgIlQiLCAiRElQIiwgIkdORCIsICJHTkQiLCAiTyIsIDM5LjM3LCA2Ni45MjksIDE5LjY4NiwgNDcuMjQ0LCAwXSwKCQlbMjQsICJKMV83IiwgNDcwLjA3NSwgNjIuMzM1LCAiVCIsICJESVAiLCAiR05EIiwgIkdORCIsICJPIiwgMzkuMzcsIDY2LjkyOSwgMTkuNjg2LCA0Ny4yNDQsIDBdLAoJCVsyNSwgIkoxX0ExMiIsIDQwOC4yNywgMjI5LjY2NSwgIlQiLCAiU01EIiwgIkdORCIsICJHTkQiLCAiUiIsIDMxLjQ5NiwgNDcuMjQ0LCAwLCAwLCAwXSwKCQlbMjYsICJKMV9BNSIsIDI4MC4zMTUsIDIyOS42NjUsICJUIiwgIlNNRCIsICJDQzEiLCAiIiwgIlIiLCAyNy41NTksIDQ3LjI0NCwgMCwgMCwgMF0sCgkJWzI3LCAiSjFfQTkiLCAzNTkuODQyLCAyMjkuNjY1LCAiVCIsICJTTUQiLCAiVkJVUyIsICIiLCAiUiIsIDI3LjU1OSwgNDcuMjQ0LCAwLCAwLCAwXSwKCQlbMjgsICJKMV9CMTIiLCAxOTEuNzM1LCAyMjkuNjY1LCAiVCIsICJTTUQiLCAiR05EIiwgIkdORCIsICJSIiwgMzEuNDk2LCA0Ny4yNDQsIDAsIDAsIDBdLAoJCVsyOSwgIkoxX0I1IiwgMzE5LjY4NSwgMjI5LjY2NSwgIlQiLCAiU01EIiwgIkNDMiIsICIiLCAiUiIsIDI3LjU1OSwgNDcuMjQ0LCAwLCAwLCAwXSwKCQlbMzAsICJKMV9COSIsIDI0MC4xNTgsIDIyOS42NjUsICJUIiwgIlNNRCIsICJWQlVTIiwgIiIsICJSIiwgMjcuNTU5LCA0Ny4yNDQsIDAsIDAsIDBdLAoJCVszMSwgIkoyXzEiLCAyODkuMzcsIDgxMCwgIlQiLCAiRElQIiwgIkJBVCIsICIiLCAiQyIsIDYyLjk5MiwgNjIuOTkyLCAzNS40MzQsIDM1LjQzNCwgMTgwXSwKCQlbMzIsICJKMl8xIiwgMjg5LjM3LCA4MTAsICJUIiwgIkRJUCIsICJCQVQiLCAiIiwgIkMiLCA2Mi45OTIsIDYyLjk5MiwgMzUuNDM0LCAzNS40MzQsIDE4MF0sCgkJWzMzLCAiSjJfMiIsIDIxMC42MywgODEwLCAiVCIsICJESVAiLCAiR05EIiwgIkdORCIsICJDIiwgNjIuOTkyLCA2Mi45OTIsIDM1LjQzNCwgMzUuNDM0LCAxODBdLAoJCVszNCwgIkoyXzIiLCAyMTAuNjMsIDgxMCwgIlQiLCAiRElQIiwgIkdORCIsICJHTkQiLCAiQyIsIDYyLjk5MiwgNjIuOTkyLCAzNS40MzQsIDM1LjQzNCwgMTgwXSwKCQlbMzUsICJKUDFfMSIsIDUyMCwgODI1LCAiVCIsICJESVAiLCAiQkFUIiwgIiIsICJSIiwgNzAuODY2LCA3MC44NjYsIDQzLjMwOCwgNDMuMzA4LCAwXSwKCQlbMzYsICJKUDFfMSIsIDUyMCwgODI1LCAiVCIsICJESVAiLCAiQkFUIiwgIiIsICJSIiwgNzAuODY2LCA3MC44NjYsIDQzLjMwOCwgNDMuMzA4LCAwXSwKCQlbMzcsICJKUDFfMiIsIDYyMCwgODI1LCAiVCIsICJESVAiLCAiVkNDIiwgIiIsICJDIiwgNzAuODY2LCA3MC44NjYsIDQzLjMwOCwgNDMuMzA4LCAwXSwKCQlbMzgsICJKUDFfMiIsIDYyMCwgODI1LCAiVCIsICJESVAiLCAiVkNDIiwgIiIsICJDIiwgNzAuODY2LCA3MC44NjYsIDQzLjMwOCwgNDMuMzA4LCAwXSwKCQlbMzksICJSMV8xIiwgMjY5LjY2LCAzMzUsICJUIiwgIlNNRCIsICJDQzEiLCAiIiwgIlIiLCAzMS43NTEsIDM0LjAxNiwgMCwgMCwgMTgwXSwKCQlbNDAsICJSMV8yIiwgMjEwLjM0LCAzMzUsICJUIiwgIlNNRCIsICJHTkQiLCAiR05EIiwgIlIiLCAzMS43NTEsIDM0LjAxNiwgMCwgMCwgMTgwXSwKCQlbNDEsICJSMl8xIiwgMzQwLjM0LCAzMzUsICJUIiwgIlNNRCIsICJDQzIiLCAiIiwgIlIiLCAzMS43NTEsIDM0LjAxNiwgMCwgMCwgMF0sCgkJWzQyLCAiUjJfMiIsIDM5OS42NiwgMzM1LCAiVCIsICJTTUQiLCAiR05EIiwgIkdORCIsICJSIiwgMzEuNzUxLCAzNC4wMTYsIDAsIDAsIDBdLAoJCVs0MywgIlIzXzEiLCAyNjQuNjYsIDYwMCwgIlQiLCAiU01EIiwgIlBST0ciLCAiIiwgIlIiLCAzMS43NTEsIDM0LjAxNiwgMCwgMCwgMTgwXSwKCQlbNDQsICJSM18yIiwgMjA1LjM0LCA2MDAsICJUIiwgIlNNRCIsICJHTkQiLCAiR05EIiwgIlIiLCAzMS43NTEsIDM0LjAxNiwgMCwgMCwgMTgwXSwKCQlbNDUsICJSNF8xIiwgMjEwLCA0MzUuMzQsICJUIiwgIlNNRCIsICJWQlVTIiwgIiIsICJSIiwgMzEuNzUxLCAzNC4wMTYsIDAsIDAsIDkwXSwKCQlbNDYsICJSNF8yIiwgMjEwLCA0OTQuNjYsICJUIiwgIlNNRCIsICJSRUQiLCAiIiwgIlIiLCAzMS43NTEsIDM0LjAxNiwgMCwgMCwgOTBdLAoJCVs0NywgIlI1XzEiLCA4OTQuNjYsIDM0NSwgIlQiLCAiU01EIiwgIkNMSyIsICIiLCAiUiIsIDMxLjc1MSwgMzQuMDE2LCAwLCAwLCAxODBdLAoJCVs0OCwgIlI1XzIiLCA4MzUuMzQsIDM0NSwgIlQiLCAiU01EIiwgIlJBTVAiLCAiIiwgIlIiLCAzMS43NTEsIDM0LjAxNiwgMCwgMCwgMTgwXSwKCQlbNDksICJSNl8xIiwgMTM0NS4zNCwgNDA1LCAiVCIsICJTTUQiLCAiQlVGIiwgIiIsICJSIiwgMzEuNzUxLCAzNC4wMTYsIDAsIDAsIDBdLAoJCVs1MCwgIlI2XzIiLCAxNDA0LjY2LCA0MDUsICJUIiwgIlNNRCIsICJMSUdIVCIsICIiLCAiUiIsIDMxLjc1MSwgMzQuMDE2LCAwLCAwLCAwXSwKCQlbNTEsICJVMV8xIiwgMzQyLjYsIDQ5NC41OCwgIlQiLCAiU01EIiwgIlNUQVQiLCAiIiwgIlIiLCAxOS4yOTEsIDQ1LjU1MSwgMCwgMCwgMF0sCgkJWzUyLCAiVTFfMiIsIDM4MCwgNDk0LjU4LCAiVCIsICJTTUQiLCAiR05EIiwgIkdORCIsICJSIiwgMTkuMjkxLCA0NS41NTEsIDAsIDAsIDBdLAoJCVs1MywgIlUxXzMiLCA0MTcuNCwgNDk0LjU4LCAiVCIsICJTTUQiLCAiQkFUIiwgIiIsICJSIiwgMTkuMjkxLCA0NS41NTEsIDAsIDAsIDBdLAoJCVs1NCwgIlUxXzQiLCA0MTcuNCwgNTg1LjQyLCAiVCIsICJTTUQiLCAiVkJVUyIsICIiLCAiUiIsIDE5LjI5MSwgNDYuMjYsIDAsIDAsIDBdLAoJCVs1NSwgIlUxXzUiLCAzNDIuNiwgNTg1LjQyLCAiVCIsICJTTUQiLCAiUFJPRyIsICIiLCAiUiIsIDE5LjI5MSwgNDYuMjYsIDAsIDAsIDBdLAoJCVs1NiwgIlUyXzEiLCA3ODAsIDQ2My41LCAiVCIsICJTTUQiLCAiR05EIiwgIkdORCIsICJPIiwgMjIuMzc4LCA3Ni43OCwgMCwgMCwgMF0sCgkJWzU3LCAiVTJfMiIsIDgzMCwgNDYzLjUsICJUIiwgIlNNRCIsICJSQU1QIiwgIiIsICJPIiwgMjIuMzc4LCA3Ni43OCwgMCwgMCwgMF0sCgkJWzU4LCAiVTJfMyIsIDg4MCwgNDYzLjUsICJUIiwgIlNNRCIsICJDTEsiLCAiIiwgIk8iLCAyMi4zNzgsIDc2Ljc4LCAwLCAwLCAwXSwKCQlbNTksICJVMl80IiwgOTMwLCA0NjMuNSwgIlQiLCAiU01EIiwgIlZDQyIsICIiLCAiTyIsIDIyLjM3OCwgNzYuNzgsIDAsIDAsIDBdLAoJCVs2MCwgIlUyXzUiLCA5MzAsIDY3Ni41LCAiVCIsICJTTUQiLCAiQ1RSTCIsICIiLCAiTyIsIDIyLjM3OCwgNzYuNzgsIDAsIDAsIDBdLAoJCVs2MSwgIlUyXzYiLCA4ODAsIDY3Ni41LCAiVCIsICJTTUQiLCAiUkFNUCIsICIiLCAiTyIsIDIyLjM3OCwgNzYuNzgsIDAsIDAsIDBdLAoJCVs2MiwgIlUyXzciLCA4MzAsIDY3Ni41LCAiVCIsICJTTUQiLCAiTkVUXzEiLCAiIiwgIk8iLCAyMi4zNzgsIDc2Ljc4LCAwLCAwLCAwXSwKCQlbNjMsICJVMl84IiwgNzgwLCA2NzYuNSwgIlQiLCAiU01EIiwgIlZDQyIsICIiLCAiTyIsIDIyLjM3OCwgNzYuNzgsIDAsIDAsIDBdLAoJCVs2NCwgIlUzXzEiLCAxMTczLjgxNSwgNTEyLjQsICJUIiwgIlNNRCIsICJCVUYiLCAiIiwgIlIiLCA0My4zMDcsIDIzLjYyMiwgMCwgMCwgMTgwXSwKCQlbNjUsICJVM18yIiwgMTE3My44MTUsIDQ3NSwgIlQiLCAiU01EIiwgIkdORCIsICJHTkQiLCAiUiIsIDQzLjMwNywgMjMuNjIyLCAwLCAwLCAxODBdLAoJCVs2NiwgIlUzXzMiLCAxMTczLjgxNSwgNDM3LjYsICJUIiwgIlNNRCIsICJSQU1QIiwgIiIsICJSIiwgNDMuMzA3LCAyMy42MjIsIDAsIDAsIDE4MF0sCgkJWzY3LCAiVTNfNCIsIDEyNzYuMTg1LCA0MzcuNiwgIlQiLCAiU01EIiwgIkJVRiIsICIiLCAiUiIsIDQzLjMwNywgMjMuNjIyLCAwLCAwLCAxODBdLAoJCVs2OCwgIlUzXzUiLCAxMjc2LjE4NSwgNTEyLjQsICJUIiwgIlNNRCIsICJWQ0MiLCAiIiwgIlIiLCA0My4zMDcsIDIzLjYyMiwgMCwgMCwgMTgwXQoJXQp9Cn1QSwMEFAAAAAAAAAAhAK5D8gXnAgAA5wIAABwAAABHZXJiZXJfQm9hcmRPdXRsaW5lTGF5ZXIuR0tPRzA0IExheWVyOiBCb2FyZE91dGxpbmVMYXllcioKRzA0IEVhc3lFREEgUHJvIHY0LjEuMTQwLCAyMDI2LTEyLTI2IDE0OjQ3OjA0KgpHMDQgR2VyYmVyIEdlbmVyYXRvciB2ZXJzaW9uIDAuMyoKRzA0IFNjYWxlOiAxMDAgcGVyY2VudCwgUm90YXRlZDogTm8sIFJlZmxlY3RlZDogTm8qCkcwNCBEaW1lbnNpb25zIGluIG1pbGxpbWV0ZXJzKgpHMDQgTGVhZGluZyB6ZXJvcyBvbWl0dGVkLCBhYnNvbHV0ZSBwb3NpdGlvbnMsIDQgaW50ZWdlcnMgYW5kIDUgZGVjaW1hbHMqCkcwNCBHZW5lcmF0ZWQgYnkgb25lLWNsaWNrKgpHMDQgT2JqZWN0IENvbmZpZ3M6IFBhZCxWaWEsVHJhY2ssVGV4dCxJbWFnZSxEaW1lbnNpb24sQm9hcmRPdXRsaW5lLEJvYXJkQ3V0b3V0LENvcHBlckZpbGxlZCxTb2xpZFJlZ2lvbixGUENTdGlmZmVuZXIsTGluZSxQbGFuZVpvbmUsQ29tcG9uZW50UHJvcGVydHksQ29tcG9uZW50U2lsa3NjcmVlbixUZWFyRHJvcCoKRzA0IExheWVyIENvbmZpZ3M6IDEsMiwzLDQsNSw2LDcsOCw5LDEwLDExLDEzLDE0LDU2KgpHMDQgQ29wcGVyIEFyZWFzOiAwKgolRlNMQVg0NVk0NSolCiVNT01NKiUKJUFERDEwQywwLjEwMTYqJQolQUREMTFDLDAuNjIyMSolCkc3NSoKCgpHMDQgUmVjdCBTdGFydCoKRzU0RDEwKgpHMDFYMFkwRDAyKgpHMDFYMFkyNDM4NDAwRDAxKgpHMDFYNDA2NDAwMFkyNDM4NDAwRDAxKgpHMDFYNDA2NDAwMFkwRDAxKgpHMDFYMFkwRDAxKgpHMDQgUmVjdCBFbmQqCgpNMDIqCgpQSwMEFAAAAAAAAAAhAJ/Q02p5CAAAeQgAABYAAABHZXJiZXJfQm90dG9tTGF5ZXIuR0JMRzA0IExheWVyOiBCb3R0b21MYXllcioKRzA0IEVhc3lFREEgUHJvIHY0LjEuMTQwLCAyMDI2LTEyLTI2IDE0OjQ3OjA0KgpHMDQgR2VyYmVyIEdlbmVyYXRvciB2ZXJzaW9uIDAuMyoKRzA0IFNjYWxlOiAxMDAgcGVyY2VudCwgUm90YXRlZDogTm8sIFJlZmxlY3RlZDogTm8qCkcwNCBEaW1lbnNpb25zIGluIG1pbGxpbWV0ZXJzKgpHMDQgTGVhZGluZyB6ZXJvcyBvbWl0dGVkLCBhYnNvbHV0ZSBwb3NpdGlvbnMsIDQgaW50ZWdlcnMgYW5kIDUgZGVjaW1hbHMqCkcwNCBHZW5lcmF0ZWQgYnkgb25lLWNsaWNrKgpHMDQgT2JqZWN0IENvbmZpZ3M6IFBhZCxWaWEsVHJhY2ssVGV4dCxJbWFnZSxEaW1lbnNpb24sQm9hcmRPdXRsaW5lLEJvYXJkQ3V0b3V0LENvcHBlckZpbGxlZCxTb2xpZFJlZ2lvbixGUENTdGlmZmVuZXIsTGluZSxQbGFuZVpvbmUsQ29tcG9uZW50UHJvcGVydHksQ29tcG9uZW50U2lsa3NjcmVlbixUZWFyRHJvcCoKRzA0IExheWVyIENvbmZpZ3M6IDEsMiwzLDQsNSw2LDcsOCw5LDEwLDExLDEzLDE0LDU2KgpHMDQgQ29wcGVyIEFyZWFzOiAwKgolRlNMQVg0NVk0NSolCiVNT01NKiUKJUFERDEwTywxLjBYMS43KiUKJUFERDExQywxLjYqJQolQUREMTJDLDEuOColCiVBREQxM1IsMS44WDEuOColCiVBREQxNEMsMC42MSolCiVBREQxNUMsMC4zMDQ4KiUKJUFERDE2QywwLjI1OTcqJQolQUREMTdDLDAuMjU0KiUKRzc1KgoKCkcwNCBQYWQgU3RhcnQqCkc1NEQxMCoKRzAxWDMzMDAxMFk1MzgzNDBEMDMqCkcwMVgxMTkzOTkxWTUzODM0MEQwMyoKRzAxWDMzMDAxMFkxNTgzMzFEMDMqCkcwMVgxMTkzOTkxWTE1ODMzMUQwMyoKRzU0RDExKgpHMDFYNTM1MDAwWTIwNTc0MDBEMDMqCkcwMVg3MzUwMDBZMjA1NzQwMEQwMyoKRzU0RDEyKgpHMDFYMTU3NDgwMFkyMDk1NTAwRDAzKgpHNTREMTMqCkcwMVgxMzIwODAwWTIwOTU1MDBEMDMqCkcwNCBQYWQgRW5kKgoKRzA0IFZpYSBTdGFydCoKRzU0RDE0KgpHMDFYMTE0MDIwMVkyMDU3MTYwRDAzKgpHMDFYMzA3NTE5N1kxMzAyMTYxRDAzKgpHMDFYMzMzNTE5N1kxMTA3MTYyRDAzKgpHMDFYMjQxNTE5OFkyMTIyMTYwRDAzKgpHMDFYMTczNTIwMFkxODEyMTYwRDAzKgpHMDFYNDQwMjAyWTEzMDIxNjFEMDMqCkcwMVg0NDAyMDJZMTEzMjE2MkQwMyoKRzAxWDQ4NTIwMlk5MzIxNjJEMDMqCkcwMVg5NjUyMDFZOTMyMTYyRDAzKgpHMDFYMjIzNTE5OVkxNTA3MTYxRDAzKgpHMDFYMjExMDE5OVkxMzgyMTYxRDAzKgpHMDFYMjcxMDE5OFkxMTEyMTYyRDAzKgpHMDFYNzY1MjAyWTk5NzE2MkQwMyoKRzAxWDM3NTIwMlk5OTcxNjJEMDMqCkcwMVgxMDYwMjAxWTE3NjIxNjFEMDMqCkcwMVgxMjEwMjAxWTE3MjIxNjFEMDMqCkcwMVg2MjUyMDJZMTI0NzE2MkQwMyoKRzA0IFZpYSBFbmQqCgpHMDQgVHJhY2sgU3RhcnQqCkc1NEQxNSoKRzAxWDExNDAyMDFZMjA1NzE2MEQwMioKRzAxWDExODAyMDFZMjA1NzE2MEQwMSoKRzAxWDExNDAyMDFZMjA1NzE2MEQwMioKRzAxWDczNTA3NlkyMDU3NDAwRDAxKgpHMDFYMTE4MDIwMVkyMDU3MTYwRDAyKgpHMDFYMTIyMDIwMVkyMDk3MTYwRDAxKgpHMDFYMTMyMDIwMVkyMDk3MTYwRDAxKgpHMDFYMTMyMDgwMFkyMDk1NTAwRDAxKgpHNTREMTcqCkcwMVgzMDc1MTk3WTEzMDIxNjFEMDIqCkcwMVgzMjcwMTk3WTExMDcxNjJEMDEqCkcwMVgzMzM1MTk3WTExMDcxNjJEMDEqCkc1NEQxNSoKRzAxWDI0MTUxOThZMjEyMjE2MEQwMioKRzAxWDIwNDUxOTlZMjEyMjE2MEQwMSoKRzAxWDE3MzUyMDBZMTgxMjE2MEQwMSoKRzAxWDQ0MDIwMlkxMzAyMTYxRDAyKgpHMDFYNDQwMjAyWTExMzIxNjJEMDEqCkcwMVg0ODUyMDJZOTMyMTYyRDAyKgpHMDFYOTY1MjAxWTkzMjE2MkQwMSoKRzU0RDE3KgpHMDFYMjIzNTE5OVkxNTA3MTYxRDAyKgpHMDFYMjExMDE5OVkxMzgyMTYxRDAxKgpHMDFYMjcxMDE5OFkxMTEyMTYyRDAyKgpHMDFYMjYzMDE5OFkxMTEyMTYyRDAxKgpHMDFYMjIzNTE5OVkxNTA3MTYxRDAxKgpHMDFYNzY1MjAyWTk5NzE2MkQwMioKRzAxWDM3NTIwMlk5OTcxNjJEMDEqCkc1NEQxNSoKRzAxWDEwNjAyMDFZMTc2MjE2MUQwMioKRzAxWDExMDAyMDFZMTcyMjE2MUQwMSoKRzAxWDEyMTAyMDFZMTcyMjE2MUQwMSoKRzAxWDExMDAyMDFZMTcyMjE2MUQwMioKRzAxWDYyNTIwMlkxMjQ3MTYyRDAxKgpHMDQgVHJhY2sgRW5kKgoKTTAyKgoKUEsDBBQAAAAAAAAAIQCoYBl6VSIAAFUiAAATAAAAR2VyYmVyX1RvcExheWVyLkdUTEcwNCBMYXllcjogVG9wTGF5ZXIqCkcwNCBFYXN5RURBIFBybyB2NC4xLjE0MCwgMjAyNi0xMi0yNiAxNDo0NzowNCoKRzA0IEdlcmJlciBHZW5lcmF0b3IgdmVyc2lvbiAwLjMqCkcwNCBTY2FsZTogMTAwIHBlcmNlbnQsIFJvdGF0ZWQ6IE5vLCBSZWZsZWN0ZWQ6IE5vKgpHMDQgRGltZW5zaW9ucyBpbiBtaWxsaW1ldGVycyoKRzA0IExlYWRpbmcgemVyb3Mgb21pdHRlZCwgYWJzb2x1dGUgcG9zaXRpb25zLCA0IGludGVnZXJzIGFuZCA1IGRlY2ltYWxzKgpHMDQgR2VuZXJhdGVkIGJ5IG9uZS1jbGljayoKRzA0IE9iamVjdCBDb25maWdzOiBQYWQsVmlhLFRyYWNrLFRleHQsSW1hZ2UsRGltZW5zaW9uLEJvYXJkT3V0bGluZSxCb2FyZEN1dG91dCxDb3BwZXJGaWxsZWQsU29saWRSZWdpb24sRlBDU3RpZmZlbmVyLExpbmUsUGxhbmVab25lLENvbXBvbmVudFByb3BlcnR5LENvbXBvbmVudFNpbGtzY3JlZW4sVGVhckRyb3AqCkcwNCBMYXllciBDb25maWdzOiAxLDIsMyw0LDUsNiw3LDgsOSwxMCwxMSwxMywxNCw1NioKRzA0IENvcHBlciBBcmVhczogMCoKJUZTTEFYNDVZNDUqJQolTU9NTSolCiVBREQxMFIsMC44WDAuOSolCiVBREQxMVIsMC44WDAuOColCiVBREQxMlIsMC44WDEuMiolCiVBREQxM1IsMC43WDEuMiolCiVBREQxNE8sMS4wWDEuNyolCiVBREQxNUMsMS42MDEyKiUKJUFERDE2QywxLjYqJQolQUREMTdSLDAuODA2NDhYMC44NjQwMSolCiVBREQxOFIsMC44NjQwMVgwLjgwNjQ4KiUKJUFERDE5UiwwLjQ4OTk5WDEuMTU3KiUKJUFERDIwUiwwLjQ4OTk5WDEuMTc1KiUKJUFERDIxTywwLjU2ODRYMS45NTAyMSolCiVBREQyMlIsMS4xWDAuNiolCiVBREQyM0MsMS44KiUKJUFERDI0UiwxLjhYMS44KiUKJUFERDI1QywwLjYxKiUKJUFERDI2QywwLjMwNDgqJQolQUREMjdDLDAuMjU0KiUKRzc1KgoKCkcwNCBQYWQgU3RhcnQqCkc1NEQxMCoKRzAxWDE0MDM1MDJZMTQ0NzgwMEQwMyoKRzAxWDEyNjM0OThZMTQ0NzgwMEQwMyoKRzAxWDEzNjU0MDJZMTEzMDMwMEQwMyoKRzAxWDEyMjUzOThZMTEzMDMwMEQwMyoKRzAxWDE3MzM3MDJZMTcyNzIwMEQwMyoKRzAxWDE1OTM2OThZMTcyNzIwMEQwMyoKRzAxWDI0ODMwMDJZMjA0MjE2MEQwMyoKRzAxWDIzNDI5OThZMjA0MjE2MEQwMyoKRzAxWDE1ODA5OThZMTEwNDkwMEQwMyoKRzAxWDE3MjEwMDJZMTEwNDkwMEQwMyoKRzAxWDM0NzM2MDJZMTU3NDgwMEQwMyoKRzAxWDMzMzM1OThZMTU3NDgwMEQwMyoKRzU0RDExKgpHMDFYMjkyMDg3WTExNTQ0MDBEMDMqCkcwMVgyOTIxMTNZMTAwNDYwMEQwMyoKRzAxWDM2NTg5MDBZNjM0OTg3RDAzKgpHMDFYMzgwODcwMFk2MzUwMTNEMDMqCkc1NEQxMioKRzAxWDEwMzcwMDZZNTgzMzQ5RDAzKgpHNTREMTMqCkcwMVg5MTM5OTlZNTgzMzQ5RDAzKgpHMDFYODEyMDAwWTU4MzM0OUQwMyoKRzAxWDcxMjAwMFk1ODMzNDlEMDMqCkcwMVg2MTAwMDFZNTgzMzQ5RDAzKgpHNTREMTIqCkcwMVg0ODcwMDdZNTgzMzQ5RDAzKgpHNTREMTQqCkcwMVgzMzAwMTBZNTM4MzQwRDAzKgpHMDFYMTE5Mzk5MVk1MzgzNDBEMDMqCkcwMVgzMzAwMTBZMTU4MzMxRDAzKgpHMDFYMTE5Mzk5MVkxNTgzMzFEMDMqCkc1NEQxNioKRzAxWDUzNTAwMFkyMDU3NDAwRDAzKgpHMDFYNzM1MDAwWTIwNTc0MDBEMDMqCkc1NEQxNyoKRzAxWDUzNDI2NFk4NTA5MDBEMDMqCkcwMVg2ODQ5MzZZODUwOTAwRDAzKgpHMDFYMTAxNTEzNlk4NTA5MDBEMDMqCkcwMVg4NjQ0NjRZODUwOTAwRDAzKgpHMDFYNTIxNTY0WTE1MjQwMDBEMDMqCkcwMVg2NzIyMzZZMTUyNDAwMEQwMyoKRzU0RDE4KgpHMDFYNTMzNDAwWTEyNTY0MzZEMDMqCkcwMVg1MzM0MDBZMTEwNTc2NEQwMyoKRzU0RDE3KgpHMDFYMjEyMTc2NFk4NzYzMDBEMDMqCkcwMVgyMjcyNDM2WTg3NjMwMEQwMyoKRzAxWDM1Njc4MzZZMTAyODcwMEQwMyoKRzAxWDM0MTcxNjRZMTAyODcwMEQwMyoKRzU0RDE5KgpHMDFYODcwMjA0WTEyNTYyMzNEMDMqCkcwMVg5NjUyMDBZMTI1NjIzM0QwMyoKRzAxWDEwNjAxOTZZMTI1NjIzM0QwMyoKRzU0RDIwKgpHMDFYMTA2MDE5NlkxNDg2OTY3RDAzKgpHMDFYODcwMjA0WTE0ODY5NjdEMDMqCkc1NEQyMSoKRzAxWDE5ODEyMDBZMTE3NzI5MEQwMyoKRzAxWDIxMDgyMDBZMTE3NzI5MEQwMyoKRzAxWDIyMzUyMDBZMTE3NzI5MEQwMyoKRzAxWDIzNjIyMDBZMTE3NzI5MEQwMyoKRzAxWDE5ODEyMDBZMTcxODMxMEQwMyoKRzAxWDIxMDgyMDBZMTcxODMxMEQwMyoKRzAxWDIyMzUyMDBZMTcxODMxMEQwMyoKRzAxWDIzNjIyMDBZMTcxODMxMEQwMyoKRzU0RDIyKgpHMDFYMzI0MTUxMFkxMzAxNDk2RDAzKgpHMDFYMzI0MTUxMFkxMTExNTA0RDAzKgpHMDFYMjk4MTQ5MFkxMTExNTA0RDAzKgpHMDFYMjk4MTQ5MFkxMjA2NTAwRDAzKgpHMDFYMjk4MTQ5MFkxMzAxNDk2RDAzKgpHNTREMjMqCkcwMVgxNTc0ODAwWTIwOTU1MDBEMDMqCkc1NEQyNCoKRzAxWDEzMjA4MDBZMjA5NTUwMEQwMyoKRzA0IFBhZCBFbmQqCgpHMDQgVmlhIFN0YXJ0KgpHNTREMjUqCkcwMVgxMTQwMjAxWTIwNTcxNjBEMDMqCkcwMVgzMDc1MTk3WTEzMDIxNjFEMDMqCkcwMVgzMzM1MTk3WTExMDcxNjJEMDMqCkcwMVgyNDE1MTk4WTIxMjIxNjBEMDMqCkcwMVgxNzM1MjAwWTE4MTIxNjBEMDMqCkcwMVg0NDAyMDJZMTMwMjE2MUQwMyoKRzAxWDQ0MDIwMlkxMTMyMTYyRDAzKgpHMDFYNDg1MjAyWTkzMjE2MkQwMyoKRzAxWDk2NTIwMVk5MzIxNjJEMDMqCkcwMVgyMjM1MTk5WTE1MDcxNjFEMDMqCkcwMVgyMTEwMTk5WTEzODIxNjFEMDMqCkcwMVgyNzEwMTk4WTExMTIxNjJEMDMqCkcwMVg3NjUyMDJZOTk3MTYyRDAzKgpHMDFYMzc1MjAyWTk5NzE2MkQwMyoKRzAxWDEwNjAyMDFZMTc2MjE2MUQwMyoKRzAxWDEyMTAyMDFZMTcyMjE2MUQwMyoKRzAxWDYyNTIwMlkxMjQ3MTYyRDAzKgpHMDQgVmlhIEVuZCoKCkcwNCBUcmFjayBTdGFydCoKRzU0RDI2KgpHMDFYMTA2MDIwMVkxMTgyMTYyRDAyKgpHMDFYMTA2MDE5NlkxMjU2Mjg0RDAxKgpHMDFYMTA2MDIwMVkxMTgyMTYyRDAyKgpHMDFYMTExMDIwMVkxMTMyMTYyRDAxKgpHMDFYMTIyNTIwMVkxMTMyMTYyRDAyKgpHMDFYMTIyNTI5NlkxMTMwMzAwRDAxKgpHMDFYMTE0MDIwMVkxMTMyMTYyRDAyKgpHMDFYMTE0MDIwMVkyMDU3MTYwRDAxKgpHMDFYMTExMDIwMVkxMTMyMTYyRDAyKgpHMDFYMTE0MDIwMVkxMTMyMTYyRDAxKgpHMDFYMTIyNTIwMVkxMTMyMTYyRDAxKgpHNTREMjcqCkcwMVgzMjQxNTQ4WTExMTE1MDREMDIqCkcwMVgzMjQwMTk3WTExMTIxNjJEMDEqCkcwMVgzMzMwMTk3WTExMTIxNjJEMDEqCkcwMVgzNDE1MTk2WTEwMjcxNjJEMDEqCkcwMVgzNDE3MDYyWTEwMjg3MDBEMDEqCkcwMVgyOTgxNDUyWTEzMDE0OTZEMDIqCkcwMVgyOTgwMTk3WTEzMDIxNjFEMDEqCkcwMVgzMDc1MTk3WTEzMDIxNjFEMDEqCkcwMVg3MTE5NjJZNTgzNDM4RDAyKgpHMDFYNzEwMjAyWTU4MjE2M0QwMSoKRzAxWDcxMDIwMlk3NzIxNjNEMDEqCkcwMVg2ODUyMDJZNzk3MTYyRDAxKgpHMDFYNjg1MjAyWTg1MjE2MkQwMSoKRzAxWDY4NTAzOFk4NTA5MDBEMDEqCkcwMVg4MTIwMzhZNTgzNDM4RDAyKgpHMDFYODEwMjAyWTU4MjE2M0QwMSoKRzAxWDgxMDIwMlk3OTcxNjJEMDEqCkcwMVg4NjUyMDFZODUyMTYyRDAxKgpHMDFYODY0MzYyWTg1MDkwMEQwMSoKRzAxWDIyMzUxOTlZMTE3NzE2MkQwMioKRzAxWDIyMzUxOTlZOTY3MTYyRDAxKgpHMDFYMjI3MDE5OVk5MzIxNjJEMDEqCkcwMVgyMjcwMTk5WTg3NzE2MkQwMSoKRzAxWDIyNzI1MzhZODc2MzAwRDAxKgpHMDFYMjM2MjIwMFkxNzE4MzEwRDAyKgpHMDFYMjM2MDE5OFkxNzE3MTYxRDAxKgpHMDFYMjM2MDE5OFkxOTcyMTYwRDAxKgpHMDFYMjM0NTE5OVkxOTg3MTYwRDAxKgpHMDFYMjM0NTE5OVkyMDQyMTYwRDAxKgpHMDFYMjM0Mjg5NlkyMDQyMTYwRDAxKgpHNTREMjYqCkcwMVg5NjUyMDFZOTAyMTYyRDAyKgpHMDFYOTY1MjAwWTEyNTYyODREMDEqCkcwMVg5NjUyMDFZOTAyMTYyRDAyKgpHMDFYMTAxNTIwMVk4NTIxNjJEMDEqCkcwMVgxMDE1MjM4WTg1MDkwMEQwMSoKRzAxWDE5ODEyMDBZMTE3NzI5MEQwMioKRzAxWDE5ODAxOTlZMTE3NzE2MkQwMSoKRzAxWDE5ODAxOTlZMTMwNzE2MUQwMSoKRzAxWDE4MzUyMDBZMTQ1MjE2MUQwMSoKRzAxWDE4MjAyMDBZMTQ1MjE2MUQwMSoKRzAxWDE3ODUyMDBZMTQ4NzE2MUQwMSoKRzAxWDE3ODUyMDBZMTY3NzE2MUQwMSoKRzAxWDE3MzUyMDBZMTcyNzE2MUQwMSoKRzAxWDE3MzM4MDRZMTcyNzIwMEQwMSoKRzAxWDI5ODE0NTJZMTIwNjUwMEQwMioKRzAxWDI5ODAxOTdZMTIwNzE2MkQwMSoKRzAxWDM0OTUxOTZZMTIwNzE2MkQwMSoKRzAxWDM1MjUxOTZZMTIzNzE2MkQwMioKRzAxWDM1MjUxOTZZMTUyNzE2MUQwMSoKRzAxWDM0NzUxOTZZMTU3NzE2MUQwMSoKRzAxWDM0NzM3MDRZMTU3NDgwMEQwMSoKRzAxWDMyOTk0Nlk1MzgyMjZEMDIqCkcwMVgzMzAyMDNZNTM3MTYzRDAxKgpHMDFYMzMwMjAzWTE1NzE2NEQwMioKRzAxWDMyOTk0NlkxNTgyNDJEMDEqCkcwMVgxMTk0MDU0WTUzODIyNkQwMioKRzAxWDExOTUyMDFZNTM3MTYzRDAxKgpHMDFYMTE5NTIwMVkxNTcxNjREMDIqCkcwMVgxMTk0MDU0WTE1ODI0MkQwMSoKRzAxWDUzNDE2Mlk4NTA5MDBEMDIqCkcwMVg1MzUyMDJZODUyMTYyRDAxKgpHMDFYNDg1MjAyWTgwMjE2MkQwMSoKRzAxWDQ4NTIwMlk1ODIxNjNEMDEqCkcwMVg0ODY5MThZNTgzNDM4RDAxKgpHMDFYMTQwMzYwNFkxNDQ3ODAwRDAyKgpHMDFYMTQwNTIwMFkxNDQ3MTYxRDAxKgpHMDFYMTM1NTIwMFkxMzk3MTYxRDAxKgpHMDFYMTM1NTIwMFkxMTk3MTYyRDAxKgpHMDFYMTM2NTIwMFkxMTg3MTYyRDAxKgpHMDFYMTM2NTIwMFkxMTMyMTYyRDAxKgpHMDFYMTM2NTUwNFkxMTMwMzAwRDAxKgpHMDFYMjQ4NTE5OFkyMDQyMTYwRDAyKgpHMDFYMzAxMDE5N1kyMDQyMTYwRDAxKgpHMDFYMjQ4NTE5OFkyMDQyMTYwRDAyKgpHMDFYMjQxNTE5OFkyMTEyMTYwRDAxKgpHMDFYMjQxNTE5OFkyMTIyMTYwRDAxKgpHMDFYMTczNTIwMFkxODEyMTYwRDAyKgpHMDFYMTczNTIwMFkxNzI3MTYxRDAxKgpHMDFYMTU4MDg5NlkxMTA0OTAwRDAyKgpHMDFYMTU4MDIwMFkxMTA3MTYyRDAxKgpHMDFYMTQ0NTIwMFkxMTA3MTYyRDAxKgpHMDFYMTQyMDIwMFkxMTMyMTYyRDAxKgpHMDFYMTM2NTIwMFkxMTMyMTYyRDAxKgpHMDFYMzgwODczMFk2MzUwMDBEMDIqCkcwMVgzODEwMTk2WTYzNzE2M0QwMSoKRzAxWDM3MDUxOTZZNzQyMTYzRDAxKgpHMDFYMzcwNTE5NlkxMDI3MTYyRDAxKgpHMDFYMzUxMDE5NlkxMjIyMTYyRDAxKgpHMDFYMzQ5NTE5NlkxMjA3MTYyRDAyKgpHMDFYMzUxMDE5NlkxMjIyMTYyRDAxKgpHMDFYMzUyNTE5NlkxMjM3MTYyRDAxKgpHMDFYMTAzNzA4Mlk1ODM0MzhEMDIqCkcwMVgxMDM1MjAxWTU4MjE2M0QwMSoKRzAxWDEwMzUyMDFZNzc3MTYzRDAxKgpHMDFYMTAxNTIwMVk3OTcxNjJEMDEqCkcwMVgxMDE1MjAxWTg1MjE2MkQwMSoKRzAxWDUyMTQ2MlkxNTI0MDAwRDAyKgpHMDFYNTIwMjAyWTE1MjIxNjFEMDEqCkcwMVg1MjAyMDJZMTk1MjE2MEQwMSoKRzAxWDUzNTIwMlkxOTY3MTYwRDAxKgpHMDFYNTM1MjAyWTIwNTcxNjBEMDEqCkcwMVg1MzQ5MjRZMjA1NzQwMEQwMSoKRzAxWDQ4NTIwMlk1ODIxNjNEMDIqCkcwMVgzNDUyMDNZNDQyMTYzRDAxKgpHMDFYMzMwMjAzWTQ0MjE2M0QwMSoKRzAxWDMzMDIwM1kxNTcxNjREMDIqCkcwMVgzMzAyMDNZNDQyMTYzRDAxKgpHMDFYMzMwMjAzWTUzNzE2M0QwMSoKRzAxWDExOTUyMDFZNDQyMTYzRDAyKgpHMDFYMTE3MDIwMVk0NDIxNjNEMDEqCkcwMVgxMTk1MjAxWTE1NzE2NEQwMioKRzAxWDExOTUyMDFZNDQyMTYzRDAxKgpHMDFYMTE5NTIwMVk1MzcxNjNEMDEqCkcwMVgxMTcwMjAxWTQ0MjE2M0QwMioKRzAxWDEwOTAyMDFZNTIyMTYzRDAxKgpHMDFYMTA5MDIwMVk1MjcxNjNEMDEqCkcwMVgxMDM1MjAxWTU4MjE2M0QwMSoKRzAxWDE1ODAyMDBZMTEwNzE2MkQwMioKRzAxWDE3MzUyMDBZMTI2MjE2MkQwMSoKRzAxWDE3MzUyMDBZMTM2NzE2MUQwMSoKRzAxWDE4MjAyMDBZMTQ1MjE2MUQwMSoKRzAxWDUyMDIwMlkxNTIyMTYxRDAyKgpHMDFYNDQwMjAyWTE0NDIxNjFEMDEqCkcwMVg0NDAyMDJZMTMwMjE2MUQwMSoKRzAxWDQ0MDIwMlkxMTMyMTYyRDAyKgpHMDFYNDQwMjAyWTk0NzE2MkQwMSoKRzAxWDEwMTUyMDFZODUyMTYyRDAyKgpHMDFYMTA4NTIwMVk4NTIxNjJEMDEqCkcwMVgxMzY1MjAwWTExMzIxNjJEMDEqCkcwMVgzNDc1MTk2WTE1NzcxNjFEMDIqCkcwMVgzMDEwMTk3WTIwNDIxNjBEMDEqCkcwMVg0NzAyMDJZOTE3MTYyRDAyKgpHMDFYNDg1MjAyWTkzMjE2MkQwMSoKRzAxWDQ0MDIwMlk5NDcxNjJEMDIqCkcwMVg0NzAyMDJZOTE3MTYyRDAxKgpHMDFYNTM1MjAyWTg1MjE2MkQwMSoKRzU0RDI3KgpHMDFYMzY1ODg3MFk2MzUwMDBEMDIqCkcwMVgzNjYwMTk2WTYzNzE2M0QwMSoKRzAxWDM2NjAxOTZZOTM3MTYyRDAxKgpHMDFYMzU3MDE5NlkxMDI3MTYyRDAxKgpHMDFYMzU2NzkzOFkxMDI4NzAwRDAxKgpHMDFYODcwMjAxWTE0ODcxNjFEMDIqCkcwMVg4NzAyMDFZMTU2MjE2MUQwMSoKRzAxWDg1NTIwMVkxNTc3MTYxRDAxKgpHMDFYNzI1MjAyWTE1NzcxNjFEMDEqCkcwMVg2NzAyMDJZMTUyMjE2MUQwMSoKRzAxWDY3MjMzOFkxNTI0MDAwRDAxKgpHMDFYMjEwODIwMFkxMTc3MjkwRDAyKgpHMDFYMjExMDE5OVkxMTc3MTYyRDAxKgpHMDFYMjExMDE5OVk5NDIxNjJEMDEqCkcwMVgyMTIwMTk5WTkzMjE2MkQwMSoKRzAxWDIxMjAxOTlZODc3MTYyRDAxKgpHMDFYMjEyMTY2Mlk4NzYzMDBEMDEqCkcwMVgyMjM1MTk5WTE1MDcxNjFEMDIqCkcwMVgyMjM1MjAwWTE3MTgzMTBEMDEqCkcwMVgyMTEwMTk5WTEzODIxNjFEMDIqCkcwMVgyMTEwMTk5WTExNzcxNjJEMDEqCkcwMVgyOTgxNDUyWTExMTE1MDREMDIqCkcwMVgyOTgwMTk3WTExMTIxNjJEMDEqCkcwMVgyNzEwMTk4WTExMTIxNjJEMDEqCkcwMVgxNzIxMTA0WTExMDQ5MDBEMDIqCkcwMVgxNzIwMjAwWTExMDcxNjJEMDEqCkcwMVgxNzIwMjAwWTEwMjIxNjJEMDEqCkcwMVgxOTE1MTk5WTgyNzE2MkQwMSoKRzAxWDIwNzAxOTlZODI3MTYyRDAxKgpHMDFYMjEyMDE5OVk4NzcxNjJEMDEqCkcwMVgyOTIxMDBZMTE1NDQzMEQwMioKRzAxWDI5MDIwM1kxMTUyMTYyRDAxKgpHMDFYMzc1MjAyWTExNTIxNjJEMDEqCkcwMVg0ODAyMDJZMTI1NzE2MkQwMSoKRzAxWDUzNTIwMlkxMjU3MTYyRDAxKgpHMDFYNTMzNDAwWTEyNTY1MzhEMDEqCkcwMVg4NzAyMDFZMTAxMjE2MkQwMioKRzAxWDg3MDIwNFkxMjU2Mjg0RDAxKgpHMDFYODcwMjAxWTEwMTIxNjJEMDIqCkcwMVg4NDAyMDJZOTgyMTYyRDAxKgpHMDFYNzgwMjAyWTk4MjE2MkQwMSoKRzAxWDc2NTIwMlk5OTcxNjJEMDEqCkcwMVgzNzUyMDJZOTk3MTYyRDAyKgpHMDFYMzUwMjAzWTk5NzE2MkQwMSoKRzAxWDM0NTIwM1kxMDAyMTYyRDAxKgpHMDFYMjkwMjAzWTEwMDIxNjJEMDEqCkcwMVgyOTIxMDBZMTAwNDU3MEQwMSoKRzU0RDI2KgpHMDFYOTEzODkyWTU4MzQzOEQwMioKRzAxWDkxNTIwMVk1ODIxNjNEMDEqCkcwMVg5MTUyMDFZMzM3MTYzRDAxKgpHMDFYODg1MjAxWTMwNzE2M0QwMSoKRzAxWDY0MDIwMlkzMDcxNjNEMDEqCkcwMVg2MTAyMDJZMzM3MTYzRDAxKgpHMDFYNjEwMjAyWTU4MjE2M0QwMSoKRzAxWDYxMDEwOFk1ODM0MzhEMDEqCkcwMVgxMDYwMjAxWTE0ODcxNjFEMDIqCkcwMVgxMDYwMjAxWTE3NjIxNjFEMDEqCkcwMVgxMjEwMjAxWTE3MjIxNjFEMDIqCkcwMVgxMjEwMjAxWTE1MDIxNjFEMDEqCkcwMVgxMjY1MjAxWTE0NDcxNjFEMDEqCkcwMVgxMjYzMzk2WTE0NDc4MDBEMDEqCkcwMVg1MzM0MDBZMTEwNTY2MkQwMioKRzAxWDUzNTIwMlkxMTA3MTYyRDAxKgpHMDFYNTM1MjAyWTk4MjE2MkQwMSoKRzAxWDYxMDIwMlk5MDcxNjJEMDEqCkcwMVg2MTAyMDJZNTgyMTYzRDAxKgpHMDFYNjI1MjAyWTEyNDcxNjJEMDIqCkcwMVg2MjUyMDJZMTE5NzE2MkQwMSoKRzAxWDUzNTIwMlkxMTA3MTYyRDAxKgpHMDFYMzI0MTU0OFkxMzAxNDk2RDAyKgpHMDFYMzI0MDE5N1kxMzAyMTYxRDAxKgpHMDFYMzMxNTE5N1kxMzAyMTYxRDAxKgpHMDFYMzMzNTE5N1kxMzIyMTYxRDAxKgpHMDFYMzMzNTE5N1kxNTc3MTYxRDAyKgpHMDFYMzMzMzQ5NlkxNTc0ODAwRDAxKgpHMDFYMjM2MjIwMFkxMTc3MjkwRDAyKgpHMDFYMjM2MDE5OFkxMTc3MTYyRDAxKgpHMDFYMjM2MDE5OFkxMjkyMTYyRDAxKgpHMDFYMjA1NTE5OVkxNTk3MTYxRDAxKgpHMDFYMTk4NTE5OVkxNTk3MTYxRDAxKgpHMDFYMTk4MDE5OVkxNjAyMTYxRDAxKgpHMDFYMTk4MDE5OVkxNzE3MTYxRDAxKgpHMDFYMTk4MTIwMFkxNzE4MzEwRDAxKgpHMDFYMTU5MzU5NlkxNzI3MjAwRDAyKgpHMDFYMTU5NTIwMFkxNzI3MTYxRDAxKgpHMDFYMTU5NTIwMFkxOTcyMTYwRDAxKgpHMDFYMTU3NTIwMFkxOTkyMTYwRDAxKgpHMDFYMTU3NTIwMFkyMDk3MTYwRDAxKgpHMDFYMTU3NDgwMFkyMDk1NTAwRDAxKgpHMDFYMzMzNTE5N1kxNDQyMTYxRDAyKgpHMDFYMjUxMDE5OFkxNDQyMTYxRDAxKgpHMDFYMzMzNTE5N1kxMzIyMTYxRDAyKgpHMDFYMzMzNTE5N1kxNDQyMTYxRDAxKgpHMDFYMzMzNTE5N1kxNTc3MTYxRDAxKgpHMDFYMjUxMDE5OFkxNDQyMTYxRDAyKgpHMDFYMjM2MDE5OFkxMjkyMTYyRDAxKgpHMDFYMTU5NTIwMFkxOTcyMTYwRDAyKgpHMDFYMTgyMDIwMFkxOTcyMTYwRDAxKgpHMDFYMTg4MDE5OVkyMDMyMTYwRDAxKgpHMDFYMTk1MDE5OVkyMDMyMTYwRDAxKgpHMDFYMTk4MDE5OVkyMDAyMTYwRDAxKgpHMDFYMTk4MDE5OVkxNzE3MTYxRDAxKgpHMDQgVHJhY2sgRW5kKgoKTTAyKgoKUEsBAhQDFAAAAAAAAAAhAHmf8bVOAwAATgMAABUAAAAAAAAAAAAAAKSBAAAAAERyaWxsX1BUSF9UaHJvdWdoLkRSTFBLAQIUAxQAAAAAAAAAIQDBaGPx/AEAAPwBAAAZAAAAAAAAAAAAAACkgYEDAABEcmlsbF9QVEhfVGhyb3VnaF9WaWEuRFJMUEsBAhQDFAAAAAAAAAAhAHz6WlJAGwAAQBsAABcAAAAAAAAAAAAAAKSBtAUAAEZseWluZ1Byb2JlVGVzdGluZy5qc29uUEsBAhQDFAAAAAAAAAAhAK5D8gXnAgAA5wIAABwAAAAAAAAAAAAAAKSBKSEAAEdlcmJlcl9Cb2FyZE91dGxpbmVMYXllci5HS09QSwECFAMUAAAAAAAAACEAn9DTankIAAB5CAAAFgAAAAAAAAAAAAAApIFKJAAAR2VyYmVyX0JvdHRvbUxheWVyLkdCTFBLAQIUAxQAAAAAAAAAIQCoYBl6VSIAAFUiAAATAAAAAAAAAAAAAACkgfcsAABHZXJiZXJfVG9wTGF5ZXIuR1RMUEsFBgAAAAAGAAYAngEAAH1PAAAAAA=="</script>
+<script id="logic">/* Offline policy. Inputs are only observable columns, history and access rules.
+   The hidden fault used in a training run is never passed to recommend(). */
+const ProbeEngine = (() => {
+  "use strict";
+  const bit = (n) => 1n << BigInt(n);
+  function count(mask) {
+    let n = 0;
+    while (mask) {
+      mask &= mask - 1n;
+      n++;
+    }
+    return n;
+  }
+  function partition(bits, columns) {
+    let groups = bits ? [bits] : [];
+    for (const col of columns) {
+      const next = [];
+      for (const g of groups) {
+        const no = g & col;
+        const yes = g ^ no;
+        if (yes) next.push(yes);
+        if (no) next.push(no);
+      }
+      groups = next;
+    }
+    return groups.sort((a, b) => ((a & -a) < (b & -b) ? -1 : 1));
+  }
+  function recommend(bits, available, exact) {
+    const effective = new Map();
+    for (const [idx, mask] of available) {
+      const left = mask & bits,
+        right = bits ^ left;
+      if (!left || !right) continue;
+      const key = left < right ? left : right;
+      if (!effective.has(key)) effective.set(key, idx);
+    }
+    if (!effective.size) return null;
+    const classes = partition(bits, effective.keys());
+    if (classes.length > exact) {
+      let diff = Infinity,
+        imbalance = Infinity,
+        picked;
+      for (const [mask, idx] of effective) {
+        const n = classes.filter((g) => g & mask).length;
+        const d = Math.abs(classes.length - 2 * n);
+        const h = Math.abs(count(bits) - 2 * count(mask));
+        if (d < diff || (d === diff && h < imbalance)) {
+          picked = idx;
+          diff = d;
+          imbalance = h;
+        }
+      }
+      return { idx: picked, policy: "balanced", worst: null };
+    }
+    const memo = new Map();
+    function solve(subset) {
+      if (memo.has(subset)) return memo.get(subset);
+      let best = null;
+      const seen = new Set();
+      for (const [mask, idx] of effective) {
+        const left = mask & subset,
+          right = subset ^ left;
+        const key = left < right ? left : right;
+        if (!key || seen.has(key)) continue;
+        seen.add(key);
+        const a = solve(left),
+          b = solve(right);
+        const worst = 1 + Math.max(a.worst, b.worst);
+        const cost = count(subset) + a.cost + b.cost;
+        if (!best || worst < best.worst || (worst === best.worst && cost < best.cost)) {
+          best = { idx, worst, cost };
+        }
+      }
+      best ??= { worst: 0, cost: 0 };
+      memo.set(subset, best);
+      return best;
+    }
+    const { idx, worst } = solve(bits);
+    return { idx, policy: "minimax", worst };
+  }
+
+  // Plan on reachable signature classes. The candidate list is never compressed.
+  function recheckPlan(classes, clean, available, uses) {
+    const n = classes.length;
+    if (n < 2) return null;
+    const full = bit(n) - 1n;
+    const compact = (mask) =>
+      classes.reduce((out, group, i) => (group & mask ? out | bit(i) : out), 0n);
+    const fresh = compact(clean);
+    const cuts = new Map();
+    for (const [idx, mask] of available) {
+      const a = compact(mask),
+        b = full ^ a,
+        cut = a < b ? a : b;
+      if (cut && (!cuts.has(cut) || uses[idx] < uses[cuts.get(cut)])) cuts.set(cut, idx);
+    }
+    const memo = new Map();
+    function cost(a, b, mask) {
+      return (
+        1 +
+        Math.max(depth(a & mask, (b & mask) | (a & ~mask)), depth(a & ~mask, (b & ~mask) | (a & mask)))
+      );
+    }
+    function depth(a, b) {
+      const alive = a | b;
+      if (!(alive & (alive - 1n))) return 0;
+      const state = (a << BigInt(n)) | b;
+      if (memo.has(state)) return memo.get(state);
+      let best = Infinity;
+      const seen = new Set();
+      for (const col of cuts.keys()) {
+        const left = alive & col,
+          right = alive ^ left;
+        const k = left < right ? left : right;
+        if (!k || seen.has(k)) continue;
+        seen.add(k);
+        best = Math.min(best, cost(a, b, k));
+      }
+      memo.set(state, best);
+      return best;
+    }
+    const small = n <= 7;
+    let best = null;
+    for (const [mask, idx] of cuts) {
+      const width = small ? cost(fresh, full ^ fresh, mask) : 0;
+      const gap = Math.abs(n - 2 * count(mask));
+      if (
+        !best ||
+        width < best.width ||
+        (width === best.width && (gap < best.gap || (gap === best.gap && uses[idx] < uses[best.idx])))
+      ) {
+        best = { idx, width, gap };
+      }
+    }
+    if (!best) throw Error("无法选择复核测点");
+    return {
+      idx: best.idx,
+      worst: small ? best.width : null,
+      policy: small ? "recheck-minimax" : "recheck-balanced",
+    };
+  }
+
+  function create(model, exact = 12) {
+    const { hypotheses: keys, signature, terminals, tests } = model.matrix;
+    const columns = tests.map((_, i) =>
+      keys.reduce((out, key, j) => (signature[key][i] === "0" ? out | bit(j) : out), 0n),
+    );
+    const all = bit(keys.length) - 1n;
+    const names = (mask) => keys.filter((_, i) => mask & bit(i));
+    function pairIndex(pair) {
+      if (!Array.isArray(pair) || pair.length !== 2) throw Error("测量对格式错误");
+      const i = tests.findIndex(
+        ([a, b]) => (a === pair[0] && b === pair[1]) || (a === pair[1] && b === pair[0]),
+      );
+      if (i < 0) throw Error("需要同网的两个不同可测焊盘");
+      return i;
+    }
+    function valueAt(key, pair) {
+      if (!keys.includes(key)) throw Error("未找到该假设");
+      return signature[key][pairIndex(pair)] === "1" ? "closed" : "open";
+    }
+    function split(remaining, pair, exactKeys = []) {
+      const i = pairIndex(pair);
+      const fresh = new Set(exactKeys);
+      const closed = remaining.filter((key) => fresh.has(key) || signature[key][i] === "1");
+      return { closed, open: remaining.filter((key) => fresh.has(key) || signature[key][i] === "0") };
+    }
+    // Mirror witness.py. A strict single-edge result has at most two blocks.
+    // Directly measured connections are the only positive evidence here.
+    function confirmPartition(bits, history, available) {
+      const parent = new Map(terminals.map((p, i) => [p, i]));
+      const leader = terminals.map((_, i) => i);
+      function root(p) {
+        let i = parent.get(p);
+        while (leader[i] !== i) {
+          leader[i] = leader[leader[i]];
+          i = leader[i];
+        }
+        return i;
+      }
+      function join(a, b) {
+        const i = root(a),
+          j = root(b);
+        if (i === j) return false;
+        leader[j] = i;
+        return true;
+      }
+      const direct = new Set(),
+        opens = [];
+      for (const { pair, value } of history) {
+        if (value === "skip") continue;
+        direct.add(pair);
+        if (value === "closed") join(...pair);
+        else opens.push(pair);
+      }
+      function key(a, b) {
+        const i = root(a),
+          j = root(b);
+        return Math.min(i, j) * terminals.length + Math.max(i, j);
+      }
+      const negative = new Set(opens.map((p) => key(...p)));
+      const known = tests.filter(([a, b]) => root(a) === root(b) || negative.has(key(a, b))).length;
+      const blocks = terminals.length ? 1 + Number(columns.some((c) => c & bits)) : 0;
+      let needOpen = blocks === 2 && !opens.length;
+      const needed = new Set(terminals.map(root)).size - blocks + Number(needOpen);
+      const checks = [];
+      for (const [i, col] of available) {
+        const pair = tests[i];
+        if (!(col & bits) && join(...pair)) checks.push({ pair, value: "closed" });
+        else if (col & bits && needOpen) {
+          checks.push({ pair, value: "open" });
+          needOpen = false;
+        }
+      }
+      if (checks.length > needed) throw Error("终端分组与单开路模型不符");
+      return {
+        total: tests.length,
+        direct: direct.size,
+        known,
+        needed,
+        unavailable: needed - checks.length,
+        checks,
+      };
+    }
+    function analyze(rows = [], blocked = [], recheck = false) {
+      if (!Array.isArray(blocked) || blocked.some((k) => !terminals.includes(k))) {
+        throw Error("禁测列表有未知测点");
+      }
+      if (!Array.isArray(rows) || rows.length > 512) throw Error("最多 512 条读数");
+      let bits = all,
+        clean = all,
+        spent = 0n;
+      const uses = Array(tests.length).fill(0);
+      const equations = [],
+        skipped = new Set(),
+        history = [];
+      rows.forEach((row, n) => {
+        const value = row?.value;
+        const idx = pairIndex(row?.pair);
+        if (value === "skip") skipped.add(idx);
+        else {
+          if (value !== "open" && value !== "closed") throw Error("读数只能是通、断或跳过");
+          const allowed = value === "open" ? columns[idx] : all ^ columns[idx];
+          equations.push({ n: n + 1, allowed });
+          uses[idx]++;
+          spent = (spent & allowed) | (clean & ~allowed);
+          clean &= allowed;
+          bits = recheck ? clean | spent : clean;
+        }
+        history.push({ pair: tests[idx], value, remaining: count(bits) });
+      });
+      const available = new Map();
+      tests.forEach((pair, i) => {
+        if (!skipped.has(i) && !pair.some((x) => blocked.includes(x))) available.set(i, columns[i]);
+      });
+      const groups = partition(bits, columns).map(names);
+      const classes = partition(bits, available.values());
+      const reachable = classes.map(names);
+      const remaining = names(bits);
+      const choice = recheck
+        ? recheckPlan(classes, clean, available, uses)
+        : recommend(bits, available, exact);
+      const exactKeys = names(clean);
+      const exceptions = [];
+      if (recheck)
+        for (const { n, allowed } of equations) {
+          const misses = spent & ~allowed;
+          if (misses) exceptions.push({ row: n, hypotheses: names(misses) });
+        }
+      let state,
+        next = null,
+        conflict = [];
+      if (!bits) {
+        state = "conflict";
+        let core = [...equations];
+        if (!recheck) {
+          const impossible = equations.find((x) => !x.allowed);
+          if (impossible) core = [impossible];
+          else
+            for (const [idx, a] of equations.entries()) {
+              const opposed = equations.slice(idx + 1).find((b) => !(a.allowed & b.allowed));
+              if (opposed) {
+                core = [a, opposed];
+                break;
+              }
+            }
+        }
+        for (const item of [...core].reverse()) {
+          const rest = core.filter((x) => x !== item);
+          let ok = all,
+            near = 0n;
+          for (const { allowed } of rest) {
+            near = (near & allowed) | (ok & ~allowed);
+            ok &= allowed;
+            if (!ok && !near) break;
+          }
+          if (!ok && !(recheck && near)) core = rest;
+        }
+        conflict = core.map((x) => x.n);
+      } else if (choice) {
+        state = "continue";
+        const pair = tests[choice.idx];
+        next = {
+          pair,
+          ...split(remaining, pair, recheck ? exactKeys : []),
+          policy: choice.policy,
+          worst: choice.worst,
+        };
+      } else if (remaining.length === 1) state = "unique";
+      else if (groups.length === 1) state = "indistinguishable";
+      else state = "blocked";
+      return {
+        state,
+        witness:
+          !recheck && (state === "unique" || state === "indistinguishable")
+            ? confirmPartition(bits, history, available)
+            : null,
+        history,
+        remaining,
+        conflict,
+        groups,
+        reachable,
+        next,
+        recheck,
+        exact: exactKeys,
+        additional: count(spent),
+        exceptions,
+      };
+    }
+    function parse(log) {
+      const recheck = log?.schema === "probesplit.log/2" && log?.policy === "one-error";
+      const ordinary = log?.schema === "probesplit.log/1" && log?.policy === undefined;
+      if ((!recheck && !ordinary) || log?.model !== model.model || log?.net !== model.net) {
+        throw Error("记录与板卡、端点顺序或故障清单不符");
+      }
+      if (!Array.isArray(log.readings) || !Array.isArray(log.blocked)) throw Error("记录格式错误");
+      const result = analyze(log.readings, log.blocked, recheck);
+      return {
+        recheck,
+        blocked: [...new Set(log.blocked)],
+        rows: result.history.map(({ pair, value }, i) => {
+          const row = log.readings[i];
+          if (row.source !== undefined && !["simulation", "manual", "import"].includes(row.source))
+            throw Error("未知读数来源");
+          const source = row.source === "simulation" ? "simulation" : "import";
+          if (
+            row.inverted !== undefined &&
+            (typeof row.inverted !== "boolean" ||
+              (row.inverted && (source !== "simulation" || value === "skip")))
+          )
+            throw Error("模拟翻转标识不符");
+          return { pair, value, source, ...(row.inverted ? { inverted: true } : {}) };
+        }),
+      };
+    }
+    return { analyze, split, valueAt, parse, pairIndex };
+  }
+  function decodeLog(text) {
+    // Validate syntax with the platform parser. Then check object member names
+    // before trusting any value. JSON.parse alone silently keeps the final copy.
+    const log = JSON.parse(text);
+    const nesting = [];
+    for (const match of text.matchAll(/"(?:\\.|[^"\\])*"(?:\s*:)?|[{}\[\]]/g)) {
+      const s = match[0];
+      if (s === "{" || s === "[") {
+        if (nesting.length >= 64) throw Error("记录嵌套过深");
+        nesting.push(s === "{" ? new Set() : null);
+      } else if (s === "}" || s === "]") nesting.pop();
+      else if (s.endsWith(":")) {
+        const key = JSON.parse(s.slice(0, -1));
+        const names = nesting.at(-1);
+        if (names.has(key)) throw Error("记录有重复字段，无法判断应使用哪个值");
+        names.add(key);
+      }
+    }
+    return log;
+  }
+  return { create, decodeLog };
+})();
+if (typeof module !== "undefined") module.exports = ProbeEngine;
+
+/* Read a bounded subset of native Gerber archives. Never unpack to disk.
+   PKWARE APPNOTE 4.3.7, 4.3.12, 4.3.16. No ZIP64, data descriptors,
+   encrypted entries, split disks, recursive folders or partial extraction. */
+const FabZip = (() => {
+  "use strict";
+  const names = Object.freeze({
+    top: "Gerber_TopLayer.GTL",
+    bottom: "Gerber_BottomLayer.GBL",
+    outline: "Gerber_BoardOutlineLayer.GKO",
+    pins: "FlyingProbeTesting.json",
+    holes: "Drill_PTH_Through.DRL",
+    vias: "Drill_PTH_Through_Via.DRL",
+  });
+  const optional = new Set([
+    "Gerber_TopSilkscreenLayer.GTO",
+    "Gerber_BottomSilkscreenLayer.GBO",
+    "Gerber_TopSolderMaskLayer.GTS",
+    "Gerber_BottomSolderMaskLayer.GBS",
+    "Gerber_TopPasteMaskLayer.GTP",
+    "Gerber_BottomPasteMaskLayer.GBP",
+    "Gerber_DrillDrawingLayer.GDD",
+    "Gerber_DocumentLayer.GDL",
+    "PCB下单必读.txt",
+  ]);
+  const accepted = new Map(Object.entries(names).map(([key, name]) => [name, key]));
+  const MAX_BYTES = 8 * 1024 * 1024;
+  const MAX_FILE = 2 * 1024 * 1024;
+  const MAX_EXPANDED = 12 * 1024 * 1024;
+  function check(value, message) {
+    if (!value) throw new Error(message);
+  }
+  const lookup = new Uint32Array(256);
+  for (let i = 0; i < 256; i++) {
+    let value = i;
+    for (let j = 0; j < 8; j++) value = (value >>> 1) ^ (value & 1 ? 0xedb88320 : 0);
+    lookup[i] = value;
+  }
+  function crc32(bytes) {
+    let value = 0xffffffff;
+    for (const b of bytes) value = (value >>> 8) ^ lookup[(value ^ b) & 255];
+    return (value ^ 0xffffffff) >>> 0;
+  }
+  function decode(bytes) {
+    try {
+      return new TextDecoder("utf-8", { fatal: true }).decode(bytes);
+    } catch {
+      throw Error("文件编码不符合 UTF-8，未读取。");
+    }
+  }
+  function directory(input) {
+    check(
+      input instanceof Uint8Array && input.length >= 22 && input.length <= MAX_BYTES,
+      "请选择不超过 8 MiB 的原厂 ZIP。",
+    );
+    const view = new DataView(input.buffer, input.byteOffset, input.byteLength);
+    const u16 = (i) => view.getUint16(i, true);
+    const u32 = (i) => view.getUint32(i, true);
+    const end = input.length - 22;
+    check(
+      u32(end) === 0x06054b50 && !u16(end + 20) && !u32(end + 4),
+      "需要原厂单卷 ZIP，不支持注释、额外尾部或截断的文件。",
+    );
+    const count = u16(end + 10);
+    const first = u32(end + 16);
+    check(
+      4 <= count &&
+        count <= 24 &&
+        u16(end + 8) === count &&
+        first > 0 &&
+        first + u32(end + 12) === end,
+      "ZIP 成员数量或目录范围异常。",
+    );
+    const result = new Map();
+    const intervals = [];
+    let pos = first,
+      total = 0;
+    for (let i = 0; i < count; i++) {
+      check(pos + 46 <= end && u32(pos) === 0x02014b50, "ZIP 目录有损坏。");
+      const flags = u16(pos + 8),
+        method = u16(pos + 10),
+        crc = u32(pos + 16);
+      const packed = u32(pos + 20),
+        size = u32(pos + 24),
+        length = u16(pos + 28),
+        start = u32(pos + 42);
+      const more = u16(pos + 30),
+        comment = u16(pos + 32),
+        disk = u16(pos + 34);
+      const attrs = u32(pos + 38);
+      check(
+        (flags & ~0x0800) === 0 &&
+          (method === 0 || method === 8) &&
+          !disk &&
+          !more &&
+          !comment &&
+          !(attrs & 16) &&
+          (attrs >>> 28 === 0 || attrs >>> 28 === 8) &&
+          length >= 1 &&
+          length <= 96 &&
+          pos + 46 + length <= end &&
+          start + 30 + length <= first,
+        "仅支持原厂的平铺目录、普通文件和 Store / Deflate 压缩。",
+      );
+      const bytes = input.subarray(pos + 46, pos + 46 + length);
+      const name = decode(bytes);
+      check(
+        !bytes.includes(0) &&
+          new TextEncoder().encode(name).length === length &&
+          (flags === 0x800 || bytes.every((b) => b < 128)) &&
+          (accepted.has(name) || optional.has(name)),
+        "出现未支持的文件、额外图层或加工孔。请核对是否有内层、挖槽、非金属化孔或打包目录。",
+      );
+      check(!result.has(name), "ZIP 里同名文件出现多次。");
+      total += size;
+      check(
+        size <= MAX_FILE &&
+          total <= MAX_EXPANDED &&
+          (method !== 0 || packed === size) &&
+          (packed > 0 || size === 0),
+        "压缩包长度异常，或单文件超过 2 MiB、解压总量超过 12 MiB。",
+      );
+      const begin = start + 30 + length,
+        stop = begin + packed;
+      check(
+        u32(start) === 0x04034b50 &&
+          flags === u16(start + 6) &&
+          method === u16(start + 8) &&
+          u32(start + 14) === crc &&
+          packed === u32(start + 18) &&
+          size === u32(start + 22) &&
+          length === u16(start + 26) &&
+          !u16(start + 28) &&
+          stop <= first &&
+          bytes.every((b, i) => b === input[start + 30 + i]),
+        "ZIP 目录和文件头不一致。",
+      );
+      intervals.push([start, stop]);
+      result.set(name, { method, crc, size, bytes: input.subarray(begin, stop) });
+      pos += 46 + length;
+    }
+    intervals.sort((a, b) => a[0] - b[0]);
+    check(
+      pos === end &&
+        intervals.at(-1)[1] === first &&
+        intervals.every(([start], i) => start === (i ? intervals[i - 1][1] : 0)),
+      "ZIP 的文件区间有空洞或重叠。",
+    );
+    for (const kind of ["top", "bottom", "outline", "pins"]) {
+      check(
+        result.has(names[kind]),
+        "缺少 " + names[kind] + "。请使用嘉立创 EDA 专业版一键导出的双层制版包。",
+      );
+    }
+    check(!result.has(names.vias) || result.has(names.holes), "缺少完整钻孔表，不能只用过孔分表。");
+    return result;
+  }
+  async function inflate(row) {
+    if (!row.method) return row.bytes;
+    let filter;
+    try {
+      filter = new DecompressionStream("deflate-raw");
+    } catch {
+      throw Error("浏览器缺少 Deflate 解码。可换新版浏览器或在本机用命令行核对。");
+    }
+    // Bound the input to a transform call even when the header understates the
+    // output size. Back pressure stops us early if an inflated chunk is too big.
+    let offset = 0;
+    const stream = new ReadableStream({
+      pull(controller) {
+        if (offset === row.bytes.length) {
+          controller.close();
+          return;
+        }
+        const end = Math.min(offset + 4096, row.bytes.length);
+        controller.enqueue(row.bytes.subarray(offset, end));
+        offset = end;
+      },
+    }).pipeThrough(filter);
+    const reader = stream.getReader(),
+      out = new Uint8Array(row.size);
+    let length = 0;
+    try {
+      while (true) {
+        const { value, done } = await reader.read();
+        if (done) break;
+        if (length + value.length > out.length) throw Error();
+        out.set(value, length);
+        length += value.length;
+      }
+      if (length !== out.length) throw Error();
+    } catch {
+      try {
+        await reader.cancel();
+      } catch {
+        /* Already closed. */
+      }
+      throw Error("解压失败。文件可能损坏，或实际长度和声明不一致。");
+    } finally {
+      reader.releaseLock();
+    }
+    return out;
+  }
+  async function read(input) {
+    const index = directory(input);
+    const text = {},
+      digests = {};
+    for (const [name, row] of index) {
+      const bytes = await inflate(row);
+      check(crc32(bytes) === row.crc, "ZIP 成员的 CRC 不符，不能使用这份文件。");
+      const key = accepted.get(name);
+      if (key) {
+        text[key] = decode(bytes);
+        digests[key] = row.crc.toString(16).padStart(8, "0");
+      }
+    }
+    return { text, digests, count: index.size };
+  }
+  return { names, MAX_BYTES, crc32, directory, read };
+})();
+if (typeof module !== "undefined" && module.exports) module.exports = FabZip;
+
+/* Strict one-click EasyEDA Pro dialect. No silent skipping of drawing commands.
+   Lengths in mm, in the exported top-view coordinate frame. */
+const FabInput = (() => {
+  "use strict";
+  const logParser = typeof module === "undefined" ? ProbeEngine : require("./engine.js");
+  const LIMIT = 2048;
+  const layerNames = {
+    top: ["TOP", "TopLayer"],
+    bottom: ["BOTTOM", "BottomLayer"],
+    outline: ["OUTLINE", "BoardOutlineLayer"],
+  };
+  const regionNames = { top: "顶层", bottom: "底层", outline: "板框" };
+  function check(ok, msg) {
+    if (!ok) throw Error(msg);
+  }
+  function list(text) {
+    check(
+      typeof text === "string" &&
+        text.length > 0 &&
+        text.length <= 2097152 &&
+        !/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/.test(text),
+      "文件为空、过大或含有控制字符。",
+    );
+    const lines = text.split(/\r?\n/).filter((line) => line.length > 0);
+    check(
+      lines.length <= 14000 && lines.every((s) => s.length < 1024),
+      "文件行数或行宽超出支持范围。",
+    );
+    return lines;
+  }
+  const matches = (s, re, msg) => {
+    const m = re.exec(s || "");
+    check(m, msg);
+    return m;
+  };
+  const equal = (a, b) => a[0] === b[0] && a[1] === b[1];
+  function layer(text, role) {
+    const lines = list(text);
+    const note = regionNames[role] + "文件";
+    const frame = role === "outline";
+    const label = matches(lines[0], /^G04 Layer: ([a-zA-Z]+)\*$/, note + "缺少原厂层名。");
+    check(
+      layerNames[role].includes(label[1]) &&
+        lines.filter((s) => s.startsWith("G04 Layer:")).length === 1,
+      note + "和层标识不符。",
+    );
+    let at = 1;
+    const version = matches(
+      lines[at++],
+      /^G04 EasyEDA Pro v(4\.1\.\d+), [\d :\-]+\*$/,
+      note + "需要专业版 4.1 的一键导出。",
+    )[1];
+    while (lines[at]?.startsWith("G04 ")) {
+      const s = lines[at++];
+      check(/^G04 [^*%]+\*$/.test(s), note + "头部格式不支持。");
+    }
+    const header = lines.slice(0, at);
+    const config =
+      "Object Configs: Pad,Via,Track,Text,Image,Dimension,BoardOutline,BoardCutout,CopperFilled,SolidRegion,FPCStiffener,Line,PlaneZone,ComponentProperty,ComponentSilkscreen,TearDrop";
+    for (const entry of [
+      "Scale: 100 percent, Rotated: No, Reflected: No",
+      "Generated by one-click",
+      "Copper Areas: 0",
+      config,
+    ]) {
+      const field = entry.split(":")[0];
+      check(
+        header.includes("G04 " + entry + "*") &&
+          header.filter((s) => s.startsWith("G04 " + field)).length === 1,
+        note + "需要原尺寸一键导出。暂不支持镜像、旋转或铺铜。",
+      );
+    }
+    check(
+      header.filter((s) => s.startsWith("G04 Layer Configs:")).length === 1 &&
+        header.some((s) =>
+          /^G04 Layer Configs: 1,2,3,4,5,6,7,8,9,10,11,13,14,(?:361,)?56\*$/.test(s),
+        ),
+      note + "图层配置和已验证的两层一键导出不符。",
+    );
+    check(
+      lines[at++] === "%FSLAX45Y45*%" && lines[at++] === "%MOMM*%",
+      note + "仅支持毫米、绝对坐标及 4.5 格式。",
+    );
+    const apertures = new Map();
+    while (lines[at]?.startsWith("%ADD")) {
+      const m = matches(
+        lines[at++],
+        /^%ADD([1-9]\d{1,3})([CRO]),(\d{1,3}(?:\.\d{1,5})?)(?:X(\d{1,3}(?:\.\d{1,5})?))?\*%$/,
+        note + "仅支持实心圆、矩形、长圆光圈。",
+      );
+      const w = Number(m[3]),
+        h = Number(m[4] ?? m[3]);
+      check(
+        (m[2] === "C") === (m[4] === undefined) &&
+          !apertures.has(m[1]) &&
+          w > 0 &&
+          h > 0 &&
+          w <= 200 &&
+          h <= 200 &&
+          apertures.size < 512,
+        note + "有无效、重复或带孔的光圈。",
+      );
+      apertures.set(m[1], { shape: m[2], w, h });
+    }
+    check(lines[at++] === "G75*" && lines.at(-1) === "M02*", note + "首尾指令不完整。");
+    const marks = [],
+      seen = new Set();
+    let group = null,
+      current = null,
+      tool = null;
+    for (; at < lines.length - 1; at++) {
+      const line = lines[at];
+      const section = /^G04 (Pad|Via|Track|Rect) (Start|End)\*$/.exec(line);
+      if (section) {
+        const [, name, phase] = section;
+        check(frame === (name === "Rect"), note + "图元区域类型不支持。");
+        if (phase === "Start") {
+          check(!group && !seen.has(name), note + "区域重复或重叠。");
+          group = name;
+          seen.add(name);
+        } else {
+          check(group === name, note + "图元区域未配对。");
+          group = null;
+        }
+        current = null;
+        tool = null;
+        continue;
+      }
+      const pick = /^G54D([1-9]\d{1,3})\*$/.exec(line);
+      if (pick) {
+        tool = apertures.get(pick[1]);
+        check(group && tool, note + "光圈未定义或区域缺失。");
+        current = null;
+        continue;
+      }
+      const m = matches(
+        line,
+        /^G01X(-?\d{1,9})Y(-?\d{1,9})D0([123])\*$/,
+        note + "第 " + (at + 1) + " 条非空指令不支持。仅解析线段与实心焊盘。",
+      );
+      check(tool && group && marks.length < LIMIT, note + "光圈状态无效或图元超过 2,048 个。");
+      const q = [Number(m[1]) / 1e5, Number(m[2]) / 1e5];
+      const draw = group === "Track" || group === "Rect";
+      if (m[3] === "3") {
+        check(!draw && (group !== "Via" || tool.shape === "C"), note + "出现未支持的闪绘图形。");
+        marks.push({ ...tool, group, a: q, b: q });
+      } else {
+        check(draw && tool.shape === "C", note + "线段需使用圆形光圈。");
+        if (m[3] === "1") {
+          check(current && !equal(current, q), note + "出现零长线或缺少线段起点。");
+          marks.push({ ...tool, shape: "L", group, a: current, b: q });
+        }
+      }
+      current = q;
+    }
+    check(!group, note + "图元区域未结束。");
+    return { version, marks };
+  }
+  function rectangle(marks) {
+    const xs = marks.flatMap((m) => [m.a[0], m.b[0]]),
+      ys = marks.flatMap((m) => [m.a[1], m.b[1]]);
+    const sides = new Set();
+    const problem = "只核对单一轴对齐矩形板框。不能忽略铣槽、挖空或额外板框。";
+    check(marks.length === 4 && new Set(xs).size === 2 && new Set(ys).size === 2, problem);
+    for (const [i, m] of marks.entries()) {
+      check(
+        m.group === "Rect" &&
+          equal(m.b, marks[(i + 1) % 4].a) &&
+          (m.a[0] === m.b[0] || m.a[1] === m.b[1]),
+        problem,
+      );
+      sides.add(m.a.join("/"));
+    }
+    check(sides.size === 4, problem);
+    return [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)];
+  }
+  function drill(text, via, version) {
+    if (text === undefined) return [];
+    const lines = list(text);
+    const label = via ? "过孔分表" : "完整钻孔表";
+    check(
+      lines[0] === ";TYPE=PLATED" &&
+        lines[1] === ";Layer: PTH_Through" + (via ? "_Via" : "") &&
+        lines[2]?.startsWith(";EasyEDA Pro Client v" + version + ", ") &&
+        lines[3]?.startsWith(";Gerber Generator version ") &&
+        lines[4] === "M48" &&
+        lines[5] === "METRIC,LZ,0000.00000" &&
+        lines.at(-1) === "M30",
+      label + "需要同版的公制金属化钻孔输出。",
+    );
+    let pos = 6;
+    const bits = new Map();
+    while (lines[pos] !== "%") {
+      if (/^;Hole size \d+ = \d+\.\d+ METRIC$/.test(lines[pos])) pos++;
+      const m = matches(lines[pos++], /^T(\d{2})C(\d{1,3}\.\d{1,5})$/, label + "刀具定义有误。");
+      const d = Number(m[2]);
+      check(Number(m[1]) > 0 && d > 0 && d <= 50 && !bits.has(m[1]), label + "刀具号或孔径有误。");
+      bits.set(m[1], d);
+    }
+    check(lines[++pos] === "G05" && lines[++pos] === "G90", label + "仅支持绝对坐标。");
+    const holes = [];
+    let w = null;
+    for (pos++; pos < lines.length - 1; pos++) {
+      const line = lines[pos];
+      if (/^T\d\d$/.test(line)) {
+        w = bits.get(line.slice(1));
+        check(w, label + "引用未声明刀具。");
+        continue;
+      }
+      const m = matches(
+        line,
+        /^X(-?\d{1,5}\.\d{1,5})Y(-?\d{1,5}\.\d{1,5})(?:G85X(-?\d{1,5}\.\d{1,5})Y(-?\d{1,5}\.\d{1,5}))?$/,
+        label + "只支持显式小数点的圆孔和 G85 直槽孔。",
+      );
+      const a = [Number(m[1]), Number(m[2])],
+        b = m[3] ? [Number(m[3]), Number(m[4])] : a;
+      check(
+        w &&
+          holes.length < 512 &&
+          (!m[3] || (!via && !equal(a, b) && (a[0] === b[0] || a[1] === b[1]))),
+        label + "孔数超过 512、孔型或刀具不支持。",
+      );
+      holes.push({ a, b, w, h: w, shape: "H", group: "PTH" });
+    }
+    return holes;
+  }
+  const fields =
+    "PIN_NO PIN_NAME PIN_X PIN_Y LAYER PIN_TYPE NET_NAME NET_TYPE PAD_SHAPE PAD_SIZEX PAD_SIZEY HOLE_SIZE HOLE_LEN PAD_ANGLE".split(
+      " ",
+    );
+  const validLabel = (v) =>
+    typeof v === "string" &&
+    v.length <= 120 &&
+    v.length > 0 &&
+    v.trim() === v &&
+    !/[\p{Cc}\p{Cf}\p{Cs}\p{Zl}\p{Zp}]/u.test(v);
+  function pins(text) {
+    let doc;
+    try {
+      doc = logParser.decodeLog(text);
+    } catch {
+      throw Error("飞针表不是有效且字段唯一的 JSON。");
+    }
+    const p = doc?.pins;
+    check(
+      doc?.lengthUnit === "mil" &&
+        Array.isArray(doc.remark) &&
+        doc.remark.length <= 1 &&
+        doc.remark.every((note) => note === "fly_line"),
+      "仅支持 mil 飞针表。存在未识别的导出警告或格式。",
+    );
+    check(
+      Array.isArray(p?.fields) &&
+        p.fields.length === fields.length &&
+        fields.every((k) => p.fields.includes(k)) &&
+        Array.isArray(p.rows) &&
+        p.rows.length >= 2 &&
+        p.rows.length <= 1024,
+      "飞针字段或记录数量不支持。",
+    );
+    const map = fields.map((k) => p.fields.indexOf(k)),
+      ids = new Set(),
+      byPlace = new Map(),
+      meta = new Map();
+    const result = [];
+    let repeats = 0;
+    for (const raw of p.rows) {
+      check(Array.isArray(raw) && raw.length === fields.length, "飞针表行宽不符。");
+      const row = map.map((i) => raw[i]);
+      const [no, name, x, y, face, kind, net, category, shape, sx, sy, bore, span, angle] = row;
+      check(
+        Number.isSafeInteger(no) &&
+          no > 0 &&
+          !ids.has(no) &&
+          validLabel(name) &&
+          validLabel(net) &&
+          (category === "" || validLabel(category)) &&
+          ["T", "B"].includes(face) &&
+          ["SMD", "DIP", "TP"].includes(kind) &&
+          ["R", "O", "C"].includes(shape) &&
+          [x, y, sx, sy, bore, span, angle].every(
+            (n) => Number.isFinite(n) && Math.abs(n) < 500000,
+          ) &&
+          sx > 0 &&
+          sy > 0 &&
+          angle % 90 === 0 &&
+          (kind === "DIP" ? bore > 0 && span >= bore : bore === 0 && span === 0),
+        "飞针端点、角度、孔径、网名或序号无效。",
+      );
+      ids.add(no);
+      const key = JSON.stringify([face, x, y]);
+      const sig = JSON.stringify(row.slice(1));
+      if (byPlace.has(key)) {
+        check(kind === "DIP" && byPlace.get(key) === sig, "同面同坐标的飞针记录冲突或重复。");
+        byPlace.set(key, null);
+        repeats++;
+        continue;
+      }
+      byPlace.set(key, sig);
+      const shift = angle % 180 !== 0;
+      const mm = (v) => v * 0.0254;
+      const pin = {
+        name,
+        net,
+        kind,
+        shape,
+        face: face === "T" ? 1 : 2,
+        xy: [mm(x), mm(y)],
+        w: mm(shift ? sy : sx),
+        h: mm(shift ? sx : sy),
+        bore: mm(bore),
+        span: mm(span),
+      };
+      result.push(pin);
+      meta.set(name, (meta.get(name) || 0) + 1);
+    }
+    check(result.length >= 2 && result.length <= 512, "仅支持 2 到 512 个唯一端点。");
+    result.sort((a, b) =>
+      a.name < b.name
+        ? -1
+        : a.name > b.name
+          ? 1
+          : a.face - b.face || a.xy[0] - b.xy[0] || a.xy[1] - b.xy[1],
+    );
+    const seen = new Map();
+    for (const p of result) {
+      const count = (seen.get(p.name) || 0) + 1;
+      seen.set(p.name, count);
+      p.label = p.name + (meta.get(p.name) > 1 ? " [" + count + "]" : "");
+    }
+    check(new Set(result.map((p) => p.label)).size === result.length, "端点显示名不唯一。");
+    return { pins: result, repeats, fly: doc.remark.includes("fly_line") };
+  }
+  function parse(archive) {
+    const { text } = archive;
+    const top = layer(text.top, "top"),
+      bottom = layer(text.bottom, "bottom"),
+      frame = layer(text.outline, "outline");
+    check(
+      top.version === bottom.version && top.version === frame.version,
+      "铜层和板框的导出版本不同。",
+    );
+    const outline = rectangle(frame.marks);
+    const holes = drill(text.holes, false, top.version);
+    const vias = drill(text.vias, true, top.version);
+    const layers = [top.marks, bottom.marks];
+    check(top.marks.length + bottom.marks.length <= LIMIT, "铜图图元过多，目前最多 2,048 个。");
+    const index = pins(text.pins);
+    return {
+      ...index,
+      version: top.version,
+      outline,
+      layers,
+      holes,
+      vias,
+      hasViaList: text.vias !== undefined,
+      fileCount: archive.count,
+      digests: archive.digests,
+    };
+  }
+  return { parse, layer, drill, pins, rectangle, equal };
+})();
+if (typeof module !== "undefined" && module.exports) module.exports = FabInput;
+
+/* Positive copper is a union of convex discs, capsules and axis-aligned
+   rectangles. The pin net names never contribute an edge. See plan/fab.md. */
+const FabGeometry = (() => {
+  "use strict";
+  const EPS = 0.005; // independent inner and outer envelope, in mm
+  const REG = 0.003;
+  const CAP = 120000;
+  class UncertainEnvelope extends Error {}
+  const isUncertain = (error) => error instanceof UncertainEnvelope;
+  const len = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]);
+  const mid = (a, b) => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
+  const near = (a, b) => len(a, b) <= REG;
+  function check(ok, msg) {
+    if (!ok) throw Error(msg);
+  }
+  function unique(rows, match, msg) {
+    let chosen;
+    for (const row of rows)
+      if (match(row)) {
+        check(!chosen, msg);
+        chosen = row;
+      }
+    check(chosen, msg);
+    return chosen;
+  }
+  function pointDistance(point, a, b) {
+    const dx = b[0] - a[0],
+      dy = b[1] - a[1],
+      sq = dx * dx + dy * dy;
+    if (!sq) return len(point, a);
+    const t = Math.max(0, Math.min(1, ((point[0] - a[0]) * dx + (point[1] - a[1]) * dy) / sq));
+    return Math.hypot(point[0] - a[0] - t * dx, point[1] - a[1] - t * dy);
+  }
+  const turn = (a, b, c) => (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0]);
+  function segments(a, b, c, d) {
+    // Strict crossing only. Endpoint and collinear cases use projections.
+    if (turn(a, b, c) * turn(a, b, d) < 0 && turn(c, d, a) * turn(c, d, b) < 0) return 0;
+    return Math.min(
+      pointDistance(a, c, d),
+      pointDistance(b, c, d),
+      pointDistance(c, a, b),
+      pointDistance(d, a, b),
+    );
+  }
+  function rectDistance(p, [x, y, u, v]) {
+    const dx = Math.max(x - p[0], p[0] - u),
+      dy = Math.max(y - p[1], p[1] - v);
+    return dx < 0 && dy < 0 ? Math.max(dx, dy) : Math.hypot(Math.max(0, dx), Math.max(0, dy));
+  }
+  function segmentBox(a, b, box) {
+    const da = rectDistance(a, box),
+      db = rectDistance(b, box);
+    if (da <= 0 || db <= 0) return 0;
+    const [x, y, u, v] = box;
+    const corners = [
+      [x, y],
+      [u, y],
+      [u, v],
+      [x, v],
+    ];
+    let result = Math.min(da, db);
+    for (let i = 0; i < 4; i++)
+      result = Math.min(result, segments(a, b, corners[i], corners[(i + 1) % 4]));
+    return result;
+  }
+  function primitive(m, offset = 0) {
+    const [x, y] = m.a;
+    if (m.shape === "R") {
+      const w = m.w / 2 + offset,
+        h = m.h / 2 + offset;
+      check(w > 0 && h > 0, "矩形宽度小于边界复核要求。");
+      return { box: [x - w, y - h, x + w, y + h], rect: true };
+    }
+    let a = m.a,
+      b = m.b;
+    if (m.shape === "O") {
+      const dx = Math.max(0, m.w - m.h) / 2,
+        dy = Math.max(0, m.h - m.w) / 2;
+      a = [x - dx, y - dy];
+      b = [x + dx, y + dy];
+    }
+    const r = Math.min(m.w, m.h) / 2 + offset;
+    check(r > 0, "铜图宽度小于边界复核要求。");
+    const box = [
+      Math.min(a[0], b[0]) - r,
+      Math.min(a[1], b[1]) - r,
+      Math.max(a[0], b[0]) + r,
+      Math.max(a[1], b[1]) + r,
+    ];
+    return { box, a, b, r, rect: false };
+  }
+  const clearance = (s, p) => (s.rect ? -rectDistance(p, s.box) : s.r - pointDistance(p, s.a, s.b));
+  function intersects(s, t, guard = 0) {
+    const [x, y, u, v] = s.box,
+      [xx, yy, uu, vv] = t.box;
+    if (x > uu + guard || xx > u + guard || y > vv + guard || yy > v + guard) return false;
+    if (s.rect && t.rect) return true;
+    if (s.rect) return segmentBox(t.a, t.b, s.box) <= t.r + guard;
+    if (t.rect) return segmentBox(s.a, s.b, t.box) <= s.r + guard;
+    return segments(s.a, s.b, t.a, t.b) <= s.r + t.r + guard;
+  }
+  class Groups {
+    constructor(n) {
+      this.parent = Array.from({ length: n }, (_, i) => i);
+    }
+    get(i) {
+      while (i !== this.parent[i]) {
+        this.parent[i] = this.parent[this.parent[i]];
+        i = this.parent[i];
+      }
+      return i;
+    }
+    join(i, j) {
+      const a = this.get(i),
+        b = this.get(j);
+      if (a !== b) this.parent[Math.max(a, b)] = Math.min(a, b);
+    }
+  }
+  function register(art, objects, inner, outer) {
+    const pins = [],
+      bridges = [],
+      used = new Set(),
+      checked = new Set();
+    const holes = art.holes.map((h, i) => ({ ...h, centre: mid(h.a, h.b), id: i }));
+    const disks = holes.map((h) => primitive(h));
+    const [x, y, u, v] = art.outline;
+    const pads = objects.filter((m) => m.group === "Pad");
+    const viaPads = objects.filter((m) => m.group === "Via");
+    for (const { box } of outer)
+      check(
+        box[0] >= x && box[1] >= y && box[2] <= u && box[3] <= v,
+        "存在铜图接近或越过板框，不能排除铣切影响。",
+      );
+    for (let i = 0; i < holes.length; i++)
+      for (let j = 0; j < i; j++) {
+        const a = disks[i],
+          b = disks[j];
+        check(segments(a.a, a.b, b.a, b.b) > a.r + b.r + 0.1, "钻孔重叠或间距不足以独立检查孔环。");
+      }
+    function mark(list, side, xy) {
+      const o = unique(
+        list,
+        (m) => m.face === side && near(xy, m.a),
+        "无法在相应板面唯一对齐飞针、焊盘或过孔。请检查导出设置和孔位。",
+      );
+      check(!used.has(o.id), "一个铜面焊盘对应了多个端点。");
+      used.add(o.id);
+      return o;
+    }
+    function bridge(h, top, bottom, via) {
+      check(!checked.has(h.id), "同一钻孔对应多个端点。");
+      // A slot is the convex hull of its two end discs. Both discs,
+      // plus 40 um of surrounding copper, must fit in ONE flash on each face.
+      for (const m of [top, bottom]) {
+        const shape = inner[m.id];
+        for (const p of [h.a, h.b]) {
+          check(
+            clearance(shape, p) >= h.w / 2 + 0.04,
+            "孔环不足或孔位偏移。无法在收缩后的两面铜区内确认完整孔环。",
+          );
+        }
+      }
+      checked.add(h.id);
+      bridges.push({ top: top.id, bottom: bottom.id, hole: h.id, via });
+    }
+    for (const pin of art.pins) {
+      const layer = pin.kind === "DIP" ? [1, 2] : [pin.face];
+      const contact = layer.map((side) => mark(pads, side, pin.xy));
+      for (const o of contact) {
+        check(
+          o.shape === pin.shape && Math.abs(o.w - pin.w) <= REG && Math.abs(o.h - pin.h) <= REG,
+          "有焊盘的形状或尺寸和飞针表不一致。",
+        );
+      }
+      let hole = null;
+      if (pin.kind === "DIP") {
+        const h = unique(
+          holes,
+          (o) =>
+            near(o.centre, pin.xy) &&
+            Math.abs(o.w - pin.bore) <= REG &&
+            Math.abs(o.w + len(o.a, o.b) - pin.span) <= REG,
+          "通孔焊盘和钻孔位置、孔宽或总长度不匹配。",
+        );
+        bridge(h, contact[0], contact[1], false);
+        hole = h.id;
+      } else {
+        check(
+          clearance(inner[contact[0].id], pin.xy) > EPS &&
+            disks.every((d) => clearance(d, pin.xy) < -EPS),
+          "贴片焊盘中心落在钻孔内或接近铜区边缘。",
+        );
+      }
+      pins.push({ ...pin, object: contact[0].id, hole });
+    }
+    const remaining = holes.filter((h) => !checked.has(h.id));
+    if (art.hasViaList)
+      check(art.vias.length === remaining.length, "过孔分表与完整钻孔表的数量不一致。");
+    const viaRows = new Set();
+    for (const h of remaining) {
+      check(len(h.a, h.b) === 0, "没有焊盘对应的金属化槽孔。");
+      if (art.hasViaList) {
+        const row = unique(
+          art.vias,
+          (o) => len(o.a, h.a) === 0 && o.w === h.w,
+          "过孔分表的坐标或孔径与完整钻孔表不符。",
+        );
+        check(!viaRows.has(row), "过孔分表重复引用。");
+        viaRows.add(row);
+      }
+      bridge(h, mark(viaPads, 1, h.a), mark(viaPads, 2, h.a), true);
+    }
+    check(
+      used.size === pads.length + viaPads.length,
+      "存在未登记的焊盘或过孔。核对钻孔表与飞针表，不能缩减端点继续。",
+    );
+    return { pins, bridges };
+  }
+  function group(pins, label) {
+    const assigned = new Map();
+    return pins.map((pin) => {
+      const value = label(pin);
+      if (!assigned.has(value)) assigned.set(value, assigned.size);
+      return assigned.get(value);
+    });
+  }
+  function solve(art) {
+    const objects = [];
+    for (const [side, marks] of art.layers.entries())
+      for (const m of marks) objects.push({ ...m, id: objects.length, face: side + 1 });
+    const n = objects.length;
+    const inner = objects.map((m) => primitive(m, -EPS)),
+      outer = objects.map((m) => primitive(m, EPS));
+    const { pins, bridges } = register(art, objects, inner, outer);
+    const solid = new Groups(n),
+      possible = new Groups(n);
+    const graph = objects.map(() => []);
+    const link = (a, b, hole = null) => {
+      graph[a].push([b, hole]);
+      graph[b].push([a, hole]);
+      solid.join(a, b);
+      possible.join(a, b);
+    };
+    for (const { top, bottom, hole } of bridges) link(top, bottom, hole);
+    const queue = objects.map((o) => o.id).sort((i, j) => outer[i].box[0] - outer[j].box[0]);
+    let compared = 0,
+      fragile = 0;
+    for (let i = 0; i < n; i++) {
+      const a = queue[i];
+      for (let j = i + 1; j < n; j++) {
+        const b = queue[j];
+        if (outer[b].box[0] > outer[a].box[2] + 1e-8) break;
+        if (
+          objects[a].face !== objects[b].face ||
+          outer[b].box[1] > outer[a].box[3] + 1e-8 ||
+          outer[a].box[1] > outer[b].box[3] + 1e-8
+        )
+          continue;
+        check(++compared <= CAP, "候选相交过多。请用本机命令行或人工复核。");
+        if (intersects(inner[a], inner[b], -1e-8)) link(a, b);
+        else if (intersects(outer[a], outer[b], 1e-8)) {
+          possible.join(a, b);
+          fragile++;
+        }
+      }
+    }
+    const narrow = group(pins, (p) => solid.get(p.object)),
+      wide = group(pins, (p) => possible.get(p.object));
+    if (!narrow.every((v, i) => v === wide[i]))
+      throw new UncertainEnvelope(
+        "铜边内缩与外扩 5 µm 时分组不一致，可能存在狭缝或相切。请复查原图。",
+      );
+    return {
+      objects,
+      pins,
+      bridges,
+      holes: art.holes,
+      outline: art.outline,
+      version: art.version,
+      fly: art.fly,
+      repeats: art.repeats,
+      fileCount: art.fileCount,
+      digests: art.digests,
+      classes: narrow,
+      declared: group(pins, (p) => p.net),
+      graph,
+      fragile,
+      compared,
+      roots: objects.map((o) => solid.get(o.id)),
+      hasViaList: art.hasViaList,
+    };
+  }
+  function path(board, a, b) {
+    const root = board.pins[a].object,
+      target = board.pins[b].object;
+    if (board.roots[root] !== board.roots[target]) return null;
+    const parent = new Map([[root, null]]),
+      queue = [root];
+    for (let i = 0; i < queue.length && !parent.has(target); i++) {
+      const v = queue[i];
+      for (const [w, hole] of board.graph[v]) {
+        if (parent.has(w)) continue;
+        parent.set(w, [v, hole]);
+        queue.push(w);
+      }
+    }
+    check(parent.has(target), "铜区连接证据不完整。");
+    const objects = [target],
+      holes = [];
+    while (objects.at(-1) !== root) {
+      const [id, hole] = parent.get(objects.at(-1));
+      objects.push(id);
+      if (hole !== null) holes.push(hole);
+    }
+    return { objects: objects.reverse(), holes: holes.reverse() };
+  }
+  return { EPS, REG, primitive, clearance, intersects, solve, path, isUncertain };
+})();
+if (typeof module !== "undefined" && module.exports) module.exports = FabGeometry;
+
+/* Compare pin equivalence, not group numbers. Geometry-only differences
+   need an actual point on one union and away from the other and both drills. */
+const FabCompare = (() => {
+  "use strict";
+  const G = typeof module === "undefined" ? FabGeometry : require("./fab-geometry.js");
+  const Z = typeof module === "undefined" ? FabZip : require("./fab-zip.js");
+  const A = typeof module === "undefined" ? FabInput : require("./fab-parse.js");
+  function check(ok, msg) {
+    if (!ok) throw Error(msg);
+  }
+  const distance = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]);
+  const unique = (items) => new Set(items).size;
+  const format = (x) => Math.round(x * 1e6) / 1e6;
+  const MAX_EXAMPLES = 48;
+  function pairs(pins, expected, actual, include = true) {
+    const different = { open: [], short: [] };
+    let opens = 0,
+      shorts = 0,
+      original = 0,
+      current = 0;
+    function order(a, b) {
+      return a[0] - b[0] || a[1] - b[1] || a[2] - b[2] || a[3] - b[3];
+    }
+    for (let i = 0; i < pins.length; i++)
+      for (let j = i + 1; j < pins.length; j++) {
+        const before = expected[i] === expected[j];
+        const after = actual[i] === actual[j];
+        if (before) original++;
+        if (after) current++;
+        if (before === after) continue;
+        if (before) opens++;
+        else shorts++;
+        if (!include) continue;
+        const row = different[before ? "open" : "short"];
+        const priority = [
+          Number(pins[i].face !== pins[j].face),
+          format(distance(pins[i].xy, pins[j].xy)),
+          i,
+          j,
+        ];
+        if (row.length < MAX_EXAMPLES || order(priority, row.at(-1)) < 0) {
+          row.push(priority);
+          row.sort(order);
+          if (row.length > MAX_EXAMPLES) row.pop();
+        }
+      }
+    const list = (xs) => xs.map((v) => v.slice(2));
+    return {
+      pairs: (pins.length * (pins.length - 1)) / 2,
+      declaredGroups: unique(expected),
+      actualGroups: unique(actual),
+      declaredClosed: original,
+      actualClosed: current,
+      opens,
+      shorts,
+      open: list(different.open),
+      short: list(different.short),
+    };
+  }
+  function identity(p) {
+    return JSON.stringify([p.name, p.face, p.kind, p.xy, p.shape, p.w, p.h, p.bore, p.span]);
+  }
+  function objectKey(m) {
+    let [a, b] = [m.a, m.b];
+    if (a[0] > b[0] || (a[0] === b[0] && a[1] > b[1])) [a, b] = [b, a];
+    return JSON.stringify([m.face ?? 0, m.shape, m.w, m.h, a, b]);
+  }
+  function deltas(old, now) {
+    const left = new Map(old.map((m) => [objectKey(m), m])),
+      right = new Map(now.map((m) => [objectKey(m), m]));
+    const diff = (a, b) => [...a.entries()].filter(([key]) => !b.has(key)).map(([, m]) => m);
+    return [diff(left, right), diff(right, left)];
+  }
+  function* probes(s) {
+    const ratios = [0.5, 0.25, 0.75, 0.125, 0.875, 0.375, 0.625, 0, 1];
+    if (s.rect) {
+      const [x, y, u, v] = s.box;
+      for (const i of ratios.slice(0, 7))
+        for (const j of ratios.slice(0, 7)) yield [x + (u - x) * i, y + (v - y) * j];
+      return;
+    }
+    const { a, b, r } = s,
+      dx = b[0] - a[0],
+      dy = b[1] - a[1];
+    if (dx === 0 && dy === 0) {
+      yield a;
+      for (const k of [0.5, 0.85])
+        for (let i = 0; i < 16; i++)
+          yield [
+            a[0] + r * k * Math.cos((i * Math.PI) / 8),
+            a[1] + r * k * Math.sin((i * Math.PI) / 8),
+          ];
+      return;
+    }
+    const d = Math.hypot(dx, dy);
+    for (const k of [0, -0.65, 0.65])
+      for (const f of ratios)
+        yield [a[0] + dx * f - (k * r * dy) / d, a[1] + dy * f + (k * r * dx) / d];
+  }
+  function copper(before, after) {
+    const [missing, extra] = deltas(before.objects, after.objects);
+    const [lostHoles, newHoles] = deltas(before.holes, after.holes);
+    const result = {
+      removed: missing.length,
+      added: extra.length,
+      removedHoles: lostHoles.length,
+      addedHoles: newHoles.length,
+      examples: [],
+      limited: false,
+    };
+    const holes = [...before.holes, ...after.holes].map((h) => G.primitive(h, G.EPS));
+    for (const [kind, list, opposite] of [
+      ["missing", missing, after],
+      ["extra", extra, before],
+    ]) {
+      let budget = 1500000,
+        count = 0;
+      const outside = opposite.objects.map((m) => ({ ...G.primitive(m, G.EPS), face: m.face }));
+      for (const mark of list) {
+        if (count >= 8 || budget <= 0) {
+          result.limited = true;
+          break;
+        }
+        const narrow = G.primitive(mark, -G.EPS);
+        const other = outside.filter((s) => s.face === mark.face);
+        for (const candidate of probes(narrow)) {
+          budget -= other.length + holes.length + 1;
+          if (budget < 0) {
+            result.limited = true;
+            break;
+          }
+          const xy = candidate.map(format);
+          if (
+            G.clearance(narrow, xy) <= 1e-6 ||
+            holes.some((h) => G.clearance(h, xy) >= -1e-6) ||
+            other.some((s) => G.clearance(s, xy) >= -1e-6)
+          )
+            continue;
+          result.examples.push({ kind, face: mark.face, object: mark.id, xy });
+          count++;
+          break;
+        }
+      }
+    }
+    return result;
+  }
+  function compare(target, reference = null) {
+    const baseline = reference || target;
+    const pins = target.pins;
+    const local = pairs(pins, target.declared, target.classes);
+    if (reference) {
+      check(
+        JSON.stringify(reference.outline) === JSON.stringify(target.outline),
+        "两份板框不一致，请选坐标系相同的原版。",
+      );
+      check(
+        reference.pins.length === pins.length &&
+          pins.every((p, i) => identity(p) === identity(reference.pins[i])),
+        "参考和待查的端点清单、位置或尺寸不同。不能直接比较，请检查是否选错版本。",
+      );
+      const controls = pairs(reference.pins, reference.declared, reference.classes, false);
+      check(
+        !reference.fly && !controls.shorts && !controls.opens,
+        "参考包有飞线提示或自身通断冲突，不能用作基准。请先单独核对它。",
+      );
+    }
+    const report = reference ? pairs(pins, baseline.declared, target.classes) : local;
+    const declared = pairs(pins, baseline.declared, target.declared, false);
+    const renamed = pins.filter((p, i) => p.net !== baseline.pins[i].net).length;
+    const changes = reference ? copper(baseline, target) : null;
+    const flags = [];
+    if (report.opens || report.shorts) flags.push("connections");
+    if (renamed) flags.push(declared.opens || declared.shorts ? "assignment" : "names");
+    if (local.opens || local.shorts) flags.push("self");
+    if (target.fly) flags.push("fly");
+    if (changes) {
+      if (changes.removedHoles || changes.addedHoles) flags.push("holes");
+      if (changes.examples.length) flags.push("copper");
+      else if (changes.removed || changes.added) flags.push("instructions");
+    }
+    return { target, reference, report, local, declared, renamed, changes, flags };
+  }
+  function trace(board, i, j) {
+    check(
+      Number.isInteger(i) && Number.isInteger(j) && i !== j && board.pins[i] && board.pins[j],
+      "请选两个不同的端点。",
+    );
+    const chain = G.path(board, i, j);
+    if (chain) {
+      // A segment crossing a drilled void is connected around the hole by
+      // its annulus. Include that copper even on a same-layer route.
+      const collars = new Set(),
+        route = new Set(chain.objects);
+      const voids = board.holes.map((h) => G.primitive(h));
+      for (const id of route) {
+        const obj = board.objects[id],
+          shape = G.primitive(obj);
+        for (const bridge of board.bridges) {
+          const pad = obj.face === 1 ? bridge.top : bridge.bottom;
+          if (!route.has(pad) && G.intersects(shape, voids[bridge.hole])) collars.add(pad);
+        }
+      }
+      return {
+        closed: true,
+        red: chain.objects,
+        blue: [],
+        collars: [...collars],
+        holes: chain.holes,
+      };
+    }
+    function island(id) {
+      const root = board.roots[board.pins[id].object];
+      return board.objects.filter((m) => board.roots[m.id] === root).map((m) => m.id);
+    }
+    return { closed: false, red: island(i), blue: island(j), collars: [], holes: [] };
+  }
+  function contextSpan(data, spot) {
+    // Keep the nearest surviving copper in view, including at a long break.
+    const side = spot.kind === "missing" ? data.target : data.reference;
+    let distance = Infinity;
+    for (const obj of side.objects)
+      if (obj.face === spot.face) {
+        distance = Math.min(distance, -G.clearance(G.primitive(obj), spot.xy));
+      }
+    return Math.max(4, distance * 4);
+  }
+  function documentFor(data) {
+    const { target, reference, report, local, renamed, declared, flags, changes } = data;
+    function summarize(board) {
+      return {
+        version: board.version,
+        fly_line: board.fly,
+        files: board.fileCount,
+        crc32: board.digests,
+        count: board.pins.length,
+        combined_duplicates: board.repeats,
+        drills: board.holes.length,
+        vias: board.bridges.filter((b) => b.via).length,
+        via_file: board.hasViaList,
+        outline_mm: board.outline,
+        objects: board.objects.length,
+        uncertain_overlaps: board.fragile,
+      };
+    }
+    return {
+      schema: "probesplit.fabrication/1",
+      physical_test: false,
+      reference_type: reference ? "separate_archive" : "same_archive",
+      purpose: "仅核对飞针表中的端点分组与支持的正片铜层、钻孔文件。不能判定加工合格。",
+      margin_mm: G.EPS,
+      reference: reference ? summarize(reference) : null,
+      target: summarize(target),
+      flags,
+      report,
+      local,
+      renamed,
+      declared,
+      changes,
+      example_limit_per_kind: MAX_EXAMPLES,
+      indices_start: 0,
+      pins: target.pins.map((p, i) => ({
+        label: p.label,
+        x_mm: format(p.xy[0]),
+        y_mm: format(p.xy[1]),
+        face: p.face,
+        kind: p.kind,
+        reference_net: (reference || target).pins[i].net,
+        declared_net: p.net,
+        group: target.classes[i],
+      })),
+    };
+  }
+  async function solve(bytes) {
+    return G.solve(A.parse(await Z.read(bytes)));
+  }
+  async function run(input, baseline = null) {
+    // Selecting a byte-for-byte duplicate adds no independent evidence.
+    if (baseline && input.length === baseline.length && input.every((b, i) => b === baseline[i]))
+      throw Error("两份 ZIP 内容完全相同。移除参考包可做同包核对。");
+    const labeled = async (bytes, role) => {
+      try {
+        return await solve(bytes);
+      } catch (e) {
+        throw Error(role + " · " + e.message);
+      }
+    };
+    const target = await labeled(input, "待查包");
+    if (!baseline) return compare(target);
+    return compare(target, await labeled(baseline, "参考包"));
+  }
+  return { pairs, compare, trace, contextSpan, documentFor, solve, run };
+})();
+if (typeof module !== "undefined" && module.exports) module.exports = FabCompare;
+
+/* Same-face separations in the registered positive copper of an internally
+   consistent ZIP. Ranking only. This does not test a bare board or certify DRC. */
+const FabGap = (() => {
+  "use strict";
+  const G = typeof module === "undefined" ? FabGeometry : require("./fab-geometry.js");
+  const MAX_NETS = 128;
+  const WIDTH = 0.06; // synthetic local stress case, not a production parameter
+  const tiny = 1e-10;
+  const types = ["all", "pads"];
+  const lex = (a, b) => (a < b ? -1 : a > b ? 1 : 0);
+  const clamp = (x, a, b) => Math.max(a, Math.min(x, b));
+  const distance = ([x, y], [u, v]) => Math.hypot(x - u, y - v);
+  function assert(ok, msg) {
+    if (!ok) throw Error(msg);
+  }
+  function project([x, y], a, b) {
+    const vx = b[0] - a[0],
+      vy = b[1] - a[1],
+      norm = vx * vx + vy * vy;
+    if (!norm) return a;
+    const k = clamp(((x - a[0]) * vx + (y - a[1]) * vy) / norm, 0, 1);
+    return [a[0] + k * vx, a[1] + k * vy];
+  }
+  function axis(x, u, t, w) {
+    if (u < t) return [u, t];
+    if (w < x) return [x, w];
+    const middle = (Math.max(x, t) + Math.min(u, w)) / 2;
+    return [middle, middle];
+  }
+  function boxPair([x, y, u, v], [s, t, w, z]) {
+    const [a, b] = axis(x, u, s, w),
+      [c, d] = axis(y, v, t, z);
+    return [
+      [a, c],
+      [b, d],
+    ];
+  }
+  function skeleton(s) {
+    if (!s.rect) return [[s.a, s.b]];
+    const [x, y, u, v] = s.box;
+    const a = [x, y],
+      b = [u, y],
+      c = [u, v],
+      d = [x, v];
+    return [
+      [a, b],
+      [b, c],
+      [c, d],
+      [d, a],
+    ];
+  }
+  function nearestAxes(s, t) {
+    if (s.rect && t.rect) return boxPair(s.box, t.box);
+    let best = Infinity,
+      ends;
+    // For disjoint segments a minimum includes at least one endpoint.
+    // In a parallel tie a midpoint of two closest pairs is equally close.
+    function take(p, q) {
+      const d = distance(p, q);
+      if (d + tiny < best) {
+        best = d;
+        ends = [p, q];
+      } else if (Math.abs(d - best) < tiny && distance(ends[0], p) > tiny) {
+        const mid = (a, b) => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
+        ends = [mid(ends[0], p), mid(ends[1], q)];
+      }
+    }
+    const right = skeleton(t);
+    for (const [a, b] of skeleton(s))
+      for (const [c, d] of right) {
+        take(a, project(a, c, d));
+        take(b, project(b, c, d));
+        take(project(c, a, b), c);
+        take(project(d, a, b), d);
+      }
+    return ends;
+  }
+  function nearest(s, t) {
+    assert(!G.intersects(s, t), "异网正片已经相交，不能按间距排序。");
+    const [a, b] = nearestAxes(s, t);
+    const len = distance(a, b),
+      r = s.r || 0,
+      h = t.r || 0;
+    const gap = len - r - h;
+    assert(Number.isFinite(gap) && gap > tiny, "无法稳定确定异网间距。");
+    const direction = (u, v, k) => [
+      u[0] + ((v[0] - u[0]) * k) / len,
+      u[1] + ((v[1] - u[1]) * k) / len,
+    ];
+    return { distance: gap, p: direction(a, b, r), q: direction(b, a, h) };
+  }
+  function separationBounds([x, y, u, v], [s, t, w, z]) {
+    return Math.max(0, x - w, s - u, y - z, t - v);
+  }
+  function pair(board, shapes, left, right) {
+    let all = null,
+      pads = null;
+    const { objects } = board;
+    for (const i of left)
+      for (const j of right) {
+        const a = objects[i],
+          b = objects[j];
+        if (a.face !== b.face) continue;
+        const pad = a.group === "Pad" && b.group === "Pad";
+        const la = shapes[i],
+          lb = shapes[j];
+        const min = separationBounds(la.box, lb.box);
+        if (all && min >= all.distance && (!pad || (pads && min >= pads.distance))) continue;
+        const found = { ...nearest(la, lb), face: a.face, marks: [i, j] };
+        if (!all || found.distance + tiny < all.distance) all = found;
+        if (pad && (!pads || found.distance + tiny < pads.distance)) pads = found;
+      }
+    return { all, pads };
+  }
+  function clusters(board) {
+    assert(!board.fly, "待查包有飞线提示，请先核对通断或换一份可信原版。");
+    const byRoot = new Map(),
+      byName = new Map();
+    for (const [i, pin] of board.pins.entries()) {
+      const root = board.roots[pin.object],
+        name = pin.net;
+      const g = byName.get(name);
+      assert(
+        (!g || g.root === root) && (!byRoot.has(root) || byRoot.get(root) === name),
+        "待查包内的飞针分组与铜图不符，请先检查通断，或单独打开可信原版。",
+      );
+      byRoot.set(root, name);
+      if (!g) byName.set(name, { name, root, pins: [i], metal: [] });
+      else g.pins.push(i);
+    }
+    assert(byName.size >= 2, "当前只有一个网络，无法比较异网铜区。");
+    assert(byName.size <= MAX_NETS, "间距视图限 128 个网络，通断核对不受此限制。");
+    for (const obj of board.objects) {
+      const group = byName.get(byRoot.get(board.roots[obj.id]));
+      assert(group, "有正片铜区无法稳定归到任何端点，请检查孤立铜或很窄的连接。");
+      group.metal.push(obj.id);
+    }
+    return [...byName.values()].sort((a, b) => lex(a.name, b.name));
+  }
+  function available(board) {
+    try {
+      clusters(board);
+      return "";
+    } catch (e) {
+      return e.message;
+    }
+  }
+  function measure(board) {
+    const nets = clusters(board);
+    const shapes = board.objects.map((m) => G.primitive(m));
+    const rows = [];
+    for (let a = 0; a < nets.length; a++)
+      for (let b = a + 1; b < nets.length; b++) {
+        const result = pair(board, shapes, nets[a].metal, nets[b].metal);
+        rows.push({ id: rows.length, a, b, ...result });
+      }
+    return { nets, rows };
+  }
+  const microns = (d) => Math.floor(d * 1000 + 0.5 + 1e-8);
+  function ranked(plan, kind) {
+    assert(types.includes(kind), "未识别的距离口径。");
+    const rows = plan.rows.filter((r) => r[kind]);
+    return rows.sort(
+      (l, r) => microns(l[kind].distance) - microns(r[kind].distance) || l.id - r.id,
+    );
+  }
+  function summarize(plan, limit, kind = "all") {
+    assert(
+      Number.isSafeInteger(limit) && limit >= 0 && limit <= 1000000,
+      "请输入 0–1,000,000 的整数微米数。",
+    );
+    const sorted = ranked(plan, kind),
+      other = ranked(plan, kind === "all" ? "pads" : "all");
+    const inside = sorted.filter((r) => microns(r[kind].distance) <= limit);
+    const firstOutside = sorted[inside.length] || plan.rows.find((r) => !r[kind]) || null;
+    const k = Math.min(5, sorted.length, other.length);
+    const head = new Set(sorted.slice(0, k).map((r) => r.id));
+    return {
+      kind,
+      limit,
+      k,
+      sorted,
+      inside,
+      firstOutside,
+      shared: other.slice(0, k).filter((row) => head.has(row.id)).length,
+      noFace: plan.rows.length - sorted.length,
+      outside: plan.rows.length - inside.length,
+    };
+  }
+  function merged(plan, report, row) {
+    assert(plan.rows[row.id] === row, "没有选中网络对。");
+    const [a, b] = [plan.nets[row.a], plan.nets[row.b]];
+    // In this explicitly declared thought experiment every original group
+    // stays intact, and just the two selected groups become one.
+    return {
+      detected: report.inside.some((item) => item.id === row.id),
+      different: a.pins.length * b.pins.length,
+      original: plan.nets.length,
+      after: plan.nets.length - 1,
+    };
+  }
+  function bridge(board, plan, row) {
+    return stroke(board, plan, row, "all", WIDTH);
+  }
+  function stroke(board, plan, row, kind, width) {
+    assert(types.includes(kind) && [0.04, WIDTH, 0.12].includes(width), "未定义的对照条件。");
+    assert(plan.rows[row.id] === row && row[kind], "这两网没有同面铜区，不能构造直线。");
+    assert(board.objects.length < 2048, "再加一段会超过 2,048 个图元，本次不模拟。");
+    // Keep the source graph unchanged. On a new list of marks, run the entire
+    // registration and both copper envelopes again, including any third net.
+    const layers = [1, 2].map((face) => board.objects.filter((o) => o.face === face));
+    const s = row[kind];
+    layers[s.face - 1].push({ group: "Track", shape: "L", a: s.p, b: s.q, w: width, h: width });
+    const art = {
+      ...board,
+      layers,
+      vias: board.bridges.filter((x) => x.via).map((x) => board.holes[x.hole]),
+    };
+    const after = G.solve(art);
+    const group = plan.nets.map((n) => after.classes[n.pins[0]]);
+    assert(group[row.a] === group[row.b], "没有观察到预期的跨网连接，不能确认模拟结果。");
+    const touched = group.map((n, i) => (n === group[row.a] ? i : null)).filter((i) => i !== null);
+    assert(new Set(group).size === plan.nets.length - touched.length + 1, "出现多组不相关变化。");
+    const affected = plan.rows.filter((pair) => group[pair.a] === group[pair.b]);
+    const different = affected.reduce(
+      (sum, v) => sum + plan.nets[v.a].pins.length * plan.nets[v.b].pins.length,
+      0,
+    );
+    return { width, id: row.id, touched, different, affected: affected.map((v) => v.id) };
+  }
+  function visibility(report, test) {
+    const ids = new Set(test.affected);
+    return report.inside.filter((row) => ids.has(row.id)).map((row) => row.id);
+  }
+  function firstVisible(plan, report, test) {
+    const distances = test.affected.map((id) => plan.rows[id][report.kind]).filter(Boolean);
+    return distances.length ? Math.min(...distances.map((s) => microns(s.distance))) : null;
+  }
+  function documentFor(board, plan, report, trial = null) {
+    function point(p) {
+      return p.map((n) => Number(n.toFixed(7)));
+    }
+    function info(v) {
+      if (!v) return null;
+      return {
+        layer: v.face,
+        rounded_um: microns(v.distance),
+        distance_mm: Number(v.distance.toFixed(8)),
+        from_mm: point(v.p),
+        to_mm: point(v.q),
+        features: v.marks.map((i) => board.objects[i].group),
+      };
+    }
+    const order = new Map(report.sorted.map((r, i) => [r.id, i + 1]));
+    const result = {
+      schema: "probesplit.net-gap/1",
+      physical_test: false,
+      source: "target_artwork",
+      crc32: board.digests,
+      unit: "mm",
+      top_view: true,
+      net_count: plan.nets.length,
+      meaning: "只按同层几何距离提供排查线索，未验证阻焊、可落针区、遮挡、绝缘与工艺合格性。",
+      filter: report.kind,
+      max_rounded_um: report.limit,
+      inside: report.inside.length,
+      omitted: report.outside,
+      no_same_face: report.noFace,
+      pairs: plan.rows.map((r) => ({
+        index: r.id,
+        rank: order.get(r.id) ?? null,
+        from: plan.nets[r.a].name,
+        to: plan.nets[r.b].name,
+        in_window: !!r[report.kind] && microns(r[report.kind].distance) <= report.limit,
+        all: info(r.all),
+        pads: info(r.pads),
+      })),
+    };
+    if (trial) {
+      result.synthetic = {
+        method: "added_uniform_stroke_on_copy",
+        source_pair: trial.id,
+        from_filter: "all",
+        width_mm: trial.width,
+        changed_pin_pairs: trial.different,
+        joined: trial.touched.map((i) => plan.nets[i].name),
+        affected_pairs: trial.affected,
+        inside_pairs: visibility(report, trial),
+        first_visible_um: firstVisible(plan, report, trial),
+      };
+    }
+    return result;
+  }
+  return {
+    MAX_NETS,
+    WIDTH,
+    nearest,
+    measure,
+    available,
+    microns,
+    ranked,
+    summarize,
+    merged,
+    bridge,
+    stroke,
+    visibility,
+    firstVisible,
+    documentFor,
+  };
+})();
+if (typeof module !== "undefined" && module.exports) module.exports = FabGap;
+
+/* Eight isolation checks on a public 555 fixture. A vector encodes which
+   chosen net pairs change state. No synthetic event is a measured board. */
+const EightChecks = (() => {
+  "use strict";
+  const D = typeof module === "undefined" ? FabGap : require("./fab-gap.js");
+  const G = typeof module === "undefined" ? FabGeometry : require("./fab-geometry.js");
+  const C = typeof module === "undefined" ? FabCompare : require("./fab-compare.js");
+  const LIMIT = 8;
+  const conditions = [
+    { key: "base", kind: "all", width: 0.06, title: "铜边 60 µm" },
+    { key: "thin", kind: "all", width: 0.04, title: "铜边 40 µm" },
+    { key: "wide", kind: "all", width: 0.12, title: "铜边 120 µm" },
+    { key: "pads", kind: "pads", width: 0.06, title: "焊盘 60 µm" },
+    { key: "ideal", kind: null, width: null, title: "只合并两网" },
+  ];
+  function check(truth, msg = "复算数据不完整。") {
+    if (!truth) throw Error(msg);
+  }
+  const bits = (n) => {
+    check(typeof n === "bigint" && n >= 0n);
+    let total = 0;
+    while (n) {
+      n &= n - 1n;
+      total++;
+    }
+    return total;
+  };
+  function columns(events, n) {
+    const masks = Array(n).fill(0n);
+    for (const [i, ev] of events.entries()) {
+      if (!ev.affected) continue;
+      const bit = 1n << BigInt(i);
+      for (const id of ev.affected) {
+        check(Number.isSafeInteger(id) && id >= 0 && id < n);
+        masks[id] |= bit;
+      }
+    }
+    return masks;
+  }
+  function greedy(masks, k) {
+    // Specify ties before looking at any of the variants.
+    const ranked = masks
+      .map((m, i) => ({ m, i, count: bits(m) }))
+      .sort((a, b) => b.count - a.count || a.i - b.i);
+    const chosen = [];
+    let seen = 0n;
+    while (chosen.length < k) {
+      let best = 0,
+        slot = null;
+      for (const r of ranked) {
+        const score = bits(r.m & ~seen);
+        if (score > best) {
+          best = score;
+          slot = r;
+        }
+      }
+      if (!slot) break;
+      seen |= slot.m;
+      chosen.push(slot.i);
+    }
+    return chosen;
+  }
+  function optimize(masks, k) {
+    check(Number.isSafeInteger(k) && k >= 0 && k <= LIMIT && k <= masks.length);
+    let chosen = greedy(masks, k);
+    let best = bits(chosen.reduce((v, i) => v | masks[i], 0n)),
+      visited = 0;
+    const entries = masks.map((m, i) => ({ m, i, g: bits(m) }));
+    function visit(choices, left, score, path) {
+      visited++;
+      check(visited <= 150000, "搜索预算用尽，未验证上限。");
+      if (score > best) {
+        best = score;
+        chosen = path;
+      }
+      if (left <= 0 || !choices.length) return;
+      // At a node, discard a remaining set contained in one already kept.
+      // Valid for a single maximum-coverage value, not for counting optima.
+      const queue = [];
+      for (const e of choices.sort((a, b) => b.g - a.g || a.i - b.i)) {
+        if (e.g && !queue.some((u) => (e.m | u.m) === u.m)) queue.push(e);
+      }
+      for (const [j, q] of queue.entries()) {
+        let bound = score;
+        for (let v = j; v < Math.min(queue.length, j + left); v++) bound += queue[v].g;
+        if (bound <= best) return;
+        const rest = queue.slice(j + 1).map((o) => {
+          const m = o.m & ~q.m;
+          return { m, i: o.i, g: bits(m) };
+        });
+        visit(rest, left - 1, score + q.g, path.concat(q.i));
+      }
+    }
+    visit(entries, k, 0, []);
+    return { budget: k, maximum: best, chosen, visited };
+  }
+  function validate(items, n) {
+    check(
+      Array.isArray(items) &&
+        items.length <= LIMIT &&
+        new Set(items).size === items.length &&
+        Array.from(items).every((i) => Number.isInteger(i) && i >= 0 && i < n),
+      "请用至多八个不同的网对。",
+    );
+  }
+  function score(events, n, selected) {
+    validate(selected, n);
+    let stable = 0,
+      detected = 0,
+      simple = 0,
+      unique = 0;
+    const counts = new Map();
+    const signature = events.map((e) => {
+      if (!e.affected) return null;
+      stable++;
+      const code = selected.reduce((v, id, i) => (e.affected.includes(id) ? v | (1 << i) : v), 0);
+      if (code) {
+        detected++;
+        if (e.affected.length === 1) simple++;
+        counts.set(code, (counts.get(code) || 0) + 1);
+      }
+      return code;
+    });
+    for (const amount of counts.values()) if (amount === 1) unique++;
+    return { stable, detected, simple, patterns: counts.size, unique, signature };
+  }
+  function diff(base, next) {
+    check(base.signature.length === next.signature.length);
+    const gained = [],
+      lost = [];
+    for (const [i, state] of base.signature.entries()) {
+      const after = next.signature[i];
+      check((state === null) === (after === null));
+      if (!state && after) gained.push(i);
+      if (state && !after) lost.push(i);
+    }
+    return { gained, lost };
+  }
+  function swap(items, slot, id, n) {
+    validate(items, n);
+    check(Number.isInteger(slot) && slot >= 0 && slot < items.length);
+    const next = items.map((v, i) => (i === slot ? id : v));
+    validate(next, n);
+    return next;
+  }
+  function replacements(masks, selected, slot) {
+    validate(selected, masks.length);
+    check(Number.isInteger(slot) && slot >= 0 && slot < selected.length);
+    const others = selected.filter((_, i) => i !== slot);
+    const fixed = others.reduce((m, i) => m | masks[i], 0n);
+    return masks.map((m, i) => (others.includes(i) ? null : bits(fixed | m)));
+  }
+
+  // A ninth reading is a follow-up question, never part of the score.
+  // A clean board is also consistent with an all-zero signature.
+  function followup(events, sequence, signature, index) {
+    check(
+      events.length === signature.length &&
+        Number.isInteger(index) &&
+        index >= 0 &&
+        index < events.length,
+    );
+    const code = signature[index];
+    if (code === null) return null;
+    const same = [];
+    const counts = new Uint16Array(sequence.length);
+    for (let i = 0; i < signature.length; i++) {
+      if (signature[i] !== code) continue;
+      same.push(i);
+      for (const id of events[i].affected) counts[id]++;
+    }
+    const clean = code === 0;
+    const size = same.length + Number(clean);
+    let best = 0,
+      pair = null;
+    for (const id of sequence) {
+      const gain = Math.min(counts[id], size - counts[id]);
+      if (gain > best) {
+        pair = id;
+        best = gain;
+      }
+    }
+    const connected = [],
+      open = [];
+    if (pair !== null) {
+      for (const i of same) (events[i].affected.includes(pair) ? connected : open).push(i);
+    }
+    return { same, clean, size, pair, connected, open };
+  }
+
+  // Only display numbers on this public fixture are permitted in a replay URL.
+  // They never identify an uploaded file or include free text from a visitor.
+  function replayKey(sequence, key, index, items) {
+    validate(items, sequence.length);
+    check(
+      items.length === LIMIT &&
+        conditions.some((c) => c.key === key) &&
+        Number.isInteger(index) &&
+        index >= 0 &&
+        index < sequence.length,
+    );
+    return (
+      "#" + key + "-" + (index + 1) + "-" + items.map((id) => sequence.indexOf(id) + 1).join(".")
+    );
+  }
+  function decode(sequence, hash) {
+    if (typeof hash !== "string" || hash.length > 60) return null;
+    const m = /^#([a-z]+)-([1-9]\d{0,2})-([1-9]\d{0,2}(?:\.[1-9]\d{0,2}){7})$/u.exec(hash);
+    if (!m || !conditions.some((c) => c.key === m[1])) return null;
+    const items = m[3].split(".").map((x) => sequence[Number(x) - 1]);
+    if (
+      items.includes(undefined) ||
+      new Set(items).size !== LIMIT ||
+      Number(m[2]) > sequence.length
+    )
+      return null;
+    return { condition: m[1], index: Number(m[2]) - 1, items };
+  }
+  function experiments(board, plan, sequence, condition) {
+    const { kind, width } = condition;
+    return sequence.map((id, index) => {
+      const pair = plan.rows[id];
+      const input = { id, rank: index + 1 };
+      if (!kind) {
+        const { a, b } = pair;
+        return {
+          ...input,
+          touched: [a, b],
+          affected: [id],
+          different: plan.nets[a].pins.length * plan.nets[b].pins.length,
+        };
+      }
+      check(pair[kind]);
+      try {
+        return { ...input, ...D.stroke(board, plan, pair, kind, width) };
+      } catch (e) {
+        if (!G.isUncertain(e)) throw e;
+        return { ...input, uncertain: true };
+      }
+    });
+  }
+  async function study(raw, progress = () => {}) {
+    const board = await C.solve(raw);
+    const plan = D.measure(board);
+    // Keep this experiment constrained to the bundled public 555 fixture.
+    check(board.pins.length === 60 && plan.nets.length === 15 && plan.rows.length === 105);
+    const sequence = D.ranked(plan, "all").map((r) => r.id);
+    const pads = D.ranked(plan, "pads").map((r) => r.id);
+    const n = plan.rows.length;
+    check(sequence.length === n && pads.length === n);
+    const base = experiments(board, plan, sequence, conditions[0]);
+    const masks = columns(base, n);
+    const curve = Array.from({ length: LIMIT + 1 }, (_, i) => optimize(masks, i));
+    const fixed = greedy(masks, LIMIT);
+    check(fixed.length === LIMIT);
+    check(
+      curve.every((r, k) => score(base, n, fixed.slice(0, k)).detected === r.maximum),
+      "这份样板的前缀未达到上限，不能继续展示。",
+    );
+    const preset = { all: sequence.slice(0, LIMIT), pads: pads.slice(0, LIMIT), fixed };
+    const runs = { base };
+    progress(1);
+    for (const [index, config] of conditions.entries()) {
+      if (index === 0) continue;
+      runs[config.key] = experiments(board, plan, sequence, config);
+      progress(index + 1);
+    }
+    return { board, plan, sequence, preset, curve, runs };
+  }
+  return {
+    conditions,
+    LIMIT,
+    columns,
+    greedy,
+    optimize,
+    validate,
+    score,
+    diff,
+    swap,
+    replacements,
+    followup,
+    replayKey,
+    decode,
+    study,
+  };
+})();
+if (typeof module !== "undefined" && module.exports) module.exports = EightChecks;
+</script>
+<script id="task" type="text/plain">/* This worker only consumes the bundled public ZIP. Never receives a URL. */
+self.onmessage = async ({ data }) => {
+  try {
+    const result = await EightChecks.study(data, (phase) => self.postMessage({ phase }));
+    self.postMessage({ result });
+  } catch {
+    self.postMessage({ failed: true });
+  }
+};
+</script>
+<script>/* Top view. Scale the actual strokes in millimetres, not their hit targets.
+   Copper in a connected trace is one witness, not the path taken by current. */
+const FabMap = (() => {
+  "use strict";
+  const NS = "http://www.w3.org/2000/svg";
+  const AMBER = "#ffda79",
+    SKY = "#82dcff",
+    PEACH = "#ffa063";
+  const clamp = (x, l, h) => Math.min(h, Math.max(l, x));
+  const mid = ([x, y, u, v]) => [(x + u) / 2, (y + v) / 2];
+  function add(node, tag, attrs, text) {
+    const child = document.createElementNS(NS, tag);
+    for (const [k, v] of Object.entries(attrs)) child.setAttribute(k, v);
+    if (text !== undefined) child.textContent = text;
+    node.append(child);
+    return child;
+  }
+  function mark(layer, m, color) {
+    if (m.shape === "R") {
+      add(layer, "rect", {
+        x: m.a[0] - m.w / 2,
+        y: m.a[1] - m.h / 2,
+        width: m.w,
+        height: m.h,
+        fill: color,
+      });
+      return;
+    }
+    const { a, b, r } = FabGeometry.primitive(m);
+    if (a[0] === b[0] && a[1] === b[1]) {
+      add(layer, "circle", { cx: a[0], cy: a[1], r, fill: color });
+      return;
+    }
+    add(layer, "line", {
+      x1: a[0],
+      y1: a[1],
+      x2: b[0],
+      y2: b[1],
+      stroke: color,
+      "stroke-width": r * 2,
+      "stroke-linecap": "round",
+    });
+  }
+  function cross(svg, x, y, r) {
+    add(svg, "circle", { cx: x, cy: y, r, stroke: "#3b281d", fill: "none", "stroke-width": 4 });
+    add(svg, "circle", { cx: x, cy: y, r, stroke: PEACH, fill: "none", "stroke-width": 2 });
+    for (const d of [-1, 1]) {
+      const a = d * (r - 3),
+        b = d * (r + 6);
+      add(svg, "path", {
+        d: "M" + x + " " + (y + a) + "V" + (y + b) + " M" + (x + a) + " " + y + "H" + (x + b),
+        stroke: PEACH,
+        "stroke-width": 2,
+        fill: "none",
+      });
+    }
+  }
+  function mount(svg, choose, level) {
+    let model = null,
+      center = null,
+      zoom = 1,
+      scale = 1,
+      drag = null,
+      pins = [],
+      frame = 0;
+    function render() {
+      if (!model || !svg.clientWidth || !svg.clientHeight) return;
+      const { board, trace, pair, spot, face, label } = model;
+      const w = svg.clientWidth,
+        h = svg.clientHeight,
+        small = w < 520;
+      const margin = small ? 12 : 20;
+      const [x, y, u, v] = board.outline;
+      const dx = u - x,
+        dy = v - y;
+      scale = Math.min((w - 2 * margin) / dx, (h - 2 * margin) / dy) * zoom;
+      const limit = (p, m, length, space) => {
+        const move = (length - (space - 2 * margin) / scale) / 2;
+        return move > 0 ? clamp(p, m - move, m + move) : m;
+      };
+      center = [limit(center[0], (x + u) / 2, dx, w), limit(center[1], (y + v) / 2, dy, h)];
+      const ox = w / 2 - center[0] * scale,
+        oy = h / 2 + center[1] * scale;
+      const px = ([a, b]) => [ox + a * scale, oy - b * scale];
+      svg.classList.toggle("move", zoom > 1);
+      svg.setAttribute("viewBox", "0 0 " + w + " " + h);
+      const view = document.createDocumentFragment();
+      const metal = add(view, "g", {
+        transform: "translate(" + ox + " " + oy + ") scale(" + scale + " " + -scale + ")",
+      });
+      add(metal, "rect", {
+        x,
+        y,
+        width: dx,
+        height: dy,
+        fill: "#103c3e",
+        stroke: "#67a293",
+        "stroke-width": 1.35 / scale,
+      });
+      // The ticks indicate the actual exported coordinate system, bottom left origin on the sample.
+      let step = 1;
+      while (step * scale < 20) step *= 2;
+      for (let a = Math.ceil(x / step) * step; a <= u; a += step) {
+        const [left, base] = px([a, y]);
+        if (left < 0 || left > w) continue;
+        add(view, "path", {
+          d: "M" + left + " " + (base + 2) + "v" + ((a / step) % 5 ? 3 : 7),
+          stroke: "#56807c",
+        });
+      }
+      const warm = new Set(trace ? [...trace.red, ...trace.collars] : []),
+        cool = new Set(trace?.blue || []);
+      const visible = (m) => !face || m.face === face;
+      const base = board.objects.filter(visible);
+      // Draw the selected objects last, keeping PTH voids open on both sides.
+      const dim = trace ? ["#83ad99", "#537f98"] : ["#a9cdb4", "#6ab4d5"];
+      for (const side of [2, 1])
+        for (const m of base) if (m.face === side) mark(metal, m, dim[m.face - 1]);
+      for (const m of base)
+        if (warm.has(m.id) || cool.has(m.id)) mark(metal, m, warm.has(m.id) ? AMBER : SKY);
+      for (const m of board.holes) mark(metal, m, "#061d21");
+      if (trace)
+        for (const k of trace.holes) {
+          const hole = board.holes[k];
+          const [cx, cy] = px(hole.a.map((n, i) => (n + hole.b[i]) / 2));
+          add(view, "circle", {
+            cx,
+            cy,
+            r: Math.max(5, (hole.w * scale) / 2 + 4),
+            fill: "none",
+            stroke: "#fff7c5",
+            "stroke-width": 1.4,
+            "stroke-dasharray": "3 2",
+          });
+        }
+      pins = board.pins
+        .map((p, i) => {
+          const [a, b] = px(p.xy);
+          const selected = pair?.indexOf(i) ?? -1;
+          const visible =
+            (face === 0 || p.face === face || p.kind === "DIP") &&
+            a >= 0 &&
+            a <= w &&
+            b >= 0 &&
+            b <= h;
+          return {
+            i,
+            p,
+            a,
+            b,
+            selected,
+            visible,
+            r: Math.max(5, (Math.max(p.w, p.h) * scale) / 2),
+          };
+        })
+        .filter((o) => o.visible);
+      const boundaries = pins.map(({ a, b, r }) => [a - r - 3, b - r - 3, a + r + 3, b + r + 3]);
+      if (spot && (face === 0 || spot.face === face)) {
+        const [a, b] = px(spot.xy);
+        cross(view, a, b, small ? 10 : 14);
+        boundaries.push([a - 18, b - 18, a + 18, b + 18]);
+      }
+      for (const { a, b, r, selected } of pins) {
+        if (selected < 0) continue;
+        const radius = r + 5;
+        const color = selected === 0 || trace.closed ? AMBER : SKY;
+        add(view, "circle", {
+          cx: a,
+          cy: b,
+          r: radius,
+          stroke: color,
+          "stroke-width": 1.7,
+          "stroke-dasharray": "5 3",
+          fill: "none",
+        });
+      }
+      const labels = pins.slice().sort((a, b) => b.selected - a.selected);
+      // Do not paint a caption over a trace. A small opaque rectangle across
+      // a continuous line could itself be mistaken for a missing segment.
+      const avoid = base.map((m) => FabGeometry.primitive(m));
+      const blocksCopper = (x, y, u, v) => {
+        const caption = {
+          rect: true,
+          box: [
+            (x - ox - 2) / scale,
+            (oy - v - 2) / scale,
+            (u - ox + 2) / scale,
+            (oy - y + 2) / scale,
+          ],
+        };
+        return avoid.some((shape) => FabGeometry.intersects(shape, caption));
+      };
+      const font = small ? 12 : 14;
+      for (const { i, a, b, r, selected } of labels) {
+        const main = selected >= 0;
+        if (!main && pins.length > 24) continue;
+        let title = label(i);
+        if (title.length > 10) title = title.slice(0, 7) + "…";
+        const color = main ? (selected === 0 || trace?.closed ? AMBER : SKY) : "#ddf0e3";
+        const width =
+          Array.from(title).reduce((s, c) => s + (c.charCodeAt(0) < 128 ? 0.62 : 1), 0) * font + 12;
+        const height = font + 7,
+          radius = r + (main ? 10 : 5),
+          sx = radius + width / 2,
+          sy = radius + height / 2;
+        let position = null;
+        for (const [da, db] of [
+          [0, -sy],
+          [0, sy],
+          [sx, 0],
+          [-sx, 0],
+          [sx * 0.85, -sy * 0.85],
+          [-sx * 0.85, sy * 0.85],
+          [sx * 0.85, sy * 0.85],
+          [-sx * 0.85, -sy * 0.85],
+        ]) {
+          const x = a + da - width / 2,
+            y = b + db - height / 2,
+            u = x + width,
+            v = y + height;
+          if (
+            x < 2 ||
+            y < 2 ||
+            u > w - 2 ||
+            v > h - 2 ||
+            boundaries.some(([t, m, e, n]) => t < u && e > x && m < v && n > y) ||
+            blocksCopper(x, y, u, v)
+          )
+            continue;
+          position = [x, y, u, v];
+          break;
+        }
+        if (!position) continue;
+        boundaries.push(position);
+        const [left, top] = position;
+        add(view, "rect", {
+          x: left,
+          y: top,
+          width,
+          height,
+          rx: 4,
+          fill: main ? color : "#0b2c30",
+          "fill-opacity": main ? 1 : 0.91,
+        });
+        add(
+          view,
+          "text",
+          {
+            x: left + width / 2,
+            y: top + height / 2 + font * 0.33,
+            fill: main ? "#09272c" : color,
+            "text-anchor": "middle",
+            "font-size": font,
+          },
+          title,
+        );
+      }
+      svg.replaceChildren(view);
+      level(zoom);
+    }
+    function schedule() {
+      if (!frame)
+        frame = requestAnimationFrame(() => {
+          frame = 0;
+          render();
+        });
+    }
+    function home() {
+      if (!model) return;
+      center = mid(model.board.outline);
+      zoom = 1;
+      render();
+    }
+    function set(data, keep = false) {
+      model = data;
+      drag = null;
+      if (!model) {
+        center = null;
+        pins = [];
+        svg.replaceChildren();
+        return;
+      }
+      if (!keep || !center) home();
+      else render();
+    }
+    function locate() {
+      if (!model) return;
+      const { spot, board, pair } = model;
+      const [x, y, u, v] = board.outline;
+      if (spot) {
+        center = spot.xy.slice();
+        zoom = clamp(Math.min(u - x, v - y) / model.span, 1, 24);
+      } else if (pair) {
+        const [[a, b], [c, d]] = pair.map((i) => board.pins[i].xy);
+        center = [(a + c) / 2, (b + d) / 2];
+        zoom = clamp(
+          Math.min((u - x) / (Math.abs(a - c) + 4), (v - y) / (Math.abs(b - d) + 4)),
+          1.05,
+          24,
+        );
+      }
+      render();
+    }
+    svg.addEventListener("pointerdown", (e) => {
+      if (!model || !e.isPrimary || e.button !== 0) return;
+      drag = {
+        px: e.clientX,
+        py: e.clientY,
+        center: center.slice(),
+        id: e.pointerId,
+        moved: false,
+      };
+      svg.setPointerCapture(e.pointerId);
+    });
+    svg.addEventListener("pointermove", (e) => {
+      if (!drag || drag.id !== e.pointerId) return;
+      const dx = e.clientX - drag.px,
+        dy = e.clientY - drag.py;
+      if (Math.hypot(dx, dy) > 5) drag.moved = true;
+      if (!drag.moved || zoom === 1) return;
+      center = [drag.center[0] - dx / scale, drag.center[1] + dy / scale];
+      schedule();
+    });
+    svg.addEventListener("pointerup", (e) => {
+      if (!drag || drag.id !== e.pointerId) return;
+      const moved = drag.moved;
+      drag = null;
+      if (moved) return;
+      const rect = svg.getBoundingClientRect();
+      const a = e.clientX - rect.left,
+        b = e.clientY - rect.top;
+      const nearest = pins
+        .map((p) => ({ ...p, d: Math.hypot(p.a - a, p.b - b) }))
+        .filter((p) => p.d <= Math.max(13, p.r + 4))
+        .sort((s, t) => s.d - t.d);
+      if (nearest.length) choose(nearest[0].i);
+    });
+    svg.addEventListener("pointercancel", () => {
+      drag = null;
+    });
+    new ResizeObserver(schedule).observe(svg);
+    return {
+      set,
+      home,
+      locate,
+      zoom: (factor) => {
+        zoom = clamp(zoom * factor, 1, 24);
+        render();
+      },
+    };
+  }
+  return { mount, mark, add, cross, AMBER, SKY, PEACH };
+})();
+</script>
+<script>/* A dimensioned same-face detail. In a stroke experiment draw all copper
+   even when the endpoints were chosen from pads alone. */
+const FabGapMap = (() => {
+  "use strict";
+  const M = FabMap;
+  const size = (s) => String(FabGap.microns(s.distance));
+  const center = (p, q) => p.map((n, i) => (n + q[i]) / 2);
+  const clamp = (n, m, z) => Math.max(m, Math.min(n, z));
+  const bridgeColor = "#ff7766";
+  function dimension(view, w, h, [x, y], [u, v], label, simulated) {
+    const add = M.add;
+    const d = Math.hypot(x - u, y - v),
+      a = (x + u) / 2,
+      b = (y + v) / 2;
+    if (d < 13) {
+      M.cross(view, a, b, 11);
+      return;
+    }
+    const guide = { x1: x, y1: y, x2: u, y2: v };
+    if (!simulated) {
+      add(view, "line", { ...guide, stroke: "#10272b", "stroke-width": 4 });
+      add(view, "line", {
+        ...guide,
+        stroke: "#fffdec",
+        "stroke-width": 1.7,
+        "stroke-dasharray": "5 3",
+      });
+    }
+    for (const [cx, cy] of [
+      [x, y],
+      [u, v],
+    ]) {
+      add(view, "circle", { cx, cy, r: 5, fill: "#09272c", stroke: "#fff", "stroke-width": 1.5 });
+      add(view, "circle", { cx, cy, r: 1.85, fill: simulated ? bridgeColor : "#fff" });
+    }
+    // Offset the ruler label so the two edge markers remain distinguishable.
+    let dx = (v - y) / d,
+      dy = (x - u) / d;
+    if (dy > 0) {
+      dx = -dx;
+      dy = -dy;
+    }
+    const half = label.length * 4.65 + 11,
+      offset = 35 + Math.abs(dx) * half;
+    const limits = (sign) => [
+      clamp(a + dx * offset * sign, half + 4, w - half - 4),
+      clamp(b + dy * offset * sign, 16, h - 16),
+    ];
+    for (const sign of [1, -1]) {
+      const [cx, cy] = limits(sign);
+      if (Math.abs((cx - a) * dx + (cy - b) * dy) < Math.abs(dx) * half + Math.abs(dy) * 13 + 6)
+        continue;
+      add(view, "line", {
+        x1: a,
+        y1: b,
+        x2: cx,
+        y2: cy,
+        stroke: "#e5f8ef",
+        "stroke-width": 1,
+        "stroke-dasharray": "2 3",
+      });
+      add(view, "rect", {
+        x: cx - half,
+        y: cy - 13,
+        width: half * 2,
+        height: 26,
+        rx: 5,
+        fill: "#062125",
+        stroke: "#83af9d",
+        "stroke-width": 1,
+      });
+      add(
+        view,
+        "text",
+        { x: cx, y: cy + 5, fill: "#fff", "text-anchor": "middle", "font-size": 15 },
+        label,
+      );
+      break;
+    }
+  }
+  function draw(svg, board, plan, row, kind, trial, zoom) {
+    const w = svg.clientWidth,
+      h = svg.clientHeight;
+    if (!w || !h) return "";
+    const s = row[kind];
+    const view = document.createDocumentFragment();
+    svg.setAttribute("viewBox", "0 0 " + w + " " + h);
+    const add = M.add;
+    if (!s) {
+      add(
+        view,
+        "text",
+        { x: w / 2, y: h / 2, "text-anchor": "middle", fill: "#c0e6da" },
+        kind === "pads" ? "没有同层焊盘对" : "没有同层铜区",
+      );
+      svg.replaceChildren(view);
+      return "";
+    }
+    const [x, y, u, v] = board.outline;
+    const whole = Math.min((w - 32) / (u - x), (h - 32) / (v - y));
+    const near = Math.max(whole, Math.min(w, h) / Math.max(1.4, s.distance * 2.6));
+    // At every zoom level both edge coordinates must fit on the screen.
+    const max = Math.min(
+      (w - 40) / Math.abs(s.p[0] - s.q[0]),
+      (h - 40) / Math.abs(s.p[1] - s.q[1]),
+      4000,
+    );
+    const scale = zoom === 0 ? whole : Math.max(whole, Math.min(near * zoom, max));
+    const [cx, cy] = scale === whole ? center([x, y], [u, v]) : center(s.p, s.q);
+    const ox = w / 2 - cx * scale,
+      oy = h / 2 + cy * scale;
+    const px = ([a, b]) => [ox + a * scale, oy - b * scale];
+    const metal = add(view, "g", {
+      transform: "translate(" + ox + " " + oy + ") scale(" + scale + " " + -scale + ")",
+    });
+    add(metal, "rect", {
+      x,
+      y,
+      width: u - x,
+      height: v - y,
+      fill: "#103c3e",
+      stroke: "#67a293",
+      "stroke-width": 1.1 / scale,
+    });
+    const dim = "#54897f",
+      other = "#ffad85";
+    const visible = (m) => m.face === s.face;
+    const focus = (m) => !!trial || kind === "all" || m.group === "Pad";
+    for (const m of board.objects) if (visible(m)) M.mark(metal, m, focus(m) ? dim : "#295655");
+    const extra = (trial?.touched || []).filter((i) => i !== row.a && i !== row.b);
+    for (const i of [...extra, row.a, row.b]) {
+      const color = i === row.a ? M.AMBER : i === row.b ? M.SKY : other;
+      for (const id of plan.nets[i].metal) {
+        const m = board.objects[id];
+        if (visible(m) && focus(m)) M.mark(metal, m, color);
+      }
+    }
+    if (trial)
+      M.mark(metal, { shape: "L", a: s.p, b: s.q, w: trial.width, h: trial.width }, bridgeColor);
+    for (const hole of board.holes) M.mark(metal, hole, "#061d21");
+    dimension(view, w, h, px(s.p), px(s.q), size(s) + " µm", !!trial);
+    const magnitude = 10 ** Math.floor(Math.log10(75 / scale));
+    const mm = [5, 2, 1].find((k) => k * magnitude * scale <= 75) * magnitude;
+    const length = mm * scale,
+      mark = mm >= 1 ? Number(mm.toFixed(3)) + " mm" : Number((mm * 1000).toFixed(2)) + " µm";
+    const rule = add(view, "g", { transform: "translate(9 " + (h - 31) + ")" });
+    add(rule, "rect", {
+      x: 0,
+      y: 0,
+      width: Math.max(66, length + 18),
+      height: 29,
+      rx: 4,
+      fill: "#052025",
+      opacity: 0.94,
+    });
+    add(rule, "path", {
+      d: "M9 17v5h" + length + "v-5",
+      fill: "none",
+      stroke: "#cbe5de",
+      "stroke-width": 1.5,
+    });
+    add(rule, "text", { x: 9, y: 13, fill: "#d5efe9", "font-size": 12 }, mark);
+    svg.replaceChildren(view);
+    return { scale, whole, max };
+  }
+  return { draw };
+})();
+</script>
+<script>/* All replay addresses contain only public net-pair ranks and a condition. */
+(() => {
+  "use strict";
+  const E = EightChecks,
+    D = FabGap;
+  const $ = (id) => document.getElementById(id);
+  const put = (id, value) => {
+    $(id).textContent = value;
+  };
+  const hide = (id, hidden = true) => {
+    $(id).hidden = hidden;
+  };
+  const toggle = (b, on) => b.setAttribute("aria-pressed", String(!!on));
+  const el = (name, txt, cls = "") => {
+    const n = document.createElement(name);
+    n.className = cls;
+    n.textContent = txt;
+    return n;
+  };
+  const button = (txt, fn, cls = "") => {
+    const b = el("button", txt, cls);
+    b.onclick = fn;
+    return b;
+  };
+  const pad = (i) => String(i).padStart(2, "0");
+  const match = (a, b) => a.length === b.length && a.every((v, i) => v === b[i]);
+  const plus = (n) => (n > 0 ? "+" + n : String(n));
+  const labels = {
+    gained: "新发现",
+    lost: "新漏掉",
+    missed: "全漏项",
+    unsure: "不计分",
+    every: "全部",
+  };
+  let data, plan, order, preset, columns, config, events, base, score, delta;
+  let selected = [],
+    slot = 0,
+    trial = 8,
+    revealed = false,
+    detail = true,
+    wire = true,
+    guess = "";
+  let category = "every",
+    indices = [],
+    filters = {},
+    memory = [],
+    bridgeWorker,
+    watchdog;
+  const rank = (id) => order.indexOf(id) + 1;
+  const pair = (id) => {
+    const r = plan.rows[id];
+    return plan.nets[r.a].name + " ↔ " + plan.nets[r.b].name;
+  };
+  const edge = (id) => D.microns(plan.rows[id].all.distance) + " µm";
+  const href = () => E.replayKey(order, config.key, trial, selected);
+  const publicUrl = () => "https://qin-z-x.github.io/ProbeSplit/eight.html" + href();
+  const changed = (a, b) => E.diff(a, b);
+  const chosenIndices = (code) =>
+    selected.map((v, i) => (code & (1 << i) ? i + 1 : null)).filter(Boolean);
+  function prepare(key) {
+    config = E.conditions.find((c) => c.key === key);
+    events = data.runs[key];
+    columns = E.columns(events, order.length);
+    base = E.score(events, order.length, preset.all);
+  }
+  function begin() {
+    revealed = false;
+    selected = preset.all.slice();
+    prepare("base");
+    memory = [];
+    guess = "";
+    slot = 0;
+    trial = 8;
+    detail = wire = true;
+    hide("reveal");
+    hide("restart");
+    hide("opening", false);
+    hide("steps");
+    hide("introChoices", false);
+    $("firstDock").append($("figure"));
+    $("principle").open = false;
+    $("ninth").open = false;
+    put("fullCount", order.length);
+    put("initialScore", base.detected + " / " + base.stable);
+    for (const [name, id] of [
+      ["out", order[0]],
+      ["in", order[8]],
+    ]) {
+      put(name === "out" ? "outgoing" : "incoming", pair(id));
+      put(name + "Length", edge(id));
+    }
+    put(
+      "caution",
+      "默认在原图副本上一次加一条 60 µm 宽的线。" +
+        order.length +
+        " 次里有 " +
+        (order.length - base.stable) +
+        " 次边界不稳定，不计分。未实物电测。",
+    );
+    illustrate();
+  }
+  function renderImage() {
+    if (!data) return;
+    const event = events[trial],
+      row = plan.rows[event.id];
+    if (!config.kind) return;
+    FabGapMap.draw(
+      $("board"),
+      data.board,
+      plan,
+      row,
+      config.kind,
+      wire && event.affected ? event : null,
+      detail ? 1 : 0,
+    );
+  }
+  function illustrate() {
+    const ev = events[trial],
+      row = plan.rows[ev.id],
+      s = row[config.kind];
+    const meaningful = !!(s && ev.affected);
+    toggle($("case1"), trial === 0);
+    toggle($("case9"), trial === 8);
+    put("caseTag", "#" + pad(trial + 1));
+    put("caseName", pair(ev.id));
+    hide("board", !s);
+    hide("abstract", !!s);
+    hide("zoom", !s);
+    hide("wire", !meaningful);
+    put("wire", wire ? "隐去红线" : "显示红线");
+    put("zoom", detail ? "看全板" : "看近处");
+    const a = plan.nets[row.a].name,
+      b = plan.nets[row.b].name;
+    if (s) {
+      const face = s.face === 1 ? "顶面" : "底面";
+      let extra = "";
+      if (meaningful && wire)
+        extra = ev.touched
+          .filter((i) => i !== row.a && i !== row.b)
+          .map((i) => plan.nets[i].name)
+          .join("、");
+      put("mapNames", face + " · 黄 " + a + "　蓝 " + b + (extra ? "　橙 " + extra : ""));
+      put("abstract", "");
+      $("board").setAttribute(
+        "aria-label",
+        face +
+          "，" +
+          pair(ev.id) +
+          "，边距 " +
+          D.microns(s.distance) +
+          " 微米。" +
+          (wire && meaningful ? "模拟线宽 " + D.microns(ev.width) + " 微米。" : "未显示加线。"),
+      );
+    } else {
+      $("abstract").replaceChildren(el("span", a), el("strong", "＋"), el("span", b));
+      put("mapNames", "抽象合并两张网 · 不采用几何直线");
+    }
+    renderImage();
+    if (!revealed) {
+      put("verdict", "第 " + (trial + 1) + " 对 · 相距 " + edge(ev.id));
+      put(
+        "explain",
+        "红线是假设多出来的铜。每次都从原图开始，只加一条。可以切换两对网，看看线从哪里经过。",
+      );
+      return;
+    }
+    const code = score.signature[trial],
+      old = base.signature[trial];
+    const evidence =
+      code === null
+        ? "两种边界的通断分组不一致"
+        : code
+          ? "第 " + chosenIndices(code).join("、") + " 笔能发现"
+          : "八笔全都看不出变化";
+    const lead =
+      code === null
+        ? "不计分"
+        : code && !old
+          ? "新发现"
+          : !code && old
+            ? "新漏掉"
+            : code
+              ? "两份名单都发现"
+              : "两份名单都漏掉";
+    put("verdict", lead + " · " + evidence);
+    if (code === null) {
+      put(
+        "explain",
+        "把铜边分别内缩和外扩 5 µm 后结论不同。保留原图位置，不画未经确认的线，也不计入分母。",
+      );
+      return;
+    }
+    const other = ev.touched
+      .filter((i) => i !== row.a && i !== row.b)
+      .map((i) => plan.nets[i].name);
+    const impact = other.length ? "还连到 " + other.join("、") + "。" : "只连到这两张网。";
+    const occurrences = score.signature.filter((q) => q === code).length;
+    const comparison = code
+      ? "本组有 " + occurrences + " 道题给出相同的八笔读数。"
+      : "这次和没有短接时的读数相同。";
+    put("explain", impact + ev.different + " 对端点通断变化。" + comparison);
+  }
+  function viewCase(index) {
+    if (!Number.isInteger(index) || index < 0 || index >= order.length) return;
+    trial = index;
+    detail = wire = true;
+    if (revealed) {
+      showSlots();
+      showNumbers();
+      remember();
+    }
+    illustrate();
+  }
+  function showResult() {
+    const gained = delta.gained.length,
+      lost = delta.lost.length;
+    const limit = data.curve[E.LIMIT].maximum;
+    const intro = match(selected, preset.all);
+    const isBase = config.key === "base";
+    const reached = isBase && score.detected === limit;
+    const label = "相对铜边前八";
+    const actual = Math.sign(score.detected - base.detected);
+    const correct = { more: 1, same: 0, less: -1 };
+    let tag = guess ? (correct[guess] === actual ? "猜中了" : "再看这两个例子") + "　/　" : "";
+    put("source", tag + config.title + "　·　" + label);
+    let title;
+    if (intro) title = "从八对最近的网开始";
+    else if (!gained && !lost) title = "两份清单发现了同一批短接";
+    else
+      title = "新发现 " + gained + " 次，" + (lost ? "也漏了 " + lost + " 次" : "没丢掉原来的发现");
+    put("resultTitle", title);
+    const change = score.detected - base.detected;
+    const compare = intro
+      ? "点一笔换对，看看成绩和漏项怎么变。"
+      : change === 0
+        ? "总数相同。"
+        : "从 " +
+          base.detected +
+          " 次变为 " +
+          score.detected +
+          " 次，净变化 " +
+          plus(change) +
+          "。";
+    const second = reached
+      ? "已到默认题库的八笔上限。"
+      : isBase
+        ? "点下方题号可以逐条查对。"
+        : "试验条件改变了，八笔保持不变。";
+    const swapped = match(selected, E.swap(preset.all, 0, order[8], order.length));
+    const summary = swapped ? "用 " + pair(order[8]) + " 换掉 " + pair(order[0]) + "。" : "";
+    put("resultNote", summary + compare + second);
+    put("compared", "本次发现 / 可判定");
+    put("found", score.detected);
+    put("total", " / " + score.stable);
+    put(
+      "unseen",
+      "漏掉 " +
+        (score.stable - score.detected) +
+        " 次　不计 " +
+        (order.length - score.stable) +
+        " 次",
+    );
+    put(
+      "pattern",
+      score.detected +
+        " 次发现中有 " +
+        score.patterns +
+        " 种不同读数，其中 " +
+        score.unique +
+        " 种在本组只出现一次。发现短接仍可能定位不到具体位置。",
+    );
+    put(
+      "caution",
+      "题号固定按全部铜边排序。新发现、新漏掉均相对同条件下的「铜边前八」。模拟长线可能同时连入其他网，题库分数不能解释成真实检出率。未实物电测。",
+    );
+  }
+  function showSlots() {
+    const code = score.signature[trial];
+    const nodes = selected.map((id, i) => {
+      const active = !!(code & (1 << i));
+      const b = button("", () => pickSlot(i, true), "slot" + (active ? " lit" : ""));
+      const mark = active ? "发现" : code === null ? "待定" : "断开";
+      b.setAttribute("aria-label", "第 " + (i + 1) + " 笔 " + pair(id) + "，" + mark);
+      b.append(el("span", pad(i + 1)), el("strong", pair(id)), el("small", mark));
+      toggle(b, i === slot);
+      return b;
+    });
+    $("slots").replaceChildren(...nodes);
+    $("undo").disabled = !memory.length;
+    document
+      .querySelectorAll("[data-preset]")
+      .forEach((b) => toggle(b, match(preset[b.dataset.preset], selected)));
+  }
+  function preview() {
+    if (!$("choice").value) {
+      $("apply").disabled = true;
+      put("preview", "选好下一对后显示预计变化。");
+      return;
+    }
+    const id = Number($("choice").value);
+    const next = E.swap(selected, slot, id, order.length);
+    const result = E.score(events, order.length, next);
+    const delta = changed(score, result);
+    $("apply").disabled = id === selected[slot];
+    put(
+      "preview",
+      id === selected[slot]
+        ? "这对网已在当前行。"
+        : "若换这一笔，预计 " +
+            result.detected +
+            " 次。新发现 " +
+            delta.gained.length +
+            "，新漏掉 " +
+            delta.lost.length +
+            "。",
+    );
+  }
+  function loadChoices(suggest) {
+    put("slotTitle", "替换第 " + (slot + 1) + " 笔");
+    const choices = order.filter((id) => !selected.includes(id));
+    const old = $("choice").value;
+    const items = choices.map(
+      (id) => new Option("#" + pad(rank(id)) + "   " + pair(id) + "   ·  " + edge(id), String(id)),
+    );
+    $("choice").replaceChildren(new Option("选择另一对网…", ""), ...items);
+    if (suggest) {
+      const totals = E.replacements(columns, selected, slot);
+      const preferred = choices.reduce(
+        (best, id) => (totals[id] > totals[best] ? id : best),
+        choices[0],
+      );
+      $("choice").value = String(preferred);
+    } else if (old && choices.includes(Number(old))) $("choice").value = old;
+    preview();
+  }
+  function pickSlot(i, focus) {
+    slot = i;
+    showSlots();
+    loadChoices(false);
+    if (focus) $("slots").children[i].focus({ preventScroll: true });
+  }
+  function showNumbers() {
+    showFollowup();
+    const items = indices.map((i) => {
+      const code = score.signature[i],
+        was = base.signature[i];
+      const type =
+        code === null
+          ? "uncertain"
+          : code && !was
+            ? "gain"
+            : !code && was
+              ? "loss"
+              : code
+                ? "detected"
+                : "miss";
+      const b = button(
+        pad(i + 1),
+        () => {
+          viewCase(i);
+          $("numbers").querySelector('[aria-pressed="true"]').focus({ preventScroll: true });
+        },
+        "number " + type,
+      );
+      b.title =
+        "第 " +
+        (i + 1) +
+        " 题 · " +
+        pair(order[i]) +
+        " · " +
+        (code === null ? "不计分" : code ? "有变化" : "未发现");
+      b.setAttribute("aria-label", b.title);
+      toggle(b, i === trial);
+      return b;
+    });
+    $("numbers").replaceChildren(...items);
+    $("prev").disabled = $("next").disabled = indices.length <= 1;
+    put(
+      "caption",
+      indices.length > 1
+        ? "点题号看模拟位置。绿为发现，橙为漏项，斜线为不计分。"
+        : "这组只有一题。试试其他分类。",
+    );
+  }
+  function showFollowup() {
+    const extra = E.followup(events, order, score.signature, trial);
+    hide("ninth", !extra);
+    if (!extra) return;
+    const group = $("nextGroups");
+    group.replaceChildren();
+    const { size, pair: id, clean, connected, open } = extra;
+    put(
+      "whyNinth",
+      size > 1
+        ? "有 " + size + " 种情况读数相同。第九笔查哪里？"
+        : "这组读数只出现一次，能下结论吗？",
+    );
+    if (id === null) {
+      put(
+        "nextExplanation",
+        size === 1
+          ? "这八笔在本组题库中能区分出当前题，题库之外仍可能有其他原因。"
+          : "这些题连通的网对完全相同。即使检查全部网对，也无法仅靠通断找出具体位置。",
+      );
+      return;
+    }
+    const origin = clean ? "全断开也可能是原图。" : "";
+    put(
+      "nextExplanation",
+      origin +
+        "再查 " +
+        pair(id) +
+        "，可把候选分为 " +
+        connected.length +
+        " 和 " +
+        (open.length + Number(clean)) +
+        " 种。选题号看铜图。",
+    );
+    for (const [title, list] of [
+      ["变通", connected],
+      ["仍断", open],
+    ]) {
+      const section = el("div", "", "candidates");
+      section.append(el("strong", title));
+      if (clean && list === open) section.append(el("span", "原图"));
+      for (const i of list) {
+        const b = button(pad(i + 1), () => {
+          chooseCategory(indices.includes(i) ? category : "every", i);
+          $("caseName").focus({ preventScroll: true });
+          $("figure").scrollIntoView({ block: "start" });
+        });
+        b.setAttribute(
+          "aria-label",
+          "第九笔" + title + "，对照第 " + (i + 1) + " 题 " + pair(order[i]),
+        );
+        toggle(b, i === trial);
+        section.append(b);
+      }
+      group.append(section);
+    }
+  }
+  function chooseCategory(name, requested) {
+    if (!filters[name]?.length) return;
+    category = name;
+    indices = filters[category];
+    document.querySelectorAll("[data-filter]").forEach((b) => {
+      const k = b.dataset.filter;
+      toggle(b, k === name);
+      b.disabled = !filters[k].length;
+      b.textContent = labels[k] + " " + filters[k].length;
+    });
+    viewCase(indices.includes(requested) ? requested : indices[0]);
+  }
+
+  function showConditions() {
+    const results = E.conditions.map((c) => {
+      const v = E.score(data.runs[c.key], order.length, selected);
+      const b = button("", () => {
+        guess = "";
+        prepare(c.key);
+        renderExperiment(trial);
+        $("conditions").querySelector('[aria-pressed="true"]').focus({ preventScroll: true });
+      });
+      toggle(b, c.key === config.key);
+      b.append(
+        el("span", c.title),
+        el("strong", v.detected + " / " + v.stable),
+        el("small", "不计 " + (order.length - v.stable) + " 次"),
+      );
+      return b;
+    });
+    $("conditions").replaceChildren(...results);
+    put(
+      "conditionText",
+      config.key === "ideal"
+        ? "只允许目标两网相连时，105 种变化里任何八笔都只能发现 8 种。其他试验里能多发现，往往因为一条线碰到了更多网。"
+        : "当前为「" +
+            config.title +
+            "」。分母只取两种边界分组一致的模拟。变化在同一块板上复算，不能代表其他板。",
+    );
+  }
+  function remember() {
+    hide("fallback");
+    put("copied", "");
+    try {
+      history.replaceState(null, "", revealed ? href() : location.pathname + location.search);
+    } catch {
+      /* The share button also works with read-only local HTML. */
+    }
+  }
+  function renderExperiment(index, message = "") {
+    score = E.score(events, order.length, selected);
+    put(
+      "currentScore",
+      (message || config.title + " · 当前发现 ") + score.detected + " / " + score.stable,
+    );
+    delta = changed(base, score);
+    const every = order.map((_, i) => i);
+    filters = {
+      ...delta,
+      missed: every.filter((i) => score.signature[i] === 0),
+      unsure: every.filter((i) => score.signature[i] === null),
+      every,
+    };
+    showResult();
+    showConditions();
+    const group = ["gained", "lost", "missed", "unsure"].find((k) => filters[k].includes(index));
+    if (index === undefined) {
+      const first = ["gained", "lost", "missed", "every"].find((k) => filters[k].length);
+      chooseCategory(first);
+    } else chooseCategory(group || "every", index);
+    loadChoices(false);
+  }
+  function edit(items, index, action = "换表") {
+    if (match(items, selected)) return;
+    memory.push({ selected, trial, slot });
+    if (memory.length > 100) memory.shift();
+    guess = "";
+    selected = items;
+    $("choice").value = "";
+    renderExperiment(index, action + "　" + score.detected + " → ");
+  }
+  function enter(items, which, index, answer, focus) {
+    E.validate(items, order.length);
+    selected = items.slice();
+    guess = answer;
+    revealed = true;
+    slot = 0;
+    memory = [];
+    $("choice").value = "";
+    $("ninth").open = false;
+    prepare(which);
+    hide("opening");
+    hide("introChoices");
+    hide("reveal", false);
+    hide("steps", false);
+    hide("restart", false);
+    $("resultDock").append($("figure"));
+    renderExperiment(index);
+    if (focus) {
+      $("resultTitle").focus({ preventScroll: true });
+      window.scrollTo({ top: 0 });
+    }
+  }
+  function route() {
+    if (!data) return;
+    const token = location.hash;
+    hide("notice");
+    const replay = E.decode(order, token);
+    if (replay) enter(replay.items, replay.condition, replay.index, "", false);
+    else if (token === "#swap")
+      enter(E.swap(preset.all, 0, order[8], order.length), "base", 8, "", false);
+    else if (token === "#best") enter(preset.fixed, "base", 8, "", false);
+    else {
+      if (token) {
+        put("notice", "没有识别这条复算地址，已回到开始题。");
+        hide("notice", false);
+      }
+      begin();
+    }
+  }
+  function move(d) {
+    const pos = indices.indexOf(trial);
+    viewCase(indices[(pos + d + indices.length) % indices.length]);
+  }
+  function copyFallback(url) {
+    if (url !== publicUrl()) return;
+    hide("fallback", false);
+    $("publicUrl").value = url;
+    $("publicUrl").focus();
+    $("publicUrl").select();
+    put("copied", "已选中公开地址，可手动复制。");
+  }
+  async function copy() {
+    const url = publicUrl();
+    try {
+      await navigator.clipboard.writeText(url);
+      if (url === publicUrl()) {
+        hide("fallback");
+        put("copied", "已复制。打开链接即可复算本题、条件和八笔选择。");
+      }
+    } catch {
+      copyFallback(url);
+    }
+  }
+  function save() {
+    const dataFile = {
+      schema: "probesplit.eight-readings/1",
+      physical_test: false,
+      fixture: "Pulse",
+      condition: config.key,
+      selected_ranks: selected.map(rank),
+      current_event: trial + 1,
+      comparison: "first_eight_all_copper",
+      replay: publicUrl(),
+      meaning: "读数从左到右对应清单顺序。1 表示应断变通，0 表示未变，null 表示两种边界结论不同。",
+      selected: selected.map((id) => pair(id)),
+      stable: score.stable,
+      detected: score.detected,
+      distinct_nonzero: score.patterns,
+      new_detections: delta.gained.map((i) => i + 1),
+      new_misses: delta.lost.map((i) => i + 1),
+      records: events.map((ev, i) => ({
+        event: i + 1,
+        between: pair(ev.id),
+        touched: ev.touched?.map((id) => plan.nets[id].name) ?? null,
+        vector:
+          score.signature[i] === null
+            ? null
+            : selected.map((_, j) => (score.signature[i] >> j) & 1).join(""),
+      })),
+    };
+    const blob = new Blob([JSON.stringify(dataFile, null, 2) + "\n"], { type: "application/json" });
+    const a = el("a", ""),
+      url = URL.createObjectURL(blob);
+    a.href = url;
+    a.download = "ProbeSplit-eight-" + config.key + ".json";
+    document.body.append(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 15000);
+  }
+  function connect() {
+    document.querySelectorAll("[data-guess]").forEach(
+      (b) =>
+        (b.onclick = () => {
+          enter(E.swap(preset.all, 0, order[8], order.length), "base", 8, b.dataset.guess, true);
+        }),
+    );
+    document.querySelectorAll("[data-preset]").forEach(
+      (b) =>
+        (b.onclick = () => {
+          const next = preset[b.dataset.preset];
+          if (!match(next, selected)) {
+            edit(next);
+            pickSlot(0, false);
+          }
+        }),
+    );
+    document
+      .querySelectorAll("[data-filter]")
+      .forEach((b) => (b.onclick = () => chooseCategory(b.dataset.filter)));
+    $("undo").onclick = () => {
+      const old = memory.pop();
+      if (!old) return;
+      guess = "";
+      selected = old.selected;
+      slot = old.slot;
+      $("choice").value = "";
+      renderExperiment(old.trial, "撤销　" + score.detected + " → ");
+    };
+    $("case1").onclick = () => viewCase(0);
+    $("case9").onclick = () => viewCase(8);
+    $("skip").onclick = () => enter(preset.all, "base", 8, "", true);
+    $("restart").onclick = () => {
+      hide("notice");
+      begin();
+      remember();
+      window.scrollTo({ top: 0 });
+    };
+    $("zoom").onclick = () => {
+      detail = !detail;
+      illustrate();
+    };
+    $("wire").onclick = () => {
+      wire = !wire;
+      illustrate();
+    };
+    $("prev").onclick = () => move(-1);
+    $("next").onclick = () => move(1);
+    $("choice").onchange = preview;
+    $("hint").onclick = () => loadChoices(true);
+    $("apply").onclick = () => {
+      if (!$("choice").value) return;
+      const candidate = Number($("choice").value);
+      const before = score;
+      const next = E.swap(selected, slot, candidate, order.length);
+      const after = E.score(events, order.length, next);
+      const changedCases = changed(before, after);
+      edit(
+        next,
+        changedCases.gained[0] ?? changedCases.lost[0] ?? trial,
+        "已换第 " + (slot + 1) + " 笔",
+      );
+      $("choice").focus({ preventScroll: true });
+    };
+    $("share").onclick = copy;
+    $("save").onclick = save;
+    new ResizeObserver(renderImage).observe($("board"));
+    addEventListener("hashchange", route);
+  }
+  function renderProof() {
+    const rows = data.curve.slice(1).map((r) => {
+      const li = el("div", "");
+      li.append(el("span", r.budget + " 笔"), el("b", r.maximum + " 次"));
+      return li;
+    });
+    $("curve").replaceChildren(...rows);
+    const best = data.curve[E.LIMIT];
+    put(
+      "proof",
+      "默认的 60 µm 铜边试验有 " +
+        data.runs.base.filter((e) => e.affected).length +
+        " 道可判定的题。最多用八笔，可以发现 " +
+        best.maximum +
+        " 次。上限仅适用于这个题库和这套条件。",
+    );
+  }
+  function closeWorker() {
+    clearTimeout(watchdog);
+    bridgeWorker?.terminate();
+    bridgeWorker = null;
+  }
+  function fail() {
+    closeWorker();
+    data = null;
+    hide("loading");
+    hide("exercise");
+    put(
+      "failure",
+      "这次没能完成本机复算。请在支持 Web Worker 和 BigInt 的新版浏览器直接打开完整网页。未显示任何预设成绩。",
+    );
+    hide("failure", false);
+  }
+  function start() {
+    const workerScript = $("logic").textContent + "\n" + $("task").textContent;
+    try {
+      const zipBytes = Uint8Array.from(atob(JSON.parse($("zip").textContent)), (c) =>
+        c.charCodeAt(0),
+      );
+      const url = URL.createObjectURL(new Blob([workerScript], { type: "text/javascript" }));
+      try {
+        bridgeWorker = new Worker(url);
+      } finally {
+        URL.revokeObjectURL(url);
+      }
+      watchdog = setTimeout(fail, 45000);
+      bridgeWorker.onmessage = (e) => {
+        const msg = e.data;
+        if (msg.phase) {
+          $("loadProgress").value = msg.phase;
+          put("stage", "已复算 " + msg.phase + " / " + E.conditions.length + " 组条件。");
+          return;
+        }
+        if (!msg.result) {
+          fail();
+          return;
+        }
+        closeWorker();
+        try {
+          data = msg.result;
+          plan = data.plan;
+          order = data.sequence;
+          preset = data.preset;
+          hide("loading");
+          hide("exercise", false);
+          renderProof();
+          route();
+        } catch {
+          fail();
+        }
+      };
+      bridgeWorker.onerror = (e) => {
+        e.preventDefault();
+        fail();
+      };
+      bridgeWorker.postMessage(zipBytes, [zipBytes.buffer]);
+    } catch {
+      fail();
+    }
+  }
+  if (/^https?:$/.test(location.protocol)) {
+    $("offline").href = location.pathname;
+    hide("offline", false);
+  }
+  connect();
+  addEventListener("pagehide", closeWorker);
+  addEventListener("pageshow", (e) => {
+    if (e.persisted && !data && !bridgeWorker && $("failure").hidden) start();
+  });
+  start();
+})();
+</script>
+</body>
+</html>

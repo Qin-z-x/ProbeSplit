@@ -19,6 +19,7 @@ from tools import (
     compare_exports,
     cross_score,
     cross_web,
+    eight_web,
     fab_web,
     gap_score,
     motion_score,
@@ -101,7 +102,7 @@ def metrics(bundle):
 
 def verify(require_web=False):
     def stage(i, title):
-        print(f"[{i}/12] {title}", flush=True)
+        print(f"[{i}/13] {title}", flush=True)
 
     require(not sys.flags.optimize, "请关闭 -O 优化再验收")
     stage(1, "单元测试、反例与输入保护")
@@ -169,6 +170,12 @@ def verify(require_web=False):
         web["gaps"] = gap_score.verify()
     else:
         print("部分验收 · 同层间距网页互验与模拟需要 Node.js")
+    stage(13, "重建八对挑战页，复核指定题库的最大发现次数和追加一笔的分组")
+    budget = eight_web.verify(with_node=web is not None)
+    if web is not None:
+        web["eight"] = budget
+    else:
+        print("部分验收 · 八对挑战已核对页面，试验与上限互验需要 Node.js")
     return {
         "schema": "probesplit.verification/1",
         "version": __version__,
