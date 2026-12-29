@@ -1,0 +1,131 @@
+{
+  "schema": "probesplit.mask-sources/1",
+  "captures": {
+    "140-K01": {
+      "zip_sha256": "c85d96f2788277d62982d0079621bb3e353e8225396f66f86fed465f21a49868",
+      "members": {
+        "Gerber_TopSolderMaskLayer.GTS": "95181351f7689e320c551a3e27ae7f53c342c5ad46bb41e1bcc1407e0c629277",
+        "Gerber_BottomSolderMaskLayer.GBS": "1c1e15d9556a6a25582ff62b09b46d3f0d3a1f96e3734d09af57a827cbcfbc2a"
+      }
+    },
+    "140-K02": {
+      "zip_sha256": "fb04bd4b002c991803b92af8bf878f6f81cd3cf1dab884313866e77e166dc199",
+      "members": {
+        "Gerber_TopSolderMaskLayer.GTS": "055220061c6654d14c8a0346d6abf82e7ee50d69c9e93f1a39bbab974c29c15b",
+        "Gerber_BottomSolderMaskLayer.GBS": "fe86fe57829dd5d93bf31b9c3bebf0f1c67c872484889a4dfab0c6f682df6e27"
+      }
+    },
+    "140-K03": {
+      "zip_sha256": "382cd2a206d802305cb0f3b692d0589ced0a50f5635cc5ac8ca6e66ce03aa330",
+      "members": {
+        "Gerber_TopSolderMaskLayer.GTS": "b952a13a8d49ed617e292719b6a14ac0c7bb43eb343baafb55e159e1d67f93f1",
+        "Gerber_BottomSolderMaskLayer.GBS": "6ee2d33b15775499c14888db639ce8cb0ac5eb8d0f65f15da8c2c6d68bee2183"
+      }
+    },
+    "140-K04": {
+      "zip_sha256": "4c9ba450e55bb790a2734e89bc986a98b90a66710c10af75ac5391a7f36e3343",
+      "members": {
+        "Gerber_TopSolderMaskLayer.GTS": "5cf482955e706b4ed498ba82b26fac3d20ad08112dc2024ed374bd5845b382e0",
+        "Gerber_BottomSolderMaskLayer.GBS": "1fcb192cff82cb6b3f35321a0aa60ebe4f3ae0ae253077d5defa38a085f868e9"
+      }
+    },
+    "140-K05": {
+      "zip_sha256": "492dac0912e7343003a59fc73dbf684662be80230f109056e8f6fdb3473883d4",
+      "members": {
+        "Gerber_TopSolderMaskLayer.GTS": "ccb787e8e5cd1001ef46b6a08f8954138069055acdcd091c5d2b3727a36b08e9",
+        "Gerber_BottomSolderMaskLayer.GBS": "26a338d775e173d3242da4bea67dffc0a9ebaa0e1d31cab4a04f80b4daab3eb4"
+      }
+    },
+    "140-K06": {
+      "zip_sha256": "f75f2414343037fd3bf57ebd3c3565f467265a74287efc5278796d2d09d56f22",
+      "members": {
+        "Gerber_TopSolderMaskLayer.GTS": "a6837e3b089828db736bbaf24fdc535b2e343a487cc1ef224a76069460c0cda7",
+        "Gerber_BottomSolderMaskLayer.GBS": "750daa087144eea1bb32ff7a09d8b1d785b520d6b2c054cc190fb85ef0dcc12d"
+      }
+    },
+    "140-K07": {
+      "zip_sha256": "9891ae33fdebb87a63f15e5a33c12af6de0f6dff0bbc23b97965fdaf7d69dc9a",
+      "members": {
+        "Gerber_TopSolderMaskLayer.GTS": "9e6a41b862dd8d8691f3e14275c1375a70395465c021d636408b89a9307f6fe5",
+        "Gerber_BottomSolderMaskLayer.GBS": "c250920541fb5daae585d6e7a4ec71371d8a719cb78c76903e60147742ae5e53"
+      }
+    },
+    "140-K08": {
+      "zip_sha256": "8693978e6c40c80babb7a6fee8f34948037353b86c1bdd4407ead5107fa2aa7e",
+      "members": {
+        "Gerber_TopSolderMaskLayer.GTS": "1f3b57697d1154b79c3f8a4afb613ea62ad401b5c11cb499acab9662028e5664",
+        "Gerber_BottomSolderMaskLayer.GBS": "bbc744a53d6c08ed879cd28f71860ef48b03ad10acdab8f50ddcbbe6add1ae3d"
+      }
+    },
+    "148-K01": {
+      "zip_sha256": "327aae1bab4d9cc9eb938add3051f2485c0acea1ef2e014f6ff012a30fe029eb",
+      "members": {
+        "Gerber_TopSolderMaskLayer.GTS": "9fdb4bb328dd1fe6f05a5492d5f03580959ca35f92a4f155245dd8050afd9836",
+        "Gerber_BottomSolderMaskLayer.GBS": "e49ed4253e941ef775db568fbce8b2227ba9f8701b23f864f8a676f13ccb2394"
+      }
+    },
+    "148-K02": {
+      "zip_sha256": "c51c339795a1d640066d1fb3c4815a2d2c5297b8d2c22fa1ce9e01366312f669",
+      "members": {
+        "Gerber_TopSolderMaskLayer.GTS": "8c18926603b4892e1e67312109eecfa9541841fbd83b9a576a9d741e39326adc",
+        "Gerber_BottomSolderMaskLayer.GBS": "4117ac0d30ce869972a36063c8a6223e755651e420b09654b35394afb5e543a5"
+      }
+    },
+    "148-K03": {
+      "zip_sha256": "713f3cfeedc7bf14cc501e5aee777535842b858acaaf22ffffc18689b3e8ffc6",
+      "members": {
+        "Gerber_TopSolderMaskLayer.GTS": "4a4feb9ad32bbf31ef4a5a4ccd6e07131ef9561f432b289fe932ef7bad8cbaa3",
+        "Gerber_BottomSolderMaskLayer.GBS": "836dfd0848e135b9d241bdc69f3d32725c20fb0aede93aecbf4314259fc26a36"
+      }
+    },
+    "148-K04": {
+      "zip_sha256": "133b92c5257b31f79b6ca8499b8770256de6fde9148775ca761770808c719084",
+      "members": {
+        "Gerber_TopSolderMaskLayer.GTS": "ebaa77a4701e88612c745b1f620b320d24b36775f332055f3fde3ebe9cde4143",
+        "Gerber_BottomSolderMaskLayer.GBS": "9842d97b24cb5da6517390d0b14f312d75d8ac3df886fd11ae893b5777e786a1"
+      }
+    },
+    "148-K05": {
+      "zip_sha256": "df0e46481e5926d5cf72304f2b79274f837557dac79733b59fc3612fe68e9023",
+      "members": {
+        "Gerber_TopSolderMaskLayer.GTS": "eaac34200e03630ca4132f39536c584ee0e9e1a0c98e5c661af4640ac0bc6c14",
+        "Gerber_BottomSolderMaskLayer.GBS": "882675c9e4bf603a3b2092186c8add1dd0e0368a309c8fb249bc42f8f159e1c0"
+      }
+    },
+    "148-K06": {
+      "zip_sha256": "4058ee1c87356cd1209d1c8a22f0b42991c742a36d9d28666a34260c5ce91dfe",
+      "members": {
+        "Gerber_TopSolderMaskLayer.GTS": "ffb0cae202228d3c8e8b4e33be60923af5070a0d50105a497c818655091c1d5d",
+        "Gerber_BottomSolderMaskLayer.GBS": "4abd6e2ecfb60037e7a87aaffa98c1083dd53a5f208739135febfe5306904107"
+      }
+    },
+    "148-K07": {
+      "zip_sha256": "10c8cc43016a7be1189e6f97785036cf72c4ae21ab610776331ed3284eb2d1cb",
+      "members": {
+        "Gerber_TopSolderMaskLayer.GTS": "ad4c95948a7d1862505ded4e3dde327f4edd5b3f6a8b49dd44083387a11397c0",
+        "Gerber_BottomSolderMaskLayer.GBS": "5a708bdb838e1dc19c24900dd4b96e64f141655797bc93ccbe997ddd06b9f084"
+      }
+    },
+    "148-K08": {
+      "zip_sha256": "07d31af174e4731f32d6f305840cb6ff8c89764babbf6c9ab711d8e37a98db72",
+      "members": {
+        "Gerber_TopSolderMaskLayer.GTS": "e105e5bb20f0a13b9cc081dcc1889faa0e9ce214cf420474b7992fca124887b1",
+        "Gerber_BottomSolderMaskLayer.GBS": "d63616bbfcc907fe7558b8d84e4c22f4ce8d454712c57962099315e2806e5341"
+      }
+    },
+    "Pulse": {
+      "zip_sha256": "82225afde0086fa25058cf57a21520bfc9c31cf46ef393f138efb3a42c0e4d75",
+      "members": {
+        "Gerber_TopSolderMaskLayer.GTS": "d82bd824412065adfcea8207ecc2c786ee0c430e029644a22227dda17adaae98",
+        "Gerber_BottomSolderMaskLayer.GBS": "c06e4625e73aee5aaf4d4d2c6e200765267920b4da146698d93a9668870f2ad9"
+      }
+    },
+    "Practice": {
+      "zip_sha256": "7b35db89d3bcfe14248ec6fee5254fe2286c65a19092d925972e3fcb1329b135",
+      "members": {
+        "Gerber_TopSolderMaskLayer.GTS": "a79ea4b9f98f080cd6e2ce379d1d0cbc2a66dd32f3e13b363282cd963cd62baa",
+        "Gerber_BottomSolderMaskLayer.GBS": "36dbdd6d7d4ce6c5d6956ac939dc888e9870d0026e0d4cf3ea050ca320961c98"
+      }
+    }
+  }
+}

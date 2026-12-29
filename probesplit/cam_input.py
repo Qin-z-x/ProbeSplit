@@ -185,6 +185,7 @@ def parse_mask(raw: str):
         elif choice := re.fullmatch(r"G54D(\d+)\*", line):
             require(choice[1] in tools, "未定义的阻焊光圈")
             active = tools[choice[1]]
+            require(min(active[:2]) >= 0.02, "选用的阻焊光圈尺寸不支持")
             continue
         elif move := PLOT.fullmatch(line):
             require(move[3] == "3" and active, "阻焊层仅支持显式选择光圈后的 D03 正片闪绘")
@@ -195,7 +196,9 @@ def parse_mask(raw: str):
         else:
             raise ProbeError(f"未支持的阻焊指令 {line[:48]}")
         require(no not in tools and len(tools) < MAX_ITEMS, "阻焊光圈重复或过多")
-        require(0.02 <= min(width, height) and max(width, height) <= 50, "阻焊光圈尺寸不支持")
+        # 4.1.140 can declare a tiny aperture without ever selecting it.
+        # Validate its definition here, and enforce the usable size at G54.
+        require(0 < min(width, height) and max(width, height) <= 50, "阻焊光圈尺寸不支持")
         tools[no] = width, height, kind, corner
     return flashes
 
