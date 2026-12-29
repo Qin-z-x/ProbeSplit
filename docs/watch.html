@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#0a2b2e" />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="description" content="看两支表笔走完四步。用同一块 555 裸板上的两种模拟开路，对照读数与落针。附逐笔定格和可自己选点的在线工位。" />
+    <meta property="og:title" content="第二笔，哪支表笔不用挪？｜断点罗盘" />
+    <meta property="og:image" content="https://qin-z-x.github.io/ProbeSplit/two-tips.jpg" />
+    <meta property="og:image:alt" content="二十个测点上方的两支表笔和落针计数" />
+    <title>两支表笔，怎么挪？｜断点罗盘 ProbeSplit</title>
+    <style>
+      * { box-sizing: border-box }
+      :root { --ink: #103336; --fern: #086a59; --soft: #496360; --line: #bbd0c7; --night: #09272b; --mint: #7deaca; }
+      body { margin: 0; font: 16px/1.65 system-ui, "Microsoft YaHei", sans-serif; background: #f4f4ec; color: var(--ink); }
+      a { color: var(--fern); text-underline-offset: .2em; }
+      button { cursor: pointer; font: inherit; color: inherit; }
+      a:focus-visible, button:focus-visible, video:focus-visible { outline: 3px solid #c4521e; outline-offset: 4px; }
+      header { background: var(--night); color: white; }
+      .wrap { max-width: 1136px; width: calc(100% - 64px); margin: auto; }
+      header .wrap, nav, .brand, .key, figcaption, .foot { display: flex; align-items: center; gap: 20px; }
+      header .wrap, figcaption, .key, .foot { justify-content: space-between; }
+      header .wrap { min-height: 68px; }
+      header a { color: #f5f9ef; text-decoration: none; font-weight: 600; }
+      header nav a:hover { text-decoration: underline; }
+      .brand { gap: 12px; font-size: 19px; line-height: 1.1; }
+      .brand small { display: block; letter-spacing: .16em; color: var(--mint); font: bold 11px/1.5 monospace; }
+      main { padding: clamp(20px, 4vh, 46px) 0 22px; }
+      .sheet { display:grid; grid-template-columns: minmax(315px, 40%) minmax(0,1fr); grid-template-rows: auto auto; column-gap: clamp(28px,5.5vw,80px); align-items:start; }
+      h1, h2, p, figure { margin: 0; }
+      .lead, .story { grid-column: 2; }
+      .lead { grid-row: 1; align-self: end; }
+      figure { grid-column: 1; grid-row: 1/3; width: min(100%, max(323px, calc(49vh - 57px))); margin: 0 auto; align-self:center; }
+      video { display: block; aspect-ratio: 9/16; width: 100%; height: auto; background: var(--night); border-radius: 17px; color: var(--mint); box-shadow: 0 12px 28px -16px #082f358f; }
+      figcaption { padding: 14px 0 3px; font-size: 14px; flex-wrap: wrap; gap: 4px 10px; color: var(--soft); }
+      figcaption span { white-space: nowrap; }
+      figcaption a + a { margin-left: 14px; }
+      .kicker, .mono, code, time { font: bold 15px/1.5 Consolas, "Courier New", monospace; }
+      .kicker { color: var(--fern); letter-spacing: .035em; }
+      h1 { font-size: clamp(32px,3.55vw,52px); letter-spacing: -.045em; line-height: 1.25; margin: 10px 0 14px; text-wrap: balance; }
+      .key { font-size: 14px; gap: 8px; flex-wrap: wrap; margin: 23px 0 9px; }
+      .key strong { font-size: 17px; }
+      .key span { color: var(--soft); }
+      #actions { display: flex; gap: 10px; align-items: stretch; flex-wrap: wrap; margin: 16px 0; }
+      #actions a, #actions button { display: flex; align-items: center; justify-content: center; text-decoration: none; font-weight: 700; border: 1px solid var(--fern); border-radius: 9px; min-height: 50px; padding: 8px 18px; gap: 8px; }
+      #actions button { background: var(--night); border-color: var(--night); color: white; min-width: 136px; }
+      #actions a:hover, #actions button:hover { background: var(--fern); color: white; }
+      #actions button:disabled { display: none; }
+      #failure { padding: 12px 0; color: #85371e; }
+      .rows { border-top: 1px solid var(--line); }
+      .row, .head { display: grid; grid-template-columns: 55px 1fr 1.2fr 55px 48px; align-items: center; gap: 8px; width: 100%; font-weight: 600; padding: 0 10px; text-align: left; border: 0; border-bottom: 1px solid var(--line); background: transparent; min-height: 48px; }
+      .head { min-height: 37px; font-weight: 500; font-size: 13px; color: var(--soft); }
+      .row > :nth-child(n+4), .head > :nth-child(n+4) { text-align: center; }
+      .row[aria-current="step"] { background: #caeade; box-shadow: inset 4px 0 var(--fern); }
+      .row:hover { background: #dfebe2; }
+      .row time { color: var(--fern); font-size: 14px; }
+      .row:disabled { cursor: default; }
+      .row b { color: #903e23; }
+      .row .yes { color: var(--fern); }
+      .row em { background: #ffdfa3; font-style: normal; padding: 2px 4px; border-radius: 4px; }
+      .row .blue { background: #c2e5f8; }
+      .hold { margin: 10px 0 15px; color: var(--soft); font-size: 14px; }
+      .cost { margin-top: 14px; line-height: 1.68; }
+      .compare { font-size: 16px; color: #8b381d; font-weight: bold; background: none; border: 0; padding: 0; text-decoration: underline; text-underline-offset: 4px; }
+      .compare:disabled { text-decoration: none; cursor: default; }
+      .compare[aria-current] { background: #ffe4ca; }
+      .foot { margin: 30px auto 0; padding: 19px 0; border-top: 1px solid var(--line); color: var(--soft); font-size: 14px; flex-wrap: wrap; gap: 8px; }
+      .foot p { max-width: 56em; }
+      .foot a { font-weight: 600; }
+      @media(max-width: 916px) {
+        .wrap { width: calc(100% - 44px); }
+        .sheet { grid-template-columns: minmax(255px, 36%) minmax(0,1fr); column-gap: 26px; }
+        .row, .head { grid-template-columns: 46px 1fr 1.1fr 38px 40px; gap: 4px; padding: 0 6px; }
+        #actions button, #actions a { padding: 8px 13px; }
+        #actions button { min-width: 112px; }
+        .lead { align-self:start; }
+      }
+      @media(max-width: 715px) {
+        .sheet { display: flex; flex-direction: column; align-items: stretch; }
+        .wrap { max-width: 510px; width: calc(100% - 34px); }
+        header .wrap { min-height: 57px; }
+        .brand { font-size: 16px; gap: 7px; }
+        .brand svg { width: 32px; }
+        .brand small { font-size: 9px; }
+        nav { font-size: 14px; gap: 13px; }
+        main { padding-top: 17px; }
+        figure { order: 2; align-self: center; width: min(100%, max(247px, 34vh)); width: min(100%, max(247px, 34svh)); }
+        .lead { order: 1; align-self: stretch; text-align:center; }
+        .story { order: 3; }
+        .kicker { font-size: 13px; }
+        .lead p { font-size: 14px; }
+        .key { margin-top: 17px; }
+        h1 { font-size: clamp(24px, 6.8vw, 33px); margin: 5px 0 9px; letter-spacing: -.025em; }
+        #actions { justify-content: center; margin: 11px 0 15px; gap: 8px; }
+        #actions a, #actions button { min-height: 43px; font-size: 15px; }
+        figcaption { font-size: 13px; padding-top: 10px; }
+        .row code { font-size: 14px; }
+        .row { font-size: 15px; }
+        .row em { padding: 2px 1px; }
+        .key strong { font-size: 16px; }
+        .cost { font-size: 15px; }
+        .foot { margin-top: 23px; }
+      }
+      @media(max-width: 380px) {
+        .wrap { width: calc(100% - 26px); }
+        h1 { font-size: clamp(20px, 6.7vw, 24px); }
+        header .wrap { gap: 4px; }
+        .row, .head { grid-template-columns: 44px 1fr 1.16fr 30px 31px; padding: 0 3px 0 6px; }
+        .row time { font-size: 13px; }
+        .key { font-size: 13px; }
+        .key strong { font-size: 15px; }
+        .lead p, .brand small { display: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="wrap">
+        <a class="brand" href="index.html">
+          <svg width="38" height="38" viewBox="0 0 40 40" aria-hidden="true">
+            <rect width="40" height="40" rx="10" fill="#7deaca" />
+            <g fill="none" stroke="#0a2b2e" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 25l8-8h6m-5 8 9-8h4" /><circle cx="9" cy="25" r="2.3" /><circle cx="31" cy="17" r="2.3" />
+            </g>
+          </svg>
+          <span>断点罗盘<small>PROBESPLIT</small></span>
+        </a>
+        <nav aria-label="项目导航"><a href="video.html">完整演示</a><a href="https://github.com/Qin-z-x/ProbeSplit">GitHub</a></nav>
+      </div>
+    </header>
+    <main class="wrap">
+      <div class="sheet">
+        <div class="lead">
+          <div class="kicker">Pulse555B　/　GND　·　20 个测点</div>
+          <h1>第二笔，哪支表笔不用挪？</h1>
+          <p>第一笔不通。想好把哪支留在原地，再看第二笔。</p>
+          <div id="actions">
+            <button type="button" id="toggle" aria-controls="film" disabled>播放 35 秒</button>
+            <a href="move.html#T13">我来试四笔 →</a>
+          </div>
+          <p id="failure" role="status" hidden>这里暂时播不了。可用播放器原生按钮或下载 MP4，逐笔记录也在本页。</p>
+        </div>
+        <figure>
+          <video id="film" width="1080" height="1920" preload="metadata" playsinline controls poster="two-tips.jpg" aria-label="两支表笔的四步模拟，含中文配音和画面字幕" aria-describedby="guide">
+            <source src="two-tips.mp4" type="video/mp4" />
+            <track src="two-tips.vtt" kind="captions" srclang="zh-CN" label="解说文字" />
+            可在下方下载视频或字幕。
+          </video>
+          <figcaption><span>模拟通断　·　00:35</span><span><a href="two-tips.mp4" download>下载 MP4</a><a href="two-tips.vtt" download>字幕</a></span></figcaption>
+        </figure>
+        <section class="story" aria-labelledby="guide">
+          <h2 class="key" id="guide"><strong>逐笔定格　/　T13</strong><span>点一行，停在这次读数</span></h2>
+          <div class="rows">
+            <div class="head" aria-hidden="true"><span>时间</span><span>A 黄笔</span><span>B 蓝笔</span><span>读数</span><span>剩余</span></div>
+            <button class="row" disabled data-seek="8.29" aria-label="第一笔。黄笔 D2.1，蓝笔 J1.7~3。断，剩 15 种。">
+              <time datetime="PT8.29S">00:08</time><code>D2.1</code><code>J1.7~3</code><b>断</b><span>15</span>
+            </button>
+            <button class="row" disabled data-seek="12.70" aria-label="第二笔。保留黄笔 D2.1，蓝笔改到 C3.2。通，剩 7 种。">
+              <time datetime="PT12.7S">00:12</time><code><em>D2.1</em></code><code>C3.2</code><b class="yes">通</b><span>7</span>
+            </button>
+            <button class="row" disabled data-seek="15.68" aria-label="第三笔。黄笔改到 C1.2，保留蓝笔 C3.2。断，剩 3 种。">
+              <time datetime="PT15.68S">00:15</time><code>C1.2</code><code><em class="blue">C3.2</em></code><b>断</b><span>3</span>
+            </button>
+            <button class="row" disabled data-seek="19.40" aria-label="第四笔。保留黄笔 C1.2，蓝笔改到 C5.2。断，只剩 T13。">
+              <time datetime="PT19.4S">00:19</time><code><em>C1.2</em></code><code>C5.2</code><b>断</b><span>1</span>
+            </button>
+          </div>
+          <p class="hold">底色标出留在原位的表笔。四笔都在顶面。32 种假设中只剩 T13，指向一段走线。</p>
+          <p class="cost">两支表笔第一次落下算两次。以后每次只挪一支，共 <strong>5 次落针</strong>。按原推荐要读 5 笔，落针 9 次。</p>
+          <p class="cost"><button type="button" class="compare" data-seek="30.25" disabled>看反例 T02</button>　换个断点，落针从 6 次增到 7 次。<a href="move.html#T02">换题自己测</a>，也可以<a href="move.html#LINK">试同面限制</a>。</p>
+        </section>
+      </div>
+      <footer class="foot">
+        <p>根据嘉立创 EDA 专业版工程坐标和软件模拟记录制作。未做实物电测或工时测量。AI 辅助开发与配音。<br />
+          <a href="https://github.com/Qin-z-x/ProbeSplit/blob/v0.8.0/plan/motion.md">全部样例与计算方法</a>　·　<a href="https://github.com/Qin-z-x/ProbeSplit/issues/new?template=motion.md">分享内置题的测量顺序</a></p>
+        <a href="https://oshwhub.com/activities/ai-hardware-tool-ecosystem">#嘉立创EDA AI生态热身赛</a>
+      </footer>
+    </main>
+    <script>
+      const film = document.getElementById("film");
+      const toggle = document.getElementById("toggle");
+      const failure = document.getElementById("failure");
+      const stills = [...document.querySelectorAll("[data-seek]")];
+      const boundaries = [7.85, 12.28, 15.21, 18.79, 26.02];
+      const end = [8.74, 13.02, 16.18, 19.93, 31.53];
+      function mark() {
+        const t = film.currentTime;
+        stills.forEach((button, i) => {
+          const active = boundaries[i] <= t && t < end[i];
+          if (active) button.setAttribute("aria-current", "step");
+          else button.removeAttribute("aria-current");
+        });
+        toggle.textContent = film.ended ? "重播 35 秒" : !film.paused ? "暂停" : t > 0 ? "继续播放" : "播放 35 秒";
+      }
+      function fail() { failure.hidden = false; }
+      function jump(button) {
+        film.pause();
+        film.currentTime = Number(button.dataset.seek);
+        mark();
+        if (window.matchMedia("(max-width: 715px)").matches)
+          film.scrollIntoView({ block: "center", behavior: "instant" });
+      }
+      function connect() {
+        if (!(film.readyState >= 1)) return;
+        stills.forEach((button) => (button.disabled = false));
+      }
+      stills.forEach((button) => button.addEventListener("click", () => jump(button)));
+      toggle.disabled = false;
+      toggle.addEventListener("click", () => {
+        if (!film.paused) return film.pause();
+        if (film.ended) film.currentTime = 0;
+        film.play().catch((err) => { if (err.name !== "AbortError") fail(); });
+      });
+      film.addEventListener("loadedmetadata", connect);
+      film.addEventListener("error", fail);
+      film.querySelector("source").addEventListener("error", fail);
+      film.addEventListener("playing", () => (failure.hidden = true));
+      for (const event of ["timeupdate", "pause", "play", "seeked", "ended"])
+        film.addEventListener(event, mark);
+      connect();
+      if (film.error) fail();
+    </script>
+  </body>
+</html>

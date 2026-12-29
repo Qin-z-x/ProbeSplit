@@ -2,7 +2,9 @@
 
 **[第二笔，哪支表笔不用挪？](https://qin-z-x.github.io/ProbeSplit/move.html#T13)**　20 个 GND 测点，连续点四次“模拟读一笔”。第一笔断，A 笔留在 D2.1，B 笔移到 C3.2。走完再换[同板另一处断点](https://qin-z-x.github.io/ProbeSplit/move.html#T02)，看看为什么这次反而多落一针。
 
-v0.8 把落针和读数分开算。可以固定一支表笔、限制接触面、自己选点或做盲测。Windows 菜单 9 打开样例，10 选自己的快照。[逐笔记录与全部结果](plan/motion.md)　·　[测一下跨面限制](https://qin-z-x.github.io/ProbeSplit/move.html#LINK)　·　[反馈实际试用](https://github.com/Qin-z-x/ProbeSplit/issues/new?template=motion.md)
+**[看 35 秒短片，点一行定格一笔](https://qin-z-x.github.io/ProbeSplit/watch.html)**　·　[逐笔记录与全部结果](plan/motion.md)　·　[测一下跨面限制](https://qin-z-x.github.io/ProbeSplit/move.html#LINK)　·　[反馈实际试用](https://github.com/Qin-z-x/ProbeSplit/issues/new?template=motion.md)
+
+v0.8 把落针和读数分开算。可以固定一支表笔、限制接触面、自己选点或做盲测。Windows 菜单 9 打开样例，10 选自己的快照。
 
 [![九焊盘挑战。设计和制造图都有十对导通，能看出哪里接错了吗？](docs/pair.jpg)](https://qin-z-x.github.io/ProbeSplit/check.html)
 
