@@ -1,11 +1,11 @@
 {
   "schema": "probesplit.verification/1",
-  "version": "0.11.0",
+  "version": "0.12.0",
   "method": "saved inputs and simulation",
   "physical_test": false,
   "eda_reopened": false,
-  "unit_tests": 231,
-  "html_sha256_lf": "eaedde1e0d20be9b317e28af4cdbd32b579eb1d3630ce5d241499a8061df89f3",
+  "unit_tests": 251,
+  "html_sha256_lf": "c9a49d3531b8d511a0eb4f2a4a7a1308c8b96c6b5124ff7b1b356649abda8de9",
   "manufacturing_bits": 29802,
   "recorded_native_omissions": [
     {
@@ -449,6 +449,32 @@
           "additional": 69,
           "uncertain": 3
         }
+      }
+    },
+    "eight": {
+      "combinations": 278818865325,
+      "checks": 8,
+      "maximum": 71,
+      "stable": [
+        102,
+        104,
+        103,
+        102,
+        105
+      ],
+      "fixed": [
+        71,
+        72,
+        71,
+        73,
+        8
+      ],
+      "base_patterns": 32,
+      "controls": {
+        "small": 77,
+        "enumerated": 556,
+        "changes": 11640,
+        "followups": 2064
       }
     }
   },
