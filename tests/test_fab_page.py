@@ -95,7 +95,7 @@ class FabricationPage(unittest.TestCase):
 
     def test_page_contains_exact_logic_and_worker(self):
         script = self.doc.script
-        self.assertEqual(len(script), 5)
+        self.assertEqual(len(script), 6)
 
         def read(name):
             return (STATIC / name).read_text("utf8")
@@ -103,7 +103,8 @@ class FabricationPage(unittest.TestCase):
         self.assertEqual(script[1], ["logic", "\n".join(map(read, CORE))])
         self.assertEqual(script[2], ["task", read("fab-worker.js")])
         self.assertEqual(script[3], [None, read("fab-map.js")])
-        self.assertEqual(script[4], [None, read("fab-view.js")])
+        self.assertEqual(script[4], [None, read("fab-gap-view.js")])
+        self.assertEqual(script[5], [None, read("fab-view.js")])
 
     def test_csp_only_authorizes_the_embedded_code(self):
         p = self.doc.policy
@@ -138,6 +139,10 @@ class FabricationPage(unittest.TestCase):
                     )
                 )
                 self.assertIn("noreferrer", fields["rel"])
+            if name == "input" and fields.get("id") == "gapLimit":
+                self.assertEqual(fields["type"], "number")
+                self.assertEqual(fields["min"], "0")
+                continue
             if name == "input":
                 self.assertEqual(fields.get("type"), "file")
                 self.assertNotIn("multiple", fields)
@@ -170,7 +175,7 @@ class FabricationPage(unittest.TestCase):
     def test_no_missing_references_or_id_collisions(self):
         ids = self.doc.ids
         self.assertEqual(len(ids), len(set(ids)))
-        script = self.doc.script[-1][1]
+        script = self.doc.script[-2][1] + "\n" + self.doc.script[-1][1]
         self.assertTrue(set(re.findall(r'\$\("(\w+)"\)', script)) <= set(ids))
         for tag, fields in self.doc.attributes:
             for key in ("for", "aria-controls"):

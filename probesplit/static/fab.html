@@ -7,7 +7,7 @@
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src <!--scripts-->; worker-src blob:; style-src <!--styles-->; img-src data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <title>制版包自查 · 断点罗盘 ProbeSplit</title>
-<meta name="description" content="嘉立创 EDA 专业版双层样板。浏览器本机读取 ZIP，核对飞针表与铜图，标出接错的焊盘对。可另选参考原版。">
+<meta name="description" content="嘉立创 EDA 专业版双层样板。浏览器本机读取 ZIP，核对飞针表与铜图，标出接错的焊盘对。量同层网间距，在副本上试一条搭桥。">
 <style><!--fab.css--></style>
 </head>
 <body>
@@ -57,9 +57,11 @@
       </select>
     </label>
     <div class="shortcuts" aria-label="快速换题">
-      <button data-demo="K04">换接</button><button data-demo="K05">环路缺口</button><button data-demo="K03X-single">改网名</button><button data-demo="Pulse">555 板</button>
+      <button data-demo="K04">换接</button><button data-demo="K05">环路缺口</button><button data-demo="K03X-single">改网名</button><button data-demo="Pulse-gap">555 间距</button>
     </div>
-    <span class="scope">嘉立创 EDA 专业版 · 双层正片 · 本机计算</span>
+    <div class="seg" id="viewTabs" aria-label="分析内容" hidden>
+      <button id="connections" aria-pressed="true">核对通断</button><button id="gapTab" aria-pressed="false">看网间距</button>
+    </div>
   </div>
 
   <section id="imports" aria-label="本机制版包" hidden>
@@ -74,9 +76,11 @@
       <button id="remove" hidden>移除参考包</button>
       <button id="clear">清空并回到样例</button>
     </div>
+    <div id="privateTabs"></div>
   </section>
   <p id="status" role="status" hidden></p>
   <div role="alert" id="error" hidden></div>
+  <p id="gapNotice" role="status" hidden></p>
   <article id="results" hidden>
     <div class="intro">
       <div aria-live="polite" aria-atomic="true">
@@ -142,12 +146,90 @@
       <p>JSON 含端点名、网名、坐标和文件校验值。请按工程权限保管。制版样例含故意断线和短接，只用来复算。</p>
     </details>
   </article>
+  <section id="gaps" hidden aria-label="同层网间距排查">
+    <p id="gapPending" role="status" hidden>正在量同层铜边和焊盘的最近距离…</p>
+    <div id="gapReady" hidden>
+    <div class="intro">
+      <div>
+        <h1 id="gapHeadline"></h1>
+        <p id="gapSubtitle"></p>
+      </div>
+      <div class="compare">
+        <div class="seg" aria-label="间距排序依据">
+          <button id="allCopper">全部铜边</button><button id="onlyPads">只看焊盘</button>
+        </div>
+        <p>按待查包排序，切换时保留选中网对</p>
+      </div>
+    </div>
+    <div class="work">
+      <figure class="gapFigure">
+        <div class="gapSignal"><span id="signal" aria-live="polite"></span><button id="gapAction" hidden></button></div>
+        <div class="tools">
+          <div class="seg">
+            <button id="nearDetail">看近处</button><button id="nearFull">看全板</button>
+          </div>
+          <span id="nearFace"></span>
+          <div class="zoom">
+            <button id="lessDetail" aria-label="缩小间距图">−</button>
+            <button id="moreDetail" aria-label="放大间距图">＋</button>
+          </div>
+        </div>
+        <svg id="nearSvg" role="img" aria-label="同层铜边间隙。坐标和距离详见下方。"></svg>
+        <figcaption><span id="nearLegend"></span><span id="nearScale"></span></figcaption>
+        <div class="probe">
+          <div class="contacts">
+            <label><span>①</span><select id="netA" aria-label="第一张网"></select></label>
+            <label><span>②</span><select id="netB" aria-label="第二张网"></select></label>
+          </div>
+          <div class="live" aria-live="polite"><strong id="gapSize"></strong><span id="gapCoord"></span></div>
+        </div>
+      </figure>
+      <section class="list gapTable" aria-label="异网间距列表">
+        <div class="band">
+          <div><strong id="windowCount"></strong><label>范围 <input aria-label="筛选上限，微米" aria-describedby="bandHelp invalidRange" type="number" inputmode="numeric" id="gapLimit" min="0" max="1000000" value="200" step="1"> µm</label></div>
+          <div id="presets">
+            <button data-limit="200">200</button><button data-limit="250">250</button><button data-limit="500">500</button><button data-limit="1000">1,000</button>
+          </div>
+          <p id="invalidRange" role="alert" hidden></p>
+          <p id="bandHelp"></p>
+        </div>
+        <div class="gapHead gapRow"><span>序</span><span>两张网</span><span>铜边</span><span>焊盘</span></div>
+        <div class="gapRows" id="gapRows"></div>
+        <div class="pages">
+          <button id="prevPage">上一页</button>
+          <span id="pageCount"></span>
+          <button id="nextPage">下一页</button>
+        </div>
+      </section>
+    </div>
+    <section id="stress">
+      <div>
+        <small>软件试验 · 只改内存副本</small>
+        <h2 id="stressTitle"></h2>
+        <p id="stressText" role="status"></p>
+      </div>
+      <div class="buttons">
+        <button id="tryWire" class="primary">模拟搭桥</button>
+        <button id="tryMiss">试范围外第一对</button>
+        <button id="tryThird">试穿过第三网</button>
+      </div>
+    </section>
+    <div class="gapNotes">
+      <p id="gapAssumptions"></p>
+      <p>只比较同一面的正片铜边，显示值四舍五入到微米，同值按网名排。没有同面位置的网对列在最后，用短横线表示。每对只标一处最近位置，不考虑其他铜区遮挡。图上圆圈标记边界坐标，不能当作落针点。</p>
+      <p>模拟始终在最近铜边之间加线。切换量法或修改范围，红线不变。只要筛选出的任一对网有通断变化，就记为可见。选择另一对网会撤去模拟。</p>
+      <p>范围只决定先查哪些网对。示例值没有工艺限值、实物短路概率或合格判定的含义。未实物电测。</p>
+      <button id="saveGaps">导出间距表 JSON</button>
+      <small>含网名和板图坐标，请妥善保管。</small>
+    </div>
+    </div>
+  </section>
   <details id="limits">
     <summary>能核对哪些文件？为什么要另选原版？</summary>
     <div class="limits">
       <div><h3>打开什么包</h3><p>在嘉立创 EDA 专业版用“一键导出”生成双层制版包，保留原始文件名和目录结构。需要顶、底铜层、矩形板框和 FlyingProbeTesting.json。通孔板需完整金属化钻孔表。已用 4.1.140、4.1.148 的样例复核。</p></div>
       <div><h3>什么时候会停</h3><p>目前限 2 至 512 个端点、2,048 个铜图元和 512 个孔。仅处理实心圆、轴对齐矩形或长圆焊盘，圆形光圈的直线，圆孔及轴对齐的金属化直槽。铺铜、内层、挖槽、负片、圆弧、宏、非金属化孔等须另行复查。</p></div>
-      <div><h3>怎么读结果</h3><p>同包只比较飞针表与铜图。两者一起改动，仍可能完全相符。另选你确认过的原版，用它的端点分组作基准，另查正片铜区增减。每类最多列出 48 对和 8 个差异点。未找到坐标也不能排除差异。</p></div>
+      <div><h3>怎么读结果</h3><p>同包只比较飞针表与铜图。两者一起改动，仍可能完全相符。另选你确认过的原版，用它的端点分组作基准，另查正片铜区增减。每类最多列出 48 对和 8 个差异点。未找到坐标也不能排除差异。网间距只分析待查包，另限 2 到 128 张网，且同包通断相符、无飞线提示、无孤立铜区。</p></div>
     </div>
     <p>只读已识别的文件。端点按飞针表中的完整网名分组，不推定命名意图。导通按理想铜连接和孔壁金属化推算，不考虑接触电阻、阻焊开窗、工艺公差或器件。未实测，不给加工合格结论。</p>
   </details>
@@ -163,6 +245,7 @@
     <a href="https://qin-z-x.github.io/ProbeSplit/case.html" target="_blank" rel="noreferrer noopener">读 K04 图解 ↗</a>
     <a href="https://qin-z-x.github.io/ProbeSplit/netcheck.html#K04" target="_blank" rel="noreferrer noopener">选 9 笔或 23 笔 ↗</a>
     <a href="https://github.com/Qin-z-x/ProbeSplit/blob/main/plan/fab.md" target="_blank" rel="noopener noreferrer">复算方法与源码 ↗</a>
+    <a href="https://github.com/Qin-z-x/ProbeSplit/blob/main/plan/gaps.md" target="_blank" rel="noopener noreferrer">读 105 次搭桥记录 ↗</a>
   </div>
   <span>ProbeSplit <!--version--> · AI 辅助开发和文档整理 · #嘉立创EDA AI生态热身赛</span>
 </footer>
@@ -170,6 +253,7 @@
 <script id="logic"><!--logic--></script>
 <script id="task" type="text/plain"><!--fab-worker.js--></script>
 <script><!--fab-map.js--></script>
+<script><!--fab-gap-view.js--></script>
 <script><!--fab-view.js--></script>
 </body>
 </html>

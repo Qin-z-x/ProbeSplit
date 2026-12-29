@@ -73,11 +73,10 @@ function summary(doc) {
         test.joined.join("、") +
         "。" +
         test.changed_pin_pairs +
-        " 对端点通断变化，当前可见 " +
-        test.inside_pairs.length +
-        " / " +
-        doc.inside +
-        " 对网。",
+        " 对端点通断变化，" +
+        (doc.inside
+          ? "当前可见 " + test.inside_pairs.length + " / " + doc.inside + " 对网。"
+          : "范围内没有网对。"),
     );
     lines.push(
       test.first_visible_um === null

@@ -349,5 +349,5 @@ const FabMap = (() => {
       },
     };
   }
-  return { mount };
+  return { mount, mark, add, cross, AMBER, SKY, PEACH };
 })();

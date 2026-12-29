@@ -271,6 +271,7 @@ async function verify(input) {
       assert.equal(all.synthetic.changed_pin_pairs, 150);
       assert.equal(all.synthetic.inside_pairs.length, 2);
       assert.equal(pads.synthetic.inside_pairs.length, 0);
+      assert.ok(cli.summary(pads).includes("范围内没有网对"));
       assert.equal(
         cli.run(board, { limit: 320, pads: true, bridge: 14 }).synthetic.inside_pairs.length,
         1,

@@ -52,6 +52,40 @@
     link.remove();
     setTimeout(() => URL.revokeObjectURL(url), 15000);
   }
+  const gaps = FabGapView.mount({ $, task, show, say, pressed, text, download, onFail: gapFail });
+  function revealGap(on) {
+    show("results", !on);
+    show("gaps", on);
+    pressed($("connections"), !on);
+    pressed($("gapTab"), on);
+    if (!on) gaps.reset();
+  }
+  function gapFail(message) {
+    if (!data) return;
+    revealGap(false);
+    show("gapNotice", true);
+    say(
+      "gapNotice",
+      "未打开网间距。" + message + (privateMode ? "" : " 可点「555 间距」试另一块板。"),
+    );
+    hash(current + (full.reference && !data.reference ? "-single" : ""));
+  }
+  function near(mode = "gap") {
+    if (!data) return;
+    const reason = FabGap.available(data.target);
+    if (reason) {
+      gapFail(reason);
+      return;
+    }
+    if (current === "K03X") {
+      gapFail("这是一份刻意修改网名的合成反例，不参与排查排序。");
+      return;
+    }
+    show("gapNotice", false);
+    revealGap(true);
+    hash(current + "-" + mode);
+    gaps.open(data.target, privateMode ? "" : current, mode);
+  }
   function cancel() {
     ticket++;
     clearTimeout(timer);
@@ -62,6 +96,11 @@
   }
   function discard() {
     cancel();
+    gaps.reset();
+    show("viewTabs", false);
+    show("gaps", false);
+    show("gapNotice", false);
+    say("gapNotice", "");
     diagram.set(null);
     current = "";
     data = full = pair = spot = category = chosen = label = null;
@@ -109,7 +148,7 @@
       throw Error("文件读取失败。请检查文件权限后重新选择。");
     }
   }
-  function solve(input, basis, id, one) {
+  function solve(input, basis, id, one, mode) {
     if (id !== ticket) return;
     const url = URL.createObjectURL(new Blob([task], { type: "text/javascript" }));
     try {
@@ -131,13 +170,14 @@
       full = event.data.data;
       try {
         useReference(!one && Boolean(full.reference));
+        if (mode) near(mode);
       } catch {
         fail("未能完成绘图。请核对浏览器对 SVG 的支持。");
       }
     };
     worker.postMessage({ input, basis }, basis ? [input.buffer, basis.buffer] : [input.buffer]);
   }
-  async function load(name, one = false) {
+  async function load(name, one = false, mode = "") {
     discard();
     current = name;
     const id = ticket;
@@ -158,7 +198,7 @@
         input = bytes(current);
         if (current.startsWith("K") && current !== "K01") basis = bytes("K01");
       }
-      solve(input, basis, id, one);
+      solve(input, basis, id, one, mode);
     } catch (e) {
       if (id === ticket)
         fail(
@@ -173,6 +213,7 @@
     $("userZip").value = $("refZip").value = "";
     $("read").disabled = true;
     show("imports", on);
+    $(on ? "privateTabs" : "samples").append($("viewTabs"));
     show("remove", false);
     $("useFiles").setAttribute("aria-expanded", String(on));
     for (const id of ["samples", "links", "trial"]) show(id, !on);
@@ -191,8 +232,10 @@
   function demo(name) {
     if (privateMode) return;
     const one = name.endsWith("-single");
-    const key = name.replace(/-single$/, "");
-    load(Object.hasOwn(samples, key) ? key : "K04", one);
+    const key = name.replace(/-(single|gap|miss|third)$/, "");
+    const mode = name.match(/-(gap|miss|third)$/)?.[1] || "";
+    if (!Object.hasOwn(samples, key)) load("K04");
+    else load(key, one, mode);
   }
   function useReference(yes) {
     if (!full) return;
@@ -204,7 +247,9 @@
     next = 0;
     $("face").value = "0";
     label = F.labeler(target.pins, split);
-    show("results", true);
+    show("viewTabs", true);
+    revealGap(false);
+    show("gapNotice", false);
     show("reference", reference);
     show("compare", full.reference);
     pressed($("alone"), !reference);
@@ -239,7 +284,7 @@
       );
     say("notes", F.notices(data));
     for (const button of document.querySelectorAll("[data-demo]")) {
-      pressed(button, button.dataset.demo.replace(/-single$/, "") === current);
+      pressed(button, button.dataset.demo.replace(/-(single|gap)$/, "") === current);
     }
     for (const id of ["pinA", "pinB"]) {
       const message = new Option(id === "pinA" ? "选第一点" : "选第二点", "");
@@ -494,6 +539,16 @@
   for (const button of document.querySelectorAll("[data-demo]"))
     button.onclick = () => demo(button.dataset.demo);
   $("against").onclick = () => useReference(true);
+  $("gapTab").onclick = () => {
+    if ($("gaps").hidden) near();
+  };
+  $("connections").onclick = () => {
+    if (!data) return;
+    revealGap(false);
+    show("gapNotice", false);
+    redraw();
+    hash(current + (full.reference && !data.reference ? "-single" : ""));
+  };
   $("alone").onclick = () => useReference(false);
   $("target").onclick = () => {
     flipped = false;
@@ -528,7 +583,7 @@
   addEventListener("hashchange", () => demo(location.hash.slice(1)));
   addEventListener("pagehide", () => {
     if (privateMode) privatePanel(false);
-    else cancel();
+    else discard();
   });
   addEventListener("pageshow", (e) => {
     if (e.persisted && !data) demo(location.hash.slice(1));

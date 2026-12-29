@@ -1,0 +1,502 @@
+/* Same-face net spacing. Keep the comparison and the synthetic experiment distinct. */
+#viewTabs {
+  margin-left: auto;
+  flex-shrink: 0;
+}
+#privateTabs:not(:empty) #viewTabs {
+  margin-top: 16px;
+}
+#gapNotice,
+#gapPending {
+  margin: 15px 0;
+  padding: 12px 14px;
+  background: #e4f1e9;
+  color: #104c41;
+  border-radius: 9px;
+}
+#gapNotice {
+  background: #fbeddb;
+  color: #853817;
+}
+#gapSubtitle,
+.gapNotes,
+#gaps .compare p {
+  color: var(--muted);
+  margin-top: 6px;
+}
+#gaps .compare p {
+  font-size: 13px;
+}
+#gaps .work {
+  grid-template-columns: minmax(0, 1.8fr) minmax(360px, 1fr);
+}
+#nearSvg {
+  display: block;
+  width: 100%;
+  flex: 1 0 auto;
+  height: clamp(245px, 23vw, 335px);
+  user-select: none;
+}
+#nearSvg text,
+#nearScale,
+.gapRow span,
+#gapLimit,
+#windowCount,
+#pageCount,
+#gapCoord {
+  font-variant-numeric: tabular-nums;
+}
+#nearSvg text {
+  font: 600 14px var(--mono);
+}
+#nearFace {
+  font-size: 13px;
+  color: #c4ddd5;
+}
+.gapFigure .tools {
+  padding-top: 9px;
+  padding-bottom: 9px;
+}
+.gapFigure figcaption {
+  padding-top: 7px;
+  padding-bottom: 10px;
+}
+.gapFigure .contacts {
+  width: 43%;
+}
+.gapFigure .probe {
+  padding-block: 12px;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.gapFigure .live {
+  flex: 1 1 295px;
+}
+#gapCoord {
+  font-size: 12px;
+}
+.gapSignal {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 12px 6px 16px;
+  min-height: 46px;
+  background: #153e40;
+  color: #cde4d8;
+  font-size: 14px;
+  line-height: 1.4;
+  font-weight: 600;
+}
+.gapSignal button {
+  min-height: 32px;
+  padding: 4px 10px;
+  font-size: 13px;
+  white-space: nowrap;
+  flex-shrink: 0;
+  background: #edfff4;
+  color: #094c3f;
+}
+.gapSignal.ok {
+  background: #a7edc5;
+  color: #064a38;
+}
+.gapSignal.miss {
+  background: #ffd5aa;
+  color: #6a2a13;
+}
+.gapTable {
+  background: var(--card);
+  padding: 0 12px;
+  overflow: hidden;
+}
+.band {
+  padding: 14px 3px 9px;
+}
+.band > div,
+.pages {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.band label,
+.pages {
+  color: var(--muted);
+  font-size: 13px;
+}
+.band strong {
+  font-size: 20px;
+}
+#gapLimit {
+  font: 600 15px var(--mono);
+  background: white;
+  color: var(--ink);
+  border-radius: 5px;
+  border: 1px solid #a8bdb2;
+  padding: 6px 2px 6px 6px;
+  width: 86px;
+  min-height: 33px;
+}
+#gapLimit[aria-invalid] {
+  border-color: #984023;
+  background: #fff6ee;
+}
+#presets {
+  margin: 9px 0 6px;
+}
+#presets button,
+.pages button {
+  padding: 5px 9px;
+  font-size: 13px;
+  min-height: 33px;
+}
+#presets button {
+  flex: 1;
+}
+#bandHelp,
+#invalidRange {
+  font-size: 12px;
+  line-height: 1.55;
+  color: var(--muted);
+}
+#invalidRange {
+  color: #9a421e;
+}
+.gapRow {
+  display: grid;
+  width: 100%;
+  grid-template-columns: 29px 1fr 56px 56px;
+  gap: 6px;
+  align-items: center;
+  padding: 5px 8px;
+  line-height: 1.4;
+  text-align: left;
+  font-size: 14px;
+}
+.gapHead {
+  color: #537065;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 8px;
+  font-size: 13px;
+}
+.gapRows button {
+  border: 0;
+  border-bottom: 1px solid #e4ebe4;
+  border-radius: 0;
+  background: transparent;
+  min-height: 39px;
+  color: var(--ink);
+}
+.gapRow span:nth-last-child(-n + 2) {
+  text-align: right;
+}
+.gapRows button.chosen {
+  box-shadow: inset 3px 0 0 #29916c;
+}
+.gapRows button span {
+  font-family: var(--mono);
+  color: var(--muted);
+  font-size: 13px;
+}
+.gapRows button .sortCol {
+  font-weight: 700;
+  color: var(--ink);
+  font-size: 15px;
+}
+.gapRows strong {
+  font-size: 14px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+}
+.gapRows button[aria-pressed="true"] {
+  background: #d8f2e4;
+  color: #064938;
+}
+.gapRows button[aria-pressed="true"]:hover {
+  background: #ccebdc;
+  color: #064938;
+}
+.gapRows button:focus-visible {
+  outline-offset: -2px;
+}
+.pages {
+  padding: 10px 0 12px;
+  margin-top: auto;
+}
+#stress {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 18px 20px;
+  border-radius: 14px;
+  background: #e3eee6;
+  border: 1px solid #cadace;
+  margin-top: 16px;
+}
+#stress small {
+  color: var(--teal);
+  font-weight: 650;
+  letter-spacing: 0.04em;
+}
+#stressTitle {
+  font-size: 21px;
+  margin: 3px 0;
+}
+#stressText {
+  font-size: 14px;
+  color: #385852;
+  max-width: 54em;
+}
+#stress .buttons {
+  margin: 0;
+  flex-shrink: 0;
+  gap: 7px;
+}
+#stress button {
+  font-size: 14px;
+  padding: 7px 11px;
+}
+.gapNotes {
+  font-size: 14px;
+  line-height: 1.65;
+  margin: 18px 0;
+}
+.gapNotes p + p {
+  margin-top: 5px;
+}
+#gapAssumptions {
+  font-weight: 650;
+  color: #173f37;
+}
+.gapNotes button {
+  font-size: 14px;
+  margin: 13px 10px 0 0;
+}
+@media (max-width: 1100px) {
+  .shortcuts {
+    gap: 1px;
+  }
+  .shortcuts button {
+    padding: 5px 8px;
+  }
+  #viewTabs button {
+    padding: 5px 9px;
+  }
+  #stress {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .gapFigure .contacts {
+    width: 100%;
+  }
+  .gapFigure .live {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    text-align: left;
+  }
+}
+@media (max-width: 945px) {
+  #gaps .work {
+    grid-template-columns: minmax(0, 1.4fr) minmax(313px, 1fr);
+  }
+  #gapSubtitle {
+    font-size: 14px;
+  }
+  .gapRow {
+    grid-template-columns: 26px 1fr 51px 51px;
+    gap: 4px;
+    padding-inline: 6px;
+  }
+  .gapRows strong {
+    font-size: 13px;
+  }
+  .band strong {
+    font-size: 17px;
+  }
+  .gapSignal {
+    padding: 7px 10px;
+    font-size: 13px;
+  }
+  .gapFigure .live {
+    gap: 4px;
+  }
+  .bar {
+    flex-wrap: wrap;
+  }
+  .shortcuts {
+    order: 3;
+  }
+}
+@media (max-width: 785px) {
+  #gaps .work {
+    display: flex;
+  }
+  #nearSvg {
+    height: clamp(205px, 49vw, 325px);
+  }
+  #gaps .compare p {
+    margin-top: 0;
+  }
+  .gapFigure .live {
+    gap: 5px;
+  }
+  #stress {
+    margin-top: 13px;
+    padding: 13px 15px;
+  }
+  #stressTitle {
+    font-size: 19px;
+  }
+  .gapRows strong {
+    font-size: 14px;
+  }
+  #gapSubtitle {
+    font-size: 14px;
+  }
+  .gapFigure .live strong {
+    width: 100%;
+  }
+  .gapFigure .tools {
+    padding-block: 8px;
+  }
+  .gapRow {
+    grid-template-columns: 29px 1fr 63px 63px;
+    gap: 6px;
+  }
+}
+@media (max-width: 605px) {
+  .choose {
+    gap: 6px;
+    font-size: 13px;
+  }
+  .choose select {
+    max-width: 145px;
+    min-height: 36px;
+    padding: 5px;
+  }
+  #viewTabs button {
+    font-size: 13px;
+    padding: 4px 8px;
+    min-height: 30px;
+  }
+  .gapNotes,
+  #stressText,
+  #gapSubtitle {
+    font-size: 13px;
+  }
+  #gaps .compare p {
+    font-size: 12px;
+  }
+  .gapSignal {
+    font-size: 13px;
+  }
+  #nearFace {
+    font-size: 12px;
+    margin-left: 5px;
+  }
+  .gapFigure .live {
+    display: block;
+  }
+  .gapFigure figcaption {
+    padding-block: 6px;
+  }
+  #gapCoord {
+    font-size: 11px;
+  }
+  .gapFigure .probe {
+    padding: 8px 10px;
+  }
+  #stress button {
+    font-size: 13px;
+    padding: 6px 8px;
+  }
+  .gapRow {
+    grid-template-columns: 28px 1fr 55px 55px;
+    gap: 4px;
+  }
+}
+@media (max-width: 417px) {
+  #sample {
+    max-width: 107px;
+  }
+  #viewTabs button {
+    font-size: 12px;
+    padding: 4px 6px;
+  }
+  .shortcuts button {
+    padding: 3px 4px;
+    font-size: 12px;
+  }
+  #gaps .compare p {
+    display: none;
+  }
+  #nearFace {
+    font-size: 11px;
+  }
+  .gapSignal {
+    padding: 7px 9px;
+    font-size: 12px;
+  }
+  .gapSignal button {
+    font-size: 12px;
+    padding-inline: 7px;
+  }
+  .gapTable {
+    padding-inline: 9px;
+  }
+  .gapRow {
+    grid-template-columns: 26px 1fr 50px 50px;
+    gap: 3px;
+  }
+  .gapRows strong {
+    font-size: 13px;
+  }
+  #gapLimit {
+    width: 76px;
+  }
+  .gapFigure figcaption {
+    font-size: 11px;
+    gap: 5px;
+  }
+  .gapFigure .tools .seg button {
+    padding-inline: 5px;
+  }
+}
+@media (max-width: 353px) {
+  #sample {
+    max-width: 100px;
+  }
+  .shortcuts button {
+    font-size: 12px;
+    padding-inline: 3px;
+  }
+  .gapFigure .zoom button {
+    width: 29px;
+  }
+  .gapFigure .tools .seg button {
+    padding-inline: 3px;
+  }
+  #gapCoord {
+    font-size: 10.5px;
+  }
+  .band strong {
+    font-size: 16px;
+  }
+  #gapLimit {
+    width: 70px;
+  }
+  #nearFace {
+    margin-left: 2px;
+  }
+  .gapRows strong {
+    font-size: 12px;
+  }
+}
