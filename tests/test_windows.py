@@ -5,13 +5,15 @@ import io
 import json
 import os
 import re
+import shlex
 import stat
 import tempfile
 import unittest
 import zipfile
 from contextlib import redirect_stdout
 from html.parser import HTMLParser
-from pathlib import Path
+from itertools import pairwise
+from pathlib import Path, PureWindowsPath
 from unittest.mock import patch
 from urllib.parse import urlsplit
 
@@ -31,6 +33,23 @@ def wheel(name="lib/read.py", payload=b"# module", link=False):
 
 
 class WindowsTests(unittest.TestCase):
+    def test_quickstart_and_netcheck_can_run_in_the_same_directory(self):
+        # K04.html and k04.html refer to the same file under normal Windows rules.
+        destinations = {}
+        for filename in ("README.md", "plan/netcheck.md"):
+            lines = (start.ROOT / filename).read_text("utf8").splitlines()
+            for line in lines:
+                if not line.startswith("python -m probesplit "):
+                    continue
+                args = shlex.split(line)
+                for key, value in pairwise(args):
+                    if key in ("--html", "--save-log", "-o", "--output", "--dest"):
+                        output = PureWindowsPath(value)
+                        self.assertNotIn(output, destinations, line)
+                        destinations[output] = filename
+        self.assertIn(PureWindowsPath("K04.html"), destinations)
+        self.assertIn(PureWindowsPath("sheet-K04.html"), destinations)
+
     def setUp(self):
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)

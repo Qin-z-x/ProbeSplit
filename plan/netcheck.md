@@ -78,7 +78,7 @@ python -m probesplit netcheck examples/splitlab.json --html blank.html -o table.
 python -m probesplit netcheck examples/splitlab.json --one-error --html tolerant.html
 python -m probesplit netcheck examples/splitlab.json --one-error --omit 3 --html less.html
 python -m probesplit netcheck examples/splitlab.json --access same
-python -m probesplit netcheck examples/splitlab.json --artwork examples/cross/K04 --html k04.html
+python -m probesplit netcheck examples/splitlab.json --artwork examples/cross/K04 --html sheet-K04.html
 ```
 
 `blank.html` 在本地工作。按行号逐笔点“录入通”或“录入断”，每笔确认位置和接触面，重复测同一点时重新落针。点焊盘可轮换相关行。预览其他行时请先回到下一笔。可打印空表，或点“导出记录”写下当前进度。关闭或刷新前要先导出。报告含工程几何和网名，请勿公开。导入只接受同一版测量表的手动记录，读取记录不能证明真实工件来源。

@@ -4,7 +4,7 @@
   "method": "saved inputs and simulation",
   "physical_test": false,
   "eda_reopened": false,
-  "unit_tests": 198,
+  "unit_tests": 199,
   "html_sha256_lf": "b9ab509fbfcb59c2c3f7eb15571f185f19b4d4dcef1277345c52a43f2599ed41",
   "manufacturing_bits": 29802,
   "recorded_native_omissions": [
