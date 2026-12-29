@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#09272b" />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="description" content="看 38 秒制版图复盘。第一笔 A2 和 C2 不通。剩下的五种测法，哪两种能让你提前一笔找到缺铜的支路？可以逐笔回放，也能换题推翻自己的答案。" />
+    <meta property="og:title" content="三笔能省成两笔吗？｜断点罗盘" />
+    <meta property="og:description" content="选第二对焊盘，看 K02 的结果，再把同一对换到另三种故障上。" />
+    <meta property="og:image" content="https://qin-z-x.github.io/ProbeSplit/arm-poster.jpg" />
+    <meta property="og:image:alt" content="双色走线组成 H 形，标记圈出正面左上支路。" />
+    <title>三笔能省成两笔吗？｜断点罗盘 ProbeSplit</title>
+    <style>
+      * { box-sizing: border-box; }
+      :root { color-scheme:light; --night:#09272b; --lime:#c7f383; --ink:#113337; --soft:#466360; --line:#c7d6ce; --green:#006653; --accent:#e0f3df; }
+      body { margin:0; font:16px/1.65 system-ui,-apple-system,"PingFang SC","Microsoft Yahei",sans-serif; color:var(--ink); background:#f6f7ef; }
+      a { color:var(--green); text-underline-offset:.21em; text-decoration-thickness:1px; }
+      a:hover { text-decoration-thickness:2px; }
+      :focus-visible { outline:3px solid #db751f; outline-offset:4px; }
+      button,summary { cursor:pointer; font:inherit; font-weight:650; color:inherit; }
+      button { padding:0; border:0; background:none; }
+      button[disabled] { opacity:.72; cursor:default; }
+      p, h1, h2, figure { margin:0; }
+      [hidden] { display:none !important; }
+      .width { width:min(1096px,calc(100% - 64px)); margin-inline:auto; }
+      header { background:var(--night); }
+      header .width, nav, .brand, figcaption, .actions, .figlinks, .rowline, .digits { display:flex; align-items:center; }
+      header .width,figcaption,.rowline { justify-content:space-between; }
+      header .width { min-height:68px; }
+      header a { color:white; font-weight:650; text-decoration:none; }
+      header a:hover { color:var(--lime); }
+      .brand { gap:11px; font-size:19px; line-height:1.18; }
+      .brand small { display:block; color:var(--lime); font: bold 11px/1.5 ui-monospace,Consolas,monospace; letter-spacing:.08em; }
+      nav { gap:24px; font-size:15px; }
+      main { padding-top:clamp(24px,5vh,58px); }
+      .stage { display:grid; grid-template-columns:minmax(280px, min(40vw,407px,47vh)) minmax(0,1fr); align-items:start; column-gap:clamp(34px,6.3vw,86px); row-gap:22px; }
+      .intro,.story { grid-column:2; }
+      .intro { align-self:end; }
+      .story { align-self:start; }
+      figure { grid-column:1; grid-row:1/3; align-self:start; }
+      video { display:block; width:100%; height:auto; aspect-ratio:9/16; background:var(--night); border-radius:16px; box-shadow:0 16px 42px -22px #12302ba8; }
+      figcaption { padding-top:14px; font-size:14px; line-height:1.25; color:var(--soft); }
+      .figlinks { gap:14px; }
+      .eyebrow { font-weight:750; color:var(--green); font-size:14px; letter-spacing:.025em; }
+      h1 { font-size:clamp(31px,3.38vw,47px); line-height:1.28; letter-spacing:-.04em; margin:9px 0 10px; }
+      .intro p { color:var(--soft); max-width:33em; }
+      .actions { flex-wrap:wrap; gap:9px; margin-top:20px; }
+      .actions > * { display:inline-flex; align-items:center; justify-content:center; gap:10px; min-height:48px; border-radius:9px; font-weight:700; border:1px solid var(--night); padding:0 1em; text-decoration:none; }
+      .actions button { color:var(--lime); background:var(--night); }
+      .actions button:hover { background:#16474b; }
+      .actions a { color:var(--night); }
+      .actions a:hover { background:var(--accent); }
+      #failure { color:#963c18; margin-top:12px; }
+      .story { border-top:1px solid var(--line); padding-top:20px; }
+      h2 { font-size:22px; line-height:1.42; }
+      .rowline small { font-size:14px; color:var(--soft); }
+      .options { display:grid; gap:8px; grid-template-columns:repeat(5,1fr); margin:15px 0; }
+      .options button { display:grid; gap:1px; justify-content:center; place-content:center; background:white; box-shadow:0 1px 1px #0b2a2912; border-radius:10px; border:1.5px solid #b0c8bf; min-height:71px; text-align:center; }
+      .options button:hover { background:var(--accent); border-color:var(--green); }
+      .options button[aria-pressed="true"] { background:var(--night); color:var(--lime); border-color:var(--night); }
+      .options b,code, .digits { font-family:ui-monospace,Consolas,monospace; font-size:17px; }
+      .options small { display:block; font-size:13px; font-weight:500; }
+      .answer { background:#e5efdf; border-radius:12px; padding:17px 19px 16px; }
+      .answer strong { font-size:19px; }
+      .answer p { color:#354f49; font-size:15px; margin:4px 0 7px; }
+      .answer a { font-weight:bold; font-size:15px; }
+      .answer.good { background:#def1d3; }
+      #cross { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px; }
+      .digits { gap:7px; flex-wrap:wrap; line-height:1.5; font-size:14px; color:#3b5953; }
+      .digits span { background:#ffffffa1; border-radius:3px; padding:1px 5px; }
+      .digits b { color:var(--night); }
+      details { margin:15px 0 3px; }
+      summary { color:var(--green); font-size:15px; padding-block:4px; }
+      details p { margin-top:8px; font-size:15px; }
+      table { width:100%; margin-top:12px; font-variant-numeric:tabular-nums; border-collapse:collapse; font-size:15px; }
+      th,td { text-align:center; padding:8px 2px; border-bottom:1px solid var(--line); }
+      th:first-child { text-align:left; }
+      tr.current { background:#dcefc9; }
+      .axis { padding-top:17px; margin-top:16px; border-top:1px solid var(--line); }
+      .jump { display:flex; flex-wrap:wrap; align-items:center; gap:7px; margin-top:10px; }
+      .jump button { min-height:40px; color:var(--green); display:inline-flex; align-items:center; gap:7px; padding:5px 9px; font-size:14px; border-radius:6px; background:#e4eee6; }
+      .jump button[aria-current], .jump button:hover:not([disabled]) { background:var(--night); color:white; }
+      time { font:14px Consolas,monospace; }
+      .note { font-size:15px; color:var(--soft); margin-top:12px; }
+      .note b { color:var(--ink); }
+      footer { margin:36px 0 0; padding:21px 0 33px; border-top:1px solid var(--line); color:var(--soft); font-size:14px; }
+      footer p+p { margin-top:7px; }
+      @media(max-width:960px) {
+        .width { width:calc(100% - 43px); }
+        .stage { grid-template-columns:33vw minmax(0,1fr); column-gap:26px; row-gap:18px; }
+        .options { gap:5px; }
+        .options b { font-size:15px; }
+        h1 { font-size:clamp(26px,3.48vw,33px); }
+        .figlinks { gap:8px; }
+        .actions > * { padding-inline:13px; }
+        .rowline h2 { font-size:20px; }
+        .answer { padding:14px; }
+        .answer strong { font-size:17px; }
+        .rowline small,figcaption { font-size:13px; }
+      }
+      @media(max-width:750px) {
+        .width { max-width:590px; width:calc(100% - 32px); }
+        header .width { min-height:56px; }
+        nav { gap:14px; font-size:14px; }
+        .brand { font-size:16px; gap:7px; }
+        .brand svg { width:33px; }
+        .brand small { font-size:9px; }
+        main { padding-top:17px; }
+        .stage { display:flex; flex-direction:column; align-items:stretch; gap:18px; }
+        .intro { text-align:center; align-self:stretch; }
+        h1 { font-size:clamp(24px,6.65vw,35px); margin:5px 0; }
+        .intro p { font-size:14px; margin:auto; }
+        .eyebrow { font-size:13px; }
+        .actions { justify-content:center; margin-top:12px; }
+        .actions > * { min-height:43px; font-size:15px; }
+        figure { align-self:center; width:min(100%,max(240px,34vh)); width:min(100%,max(240px,34svh)); }
+        .story { align-self:stretch; padding-top:15px; }
+        #result { font-size:17px; }
+        .options { margin:12px 0; }
+        figcaption { padding-top:10px; }
+      }
+      @media(max-width:425px) {
+        .width { width:calc(100% - 26px); }
+        .brand small { display:none; }
+        .actions { gap:7px; }
+        .actions > * { padding:0 11px; font-size:14px; }
+        .intro p { display:none; }
+        .options { grid-template-columns:repeat(5,minmax(0,1fr)); gap:4px; }
+        .options button { min-height:61px; border-radius:7px; }
+        .options b { font-size:clamp(13px,3.6vw,15px); white-space:nowrap; letter-spacing:-.045em; }
+        .options small { font-size:12px; }
+        .rowline h2 { font-size:18px; }
+        .rowline small { font-size:12px; }
+        table { font-size:13px; }
+        footer { margin-top:23px; }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="width">
+        <a class="brand" href="index.html">
+          <svg width="41" height="38" viewBox="0 0 44 38" aria-hidden="true">
+            <g fill="none" stroke="#c7f383" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M8 26h7l14-14h7" /><circle cx="5" cy="26" r="3.2" /><circle cx="39" cy="12" r="3.2" />
+            </g>
+          </svg><span>断点罗盘<small>PROBESPLIT</small></span>
+        </a>
+        <nav aria-label="作品导航"><a href="video.html">完整演示</a><a href="https://github.com/Qin-z-x/ProbeSplit">GitHub</a></nav>
+      </div>
+    </header>
+    <main class="width">
+      <div class="stage">
+        <div class="intro">
+          <div class="eyebrow">制版图复盘　/　K02　·　LINK</div>
+          <h1>三笔能省成两笔吗？</h1>
+          <p>四个焊盘，左边两个在正面，右边两个在反面。视频里量了三笔。试着换掉第二笔，看看能不能早一点圈出断线的支路。</p>
+          <div class="actions">
+            <button type="button" id="play" aria-controls="film" disabled>播放 38 秒</button>
+            <a href="open.html">自己从头量 →</a>
+          </div>
+          <p id="failure" role="status" hidden>视频暂时无法播放。可以下载 MP4，下方也有三笔的记录。</p>
+        </div>
+        <figure>
+          <video id="film" controls playsinline width="1080" height="1920" preload="metadata" poster="arm-poster.jpg" aria-label="按 K01 和 K02 的实际制版坐标重绘。含普通话解说和画面字幕。" aria-describedby="measurements">
+            <source src="arm.mp4" type="video/mp4" />
+            <track src="arm.zh.vtt" kind="captions" srclang="zh-CN" label="普通话" />
+            可下载视频或字幕。
+          </video>
+          <figcaption><span>文件复算 · 00:38</span><span class="figlinks"><a href="arm.mp4" download>下载 MP4</a><a href="arm.zh.vtt" download>字幕</a></span></figcaption>
+        </figure>
+        <section class="story" aria-labelledby="choose">
+          <div class="rowline"><h2 id="choose">第二笔，你选哪对？</h2><small>第一笔 A2–C2 断</small></div>
+          <div class="options" role="group" aria-label="在 K02 上读出第二笔" hidden>
+            <button type="button" data-option="0" aria-pressed="false"><b>A2–B2</b><small>正面</small></button>
+            <button type="button" data-option="2" aria-pressed="false"><b>A2–D2</b><small>跨面</small></button>
+            <button type="button" data-option="3" aria-pressed="false"><b>B2–C2</b><small>跨面</small></button>
+            <button type="button" data-option="4" aria-pressed="false"><b>B2–D2</b><small>跨面</small></button>
+            <button type="button" data-option="5" aria-pressed="false"><b>C2–D2</b><small>反面</small></button>
+          </div>
+          <div class="answer" aria-live="polite" aria-atomic="true">
+            <strong id="result">第一笔后，还有四种可能</strong>
+            <p id="comment">T02、T03、T05 三段走线和 V01 过孔。五种选法里，恰好有两种能提前找到 K02 缺铜的那条支路。</p>
+            <div id="cross">
+              <div class="digits" id="cost"></div>
+              <a id="route" href="open.html#arm">打开原图和副本 →</a>
+            </div>
+          </div>
+          <details>
+            <summary>要是断在别处呢？对照全部五种选法</summary>
+            <p>固定第一笔 A2–C2 断，选好第二笔，之后按软件推荐。数字是走到无法再区分为止的总笔数，含第一笔。点焊盘名可逐笔重放。</p>
+            <table aria-label="各种第二笔在四个假设下的总笔数">
+              <thead><tr><th>第二笔</th><th>T02</th><th>T03</th><th>T05</th><th>V01</th><th>合计</th></tr></thead>
+              <tbody>
+                <tr data-entry="0" data-answer="断"><th scope="row"><a href="open.html#two">A2–B2</a></th><td>2</td><td>3</td><td>3</td><td>3</td><td>11</td></tr>
+                <tr data-entry="2" data-answer="断"><th scope="row"><a href="open.html#second-2">A2–D2</a></th><td>3</td><td>3</td><td>2</td><td>3</td><td>11</td></tr>
+                <tr data-entry="3" data-answer="通"><th scope="row"><a href="open.html#second-3">B2–C2</a></th><td>2</td><td>3</td><td>3</td><td>3</td><td>11</td></tr>
+                <tr data-entry="4" data-answer="通"><th scope="row"><a href="open.html#second-4">B2–D2</a></th><td>3</td><td>2</td><td>3</td><td>2</td><td>10</td></tr>
+                <tr data-entry="5" data-answer="通"><th scope="row"><a href="open.html#second-5">C2–D2</a></th><td>3</td><td>3</td><td>2</td><td>3</td><td>11</td></tr>
+              </tbody>
+            </table>
+            <p>四种情况各算一次，B2–D2 总共 10 笔。另四种选法都是 11 笔。实际各类故障出现的概率未知。T03 与 V01 在所有端点对上的读数都相同，最后仍在一组。</p>
+          </details>
+          <div class="axis">
+            <div class="rowline"><h2>三笔对照</h2><small>点一下，停在那一帧</small></div>
+            <div class="jump" role="group" aria-label="视频定格">
+              <button type="button" disabled data-seek="13.98"><time>00:13</time> A2–C2 断</button>
+              <button type="button" disabled data-seek="16.40"><time>00:16</time> B2–D2 通</button>
+              <button type="button" disabled data-seek="18.40"><time>00:18</time> A2–B2 断</button>
+              <button type="button" disabled data-seek="26.10"><time>00:26</time> 对齐</button>
+              <button type="button" disabled data-seek="31.50"><time>00:31</time> 缺口</button>
+            </div>
+            <p id="measurements" class="note">7 种可能依次剩 4、2、1 种。T02 标记下面仍有铜。<a href="open.html#offset">放大铜图</a>，沿中心线量得缺口长 <b>0.508 mm</b>，缺口中心比标记高 <b>279.4 µm</b>。</p>
+          </div>
+        </section>
+      </div>
+      <footer>
+        <p>嘉立创 EDA 专业版 4.1.148 的双层样板。由制版包复算通断，未做实物电测。AI 辅助开发与普通话配音。</p>
+        <p><a href="https://github.com/Qin-z-x/ProbeSplit/blob/v0.13.0/plan/open.md">样板与复算步骤</a>　·　<a href="watch.html">下一题，两支表笔怎么挪？</a>　·　<a href="https://github.com/Qin-z-x/ProbeSplit/issues/new?template=open.md">反馈公开样板的反例</a>　·　<a href="https://oshwhub.com/activities/ai-hardware-tool-ecosystem">#嘉立创EDA AI生态热身赛</a></p>
+      </footer>
+    </main>
+    <script>
+      const $ = (id) => document.getElementById(id);
+      const film = $("film"), play = $("play");
+      const stops = [...document.querySelectorAll("[data-seek]")];
+      const choices = [...document.querySelectorAll("[data-option]")];
+      const entries = [...document.querySelectorAll("[data-entry]")];
+      function choose(button) {
+        const pick = button.dataset.option;
+        const row = entries.find((item) => item.dataset.entry === pick);
+        if (!row) return;
+        for (const btn of choices) btn.setAttribute("aria-pressed", String(btn === button));
+        for (const item of entries) item.classList.toggle("current", item === row);
+        const link = row.querySelector("a");
+        const measures = [...row.querySelectorAll("td")].map((n) => n.textContent);
+        const early = measures[0] === "2";
+        document.querySelector(".answer").classList.toggle("good", early);
+        $("result").textContent = link.textContent + " " + row.dataset.answer +
+          (early ? "，两笔锁定 T02" : "，还需要第三笔");
+        $("comment").textContent = early
+          ? "K02 省了一笔。若断在 T03 或 V01，原来的两笔要变成三笔。两者始终分不开。"
+          : pick === "4" ? "跟片中一样，T02 和 T05 都符合。再量 A2–B2。四种故障各试一次，这个选法总笔数最少。"
+          : "这次能排除 T05，T02、T03 和 V01 还在。如果断在 T05，你选的这对就能省一笔。";
+        const costs = ["T02","T03","T05","V01"].map((key,i) => {
+          const item = document.createElement("span"), count = document.createElement("b");
+          count.textContent = measures[i];
+          item.append(key + " ", count);
+          return item;
+        });
+        $("cost").replaceChildren(...costs);
+        $("route").href = link.getAttribute("href");
+        $("route").textContent = "重放 " + link.textContent + " →";
+      }
+      for (const option of choices) option.addEventListener("click", () => choose(option));
+      document.querySelector(".options").hidden = false;
+      const shots = [[13.66,14.31],[16.11,16.78],[18.14,18.72],[25.47,27.69],[30.08,32.8]];
+      function label() {
+        const t = film.currentTime;
+        play.textContent = film.ended ? "重播 38 秒" : !film.paused ? "暂停" : t > 0 ? "继续播放" : "播放 38 秒";
+        for (const [i,stop] of stops.entries()) {
+          const [a,b] = shots[i];
+          if (t >= a && t < b) stop.setAttribute("aria-current","step");
+          else stop.removeAttribute("aria-current");
+        }
+      }
+      function failed() { $("failure").hidden = false; }
+      function enable() {
+        if (film.readyState < 1) return;
+        for (const stop of stops) stop.disabled = false;
+      }
+      for (const stop of stops) stop.addEventListener("click", () => {
+        film.pause();
+        film.currentTime = Number(stop.dataset.seek);
+        label();
+        if (window.matchMedia("(max-width:750px)").matches || film.getBoundingClientRect().top < -40)
+          film.scrollIntoView({block:"center",behavior:"instant"});
+      });
+      play.disabled = false;
+      play.addEventListener("click", () => {
+        if (!film.paused) return film.pause();
+        if (film.ended) film.currentTime = 0;
+        film.play().catch((e) => { if (e.name !== "AbortError") failed(); });
+      });
+      for (const name of ["play","pause","seeked","ended","timeupdate"]) film.addEventListener(name,label);
+      film.addEventListener("loadedmetadata",enable);
+      film.addEventListener("error",failed);
+      film.querySelector("source").addEventListener("error",failed);
+      film.addEventListener("playing", () => { $("failure").hidden = true; });
+      enable();
+      if (film.error) failed();
+    </script>
+  </body>
+</html>

@@ -8,7 +8,7 @@
 
 拿 K01 当原版，按图在 K02 上依次读出断、通、断。最后只剩 T02。把两张铜图放大，标记下面居然还有铜。缺的那一截长 0.508 mm，中点在标记上方 **279.4 µm**。[直接看两张图](https://qin-z-x.github.io/ProbeSplit/open.html#offset)
 
-第二笔换成 A2 与 B2，能[提前一笔圈出 T02](https://qin-z-x.github.io/ProbeSplit/open.html#two)。代价是 T03 和 V01 都要晚一笔。再看[环路的漏测](https://qin-z-x.github.io/ProbeSplit/open.html#loop)和[555 板上多测四笔的反例](https://qin-z-x.github.io/ProbeSplit/open.html#cost)。
+[看 38 秒复盘，试五种第二笔](https://qin-z-x.github.io/ProbeSplit/arm.html)。A2 和 B2 读到断，或是 B2 和 C2 读到通，都能[提前一笔圈出 T02](https://qin-z-x.github.io/ProbeSplit/open.html#two)。代价是 T03 和 V01 都要晚一笔。再看[环路的漏测](https://qin-z-x.github.io/ProbeSplit/open.html#loop)和[555 板上多测四笔的反例](https://qin-z-x.github.io/ProbeSplit/open.html#cost)。
 
 **用自己的板**　[下载这一页](https://github.com/Qin-z-x/ProbeSplit/releases/latest/download/ProbeSplit-open.html)，双击后选「用我的 ZIP」。只给一份已核对的原版，可以手录或模拟。另给一份待查副本，可以逐笔读铜图。文件留在浏览器。支持专业版双层导出子集，不能从端点通断推出裂口坐标。样例均由文件计算，未做实物电测。[输入范围和逐项复算](plan/open.md)　·　[只用公开样板反馈](https://github.com/Qin-z-x/ProbeSplit/issues/new?template=open.md)
 
