@@ -7,6 +7,7 @@ import hashlib
 import zipfile
 from pathlib import Path
 
+from probesplit.audit_input import VIA
 from probesplit.board import require
 from probesplit.cam_input import NAMES
 from tools.native_cross import SETTINGS
@@ -19,6 +20,10 @@ EXTRA = (
     "docs/02-matrix.png",
     "docs/03-loop.png",
     "examples/cross/origin.json",
+    "examples/client148/origin.json",
+    "examples/client148/board.json",
+    *(f"examples/client148/{case}/{VIA}" for case in SETTINGS),
+    "evidence/client-148.json",
     "evidence/cross.json",
     "examples/pulse-ground.json",
     "examples/practice.json",
@@ -30,16 +35,19 @@ EXTRA = (
     "tools/omission_cam.py",
     "tools/plot_regions.py",
     "tools/cross_score.py",
+    "tools/compare_exports.py",
     "tools/cross_web.py",
     "tools/check_cross.cjs",
     "tests/__init__.py",
     "tests/test_audit.py",
     "tests/test_audit_page.py",
+    "tests/test_compare_exports.py",
 )
 # The original SHA list for practice-cam also includes the non-electrical
 # layers. The four required members suffice for the audit run in this kit.
 SAMPLES = (
     *(f"cross/{case}" for case in SETTINGS),
+    *(f"client148/{case}" for case in SETTINGS),
     "cam/pulse",
     "cam/pulse-ground",
     "practice-cam",
@@ -58,12 +66,13 @@ README = """# 断点罗盘 · 九焊盘复现包
 python -m pip install .
 python -m probesplit audit examples/splitlab.json examples/cross/K04 --html K04.html
 python -m tools.cross_score
+python -m tools.compare_exports
 python -m unittest tests.test_audit tests.test_audit_page
 ```
 
 K04 检出 3 对应通未通和 3 对意外连通，退出码应为 1。K01 对照样本返回 0。输入不支持或失败返回 2。
 可选 Node.js 用于网页互验，在本目录运行 `python -c "from tools.cross_web import verify;print(verify(True))"`。
-每份样本包含原厂导出的四个相关文件，复现方法、分组枚举口径和来源在 [实验笔记](plan/audit.md)。
+两版各含八份样本，旧版保留四个相关文件，新版多保留过孔分表。复现方法、分组枚举口径和来源在 [实验笔记](plan/audit.md)。
 限定用途的源码包只带该实验需要的测试和数据。包内样本含故意的断线、短接，不可用于生产。
 
 文件分析没有测量真实工件，不能证明制造合格。个人报告含网名和布局，请按权限保管。

@@ -1,0 +1,127 @@
+{
+  "schema": "probesplit.client_check/1",
+  "physical_test": false,
+  "clients": [
+    "4.1.140",
+    "4.1.148"
+  ],
+  "origin_sha256": [
+    "dce5046024376655f405619d7ac46bfa781719cf8f5c6e9a539815292545355f",
+    "2454ca30405a4d80c8a408e330b3fbf356cd4c0d1f3d8be77a601f12ea37f37b"
+  ],
+  "summary": {
+    "matched_exports": 8,
+    "matched_pairs": 288,
+    "layers_with_unused_D13_change": 16
+  },
+  "samples": {
+    "K01": {
+      "verdict": "no_difference_found",
+      "pair_sha256": "1d46aea4dd16af71af2b6d47f28d4f4e6f18b041cedfb441bee921e7d5b111cd",
+      "pairs": 36,
+      "changed_unused_D13": [
+        "Gerber_TopLayer.GTL",
+        "Gerber_BottomLayer.GBL"
+      ],
+      "input_sha256": "effed7eed1f1bea10052fe43693a2da55959563a08105ba9099f80268e6cd73b",
+      "ratlines": 0,
+      "drc_categories": []
+    },
+    "K02": {
+      "verdict": "changed_connections",
+      "pair_sha256": "cce399b71368b5e4e4127f74ec9bef3f4d83b6953172de3319f9a241611e93ca",
+      "pairs": 36,
+      "changed_unused_D13": [
+        "Gerber_TopLayer.GTL",
+        "Gerber_BottomLayer.GBL"
+      ],
+      "input_sha256": "bb1440904f77306a9e40593949ade54d36ccaf40277693e3448aa63eb95da067",
+      "ratlines": 1,
+      "drc_categories": [
+        "Connection Error"
+      ]
+    },
+    "K03": {
+      "verdict": "changed_connections",
+      "pair_sha256": "c1153ab7213aecb6cbd43d0f2806730e0baa31af5f08e82584837ecd1ed55bf1",
+      "pairs": 36,
+      "changed_unused_D13": [
+        "Gerber_TopLayer.GTL",
+        "Gerber_BottomLayer.GBL"
+      ],
+      "input_sha256": "c8fc641a4808a0a02f07a53bcfc9e6d292721fb0209700479bd726cf843230d8",
+      "ratlines": 0,
+      "drc_categories": [
+        "Clearance Error"
+      ]
+    },
+    "K04": {
+      "verdict": "changed_connections",
+      "pair_sha256": "e8c5240c78529b096628f7b034b2ae0473bd048107505ef230b66660cea298be",
+      "pairs": 36,
+      "changed_unused_D13": [
+        "Gerber_TopLayer.GTL",
+        "Gerber_BottomLayer.GBL"
+      ],
+      "input_sha256": "88b33be67ee1487a84fa719fb4d3767aea6d03e3eee8f653529014dc6dcb4ea7",
+      "ratlines": 1,
+      "drc_categories": [
+        "Clearance Error",
+        "Connection Error"
+      ]
+    },
+    "K05": {
+      "verdict": "changed_copper",
+      "pair_sha256": "1d46aea4dd16af71af2b6d47f28d4f4e6f18b041cedfb441bee921e7d5b111cd",
+      "pairs": 36,
+      "changed_unused_D13": [
+        "Gerber_TopLayer.GTL",
+        "Gerber_BottomLayer.GBL"
+      ],
+      "input_sha256": "e2e4d7f4b894f605c71f1ff318a8e4a1ef5fe6f21153824cb55205b444eaf05c",
+      "ratlines": 0,
+      "drc_categories": []
+    },
+    "K06": {
+      "verdict": "changed_connections",
+      "pair_sha256": "e30bcb90cbd179dd57a258f45b43642c2879a43da9ce1cadea17ebe80223a01d",
+      "pairs": 36,
+      "changed_unused_D13": [
+        "Gerber_TopLayer.GTL",
+        "Gerber_BottomLayer.GBL"
+      ],
+      "input_sha256": "ca1e8d32f0b1caa94edea288383b6173bc4786a1e2b013bf7f6de36009dc7c4f",
+      "ratlines": 0,
+      "drc_categories": [
+        "Clearance Error"
+      ]
+    },
+    "K07": {
+      "verdict": "changed_copper",
+      "pair_sha256": "1d46aea4dd16af71af2b6d47f28d4f4e6f18b041cedfb441bee921e7d5b111cd",
+      "pairs": 36,
+      "changed_unused_D13": [
+        "Gerber_TopLayer.GTL",
+        "Gerber_BottomLayer.GBL"
+      ],
+      "input_sha256": "bb5b23d762dae14a1734acb6ccd7c7342a442c4bd0869f795d997e00eb0d3579",
+      "ratlines": 0,
+      "drc_categories": []
+    },
+    "K08": {
+      "verdict": "changed_connections",
+      "pair_sha256": "058037c3be95da46dc9177ee4c30928b8c778018c66ac13239c4579fb4450be9",
+      "pairs": 36,
+      "changed_unused_D13": [
+        "Gerber_TopLayer.GTL",
+        "Gerber_BottomLayer.GBL"
+      ],
+      "input_sha256": "1352ac1a5007de1c9ef0a21c4d4b3d8877ed60e5030642e6d2b69fce2c5ff607",
+      "ratlines": 2,
+      "drc_categories": [
+        "Clearance Error",
+        "Connection Error"
+      ]
+    }
+  }
+}
