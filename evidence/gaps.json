@@ -1,0 +1,2614 @@
+{
+  "schema": "probesplit.same-layer/1",
+  "physical_test": false,
+  "summary": {
+    "files": 8,
+    "refused": 10,
+    "network_pairs": 474,
+    "all_separations": 436,
+    "pad_separations": 379,
+    "geometry": {
+      "disjoint": 1620,
+      "intersecting": 684,
+      "controls": 11
+    },
+    "pulse_injections": {
+      "two": 33,
+      "additional": 69,
+      "uncertain": 3
+    }
+  },
+  "thresholds_um": [
+    200,
+    250,
+    500,
+    1000
+  ],
+  "polygon_tolerance_mm": 2.5e-05,
+  "compared": [
+    {
+      "capture": "140-K01",
+      "nets": 3,
+      "pairs": 3,
+      "first_five_shared": 3,
+      "all": {
+        "same_face": 3,
+        "without_common_face": 0,
+        "windows": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "pads": {
+        "same_face": 3,
+        "without_common_face": 0,
+        "windows": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "capture": "140-K05",
+      "nets": 3,
+      "pairs": 3,
+      "first_five_shared": 3,
+      "all": {
+        "same_face": 3,
+        "without_common_face": 0,
+        "windows": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "pads": {
+        "same_face": 3,
+        "without_common_face": 0,
+        "windows": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "capture": "140-K07",
+      "nets": 3,
+      "pairs": 3,
+      "first_five_shared": 3,
+      "all": {
+        "same_face": 3,
+        "without_common_face": 0,
+        "windows": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "pads": {
+        "same_face": 3,
+        "without_common_face": 0,
+        "windows": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "capture": "148-K01",
+      "nets": 3,
+      "pairs": 3,
+      "first_five_shared": 3,
+      "all": {
+        "same_face": 3,
+        "without_common_face": 0,
+        "windows": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "pads": {
+        "same_face": 3,
+        "without_common_face": 0,
+        "windows": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "capture": "148-K05",
+      "nets": 3,
+      "pairs": 3,
+      "first_five_shared": 3,
+      "all": {
+        "same_face": 3,
+        "without_common_face": 0,
+        "windows": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "pads": {
+        "same_face": 3,
+        "without_common_face": 0,
+        "windows": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "capture": "148-K07",
+      "nets": 3,
+      "pairs": 3,
+      "first_five_shared": 3,
+      "all": {
+        "same_face": 3,
+        "without_common_face": 0,
+        "windows": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "pads": {
+        "same_face": 3,
+        "without_common_face": 0,
+        "windows": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "capture": "Practice",
+      "nets": 27,
+      "pairs": 351,
+      "first_five_shared": 1,
+      "all": {
+        "same_face": 313,
+        "without_common_face": 38,
+        "windows": [
+          0,
+          0,
+          0,
+          4
+        ]
+      },
+      "pads": {
+        "same_face": 256,
+        "without_common_face": 95,
+        "windows": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "capture": "Pulse",
+      "nets": 15,
+      "pairs": 105,
+      "first_five_shared": 0,
+      "all": {
+        "same_face": 105,
+        "without_common_face": 0,
+        "windows": [
+          8,
+          10,
+          17,
+          29
+        ]
+      },
+      "pads": {
+        "same_face": 105,
+        "without_common_face": 0,
+        "windows": [
+          0,
+          0,
+          8,
+          23
+        ]
+      },
+      "top_five": {
+        "all": [
+          [
+            "GND",
+            "RED",
+            169
+          ],
+          [
+            "CTRL",
+            "GND",
+            171
+          ],
+          [
+            "GND",
+            "LIGHT",
+            171
+          ],
+          [
+            "RAMP",
+            "VCC",
+            179
+          ],
+          [
+            "RED",
+            "VBUS",
+            181
+          ]
+        ],
+        "pads": [
+          [
+            "CC1",
+            "CC2",
+            300
+          ],
+          [
+            "CC1",
+            "VBUS",
+            320
+          ],
+          [
+            "CC2",
+            "VBUS",
+            320
+          ],
+          [
+            "BUF",
+            "GND",
+            350
+          ],
+          [
+            "GND",
+            "RAMP",
+            350
+          ]
+        ]
+      }
+    }
+  ],
+  "skipped": [
+    "140-K02",
+    "140-K03",
+    "140-K04",
+    "140-K06",
+    "140-K08",
+    "148-K02",
+    "148-K03",
+    "148-K04",
+    "148-K06",
+    "148-K08"
+  ],
+  "original_K03_in_K01_order": [
+    {
+      "nets": [
+        "LOOP",
+        "STAR"
+      ],
+      "short": false
+    },
+    {
+      "nets": [
+        "LINK",
+        "LOOP"
+      ],
+      "short": false
+    },
+    {
+      "nets": [
+        "LINK",
+        "STAR"
+      ],
+      "short": true
+    }
+  ],
+  "synthetic_width_mm": 0.06,
+  "equal_budget": {
+    "post_hoc": true,
+    "candidates_each": 8,
+    "stable": 102,
+    "selection_limit_um": {
+      "all": 200,
+      "pads": 500
+    },
+    "pairing": {
+      "both": 40,
+      "all_only": 10,
+      "pads_only": 19,
+      "neither": 33
+    },
+    "with_visible_change": {
+      "all": 50,
+      "pads": 59
+    },
+    "distinct_nonzero_patterns": {
+      "all": 26,
+      "pads": 25
+    }
+  },
+  "synthetic_pulse": [
+    {
+      "rank": 1,
+      "pair": [
+        "GND",
+        "RED"
+      ],
+      "layer": 1,
+      "um": 169,
+      "status": "two",
+      "additional_nets": [],
+      "changed_pairs": 40,
+      "triggered_at_200": 1,
+      "triggered_at_250": 1,
+      "minimum_um": {
+        "all": 169,
+        "pads": 1840
+      },
+      "triggered_pads_500": 0
+    },
+    {
+      "rank": 2,
+      "pair": [
+        "CTRL",
+        "GND"
+      ],
+      "layer": 1,
+      "um": 171,
+      "status": "two",
+      "additional_nets": [],
+      "changed_pairs": 40,
+      "triggered_at_200": 1,
+      "triggered_at_250": 1,
+      "minimum_um": {
+        "all": 171,
+        "pads": 600
+      },
+      "triggered_pads_500": 0
+    },
+    {
+      "rank": 3,
+      "pair": [
+        "GND",
+        "LIGHT"
+      ],
+      "layer": 1,
+      "um": 171,
+      "status": "two",
+      "additional_nets": [],
+      "changed_pairs": 40,
+      "triggered_at_200": 1,
+      "triggered_at_250": 1,
+      "minimum_um": {
+        "all": 171,
+        "pads": 698
+      },
+      "triggered_pads_500": 0
+    },
+    {
+      "rank": 4,
+      "pair": [
+        "RAMP",
+        "VCC"
+      ],
+      "layer": 1,
+      "um": 179,
+      "status": "two",
+      "additional_nets": [],
+      "changed_pairs": 30,
+      "triggered_at_200": 1,
+      "triggered_at_250": 1,
+      "minimum_um": {
+        "all": 179,
+        "pads": 1972
+      },
+      "triggered_pads_500": 0
+    },
+    {
+      "rank": 5,
+      "pair": [
+        "RED",
+        "VBUS"
+      ],
+      "layer": 1,
+      "um": 181,
+      "status": "two",
+      "additional_nets": [],
+      "changed_pairs": 10,
+      "triggered_at_200": 1,
+      "triggered_at_250": 1,
+      "minimum_um": {
+        "all": 181,
+        "pads": 700
+      },
+      "triggered_pads_500": 0
+    },
+    {
+      "rank": 6,
+      "pair": [
+        "CC1",
+        "VBUS"
+      ],
+      "layer": 1,
+      "um": 192,
+      "status": "two",
+      "additional_nets": [],
+      "changed_pairs": 10,
+      "triggered_at_200": 1,
+      "triggered_at_250": 1,
+      "minimum_um": {
+        "all": 192,
+        "pads": 320
+      },
+      "triggered_pads_500": 1
+    },
+    {
+      "rank": 7,
+      "pair": [
+        "GND",
+        "VBUS"
+      ],
+      "layer": 1,
+      "um": 192,
+      "status": "two",
+      "additional_nets": [],
+      "changed_pairs": 100,
+      "triggered_at_200": 1,
+      "triggered_at_250": 1,
+      "minimum_um": {
+        "all": 192,
+        "pads": 480
+      },
+      "triggered_pads_500": 1
+    },
+    {
+      "rank": 8,
+      "pair": [
+        "GND",
+        "STAT"
+      ],
+      "layer": 1,
+      "um": 193,
+      "status": "two",
+      "additional_nets": [],
+      "changed_pairs": 40,
+      "triggered_at_200": 1,
+      "triggered_at_250": 1,
+      "minimum_um": {
+        "all": 193,
+        "pads": 460
+      },
+      "triggered_pads_500": 1
+    },
+    {
+      "rank": 9,
+      "pair": [
+        "BAT",
+        "GND"
+      ],
+      "layer": 1,
+      "um": 222,
+      "status": "two",
+      "additional_nets": [],
+      "changed_pairs": 80,
+      "triggered_at_200": 0,
+      "triggered_at_250": 1,
+      "minimum_um": {
+        "all": 222,
+        "pads": 400
+      },
+      "triggered_pads_500": 1
+    },
+    {
+      "rank": 10,
+      "pair": [
+        "BAT",
+        "VBUS"
+      ],
+      "layer": 1,
+      "um": 243,
+      "status": "two",
+      "additional_nets": [],
+      "changed_pairs": 20,
+      "triggered_at_200": 0,
+      "triggered_at_250": 1,
+      "minimum_um": {
+        "all": 243,
+        "pads": 1141
+      },
+      "triggered_pads_500": 0
+    },
+    {
+      "rank": 11,
+      "pair": [
+        "GND",
+        "RAMP"
+      ],
+      "layer": 1,
+      "um": 258,
+      "status": "two",
+      "additional_nets": [],
+      "changed_pairs": 100,
+      "triggered_at_200": 0,
+      "triggered_at_250": 0,
+      "minimum_um": {
+        "all": 258,
+        "pads": 350
+      },
+      "triggered_pads_500": 1
+    },
+    {
+      "rank": 12,
+      "pair": [
+        "GND",
+        "VCC"
+      ],
+      "layer": 1,
+      "um": 265,
+      "status": "two",
+      "additional_nets": [],
+      "changed_pairs": 120,
+      "triggered_at_200": 0,
+      "triggered_at_250": 0,
+      "minimum_um": {
+        "all": 265,
+        "pads": 600
+      },
+      "triggered_pads_500": 0
+    },
+    {
+      "rank": 13,
+      "pair": [
+        "CC1",
+        "CC2"
+      ],
+      "layer": 1,
+      "um": 300,
+      "status": "two",
+      "additional_nets": [],
+      "changed_pairs": 4,
+      "triggered_at_200": 0,
+      "triggered_at_250": 0,
+      "minimum_um": {
+        "all": 300,
+        "pads": 300
+      },
+      "triggered_pads_500": 1
+    },
+    {
+      "rank": 14,
+      "pair": [
+        "NET_1",
+        "VCC"
+      ],
+      "layer": 1,
+      "um": 306,
+      "status": "two",
+      "additional_nets": [],
+      "changed_pairs": 6,
+      "triggered_at_200": 0,
+      "triggered_at_250": 0,
+      "minimum_um": {
+        "all": 306,
+        "pads": 702
+      },
+      "triggered_pads_500": 0
+    },
+    {
+      "rank": 15,
+      "pair": [
+        "CC2",
+        "VBUS"
+      ],
+      "layer": 1,
+      "um": 320,
+      "status": "two",
+      "additional_nets": [],
+      "changed_pairs": 10,
+      "triggered_at_200": 0,
+      "triggered_at_250": 0,
+      "minimum_um": {
+        "all": 320,
+        "pads": 320
+      },
+      "triggered_pads_500": 1
+    },
+    {
+      "rank": 16,
+      "pair": [
+        "BUF",
+        "GND"
+      ],
+      "layer": 1,
+      "um": 350,
+      "status": "two",
+      "additional_nets": [],
+      "changed_pairs": 60,
+      "triggered_at_200": 0,
+      "triggered_at_250": 0,
+      "minimum_um": {
+        "all": 350,
+        "pads": 350
+      },
+      "triggered_pads_500": 1
+    },
+    {
+      "rank": 17,
+      "pair": [
+        "CC2",
+        "GND"
+      ],
+      "layer": 1,
+      "um": 409,
+      "status": "two",
+      "additional_nets": [],
+      "changed_pairs": 40,
+      "triggered_at_200": 0,
+      "triggered_at_250": 0,
+      "minimum_um": {
+        "all": 409,
+        "pads": 700
+      },
+      "triggered_pads_500": 0
+    },
+    {
+      "rank": 18,
+      "pair": [
+        "RED",
+        "STAT"
+      ],
+      "layer": 1,
+      "um": 698,
+      "status": "two",
+      "additional_nets": [],
+      "changed_pairs": 4,
+      "triggered_at_200": 0,
+      "triggered_at_250": 0,
+      "minimum_um": {
+        "all": 698,
+        "pads": 698
+      },
+      "triggered_pads_500": 0
+    },
+    {
+      "rank": 19,
+      "pair": [
+        "BUF",
+        "LIGHT"
+      ],
+      "layer": 1,
+      "um": 700,
+      "status": "two",
+      "additional_nets": [],
+      "changed_pairs": 6,
+      "triggered_at_200": 0,
+      "triggered_at_250": 0,
+      "minimum_um": {
+        "all": 700,
+        "pads": 700
+      },
+      "triggered_pads_500": 0
+    },
+    {
+      "rank": 20,
+      "pair": [
+        "CC1",
+        "GND"
+      ],
+      "layer": 1,
+      "um": 700,
+      "status": "additional",
+      "additional_nets": [
+        "VBUS"
+      ],
+      "changed_pairs": 150,
+      "triggered_at_200": 2,
+      "triggered_at_250": 2,
+      "minimum_um": {
+        "all": 192,
+        "pads": 320
+      },
+      "triggered_pads_500": 2
+    },
+    {
+      "rank": 21,
+      "pair": [
+        "CLK",
+        "RAMP"
+      ],
+      "layer": 1,
+      "um": 700,
+      "status": "two",
+      "additional_nets": [],
+      "changed_pairs": 10,
+      "triggered_at_200": 0,
+      "triggered_at_250": 0,
+      "minimum_um": {
+        "all": 700,
+        "pads": 700
+      },
+      "triggered_pads_500": 0
+    },
+    {
+      "rank": 22,
+      "pair": [
+        "GND",
+        "PROG"
+      ],
+      "layer": 1,
+      "um": 700,
+      "status": "two",
+      "additional_nets": [],
+      "changed_pairs": 40,
+      "triggered_at_200": 0,
+      "triggered_at_250": 0,
+      "minimum_um": {
+        "all": 700,
+        "pads": 700
+      },
+      "triggered_pads_500": 0
+    },
+    {
+      "rank": 23,
+      "pair": [
+        "CLK",
+        "VCC"
+      ],
+      "layer": 1,
+      "um": 702,
+      "status": "two",
+      "additional_nets": [],
+      "changed_pairs": 12,
+      "triggered_at_200": 0,
+      "triggered_at_250": 0,
+      "minimum_um": {
+        "all": 702,
+        "pads": 702
+      },
+      "triggered_pads_500": 0
+    },
+    {
+      "rank": 24,
+      "pair": [
+        "CTRL",
+        "RAMP"
+      ],
+      "layer": 1,
+      "um": 702,
+      "status": "two",
+      "additional_nets": [],
+      "changed_pairs": 10,
+      "triggered_at_200": 0,
+      "triggered_at_250": 0,
+      "minimum_um": {
+        "all": 702,
+        "pads": 702
+      },
+      "triggered_pads_500": 0
+    },
+    {
+      "rank": 25,
+      "pair": [
+        "NET_1",
+        "RAMP"
+      ],
+      "layer": 1,
+      "um": 702,
+      "status": "two",
+      "additional_nets": [],
+      "changed_pairs": 5,
+      "triggered_at_200": 0,
+      "triggered_at_250": 0,
+      "minimum_um": {
+        "all": 702,
+        "pads": 702
+      },
+      "triggered_pads_500": 0
+    },
+    {
+      "rank": 26,
+      "pair": [
+        "BAT",
+        "VCC"
+      ],
+      "layer": 1,
+      "um": 740,
+      "status": "two",
+      "additional_nets": [],
+      "changed_pairs": 24,
+      "triggered_at_200": 0,
+      "triggered_at_250": 0,
+      "minimum_um": {
+        "all": 740,
+        "pads": 740
+      },
+      "triggered_pads_500": 0
+    },
+    {
+      "rank": 27,
+      "pair": [
+        "CC2",
+        "STAT"
+      ],
+      "layer": 1,
+      "um": 754,
+      "status": "two",
+      "additional_nets": [],
+      "changed_pairs": 4,
+      "triggered_at_200": 0,
+      "triggered_at_250": 0,
+      "minimum_um": {
+        "all": 754,
+        "pads": 3043
+      },
+      "triggered_pads_500": 0
+    },
+    {
+      "rank": 28,
+      "pair": [
+        "CC1",
+        "STAT"
+      ],
+      "layer": 1,
+      "um": 800,
+      "status": "two",
+      "additional_nets": [],
+      "changed_pairs": 4,
+      "triggered_at_200": 0,
+      "triggered_at_250": 0,
+      "minimum_um": {
+        "all": 800,
+        "pads": 3204
+      },
+      "triggered_pads_500": 0
+    },
+    {
+      "rank": 29,
+      "pair": [
+        "BUF",
+        "VCC"
+      ],
+      "layer": 1,
+      "um": 808,
+      "status": "two",
+      "additional_nets": [],
+      "changed_pairs": 18,
+      "triggered_at_200": 0,
+      "triggered_at_250": 0,
+      "minimum_um": {
+        "all": 808,
+        "pads": 1300
+      },
+      "triggered_pads_500": 0
+    },
+    {
+      "rank": 30,
+      "pair": [
+        "STAT",
+        "VBUS"
+      ],
+      "layer": 1,
+      "um": 1032,
+      "status": "additional",
+      "additional_nets": [
+        "GND"
+      ],
+      "changed_pairs": 150,
+      "triggered_at_200": 2,
+      "triggered_at_250": 2,
+      "minimum_um": {
+        "all": 192,
+        "pads": 460
+      },
+      "triggered_pads_500": 2
+    },
+    {
+      "rank": 31,
+      "pair": [
+        "PROG",
+        "STAT"
+      ],
+      "layer": 1,
+      "um": 1141,
+      "status": "two",
+      "additional_nets": [],
+      "changed_pairs": 4,
+      "triggered_at_200": 0,
+      "triggered_at_250": 0,
+      "minimum_um": {
+        "all": 1141,
+        "pads": 1141
+      },
+      "triggered_pads_500": 0
+    },
+    {
+      "rank": 32,
+      "pair": [
+        "BUF",
+        "RAMP"
+      ],
+      "layer": 1,
+      "um": 1300,
+      "status": "additional",
+      "additional_nets": [
+        "GND"
+      ],
+      "changed_pairs": 175,
+      "triggered_at_200": 0,
+      "triggered_at_250": 0,
+      "minimum_um": {
+        "all": 258,
+        "pads": 350
+      },
+      "triggered_pads_500": 2
+    },
+    {
+      "rank": 33,
+      "pair": [
+        "BAT",
+        "STAT"
+      ],
+      "layer": 1,
+      "um": 1410,
+      "status": "additional",
+      "additional_nets": [
+        "GND"
+      ],
+      "changed_pairs": 128,
+      "triggered_at_200": 1,
+      "triggered_at_250": 2,
+      "minimum_um": {
+        "all": 193,
+        "pads": 400
+      },
+      "triggered_pads_500": 2
+    },
+    {
+      "rank": 34,
+      "pair": [
+        "PROG",
+        "VBUS"
+      ],
+      "layer": 1,
+      "um": 1410,
+      "status": "two",
+      "additional_nets": [],
+      "changed_pairs": 10,
+      "triggered_at_200": 0,
+      "triggered_at_250": 0,
+      "minimum_um": {
+        "all": 1410,
+        "pads": 1410
+      },
+      "triggered_pads_500": 0
+    },
+    {
+      "rank": 35,
+      "pair": [
+        "BAT",
+        "PROG"
+      ],
+      "layer": 1,
+      "um": 1814,
+      "status": "two",
+      "additional_nets": [],
+      "changed_pairs": 8,
+      "triggered_at_200": 0,
+      "triggered_at_250": 0,
+      "minimum_um": {
+        "all": 1814,
+        "pads": 1814
+      },
+      "triggered_pads_500": 0
+    },
+    {
+      "rank": 36,
+      "pair": [
+        "PROG",
+        "RED"
+      ],
+      "layer": 1,
+      "um": 1922,
+      "status": "two",
+      "additional_nets": [],
+      "changed_pairs": 4,
+      "triggered_at_200": 0,
+      "triggered_at_250": 0,
+      "minimum_um": {
+        "all": 1922,
+        "pads": 1922
+      },
+      "triggered_pads_500": 0
+    },
+    {
+      "rank": 37,
+      "pair": [
+        "CLK",
+        "GND"
+      ],
+      "layer": 1,
+      "um": 1972,
+      "status": "additional",
+      "additional_nets": [
+        "RAMP"
+      ],
+      "changed_pairs": 150,
+      "triggered_at_200": 0,
+      "triggered_at_250": 0,
+      "minimum_um": {
+        "all": 258,
+        "pads": 350
+      },
+      "triggered_pads_500": 1
+    },
+    {
+      "rank": 38,
+      "pair": [
+        "CTRL",
+        "NET_1"
+      ],
+      "layer": 1,
+      "um": 1972,
+      "status": "additional",
+      "additional_nets": [
+        "RAMP"
+      ],
+      "changed_pairs": 17,
+      "triggered_at_200": 0,
+      "triggered_at_250": 0,
+      "minimum_um": {
+        "all": 702,
+        "pads": 702
+      },
+      "triggered_pads_500": 0
+    },
+    {
+      "rank": 39,
+      "pair": [
+        "CTRL",
+        "VCC"
+      ],
+      "layer": 1,
+      "um": 2102,
+      "status": "additional",
+      "additional_nets": [
+        "RAMP"
+      ],
+      "changed_pairs": 52,
+      "triggered_at_200": 1,
+      "triggered_at_250": 1,
+      "minimum_um": {
+        "all": 179,
+        "pads": 702
+      },
+      "triggered_pads_500": 0
+    },
+    {
+      "rank": 40,
+      "pair": [
+        "GND",
+        "NET_1"
+      ],
+      "layer": 1,
+      "um": 2793,
+      "status": "additional",
+      "additional_nets": [
+        "VCC"
+      ],
+      "changed_pairs": 146,
+      "triggered_at_200": 0,
+      "triggered_at_250": 0,
+      "minimum_um": {
+        "all": 265,
+        "pads": 600
+      },
+      "triggered_pads_500": 0
+    },
+    {
+      "rank": 41,
+      "pair": [
+        "LIGHT",
+        "VCC"
+      ],
+      "layer": 1,
+      "um": 2980,
+      "status": "additional",
+      "additional_nets": [
+        "GND"
+      ],
+      "changed_pairs": 172,
+      "triggered_at_200": 1,
+      "triggered_at_250": 1,
+      "minimum_um": {
+        "all": 171,
+        "pads": 600
+      },
+      "triggered_pads_500": 0
+    },
+    {
+      "rank": 42,
+      "pair": [
+        "BAT",
+        "CC2"
+      ],
+      "layer": 1,
+      "um": 2992,
+      "status": "additional",
+      "additional_nets": [
+        "GND"
+      ],
+      "changed_pairs": 128,
+      "triggered_at_200": 0,
+      "triggered_at_250": 1,
+      "minimum_um": {
+        "all": 222,
+        "pads": 400
+      },
+      "triggered_pads_500": 1
+    },
+    {
+      "rank": 43,
+      "pair": [
+        "VBUS",
+        "VCC"
+      ],
+      "layer": 1,
+      "um": 3130,
+      "status": "two",
+      "additional_nets": [],
+      "changed_pairs": 30,
+      "triggered_at_200": 0,
+      "triggered_at_250": 0,
+      "minimum_um": {
+        "all": 3130,
+        "pads": 3138
+      },
+      "triggered_pads_500": 0
+    },
+    {
+      "rank": 44,
+      "pair": [
+        "CC1",
+        "RED"
+      ],
+      "layer": 1,
+      "um": 3291,
+      "status": "additional",
+      "additional_nets": [
+        "VBUS"
+      ],
+      "changed_pairs": 24,
+      "triggered_at_200": 2,
+      "triggered_at_250": 2,
+      "minimum_um": {
+        "all": 181,
+        "pads": 320
+      },
+      "triggered_pads_500": 1
+    },
+    {
+      "rank": 45,
+      "pair": [
+        "CLK",
+        "CTRL"
+      ],
+      "layer": 1,
+      "um": 3655,
+      "status": "additional",
+      "additional_nets": [
+        "VCC"
+      ],
+      "changed_pairs": 28,
+      "triggered_at_200": 0,
+      "triggered_at_250": 0,
+      "minimum_um": {
+        "all": 702,
+        "pads": 702
+      },
+      "triggered_pads_500": 0
+    },
+    {
+      "rank": 46,
+      "pair": [
+        "CLK",
+        "NET_1"
+      ],
+      "layer": 1,
+      "um": 3655,
+      "status": "additional",
+      "additional_nets": [
+        "VCC"
+      ],
+      "changed_pairs": 20,
+      "triggered_at_200": 0,
+      "triggered_at_250": 0,
+      "minimum_um": {
+        "all": 306,
+        "pads": 702
+      },
+      "triggered_pads_500": 0
+    },
+    {
+      "rank": 47,
+      "pair": [
+        "CC2",
+        "RED"
+      ],
+      "layer": 1,
+      "um": 4062,
+      "status": "additional",
+      "additional_nets": [
+        "STAT",
+        "VBUS"
+      ],
+      "changed_pairs": 42,
+      "triggered_at_200": 1,
+      "triggered_at_250": 1,
+      "minimum_um": {
+        "all": 181,
+        "pads": 320
+      },
+      "triggered_pads_500": 1
+    },
+    {
+      "rank": 48,
+      "pair": [
+        "BAT",
+        "RAMP"
+      ],
+      "layer": 1,
+      "um": 4156,
+      "status": "additional",
+      "additional_nets": [
+        "GND"
+      ],
+      "changed_pairs": 200,
+      "triggered_at_200": 0,
+      "triggered_at_250": 1,
+      "minimum_um": {
+        "all": 222,
+        "pads": 350
+      },
+      "triggered_pads_500": 2
+    },
+    {
+      "rank": 49,
+      "pair": [
+        "BAT",
+        "CC1"
+      ],
+      "layer": 1,
+      "um": 4265,
+      "status": "additional",
+      "additional_nets": [
+        "GND",
+        "STAT"
+      ],
+      "changed_pairs": 180,
+      "triggered_at_200": 1,
+      "triggered_at_250": 2,
+      "minimum_um": {
+        "all": 193,
+        "pads": 400
+      },
+      "triggered_pads_500": 2
+    },
+    {
+      "rank": 50,
+      "pair": [
+        "RAMP",
+        "VBUS"
+      ],
+      "layer": 1,
+      "um": 4544,
+      "status": "additional",
+      "additional_nets": [
+        "GND"
+      ],
+      "changed_pairs": 225,
+      "triggered_at_200": 1,
+      "triggered_at_250": 1,
+      "minimum_um": {
+        "all": 192,
+        "pads": 350
+      },
+      "triggered_pads_500": 2
+    },
+    {
+      "rank": 51,
+      "pair": [
+        "BAT",
+        "RED"
+      ],
+      "layer": 1,
+      "um": 4591,
+      "status": "additional",
+      "additional_nets": [
+        "GND",
+        "STAT",
+        "VBUS"
+      ],
+      "changed_pairs": 320,
+      "triggered_at_200": 4,
+      "triggered_at_250": 6,
+      "minimum_um": {
+        "all": 169,
+        "pads": 400
+      },
+      "triggered_pads_500": 3
+    },
+    {
+      "rank": 52,
+      "pair": [
+        "LIGHT",
+        "RAMP"
+      ],
+      "layer": 1,
+      "um": 4911,
+      "status": "additional",
+      "additional_nets": [
+        "BUF"
+      ],
+      "changed_pairs": 31,
+      "triggered_at_200": 0,
+      "triggered_at_250": 0,
+      "minimum_um": {
+        "all": 700,
+        "pads": 700
+      },
+      "triggered_pads_500": 0
+    },
+    {
+      "rank": 53,
+      "pair": [
+        "CC2",
+        "PROG"
+      ],
+      "layer": 1,
+      "um": 5341,
+      "status": "additional",
+      "additional_nets": [
+        "STAT"
+      ],
+      "changed_pairs": 12,
+      "triggered_at_200": 0,
+      "triggered_at_250": 0,
+      "minimum_um": {
+        "all": 754,
+        "pads": 1141
+      },
+      "triggered_pads_500": 0
+    },
+    {
+      "rank": 54,
+      "pair": [
+        "CC1",
+        "PROG"
+      ],
+      "layer": 1,
+      "um": 5475,
+      "status": "additional",
+      "additional_nets": [
+        "STAT"
+      ],
+      "changed_pairs": 12,
+      "triggered_at_200": 0,
+      "triggered_at_250": 0,
+      "minimum_um": {
+        "all": 800,
+        "pads": 1141
+      },
+      "triggered_pads_500": 0
+    },
+    {
+      "rank": 55,
+      "pair": [
+        "BUF",
+        "CTRL"
+      ],
+      "layer": 1,
+      "um": 6192,
+      "status": "additional",
+      "additional_nets": [
+        "VCC"
+      ],
+      "changed_pairs": 36,
+      "triggered_at_200": 0,
+      "triggered_at_250": 0,
+      "minimum_um": {
+        "all": 808,
+        "pads": 1300
+      },
+      "triggered_pads_500": 0
+    },
+    {
+      "rank": 56,
+      "pair": [
+        "BUF",
+        "CLK"
+      ],
+      "layer": 1,
+      "um": 6633,
+      "status": "additional",
+      "additional_nets": [
+        "VCC"
+      ],
+      "changed_pairs": 36,
+      "triggered_at_200": 0,
+      "triggered_at_250": 0,
+      "minimum_um": {
+        "all": 702,
+        "pads": 702
+      },
+      "triggered_pads_500": 0
+    },
+    {
+      "rank": 57,
+      "pair": [
+        "PROG",
+        "VCC"
+      ],
+      "layer": 1,
+      "um": 6730,
+      "status": "additional",
+      "additional_nets": [
+        "BAT",
+        "VBUS"
+      ],
+      "changed_pairs": 104,
+      "triggered_at_200": 0,
+      "triggered_at_250": 1,
+      "minimum_um": {
+        "all": 243,
+        "pads": 740
+      },
+      "triggered_pads_500": 0
+    },
+    {
+      "rank": 58,
+      "pair": [
+        "BAT",
+        "NET_1"
+      ],
+      "layer": 1,
+      "um": 7023,
+      "status": "additional",
+      "additional_nets": [
+        "VCC"
+      ],
+      "changed_pairs": 34,
+      "triggered_at_200": 0,
+      "triggered_at_250": 0,
+      "minimum_um": {
+        "all": 306,
+        "pads": 702
+      },
+      "triggered_pads_500": 0
+    },
+    {
+      "rank": 59,
+      "pair": [
+        "STAT",
+        "VCC"
+      ],
+      "layer": 1,
+      "um": 7548,
+      "status": "additional",
+      "additional_nets": [
+        "BAT",
+        "VBUS"
+      ],
+      "changed_pairs": 104,
+      "triggered_at_200": 0,
+      "triggered_at_250": 1,
+      "minimum_um": {
+        "all": 243,
+        "pads": 740
+      },
+      "triggered_pads_500": 0
+    },
+    {
+      "rank": 60,
+      "pair": [
+        "RAMP",
+        "STAT"
+      ],
+      "layer": 1,
+      "um": 7878,
+      "status": "additional",
+      "additional_nets": [
+        "BAT",
+        "GND"
+      ],
+      "changed_pairs": 258,
+      "triggered_at_200": 1,
+      "triggered_at_250": 2,
+      "minimum_um": {
+        "all": 193,
+        "pads": 350
+      },
+      "triggered_pads_500": 3
+    },
+    {
+      "rank": 61,
+      "pair": [
+        "NET_1",
+        "VBUS"
+      ],
+      "layer": 1,
+      "um": 7913,
+      "status": "additional",
+      "additional_nets": [
+        "GND",
+        "VCC"
+      ],
+      "changed_pairs": 281,
+      "triggered_at_200": 1,
+      "triggered_at_250": 1,
+      "minimum_um": {
+        "all": 192,
+        "pads": 480
+      },
+      "triggered_pads_500": 1
+    },
+    {
+      "rank": 62,
+      "pair": [
+        "CC2",
+        "RAMP"
+      ],
+      "layer": 1,
+      "um": 7937,
+      "status": "additional",
+      "additional_nets": [
+        "GND"
+      ],
+      "changed_pairs": 150,
+      "triggered_at_200": 0,
+      "triggered_at_250": 0,
+      "minimum_um": {
+        "all": 258,
+        "pads": 350
+      },
+      "triggered_pads_500": 1
+    },
+    {
+      "rank": 63,
+      "pair": [
+        "PROG",
+        "RAMP"
+      ],
+      "layer": 1,
+      "um": 8341,
+      "status": "additional",
+      "additional_nets": [
+        "BAT",
+        "GND"
+      ],
+      "changed_pairs": 258,
+      "triggered_at_200": 0,
+      "triggered_at_250": 1,
+      "minimum_um": {
+        "all": 222,
+        "pads": 350
+      },
+      "triggered_pads_500": 2
+    },
+    {
+      "rank": 64,
+      "pair": [
+        "BUF",
+        "NET_1"
+      ],
+      "layer": 1,
+      "um": 8494,
+      "status": "additional",
+      "additional_nets": [
+        "RAMP",
+        "VCC"
+      ],
+      "changed_pairs": 77,
+      "triggered_at_200": 1,
+      "triggered_at_250": 1,
+      "minimum_um": {
+        "all": 179,
+        "pads": 702
+      },
+      "triggered_pads_500": 0
+    },
+    {
+      "rank": 65,
+      "pair": [
+        "BAT",
+        "CTRL"
+      ],
+      "layer": 1,
+      "um": 8922,
+      "status": "additional",
+      "additional_nets": [
+        "VCC"
+      ],
+      "changed_pairs": 44,
+      "triggered_at_200": 0,
+      "triggered_at_250": 0,
+      "minimum_um": {
+        "all": 740,
+        "pads": 740
+      },
+      "triggered_pads_500": 0
+    },
+    {
+      "rank": 66,
+      "pair": [
+        "CLK",
+        "VBUS"
+      ],
+      "layer": 1,
+      "um": 9163,
+      "status": "additional",
+      "additional_nets": [
+        "GND",
+        "RAMP"
+      ],
+      "changed_pairs": 285,
+      "triggered_at_200": 1,
+      "triggered_at_250": 1,
+      "minimum_um": {
+        "all": 192,
+        "pads": 350
+      },
+      "triggered_pads_500": 2
+    },
+    {
+      "rank": 67,
+      "pair": [
+        "BAT",
+        "CLK"
+      ],
+      "layer": 1,
+      "um": 9414,
+      "status": "additional",
+      "additional_nets": [
+        "GND",
+        "RAMP"
+      ],
+      "changed_pairs": 258,
+      "triggered_at_200": 0,
+      "triggered_at_250": 1,
+      "minimum_um": {
+        "all": 222,
+        "pads": 350
+      },
+      "triggered_pads_500": 2
+    },
+    {
+      "rank": 68,
+      "pair": [
+        "CC1",
+        "RAMP"
+      ],
+      "layer": 1,
+      "um": 9700,
+      "status": "additional",
+      "additional_nets": [
+        "GND"
+      ],
+      "changed_pairs": 150,
+      "triggered_at_200": 0,
+      "triggered_at_250": 0,
+      "minimum_um": {
+        "all": 258,
+        "pads": 350
+      },
+      "triggered_pads_500": 1
+    },
+    {
+      "rank": 69,
+      "pair": [
+        "CC2",
+        "VCC"
+      ],
+      "layer": 1,
+      "um": 10209,
+      "status": "additional",
+      "additional_nets": [
+        "BAT",
+        "GND"
+      ],
+      "changed_pairs": 284,
+      "triggered_at_200": 0,
+      "triggered_at_250": 1,
+      "minimum_um": {
+        "all": 222,
+        "pads": 400
+      },
+      "triggered_pads_500": 1
+    },
+    {
+      "rank": 70,
+      "pair": [
+        "CTRL",
+        "VBUS"
+      ],
+      "layer": 1,
+      "um": 10418,
+      "status": "additional",
+      "additional_nets": [
+        "GND",
+        "RAMP",
+        "VCC"
+      ],
+      "changed_pairs": 477,
+      "triggered_at_200": 3,
+      "triggered_at_250": 3,
+      "minimum_um": {
+        "all": 171,
+        "pads": 350
+      },
+      "triggered_pads_500": 2
+    },
+    {
+      "rank": 71,
+      "pair": [
+        "RED",
+        "VCC"
+      ],
+      "layer": 1,
+      "um": 10504,
+      "status": "additional",
+      "additional_nets": [
+        "BAT",
+        "VBUS"
+      ],
+      "changed_pairs": 104,
+      "triggered_at_200": 1,
+      "triggered_at_250": 2,
+      "minimum_um": {
+        "all": 181,
+        "pads": 700
+      },
+      "triggered_pads_500": 0
+    },
+    {
+      "rank": 72,
+      "pair": [
+        "RAMP",
+        "RED"
+      ],
+      "layer": 1,
+      "um": 11064,
+      "status": "additional",
+      "additional_nets": [
+        "BAT",
+        "GND",
+        "STAT",
+        "VBUS"
+      ],
+      "changed_pairs": 485,
+      "triggered_at_200": 4,
+      "triggered_at_250": 6,
+      "minimum_um": {
+        "all": 169,
+        "pads": 350
+      },
+      "triggered_pads_500": 4
+    },
+    {
+      "rank": 73,
+      "pair": [
+        "CC1",
+        "VCC"
+      ],
+      "layer": 1,
+      "um": 11434,
+      "status": "additional",
+      "additional_nets": [
+        "BAT",
+        "GND",
+        "STAT",
+        "VBUS"
+      ],
+      "changed_pairs": 518,
+      "triggered_at_200": 3,
+      "triggered_at_250": 5,
+      "minimum_um": {
+        "all": 192,
+        "pads": 320
+      },
+      "triggered_pads_500": 4
+    },
+    {
+      "rank": 74,
+      "pair": [
+        "NET_1",
+        "PROG"
+      ],
+      "layer": 1,
+      "um": 11895,
+      "status": "additional",
+      "additional_nets": [
+        "BAT",
+        "GND",
+        "VBUS",
+        "VCC"
+      ],
+      "changed_pairs": 481,
+      "triggered_at_200": 1,
+      "triggered_at_250": 3,
+      "minimum_um": {
+        "all": 192,
+        "pads": 400
+      },
+      "triggered_pads_500": 2
+    },
+    {
+      "rank": 75,
+      "pair": [
+        "CLK",
+        "LIGHT"
+      ],
+      "layer": 1,
+      "um": 12165,
+      "status": "uncertain",
+      "inner": [
+        "CLK",
+        "LIGHT"
+      ],
+      "outer": [
+        "BUF",
+        "CLK",
+        "LIGHT"
+      ]
+    },
+    {
+      "rank": 76,
+      "pair": [
+        "NET_1",
+        "STAT"
+      ],
+      "layer": 1,
+      "um": 12305,
+      "status": "additional",
+      "additional_nets": [
+        "BAT",
+        "GND",
+        "VBUS",
+        "VCC"
+      ],
+      "changed_pairs": 481,
+      "triggered_at_200": 2,
+      "triggered_at_250": 4,
+      "minimum_um": {
+        "all": 192,
+        "pads": 400
+      },
+      "triggered_pads_500": 3
+    },
+    {
+      "rank": 77,
+      "pair": [
+        "CTRL",
+        "LIGHT"
+      ],
+      "layer": 1,
+      "um": 12721,
+      "status": "additional",
+      "additional_nets": [
+        "BUF",
+        "GND",
+        "VCC"
+      ],
+      "changed_pairs": 318,
+      "triggered_at_200": 2,
+      "triggered_at_250": 2,
+      "minimum_um": {
+        "all": 171,
+        "pads": 350
+      },
+      "triggered_pads_500": 1
+    },
+    {
+      "rank": 78,
+      "pair": [
+        "CLK",
+        "STAT"
+      ],
+      "layer": 1,
+      "um": 13121,
+      "status": "additional",
+      "additional_nets": [
+        "BAT",
+        "GND",
+        "RAMP"
+      ],
+      "changed_pairs": 320,
+      "triggered_at_200": 1,
+      "triggered_at_250": 2,
+      "minimum_um": {
+        "all": 193,
+        "pads": 350
+      },
+      "triggered_pads_500": 3
+    },
+    {
+      "rank": 79,
+      "pair": [
+        "CC2",
+        "CLK"
+      ],
+      "layer": 1,
+      "um": 13191,
+      "status": "additional",
+      "additional_nets": [
+        "GND",
+        "RAMP"
+      ],
+      "changed_pairs": 204,
+      "triggered_at_200": 0,
+      "triggered_at_250": 0,
+      "minimum_um": {
+        "all": 258,
+        "pads": 350
+      },
+      "triggered_pads_500": 1
+    },
+    {
+      "rank": 80,
+      "pair": [
+        "CLK",
+        "PROG"
+      ],
+      "layer": 1,
+      "um": 13244,
+      "status": "additional",
+      "additional_nets": [
+        "BAT",
+        "GND",
+        "RAMP"
+      ],
+      "changed_pairs": 320,
+      "triggered_at_200": 0,
+      "triggered_at_250": 1,
+      "minimum_um": {
+        "all": 222,
+        "pads": 350
+      },
+      "triggered_pads_500": 2
+    },
+    {
+      "rank": 81,
+      "pair": [
+        "CC2",
+        "NET_1"
+      ],
+      "layer": 1,
+      "um": 13923,
+      "status": "additional",
+      "additional_nets": [
+        "BAT",
+        "GND",
+        "VCC"
+      ],
+      "changed_pairs": 316,
+      "triggered_at_200": 0,
+      "triggered_at_250": 1,
+      "minimum_um": {
+        "all": 222,
+        "pads": 400
+      },
+      "triggered_pads_500": 1
+    },
+    {
+      "rank": 82,
+      "pair": [
+        "CTRL",
+        "PROG"
+      ],
+      "layer": 1,
+      "um": 14427,
+      "status": "additional",
+      "additional_nets": [
+        "BAT",
+        "GND",
+        "NET_1",
+        "RAMP",
+        "VBUS",
+        "VCC"
+      ],
+      "changed_pairs": 757,
+      "triggered_at_200": 3,
+      "triggered_at_250": 5,
+      "minimum_um": {
+        "all": 171,
+        "pads": 350
+      },
+      "triggered_pads_500": 3
+    },
+    {
+      "rank": 83,
+      "pair": [
+        "CTRL",
+        "STAT"
+      ],
+      "layer": 1,
+      "um": 14769,
+      "status": "additional",
+      "additional_nets": [
+        "BAT",
+        "GND",
+        "RAMP",
+        "VBUS",
+        "VCC"
+      ],
+      "changed_pairs": 713,
+      "triggered_at_200": 4,
+      "triggered_at_250": 6,
+      "minimum_um": {
+        "all": 171,
+        "pads": 350
+      },
+      "triggered_pads_500": 4
+    },
+    {
+      "rank": 84,
+      "pair": [
+        "CC1",
+        "CLK"
+      ],
+      "layer": 1,
+      "um": 14966,
+      "status": "additional",
+      "additional_nets": [
+        "GND",
+        "RAMP"
+      ],
+      "changed_pairs": 204,
+      "triggered_at_200": 0,
+      "triggered_at_250": 0,
+      "minimum_um": {
+        "all": 258,
+        "pads": 350
+      },
+      "triggered_pads_500": 1
+    },
+    {
+      "rank": 85,
+      "pair": [
+        "LIGHT",
+        "NET_1"
+      ],
+      "layer": 1,
+      "um": 15038,
+      "status": "additional",
+      "additional_nets": [
+        "BUF",
+        "GND",
+        "RAMP",
+        "VCC"
+      ],
+      "changed_pairs": 447,
+      "triggered_at_200": 2,
+      "triggered_at_250": 2,
+      "minimum_um": {
+        "all": 171,
+        "pads": 350
+      },
+      "triggered_pads_500": 2
+    },
+    {
+      "rank": 86,
+      "pair": [
+        "NET_1",
+        "RED"
+      ],
+      "layer": 1,
+      "um": 15432,
+      "status": "additional",
+      "additional_nets": [
+        "BAT",
+        "GND",
+        "VBUS",
+        "VCC"
+      ],
+      "changed_pairs": 481,
+      "triggered_at_200": 3,
+      "triggered_at_250": 5,
+      "minimum_um": {
+        "all": 169,
+        "pads": 400
+      },
+      "triggered_pads_500": 2
+    },
+    {
+      "rank": 87,
+      "pair": [
+        "CC1",
+        "NET_1"
+      ],
+      "layer": 1,
+      "um": 15472,
+      "status": "additional",
+      "additional_nets": [
+        "BAT",
+        "GND",
+        "VCC"
+      ],
+      "changed_pairs": 316,
+      "triggered_at_200": 0,
+      "triggered_at_250": 1,
+      "minimum_um": {
+        "all": 222,
+        "pads": 400
+      },
+      "triggered_pads_500": 1
+    },
+    {
+      "rank": 88,
+      "pair": [
+        "CC2",
+        "CTRL"
+      ],
+      "layer": 1,
+      "um": 16130,
+      "status": "uncertain",
+      "inner": [
+        "CC2",
+        "CTRL",
+        "GND",
+        "RAMP",
+        "VCC"
+      ],
+      "outer": [
+        "BAT",
+        "CC2",
+        "CTRL",
+        "GND",
+        "RAMP",
+        "VCC"
+      ]
+    },
+    {
+      "rank": 89,
+      "pair": [
+        "BUF",
+        "VBUS"
+      ],
+      "layer": 1,
+      "um": 16246,
+      "status": "additional",
+      "additional_nets": [
+        "GND",
+        "RAMP",
+        "VCC"
+      ],
+      "changed_pairs": 513,
+      "triggered_at_200": 2,
+      "triggered_at_250": 2,
+      "minimum_um": {
+        "all": 179,
+        "pads": 350
+      },
+      "triggered_pads_500": 3
+    },
+    {
+      "rank": 90,
+      "pair": [
+        "CLK",
+        "RED"
+      ],
+      "layer": 1,
+      "um": 16302,
+      "status": "additional",
+      "additional_nets": [
+        "BAT",
+        "GND",
+        "RAMP",
+        "STAT",
+        "VBUS"
+      ],
+      "changed_pairs": 561,
+      "triggered_at_200": 4,
+      "triggered_at_250": 6,
+      "minimum_um": {
+        "all": 169,
+        "pads": 350
+      },
+      "triggered_pads_500": 4
+    },
+    {
+      "rank": 91,
+      "pair": [
+        "BAT",
+        "BUF"
+      ],
+      "layer": 1,
+      "um": 16588,
+      "status": "additional",
+      "additional_nets": [
+        "NET_1",
+        "RAMP",
+        "VCC"
+      ],
+      "changed_pairs": 137,
+      "triggered_at_200": 1,
+      "triggered_at_250": 1,
+      "minimum_um": {
+        "all": 179,
+        "pads": 702
+      },
+      "triggered_pads_500": 0
+    },
+    {
+      "rank": 92,
+      "pair": [
+        "CC1",
+        "CTRL"
+      ],
+      "layer": 1,
+      "um": 17743,
+      "status": "additional",
+      "additional_nets": [
+        "BAT",
+        "GND",
+        "RAMP",
+        "VCC"
+      ],
+      "changed_pairs": 518,
+      "triggered_at_200": 2,
+      "triggered_at_250": 3,
+      "minimum_um": {
+        "all": 171,
+        "pads": 350
+      },
+      "triggered_pads_500": 2
+    },
+    {
+      "rank": 93,
+      "pair": [
+        "CTRL",
+        "RED"
+      ],
+      "layer": 1,
+      "um": 17916,
+      "status": "additional",
+      "additional_nets": [
+        "BAT",
+        "GND",
+        "RAMP",
+        "VBUS",
+        "VCC"
+      ],
+      "changed_pairs": 713,
+      "triggered_at_200": 5,
+      "triggered_at_250": 7,
+      "minimum_um": {
+        "all": 169,
+        "pads": 350
+      },
+      "triggered_pads_500": 3
+    },
+    {
+      "rank": 94,
+      "pair": [
+        "BUF",
+        "STAT"
+      ],
+      "layer": 1,
+      "um": 20318,
+      "status": "additional",
+      "additional_nets": [
+        "BAT",
+        "GND",
+        "RAMP",
+        "VCC"
+      ],
+      "changed_pairs": 555,
+      "triggered_at_200": 2,
+      "triggered_at_250": 3,
+      "minimum_um": {
+        "all": 179,
+        "pads": 350
+      },
+      "triggered_pads_500": 4
+    },
+    {
+      "rank": 95,
+      "pair": [
+        "BUF",
+        "PROG"
+      ],
+      "layer": 1,
+      "um": 20341,
+      "status": "additional",
+      "additional_nets": [
+        "BAT",
+        "GND",
+        "RAMP",
+        "VBUS",
+        "VCC"
+      ],
+      "changed_pairs": 755,
+      "triggered_at_200": 2,
+      "triggered_at_250": 4,
+      "minimum_um": {
+        "all": 179,
+        "pads": 350
+      },
+      "triggered_pads_500": 4
+    },
+    {
+      "rank": 96,
+      "pair": [
+        "BUF",
+        "CC2"
+      ],
+      "layer": 1,
+      "um": 20566,
+      "status": "additional",
+      "additional_nets": [
+        "CLK",
+        "GND",
+        "RAMP",
+        "VCC"
+      ],
+      "changed_pairs": 483,
+      "triggered_at_200": 1,
+      "triggered_at_250": 1,
+      "minimum_um": {
+        "all": 179,
+        "pads": 350
+      },
+      "triggered_pads_500": 2
+    },
+    {
+      "rank": 97,
+      "pair": [
+        "BUF",
+        "CC1"
+      ],
+      "layer": 1,
+      "um": 22333,
+      "status": "additional",
+      "additional_nets": [
+        "CLK",
+        "GND",
+        "RAMP",
+        "VCC"
+      ],
+      "changed_pairs": 483,
+      "triggered_at_200": 1,
+      "triggered_at_250": 1,
+      "minimum_um": {
+        "all": 179,
+        "pads": 350
+      },
+      "triggered_pads_500": 2
+    },
+    {
+      "rank": 98,
+      "pair": [
+        "LIGHT",
+        "VBUS"
+      ],
+      "layer": 1,
+      "um": 22485,
+      "status": "additional",
+      "additional_nets": [
+        "BUF",
+        "CLK",
+        "GND",
+        "RAMP",
+        "VCC"
+      ],
+      "changed_pairs": 673,
+      "triggered_at_200": 3,
+      "triggered_at_250": 3,
+      "minimum_um": {
+        "all": 171,
+        "pads": 350
+      },
+      "triggered_pads_500": 3
+    },
+    {
+      "rank": 99,
+      "pair": [
+        "BAT",
+        "LIGHT"
+      ],
+      "layer": 1,
+      "um": 22622,
+      "status": "additional",
+      "additional_nets": [
+        "BUF",
+        "CLK",
+        "GND",
+        "RAMP",
+        "VCC"
+      ],
+      "changed_pairs": 635,
+      "triggered_at_200": 2,
+      "triggered_at_250": 3,
+      "minimum_um": {
+        "all": 171,
+        "pads": 350
+      },
+      "triggered_pads_500": 3
+    },
+    {
+      "rank": 100,
+      "pair": [
+        "BUF",
+        "RED"
+      ],
+      "layer": 1,
+      "um": 23499,
+      "status": "additional",
+      "additional_nets": [
+        "BAT",
+        "GND",
+        "RAMP",
+        "STAT",
+        "VCC"
+      ],
+      "changed_pairs": 635,
+      "triggered_at_200": 3,
+      "triggered_at_250": 4,
+      "minimum_um": {
+        "all": 169,
+        "pads": 350
+      },
+      "triggered_pads_500": 4
+    },
+    {
+      "rank": 101,
+      "pair": [
+        "CC2",
+        "LIGHT"
+      ],
+      "layer": 1,
+      "um": 26243,
+      "status": "uncertain",
+      "inner": [
+        "CC2",
+        "CLK",
+        "GND",
+        "LIGHT",
+        "RAMP"
+      ],
+      "outer": [
+        "BUF",
+        "CC2",
+        "CLK",
+        "GND",
+        "LIGHT",
+        "RAMP"
+      ]
+    },
+    {
+      "rank": 102,
+      "pair": [
+        "LIGHT",
+        "STAT"
+      ],
+      "layer": 1,
+      "um": 26358,
+      "status": "additional",
+      "additional_nets": [
+        "BAT",
+        "BUF",
+        "CLK",
+        "GND",
+        "RAMP",
+        "VCC"
+      ],
+      "changed_pairs": 719,
+      "triggered_at_200": 3,
+      "triggered_at_250": 4,
+      "minimum_um": {
+        "all": 171,
+        "pads": 350
+      },
+      "triggered_pads_500": 4
+    },
+    {
+      "rank": 103,
+      "pair": [
+        "LIGHT",
+        "PROG"
+      ],
+      "layer": 1,
+      "um": 26568,
+      "status": "additional",
+      "additional_nets": [
+        "BAT",
+        "BUF",
+        "CLK",
+        "GND",
+        "RAMP",
+        "VCC"
+      ],
+      "changed_pairs": 719,
+      "triggered_at_200": 2,
+      "triggered_at_250": 3,
+      "minimum_um": {
+        "all": 171,
+        "pads": 350
+      },
+      "triggered_pads_500": 3
+    },
+    {
+      "rank": 104,
+      "pair": [
+        "CC1",
+        "LIGHT"
+      ],
+      "layer": 1,
+      "um": 28015,
+      "status": "additional",
+      "additional_nets": [
+        "CC2",
+        "CLK",
+        "GND"
+      ],
+      "changed_pairs": 184,
+      "triggered_at_200": 1,
+      "triggered_at_250": 1,
+      "minimum_um": {
+        "all": 171,
+        "pads": 300
+      },
+      "triggered_pads_500": 1
+    },
+    {
+      "rank": 105,
+      "pair": [
+        "LIGHT",
+        "RED"
+      ],
+      "layer": 1,
+      "um": 29544,
+      "status": "additional",
+      "additional_nets": [
+        "BAT",
+        "BUF",
+        "CLK",
+        "GND",
+        "RAMP",
+        "STAT",
+        "VBUS",
+        "VCC"
+      ],
+      "changed_pairs": 1037,
+      "triggered_at_200": 6,
+      "triggered_at_250": 8,
+      "minimum_um": {
+        "all": 169,
+        "pads": 350
+      },
+      "triggered_pads_500": 5
+    }
+  ]
+}
