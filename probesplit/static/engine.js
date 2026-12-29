@@ -222,7 +222,10 @@ const ProbeEngine = (() => {
         checks,
       };
     }
-    function analyze(rows = [], blocked = [], recheck = false) {
+    function analyze(rows = [], blocked = [], recheck = false, permitted = null) {
+      // Restrict future queries only. Preserve past evidence, and retain all
+      // columns when deciding whether two hypotheses are indistinguishable.
+      if (permitted !== null && !(permitted instanceof Set)) throw Error("测量范围格式错误");
       if (!Array.isArray(blocked) || blocked.some((k) => !terminals.includes(k))) {
         throw Error("禁测列表有未知测点");
       }
@@ -251,6 +254,7 @@ const ProbeEngine = (() => {
       });
       const available = new Map();
       tests.forEach((pair, i) => {
+        if (permitted !== null && !permitted.has(i)) return;
         if (!skipped.has(i) && !pair.some((x) => blocked.includes(x))) available.set(i, columns[i]);
       });
       const groups = partition(bits, columns).map(names);
