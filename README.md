@@ -8,7 +8,7 @@
 
 [![播放演示视频。用 Pulse555B 的 BAT 线路解释两种故障为何得到相同的读数。](docs/poster.jpg)](https://qin-z-x.github.io/ProbeSplit/video.html)
 
-秦子轩 · 工具生态赛道 · [嘉立创 EDA AI 驱动硬件开发工具生态热身赛](https://oshwhub.com/activities/ai-hardware-tool-ecosystem)
+ProbeSplit · 工具生态赛道 · [嘉立创 EDA AI 驱动硬件开发工具生态热身赛](https://oshwhub.com/activities/ai-hardware-tool-ecosystem)
 
 #嘉立创EDA AI生态热身赛
 

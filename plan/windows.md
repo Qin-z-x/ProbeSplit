@@ -49,4 +49,4 @@
 python -m tools.pack_windows check-windows.zip
 ```
 
-秦子轩 · 断点罗盘 ProbeSplit · #嘉立创EDA AI生态热身赛
+断点罗盘 ProbeSplit · #嘉立创EDA AI生态热身赛
