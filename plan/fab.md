@@ -73,6 +73,10 @@ python -m tools.fab_web
 
 以上按文件、版本及端点组合计数，含同一版图重复导出。K03X 仅用于教学，不计入 18 份。没有把文件结果换算成实物检出率。详见[输入摘要](https://github.com/Qin-z-x/ProbeSplit/blob/main/examples/fab/origin.json)与[逐项记录](https://github.com/Qin-z-x/ProbeSplit/blob/main/evidence/fab.json)。两项在复现包内也可离线打开。
 
+## 已知两张网，先看哪一处？
+
+用可信原版打开「看网间距」。在图下分别选两张网，可将同层走线和过孔纳入最近距离。需要无飞线提示、分组相符且无孤立铜区。只读取待查包。若当前待查文件已经短路，请把可信原版单独作为待查包打开。[用 555 板试一条跨网线](https://qin-z-x.github.io/ProbeSplit/inspect.html#Pulse-miss)或看[独立几何复算和反例](gaps.md)。
+
 ## 参考与取舍
 
 - [Karel Tavernier 的 Gerber 指南](https://www.ucamco.com/files/downloads/file_en/184/the-gerber-guide-pcb-design-magazine_en.pdf#page=19)讨论独立网表检查。K03X 是本项目按这个问题自行构造的反例。

@@ -1,11 +1,11 @@
 {
   "schema": "probesplit.verification/1",
-  "version": "0.10.0",
+  "version": "0.11.0",
   "method": "saved inputs and simulation",
   "physical_test": false,
   "eda_reopened": false,
-  "unit_tests": 216,
-  "html_sha256_lf": "c0c3308afe79a82ffa906030f24008d415a16f3161e0351e0ad59a19cf2e8f1b",
+  "unit_tests": 231,
+  "html_sha256_lf": "eaedde1e0d20be9b317e28af4cdbd32b579eb1d3630ce5d241499a8061df89f3",
   "manufacturing_bits": 29802,
   "recorded_native_omissions": [
     {
@@ -422,6 +422,32 @@
           "renamed": 4,
           "self_short": 0,
           "separate_short": 12
+        }
+      }
+    },
+    "gaps": {
+      "embedded": {
+        "eligible": 5,
+        "refused": 5,
+        "injections": 105,
+        "firstFiveShared": 0,
+        "syntheticExcluded": "K03X"
+      },
+      "python_comparison": {
+        "files": 8,
+        "refused": 10,
+        "network_pairs": 474,
+        "all_separations": 436,
+        "pad_separations": 379,
+        "geometry": {
+          "disjoint": 1620,
+          "intersecting": 684,
+          "controls": 11
+        },
+        "pulse_injections": {
+          "two": 33,
+          "additional": 69,
+          "uncertain": 3
         }
       }
     }

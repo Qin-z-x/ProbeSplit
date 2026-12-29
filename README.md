@@ -4,6 +4,12 @@
 
 **[打开制版包自查](https://qin-z-x.github.io/ProbeSplit/inspect.html#K04)　·　[看 2 分 27 秒项目演示](https://qin-z-x.github.io/ProbeSplit/video.html)　·　[下载离线版](https://github.com/Qin-z-x/ProbeSplit/releases)　·　[目标验收表](plan/acceptance.md)**
 
+## 只够查 8 对网，你会先查哪 8 对？
+
+[看这条红线](https://qin-z-x.github.io/ProbeSplit/inspect.html#Pulse-miss)。在 555 样板的内存副本里连上 BAT 和 GND，80 对端点从断开变成连通。按铜边间距先查最近的 8 对网，竟然一对也看不出来。点 **试 222 µm**，再切换「只看焊盘」和 500 µm，留意同一条线在两份名单里分别排第几。
+
+[另一条线还穿过 VBUS](https://qin-z-x.github.io/ProbeSplit/inspect.html#Pulse-third)　·　[看 105 次搭桥的交叉验证](plan/gaps.md)　·　[换自己的网对](https://qin-z-x.github.io/ProbeSplit/inspect.html#Pulse-gap)
+
 ## 飞针表和铜图都同意，就能放心了吗？
 
 打开 [K03X](https://qin-z-x.github.io/ProbeSplit/inspect.html#K03X-single)。先只看这一包，36 对通断全部相符。再点 **对照 K01**，同一份铜图立刻多出 12 对意外导通。这个合成反例把 4 个焊盘的网名一起改了，恰好掩盖了一条跨网连线。
@@ -15,6 +21,7 @@
 | 手边有什么 | 可以先做什么 |
 | --- | --- |
 | 只有制版 ZIP | [查看 K05 的缺口](https://qin-z-x.github.io/ProbeSplit/inspect.html#K05)。定位后切换两版，看为什么通断相同也会少铜 |
+| 怀疑两张网短接 | [切到间距图](https://qin-z-x.github.io/ProbeSplit/inspect.html#Pulse-gap)，选两个网名，查看可信原版上哪一面、哪两处铜边最近 |
 | 有设计快照 | 用 [audit](plan/audit.md) 将设计和制造图独立对照，计算净铜变化范围 |
 | 准备拿表测 | [核对整板](https://qin-z-x.github.io/ProbeSplit/netcheck.html#K04)，或[试一遍双表笔换位](https://qin-z-x.github.io/ProbeSplit/move.html#T13) |
 | 已发现某网开路 | [打开诊断台](https://qin-z-x.github.io/ProbeSplit/)，在 BAT 原板上连续选两次断，再试 PS1 能否把两处故障分开 |
@@ -248,6 +255,7 @@ Windows 安装好依赖后也能双击 `verify.cmd`。没有 Node.js 时去掉 `
 | 问题 | 核对证据 | 本次观察 |
 |---|---|---|
 | 浏览器读 ZIP 能否重现文件结果 | [端点和铜区坐标核对](evidence/fab.json) | 18 份原生导出的保留成员，5,196 对与独立 Python 核对一致，24 个坐标在相应净铜增减区内。含同板不同导出版本，另有合成反例不计入 |
+| 限定间距会漏掉哪些跨接 | [间距与搭桥逐条记录](evidence/gaps.json) | 8 份可排序输入、474 对网。在同一块 555 板上单独模拟 105 次，3 次拒绝判定。两种八对名单共同漏掉 33 次。未实测 |
 | 改版是否实际落盘 | [Pulse](evidence/pulse-verified.json) · [SplitLab](evidence/splitlab-verified.json) · [GND](evidence/pulse-ground-verified.json) | 三次改版共新增 5 个 TEST 焊盘，DRC 与飞线为 0。铜径 0.8 mm、阻焊开窗 0.9 mm，锡膏图形不覆盖测点 |
 | 原厂能否发现缺铜 | [四个原生缺陷副本](evidence/native) | 删去 STAR 一臂、LINK 主干或过孔各出现 1 条飞线。删去 LOOP 下支路仍为 0 |
 | 自适应策略能少测几次 | [七个等权假设，同一改版板卡](plan/revision.md) | 新版 BAT 按名称固定顺序平均 3.5714 次，跳过无信息项 3 次，自适应 2.8571 次，最坏依次为 4、4、3 |

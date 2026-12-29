@@ -20,6 +20,7 @@ from tools import (
     cross_score,
     cross_web,
     fab_web,
+    gap_score,
     motion_score,
     netcheck_web,
     omission_score,
@@ -100,7 +101,7 @@ def metrics(bundle):
 
 def verify(require_web=False):
     def stage(i, title):
-        print(f"[{i}/11] {title}", flush=True)
+        print(f"[{i}/12] {title}", flush=True)
 
     require(not sys.flags.optimize, "请关闭 -O 优化再验收")
     stage(1, "单元测试、反例与输入保护")
@@ -163,6 +164,11 @@ def verify(require_web=False):
     fab = fab_web.verify(with_node=web is not None)
     if web is not None:
         web["fabrication"] = fab
+    stage(12, "以钻孔后的多边形复核同层间距，使用 Node.js 时逐条检查搭桥模拟")
+    if web is not None:
+        web["gaps"] = gap_score.verify()
+    else:
+        print("部分验收 · 同层间距网页互验与模拟需要 Node.js")
     return {
         "schema": "probesplit.verification/1",
         "version": __version__,

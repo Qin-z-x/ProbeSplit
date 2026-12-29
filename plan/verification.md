@@ -23,6 +23,8 @@ python -m tools.verify --require-web --out out/verification.json
 
 第 11 步重建[制版包自查页](fab.md)。有 Node.js 时还会对照制造输入和设计快照，对网页算法逐对、逐坐标复算。`web.fabrication.embedded` 核验 11 个可直接打开的例子，含 1 个合成反例。`web.fabrication.python_comparison` 对照 18 份原始导出中的相关文件，不计合成反例。两批输入重合，不相加。
 
+第 12 步复算[同层铜边间距与搭桥](gaps.md)。有 Node.js 时，`web.gaps` 分别列出页面与导出成员的核验。原生输入有 8 份符合前提，10 份停止排序。105 次软件加线都来自同一块 555 板，每次从原图开始。另查等量筛选、边界不一致和范围外仍能发现的反例。两个筛选名单共用 102 条稳定记录。
+
 ## 统计口径
 
 全板对照新增一步，见[九焊盘实验](audit.md)。输出中的 cross_checks 记录原生样本与抽象分组枚举，web.cross 逐对核验网页与文件。端点对、数学划分、模型中的步骤使用各自的分母，不合并统计。第 7 步也会逐文件核对发行的九焊盘复现包。改动源码后可运行 `python -m tools.pack_lab out.zip` 制作新的复现包，核对差异后再更新 docs/ProbeSplit-lab.zip。
