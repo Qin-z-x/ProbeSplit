@@ -36,12 +36,15 @@ EXTRA = (
     "tools/plot_regions.py",
     "tools/cross_score.py",
     "tools/compare_exports.py",
+    "tools/motion_reference.py",
     "tools/cross_web.py",
     "tools/check_cross.cjs",
     "tests/__init__.py",
     "tests/test_audit.py",
     "tests/test_audit_page.py",
     "tests/test_compare_exports.py",
+    "tests/test_motion.py",
+    "tests/test_motion_cli.py",
 )
 # The original SHA list for practice-cam also includes the non-electrical
 # layers. The four required members suffice for the audit run in this kit.

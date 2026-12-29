@@ -30,6 +30,8 @@ MODULES = [
     "eco",
     "gerber",
     "landings",
+    "motion",
+    "motion_run",
     "partition",
     "planner",
     "recheck",

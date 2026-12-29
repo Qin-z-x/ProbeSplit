@@ -121,6 +121,32 @@ def parser():
         help="要求每条都正确，覆盖回放设置",
     )
     analysis("freeze", "导出固定物理故障清单")
+    motion = analysis("motion", "按可用板面对照测量笔数与表笔落针次数")
+    motion.add_argument(
+        "--access",
+        choices=("both", "same", "top", "bottom"),
+        default="both",
+        help="可跨面 / 每笔同面 / 仅顶面 / 仅底面",
+    )
+    motion.add_argument(
+        "--hold", nargs=2, metavar=("LABEL", "FACE"), help="固定一支表笔，指定端点和板面 1 或 2"
+    )
+    motion.add_argument("--block", action="append", default=[], help="屏蔽指定端点，可重复")
+    motion.add_argument("--min-diameter", type=float, default=0, help="可接受的落针区最小直径 mm")
+    motion.add_argument(
+        "--strategy",
+        choices=("original", "readings", "landings"),
+        help="按哪棵建议树逐笔记录，默认落针优先",
+    )
+    walk = motion.add_mutually_exclusive_group()
+    walk.add_argument("--truth", help="模拟指定假设的完整测量过程")
+    walk.add_argument(
+        "--read",
+        choices=("open", "closed"),
+        action="append",
+        default=[],
+        help="按建议顺序追加一个通断值，可重复",
+    )
     tips = analysis("tips", "列出各焊盘的建议落针区，按需对照铜层、金属化钻孔、飞针与阻焊")
     tips.add_argument("--artwork", type=Path, help="含顶底阻焊的嘉立创制造包或六个原始文件的目录")
     plan = analysis("plan", "按新增可区分假设对数排序可行测试点")
@@ -222,6 +248,10 @@ def execute(args):
         message = None
         if args.action == "freeze":
             payload = {**study.topo.freeze(), "order": study.labels}
+        elif args.action == "motion":
+            from .motion_run import process
+
+            payload, message = process(args, board, copper, study)
         elif args.action == "tips":
             from .cam_input import read_artwork
             from .landings import check_landings
