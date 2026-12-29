@@ -200,13 +200,17 @@ const FabGap = (() => {
     };
   }
   function bridge(board, plan, row) {
-    assert(plan.rows[row.id] === row && row.all, "这两网没有同面铜区，不能构造直线。");
+    return stroke(board, plan, row, "all", WIDTH);
+  }
+  function stroke(board, plan, row, kind, width) {
+    assert(types.includes(kind) && [0.04, WIDTH, 0.12].includes(width), "未定义的对照条件。");
+    assert(plan.rows[row.id] === row && row[kind], "这两网没有同面铜区，不能构造直线。");
     assert(board.objects.length < 2048, "再加一段会超过 2,048 个图元，本次不模拟。");
     // Keep the source graph unchanged. On a new list of marks, run the entire
     // registration and both copper envelopes again, including any third net.
     const layers = [1, 2].map((face) => board.objects.filter((o) => o.face === face));
-    const s = row.all;
-    layers[s.face - 1].push({ group: "Track", shape: "L", a: s.p, b: s.q, w: WIDTH, h: WIDTH });
+    const s = row[kind];
+    layers[s.face - 1].push({ group: "Track", shape: "L", a: s.p, b: s.q, w: width, h: width });
     const art = {
       ...board,
       layers,
@@ -222,7 +226,7 @@ const FabGap = (() => {
       (sum, v) => sum + plan.nets[v.a].pins.length * plan.nets[v.b].pins.length,
       0,
     );
-    return { width: WIDTH, id: row.id, touched, different, affected: affected.map((v) => v.id) };
+    return { width, id: row.id, touched, different, affected: affected.map((v) => v.id) };
   }
   function visibility(report, test) {
     const ids = new Set(test.affected);
@@ -298,6 +302,7 @@ const FabGap = (() => {
     summarize,
     merged,
     bridge,
+    stroke,
     visibility,
     firstVisible,
     documentFor,

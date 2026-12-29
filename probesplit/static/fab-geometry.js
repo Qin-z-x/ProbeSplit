@@ -5,6 +5,8 @@ const FabGeometry = (() => {
   const EPS = 0.005; // independent inner and outer envelope, in mm
   const REG = 0.003;
   const CAP = 120000;
+  class UncertainEnvelope extends Error {}
+  const isUncertain = (error) => error instanceof UncertainEnvelope;
   const len = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]);
   const mid = (a, b) => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
   const near = (a, b) => len(a, b) <= REG;
@@ -264,10 +266,10 @@ const FabGeometry = (() => {
     }
     const narrow = group(pins, (p) => solid.get(p.object)),
       wide = group(pins, (p) => possible.get(p.object));
-    check(
-      narrow.every((v, i) => v === wide[i]),
-      "铜边内缩与外扩 5 µm 时分组不一致，可能存在狭缝或相切。请复查原图。",
-    );
+    if (!narrow.every((v, i) => v === wide[i]))
+      throw new UncertainEnvelope(
+        "铜边内缩与外扩 5 µm 时分组不一致，可能存在狭缝或相切。请复查原图。",
+      );
     return {
       objects,
       pins,
@@ -312,6 +314,6 @@ const FabGeometry = (() => {
     }
     return { objects: objects.reverse(), holes: holes.reverse() };
   }
-  return { EPS, REG, primitive, clearance, intersects, solve, path };
+  return { EPS, REG, primitive, clearance, intersects, solve, path, isUncertain };
 })();
 if (typeof module !== "undefined" && module.exports) module.exports = FabGeometry;
