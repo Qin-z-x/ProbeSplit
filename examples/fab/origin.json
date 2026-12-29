@@ -1,0 +1,239 @@
+{
+  "schema": "probesplit.fab-sources/1",
+  "captures": {
+    "140-K01": {
+      "native_members": 14,
+      "capture_sha256": "c85d96f2788277d62982d0079621bb3e353e8225396f66f86fed465f21a49868",
+      "folder": "examples/cross/K01",
+      "members": {
+        "Gerber_TopLayer.GTL": "c8ae1885f52134fdc78e92665d3115d9c68b4c5bd9f408c9882345caffae6136",
+        "Gerber_BottomLayer.GBL": "604f75c315e6f8cbb1dc81bfca4f525270d99dacd12e3e382b4920f07b54ae52",
+        "Gerber_BoardOutlineLayer.GKO": "1714bcd512b405095ef3998e0474711d703c071c7b766a83e5a1e6a98b034535",
+        "Drill_PTH_Through.DRL": "5fe5d7c1445c6ffa329b35f0ec4b0715c9e5685f129455ee583187b1482074a1",
+        "Drill_PTH_Through_Via.DRL": "3f1092cf313209e56ad1c056cf15005497f489ecf8fd28cecf1e571fd2f6c2e4",
+        "FlyingProbeTesting.json": "e9e1dcac24c83ac0decfd2913fd8755028bb3dbc55e907c7a1d2843f991636ab"
+      }
+    },
+    "140-K02": {
+      "native_members": 14,
+      "capture_sha256": "fb04bd4b002c991803b92af8bf878f6f81cd3cf1dab884313866e77e166dc199",
+      "folder": "examples/cross/K02",
+      "members": {
+        "Gerber_TopLayer.GTL": "686c78d1ada98275b886979468aff9fe6c6413cdb9da154c69b251c40aa7fb0e",
+        "Gerber_BottomLayer.GBL": "af62c10e3f5147d71e300e9900f2de4b67980424868cf19328d2a7252be965fe",
+        "Gerber_BoardOutlineLayer.GKO": "6f2b897c03ae38e9a472ffcfe7bf161d23229e9bc1c438bc60ca753d7fbe3a40",
+        "Drill_PTH_Through.DRL": "04abaeecc170d84c8e401c787b00016f50e91762cc11e58421bd7862c00c2b73",
+        "Drill_PTH_Through_Via.DRL": "ca769092cc81a657fa4194b68c9463bafddbdd928be510337a8c9bbaf22a6c2f",
+        "FlyingProbeTesting.json": "47606bb608c7548a2b1c8781fbaf61c1a71aef764d492ae76dc80aba9d6cd558"
+      }
+    },
+    "140-K03": {
+      "native_members": 14,
+      "capture_sha256": "382cd2a206d802305cb0f3b692d0589ced0a50f5635cc5ac8ca6e66ce03aa330",
+      "folder": "examples/cross/K03",
+      "members": {
+        "Gerber_TopLayer.GTL": "9d9007f2945e1ceda4219488ee44d9d5d4d6687eafcd7e8ec25d511f29896e2f",
+        "Gerber_BottomLayer.GBL": "bc6ef964b3070488666e3da80bb35b300a18fd3c0ba59e34b6148553c98858e0",
+        "Gerber_BoardOutlineLayer.GKO": "e89cda334877842e8acaf1a511b2f5b46590b99e2e1205db2e01221d139eb687",
+        "Drill_PTH_Through.DRL": "9b2b0a3c662d5a394a6980d66c09023f2f31702479294fe27381afac5fb1df01",
+        "Drill_PTH_Through_Via.DRL": "ca0dfd7f3e263aa937b1ab354b9c3f894a68fbc10e231c73b2d85f4aa1c85b2c",
+        "FlyingProbeTesting.json": "e9e1dcac24c83ac0decfd2913fd8755028bb3dbc55e907c7a1d2843f991636ab"
+      }
+    },
+    "140-K04": {
+      "native_members": 14,
+      "capture_sha256": "4c9ba450e55bb790a2734e89bc986a98b90a66710c10af75ac5391a7f36e3343",
+      "folder": "examples/cross/K04",
+      "members": {
+        "Gerber_TopLayer.GTL": "a0ab9a8d7a8e96b8bae1e09255afee89c12dde6318d4de2b6de3ac36c149bb6a",
+        "Gerber_BottomLayer.GBL": "da58cd3e7bb1de6f57f957a9d3628e9241049a3514dcc223003c2958d87c3eff",
+        "Gerber_BoardOutlineLayer.GKO": "5dbabc904d3c2c4114ae7d27a587de7ab2bc41359a9a2fbe34e6848ddafcd229",
+        "Drill_PTH_Through.DRL": "cae38fe1f8d304c3a33023074d1bb7c03fe395630782be8f80b207b50b7b3706",
+        "Drill_PTH_Through_Via.DRL": "e67befba5a64065326c9f7314204074ad98daef6e2cb724f6b8966e07ea57aa1",
+        "FlyingProbeTesting.json": "47606bb608c7548a2b1c8781fbaf61c1a71aef764d492ae76dc80aba9d6cd558"
+      }
+    },
+    "140-K05": {
+      "native_members": 14,
+      "capture_sha256": "492dac0912e7343003a59fc73dbf684662be80230f109056e8f6fdb3473883d4",
+      "folder": "examples/cross/K05",
+      "members": {
+        "Gerber_TopLayer.GTL": "6b41d025eafabd77cd0ad0ec8633f54b90152ce003ef932639aada506a512f83",
+        "Gerber_BottomLayer.GBL": "0b705881aecd68f8742a506291295dbe810f2e0b671099e2b5527d137ae72c49",
+        "Gerber_BoardOutlineLayer.GKO": "f1bceaec91cac0b0631737f0c3d31316e540bc3a747c99dc12b00e7ea93bcb9f",
+        "Drill_PTH_Through.DRL": "4060c892e8c0d465b148f1ce410d5da7bcbacea9f17c3e71d599f26fd31be7b9",
+        "Drill_PTH_Through_Via.DRL": "5ac0ba64abdda0fdddb2e460dcf13a0cbd89c9b7b545fb93ae656ea1ebf4ec87",
+        "FlyingProbeTesting.json": "e9e1dcac24c83ac0decfd2913fd8755028bb3dbc55e907c7a1d2843f991636ab"
+      }
+    },
+    "140-K06": {
+      "native_members": 14,
+      "capture_sha256": "f75f2414343037fd3bf57ebd3c3565f467265a74287efc5278796d2d09d56f22",
+      "folder": "examples/cross/K06",
+      "members": {
+        "Gerber_TopLayer.GTL": "ec8423c59ffc97f75323f451521567f7b93d0f0923af699dbbf8ef5b06420e29",
+        "Gerber_BottomLayer.GBL": "407f1e85a425c5f835bdbc95f97045f369ec4089f95ee3fe65e52a026b4e0830",
+        "Gerber_BoardOutlineLayer.GKO": "fac247c67b19249cad20b57caaf3d5dff192d6bb3800964532f6308ded0aad34",
+        "Drill_PTH_Through.DRL": "7aff3be771710f1d0531129b06667561221098accf94992945d0038cbb80775e",
+        "Drill_PTH_Through_Via.DRL": "ee81a8aa3f3a3d33d5e7bcdee5a96d23cadb6e41e90931785590066bf2fcddfd",
+        "FlyingProbeTesting.json": "e9e1dcac24c83ac0decfd2913fd8755028bb3dbc55e907c7a1d2843f991636ab"
+      }
+    },
+    "140-K07": {
+      "native_members": 14,
+      "capture_sha256": "9891ae33fdebb87a63f15e5a33c12af6de0f6dff0bbc23b97965fdaf7d69dc9a",
+      "folder": "examples/cross/K07",
+      "members": {
+        "Gerber_TopLayer.GTL": "ac2fa6c6bc83dbdc47f53f9828ecb939927562a7a182f6db5ed593f7a7e78396",
+        "Gerber_BottomLayer.GBL": "d75136c0d41d8fb74ab795648d3a386bc79e999bdf0e17eeca058aac73bbfd50",
+        "Gerber_BoardOutlineLayer.GKO": "2faccbfa38254cae26e0cd92050bb8b5a038ef65dd155e9b38ef0c8518e28f91",
+        "Drill_PTH_Through.DRL": "03460e5a88d01304271422eaf451050bb90160098b1c9901814cb914f25b34ed",
+        "Drill_PTH_Through_Via.DRL": "0106173185c5677bbae6e1033bec314452ab83936d7b5fb5d3a67c4ba19294c0",
+        "FlyingProbeTesting.json": "e9e1dcac24c83ac0decfd2913fd8755028bb3dbc55e907c7a1d2843f991636ab"
+      }
+    },
+    "140-K08": {
+      "native_members": 14,
+      "capture_sha256": "8693978e6c40c80babb7a6fee8f34948037353b86c1bdd4407ead5107fa2aa7e",
+      "folder": "examples/cross/K08",
+      "members": {
+        "Gerber_TopLayer.GTL": "34758909b29ff99d214a28c2875ab79b05a834690f02a205420a2679d8572b8b",
+        "Gerber_BottomLayer.GBL": "bce60f454541e077f193a4a4f23ea89b97d8dbd579cad51ad6fd38aef63860e4",
+        "Gerber_BoardOutlineLayer.GKO": "0de5750d62a218d8fc107f428f4478b1be7c16a3e6b392ca83eac6c825a6c4a9",
+        "Drill_PTH_Through.DRL": "2a7d98b7f03952c583fc77b0391036f7ca5289976a334440f1ddc2c8d9750698",
+        "Drill_PTH_Through_Via.DRL": "e40e2abd05078fd3944d0373111c9b62891847896cbd90bf64c2f75dfb93e35a",
+        "FlyingProbeTesting.json": "47606bb608c7548a2b1c8781fbaf61c1a71aef764d492ae76dc80aba9d6cd558"
+      }
+    },
+    "148-K01": {
+      "native_members": 14,
+      "capture_sha256": "327aae1bab4d9cc9eb938add3051f2485c0acea1ef2e014f6ff012a30fe029eb",
+      "folder": "examples/client148/K01",
+      "members": {
+        "Gerber_TopLayer.GTL": "0deb38e659d0d06f942c8382123c9c34c66e12919072d24ae70f0cf0d978bf91",
+        "Gerber_BottomLayer.GBL": "e1fc0de40c9a1c100691e8b75baa9927e8821a926f38b60b77a220962efec6de",
+        "Gerber_BoardOutlineLayer.GKO": "ae58d9dd32bf1ed05bc29a9e787a7c942c62cced03d7a9215a9d1bd776ab8e70",
+        "Drill_PTH_Through.DRL": "2d940355963a6f82e0cead1fa4e925d57cf5cbac38c61563248df005fe99b197",
+        "Drill_PTH_Through_Via.DRL": "ce96953ba55714ec55f97763117dcfc1e0135b0f8031c5dcd5f5ddb7bba71ca9",
+        "FlyingProbeTesting.json": "e9e1dcac24c83ac0decfd2913fd8755028bb3dbc55e907c7a1d2843f991636ab"
+      }
+    },
+    "148-K02": {
+      "native_members": 14,
+      "capture_sha256": "c51c339795a1d640066d1fb3c4815a2d2c5297b8d2c22fa1ce9e01366312f669",
+      "folder": "examples/client148/K02",
+      "members": {
+        "Gerber_TopLayer.GTL": "8340b3993dffa8ffe1e2dd374c294fbf688acb670cdd01435b20b5c1d8707f5d",
+        "Gerber_BottomLayer.GBL": "ae147bdc38334037f528f7839de5706d08d135e3e480e48b2ea8b111f476fcd2",
+        "Gerber_BoardOutlineLayer.GKO": "ed79590562bb4d369651e6d5008c2924854af0677c91f9b6a06e7dd5ace9fe54",
+        "Drill_PTH_Through.DRL": "77b83c0f8ee6167723b92447eb4a9c856409d1ecf83ebb6e4a8afe3fa668c60d",
+        "Drill_PTH_Through_Via.DRL": "2b303b4a5574f69b08acd17680758df102584787a6d3a532b5ad1f179225cbdb",
+        "FlyingProbeTesting.json": "47606bb608c7548a2b1c8781fbaf61c1a71aef764d492ae76dc80aba9d6cd558"
+      }
+    },
+    "148-K03": {
+      "native_members": 14,
+      "capture_sha256": "713f3cfeedc7bf14cc501e5aee777535842b858acaaf22ffffc18689b3e8ffc6",
+      "folder": "examples/client148/K03",
+      "members": {
+        "Gerber_TopLayer.GTL": "0a6531085c478dbb641eb5113e41010372682cfdc5ac06ccc0b90ab128b8feae",
+        "Gerber_BottomLayer.GBL": "ca94e5688626e9b4d71e5ed8bb80819af7b911a98f9c6884fe894137d0354e7d",
+        "Gerber_BoardOutlineLayer.GKO": "f1e34d7b5b3b35068ac9b44c176b917b7116407794bf5f71a0b74d7b7cbdc2a9",
+        "Drill_PTH_Through.DRL": "a03ac1bc75b49ece0a454b7e1ff0d32417593c9edcb248bc3c66fde91d5b019b",
+        "Drill_PTH_Through_Via.DRL": "136973f1b7faf7c233589cb4d334967bf937d5bcc18f07bd545dd02eb394fe2d",
+        "FlyingProbeTesting.json": "e9e1dcac24c83ac0decfd2913fd8755028bb3dbc55e907c7a1d2843f991636ab"
+      }
+    },
+    "148-K04": {
+      "native_members": 14,
+      "capture_sha256": "133b92c5257b31f79b6ca8499b8770256de6fde9148775ca761770808c719084",
+      "folder": "examples/client148/K04",
+      "members": {
+        "Gerber_TopLayer.GTL": "bde31c0f70c7901d5f2662bb3c7a86fde2d0c369ee0a4225625a46f72165a32f",
+        "Gerber_BottomLayer.GBL": "d5878928b2342b89ef2ce209247c16218c29108198f6cd9b9e77ece2fd147435",
+        "Gerber_BoardOutlineLayer.GKO": "176d60c95b779acb949918944194f1e2e7c29a2a40073387eb479370c236ebd3",
+        "Drill_PTH_Through.DRL": "e7f5f6bd1888d94fcc44dd161400a3085edfa3765369701ce08a8a73962956c4",
+        "Drill_PTH_Through_Via.DRL": "d655acd07c877b21b0d2d899d92b2652b4ac392d3af3888557215e12258948aa",
+        "FlyingProbeTesting.json": "47606bb608c7548a2b1c8781fbaf61c1a71aef764d492ae76dc80aba9d6cd558"
+      }
+    },
+    "148-K05": {
+      "native_members": 14,
+      "capture_sha256": "df0e46481e5926d5cf72304f2b79274f837557dac79733b59fc3612fe68e9023",
+      "folder": "examples/client148/K05",
+      "members": {
+        "Gerber_TopLayer.GTL": "dc0a6efbedeb0f54cb0d72d0f352b6b91cebb67f70333f2454442d9f572d6814",
+        "Gerber_BottomLayer.GBL": "eb76215fdb6750e83e4f3671a0d476082d8f9333f8b225ed605bd0dc146f6a04",
+        "Gerber_BoardOutlineLayer.GKO": "be8697861f641ada02a6d8add9d2f4a8e01c45c32a7df8754a98baf53695552d",
+        "Drill_PTH_Through.DRL": "d0d38dae91768d2a0f1152c8a4cffb479135dccb43d98db4c70b709f81e34483",
+        "Drill_PTH_Through_Via.DRL": "fee4b69577285c5813bd41d946755fd3eb651241dfb12a72d6cee2c1a2040523",
+        "FlyingProbeTesting.json": "e9e1dcac24c83ac0decfd2913fd8755028bb3dbc55e907c7a1d2843f991636ab"
+      }
+    },
+    "148-K06": {
+      "native_members": 14,
+      "capture_sha256": "4058ee1c87356cd1209d1c8a22f0b42991c742a36d9d28666a34260c5ce91dfe",
+      "folder": "examples/client148/K06",
+      "members": {
+        "Gerber_TopLayer.GTL": "dacf922485ece5717b79eadbac8fb331a9581aff61c7fcbb7c9cb559fe5775ed",
+        "Gerber_BottomLayer.GBL": "8a31c14e978dea662fb0ce38aeb70ebce7a186b0f1b5d31b9b7ddfe3e6a28069",
+        "Gerber_BoardOutlineLayer.GKO": "80de3a1e5836b83235f5094bfd228fefbf5b3d7af2134b03a14726ba14ff9e1f",
+        "Drill_PTH_Through.DRL": "89b6d34b4801c4556acf90a6a08c547b15cf3f987e626c67df80284837c09105",
+        "Drill_PTH_Through_Via.DRL": "941a551fc3109edc9df0fc4399e9475129f175b54a41500ff7e67bd5ceff0464",
+        "FlyingProbeTesting.json": "e9e1dcac24c83ac0decfd2913fd8755028bb3dbc55e907c7a1d2843f991636ab"
+      }
+    },
+    "148-K07": {
+      "native_members": 14,
+      "capture_sha256": "10c8cc43016a7be1189e6f97785036cf72c4ae21ab610776331ed3284eb2d1cb",
+      "folder": "examples/client148/K07",
+      "members": {
+        "Gerber_TopLayer.GTL": "afe9f3a769cf93dfc43fd89f7c2290c08df0e7649debf04d8d0dfdde01da6957",
+        "Gerber_BottomLayer.GBL": "17376621181258922685d7515ece443af5201c19b366a2de09fcb0fdd9f46507",
+        "Gerber_BoardOutlineLayer.GKO": "073d147c01aeda816e3c42e613495b70d8aa05805dc74cea0d1919644751aeeb",
+        "Drill_PTH_Through.DRL": "1691fe524ff155dc730fd016fe6d9fc0a8cc306982c356305e9d3ed97ec4c4e5",
+        "Drill_PTH_Through_Via.DRL": "6c30b215e877c9237557d2616398a88d913cd20889e91a2d6c467251cdbe4838",
+        "FlyingProbeTesting.json": "e9e1dcac24c83ac0decfd2913fd8755028bb3dbc55e907c7a1d2843f991636ab"
+      }
+    },
+    "148-K08": {
+      "native_members": 14,
+      "capture_sha256": "07d31af174e4731f32d6f305840cb6ff8c89764babbf6c9ab711d8e37a98db72",
+      "folder": "examples/client148/K08",
+      "members": {
+        "Gerber_TopLayer.GTL": "fe9aa9074af7ac46796b2f8449a91eac25b0677d92e07ade0aaaec777e3734e0",
+        "Gerber_BottomLayer.GBL": "1ff62a49182783221d15b9d51f908d8f9ee96bd98f9f22ad66ab67f6df3889f5",
+        "Gerber_BoardOutlineLayer.GKO": "7ad9a463440e7ee4815ab865ae1b79fbd28e8a2b35982446ef5c8735b5dad1bc",
+        "Drill_PTH_Through.DRL": "1d5c221d2e583d8254aa67e5c081fd0fc7fe4083ef9f2806f45a98624df05441",
+        "Drill_PTH_Through_Via.DRL": "5f7d73ec5f9bf5246f15d10035b1e89ada1ff804948e2d6f60f6935116c8f427",
+        "FlyingProbeTesting.json": "47606bb608c7548a2b1c8781fbaf61c1a71aef764d492ae76dc80aba9d6cd558"
+      }
+    },
+    "Pulse": {
+      "native_members": 14,
+      "capture_sha256": "82225afde0086fa25058cf57a21520bfc9c31cf46ef393f138efb3a42c0e4d75",
+      "folder": "examples/cam/pulse",
+      "members": {
+        "Gerber_TopLayer.GTL": "39e609e23767b43b241615bacd2ca9c3e95b088a967e406bf494188b6500377f",
+        "Gerber_BottomLayer.GBL": "e3bf9ccf250ba33079a8989f23d6311d376b8ec6ecea92387e30d6261e4b6c8c",
+        "Gerber_BoardOutlineLayer.GKO": "fd3b4db309e53ebf17f590ff5b1ae81fc804a877b4d51d20d0dd905ea5cf9b8d",
+        "Drill_PTH_Through.DRL": "1a83f7e4e0182d941532865d56a64a97acd2709f9d01892f4d37136b737ba703",
+        "Drill_PTH_Through_Via.DRL": "2a785e9e830d3a6f3a047e6ce26059f0f92028629b61f94f17486b74a24b266d",
+        "FlyingProbeTesting.json": "0d1f9146d767218b66ddf1c79188dcdf6d5be91740825093271424701f1cd3ed"
+      }
+    },
+    "Practice": {
+      "native_members": 14,
+      "capture_sha256": "7b35db89d3bcfe14248ec6fee5254fe2286c65a19092d925972e3fcb1329b135",
+      "folder": "examples/practice-cam",
+      "members": {
+        "Gerber_TopLayer.GTL": "e9be33022afcd6425ee768cddd7bde53ae61d862103a68d5aa28f0fb022c7e76",
+        "Gerber_BottomLayer.GBL": "3d05511bf6dcdb27e6d3f4531edc914075267238a623057dbe653e8c5f1ce995",
+        "Gerber_BoardOutlineLayer.GKO": "403b75329d9dfc774af22fd19c488d59893f32df772f5debcfd8a74bacb8a45d",
+        "Drill_PTH_Through.DRL": "5fa5c572f964d81f2ecfc2e2727e50519bd739f515b597bc37cc3d8eaa332505",
+        "Drill_PTH_Through_Via.DRL": "2e8761a9ab375b56fcb8872aa98a93e47858aa1042901e23487299cb686f1866",
+        "FlyingProbeTesting.json": "4c0aa4a9af4fb37b5495a15d7708186595d1318bdd9ac6847983ddd1240bbfdb"
+      }
+    }
+  }
+}

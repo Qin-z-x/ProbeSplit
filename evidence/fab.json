@@ -1,0 +1,559 @@
+{
+  "schema": "probesplit.fab-evidence/1",
+  "physical_test": false,
+  "inputs": "six members per capture, compressed again. Counts include repeated versions. Synthetic excluded.",
+  "summary": {
+    "captures": 18,
+    "pairs": 5196,
+    "trace_connected": 550,
+    "trace_uses_drill": 250,
+    "coordinates": 24,
+    "geometry_checks": 2304,
+    "geometry_overlaps": 684,
+    "negative_checks": 60,
+    "synthetic": {
+      "name": "K03X",
+      "renamed": 4,
+      "self_short": 0,
+      "separate_short": 12
+    }
+  },
+  "captures": [
+    {
+      "capture": "140-K01",
+      "pins": 9,
+      "pairs": 36,
+      "open": 0,
+      "short": 0,
+      "flags": [],
+      "points": [],
+      "unstable_edges": 0,
+      "traces": {
+        "connected": 10,
+        "crossings": 4
+      }
+    },
+    {
+      "capture": "140-K02",
+      "pins": 9,
+      "pairs": 36,
+      "open": 3,
+      "short": 0,
+      "flags": [
+        "connections",
+        "self",
+        "fly",
+        "copper"
+      ],
+      "points": [
+        {
+          "kind": "missing",
+          "face": 1,
+          "object": 11,
+          "xy": [
+            33.782,
+            21.59
+          ]
+        }
+      ],
+      "unstable_edges": 0,
+      "traces": {
+        "connected": 7,
+        "crossings": 2
+      }
+    },
+    {
+      "capture": "140-K03",
+      "pins": 9,
+      "pairs": 36,
+      "open": 0,
+      "short": 12,
+      "flags": [
+        "connections",
+        "self",
+        "copper"
+      ],
+      "points": [
+        {
+          "kind": "extra",
+          "face": 1,
+          "object": 20,
+          "xy": [
+            28.829,
+            24.765
+          ]
+        }
+      ],
+      "unstable_edges": 0,
+      "traces": {
+        "connected": 22,
+        "crossings": 10
+      }
+    },
+    {
+      "capture": "140-K04",
+      "pins": 9,
+      "pairs": 36,
+      "open": 3,
+      "short": 3,
+      "flags": [
+        "connections",
+        "self",
+        "fly",
+        "copper"
+      ],
+      "points": [
+        {
+          "kind": "missing",
+          "face": 1,
+          "object": 11,
+          "xy": [
+            33.782,
+            21.59
+          ]
+        },
+        {
+          "kind": "extra",
+          "face": 1,
+          "object": 21,
+          "xy": [
+            28.829,
+            24.765
+          ]
+        }
+      ],
+      "unstable_edges": 0,
+      "traces": {
+        "connected": 10,
+        "crossings": 2
+      }
+    },
+    {
+      "capture": "140-K05",
+      "pins": 9,
+      "pairs": 36,
+      "open": 0,
+      "short": 0,
+      "flags": [
+        "copper"
+      ],
+      "points": [
+        {
+          "kind": "missing",
+          "face": 1,
+          "object": 18,
+          "xy": [
+            14.224,
+            4.826
+          ]
+        }
+      ],
+      "unstable_edges": 0,
+      "traces": {
+        "connected": 10,
+        "crossings": 4
+      }
+    },
+    {
+      "capture": "140-K06",
+      "pins": 9,
+      "pairs": 36,
+      "open": 0,
+      "short": 26,
+      "flags": [
+        "connections",
+        "self",
+        "copper"
+      ],
+      "points": [
+        {
+          "kind": "extra",
+          "face": 1,
+          "object": 20,
+          "xy": [
+            28.829,
+            24.765
+          ]
+        },
+        {
+          "kind": "extra",
+          "face": 1,
+          "object": 21,
+          "xy": [
+            23.876,
+            16.256
+          ]
+        }
+      ],
+      "unstable_edges": 0,
+      "traces": {
+        "connected": 36,
+        "crossings": 14
+      }
+    },
+    {
+      "capture": "140-K07",
+      "pins": 9,
+      "pairs": 36,
+      "open": 0,
+      "short": 0,
+      "flags": [
+        "copper"
+      ],
+      "points": [
+        {
+          "kind": "extra",
+          "face": 2,
+          "object": 25,
+          "xy": [
+            34.163,
+            26.67
+          ]
+        },
+        {
+          "kind": "extra",
+          "face": 2,
+          "object": 26,
+          "xy": [
+            14.224,
+            23.368
+          ]
+        }
+      ],
+      "unstable_edges": 0,
+      "traces": {
+        "connected": 10,
+        "crossings": 4
+      }
+    },
+    {
+      "capture": "140-K08",
+      "pins": 9,
+      "pairs": 36,
+      "open": 5,
+      "short": 1,
+      "flags": [
+        "connections",
+        "self",
+        "fly",
+        "copper"
+      ],
+      "points": [
+        {
+          "kind": "missing",
+          "face": 1,
+          "object": 9,
+          "xy": [
+            19.05,
+            22.86
+          ]
+        },
+        {
+          "kind": "missing",
+          "face": 1,
+          "object": 11,
+          "xy": [
+            33.782,
+            21.59
+          ]
+        },
+        {
+          "kind": "extra",
+          "face": 1,
+          "object": 20,
+          "xy": [
+            28.829,
+            24.765
+          ]
+        }
+      ],
+      "unstable_edges": 0,
+      "traces": {
+        "connected": 6,
+        "crossings": 2
+      }
+    },
+    {
+      "capture": "148-K01",
+      "pins": 9,
+      "pairs": 36,
+      "open": 0,
+      "short": 0,
+      "flags": [],
+      "points": [],
+      "unstable_edges": 0,
+      "traces": {
+        "connected": 10,
+        "crossings": 4
+      }
+    },
+    {
+      "capture": "148-K02",
+      "pins": 9,
+      "pairs": 36,
+      "open": 3,
+      "short": 0,
+      "flags": [
+        "connections",
+        "self",
+        "fly",
+        "copper"
+      ],
+      "points": [
+        {
+          "kind": "missing",
+          "face": 1,
+          "object": 11,
+          "xy": [
+            33.782,
+            21.59
+          ]
+        }
+      ],
+      "unstable_edges": 0,
+      "traces": {
+        "connected": 7,
+        "crossings": 2
+      }
+    },
+    {
+      "capture": "148-K03",
+      "pins": 9,
+      "pairs": 36,
+      "open": 0,
+      "short": 12,
+      "flags": [
+        "connections",
+        "self",
+        "copper"
+      ],
+      "points": [
+        {
+          "kind": "extra",
+          "face": 1,
+          "object": 20,
+          "xy": [
+            28.829,
+            24.765
+          ]
+        }
+      ],
+      "unstable_edges": 0,
+      "traces": {
+        "connected": 22,
+        "crossings": 10
+      }
+    },
+    {
+      "capture": "148-K04",
+      "pins": 9,
+      "pairs": 36,
+      "open": 3,
+      "short": 3,
+      "flags": [
+        "connections",
+        "self",
+        "fly",
+        "copper"
+      ],
+      "points": [
+        {
+          "kind": "missing",
+          "face": 1,
+          "object": 11,
+          "xy": [
+            33.782,
+            21.59
+          ]
+        },
+        {
+          "kind": "extra",
+          "face": 1,
+          "object": 21,
+          "xy": [
+            28.829,
+            24.765
+          ]
+        }
+      ],
+      "unstable_edges": 0,
+      "traces": {
+        "connected": 10,
+        "crossings": 2
+      }
+    },
+    {
+      "capture": "148-K05",
+      "pins": 9,
+      "pairs": 36,
+      "open": 0,
+      "short": 0,
+      "flags": [
+        "copper"
+      ],
+      "points": [
+        {
+          "kind": "missing",
+          "face": 1,
+          "object": 18,
+          "xy": [
+            14.224,
+            4.826
+          ]
+        }
+      ],
+      "unstable_edges": 0,
+      "traces": {
+        "connected": 10,
+        "crossings": 4
+      }
+    },
+    {
+      "capture": "148-K06",
+      "pins": 9,
+      "pairs": 36,
+      "open": 0,
+      "short": 26,
+      "flags": [
+        "connections",
+        "self",
+        "copper"
+      ],
+      "points": [
+        {
+          "kind": "extra",
+          "face": 1,
+          "object": 20,
+          "xy": [
+            28.829,
+            24.765
+          ]
+        },
+        {
+          "kind": "extra",
+          "face": 1,
+          "object": 21,
+          "xy": [
+            23.876,
+            16.256
+          ]
+        }
+      ],
+      "unstable_edges": 0,
+      "traces": {
+        "connected": 36,
+        "crossings": 14
+      }
+    },
+    {
+      "capture": "148-K07",
+      "pins": 9,
+      "pairs": 36,
+      "open": 0,
+      "short": 0,
+      "flags": [
+        "copper"
+      ],
+      "points": [
+        {
+          "kind": "extra",
+          "face": 2,
+          "object": 25,
+          "xy": [
+            34.163,
+            26.67
+          ]
+        },
+        {
+          "kind": "extra",
+          "face": 2,
+          "object": 26,
+          "xy": [
+            14.224,
+            23.368
+          ]
+        }
+      ],
+      "unstable_edges": 0,
+      "traces": {
+        "connected": 10,
+        "crossings": 4
+      }
+    },
+    {
+      "capture": "148-K08",
+      "pins": 9,
+      "pairs": 36,
+      "open": 5,
+      "short": 1,
+      "flags": [
+        "connections",
+        "self",
+        "fly",
+        "copper"
+      ],
+      "points": [
+        {
+          "kind": "missing",
+          "face": 1,
+          "object": 9,
+          "xy": [
+            19.05,
+            22.86
+          ]
+        },
+        {
+          "kind": "missing",
+          "face": 1,
+          "object": 11,
+          "xy": [
+            33.782,
+            21.59
+          ]
+        },
+        {
+          "kind": "extra",
+          "face": 1,
+          "object": 20,
+          "xy": [
+            28.829,
+            24.765
+          ]
+        }
+      ],
+      "unstable_edges": 0,
+      "traces": {
+        "connected": 6,
+        "crossings": 2
+      }
+    },
+    {
+      "capture": "Practice",
+      "pins": 76,
+      "pairs": 2850,
+      "open": 0,
+      "short": 0,
+      "flags": [],
+      "points": [],
+      "unstable_edges": 0,
+      "traces": {
+        "connected": 86,
+        "crossings": 12
+      }
+    },
+    {
+      "capture": "Pulse",
+      "pins": 60,
+      "pairs": 1770,
+      "open": 0,
+      "short": 0,
+      "flags": [],
+      "points": [],
+      "unstable_edges": 9,
+      "traces": {
+        "connected": 242,
+        "crossings": 154
+      }
+    }
+  ]
+}
