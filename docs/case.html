@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#0b3439">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data: file:; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>3 组、10 对导通都没变，PCB 怎么还接错了？ · 断点罗盘</title>
+<meta name="description" content="一张九焊盘双层板，故意改两处铜线。点两次看清开路和搭桥，再试一个测遍所有端点也找不到的缺口。附嘉立创 EDA 导出样本与离线复算源码。">
+<meta property="og:title" content="3 组、10 对导通都没变，PCB 怎么还接错了？">
+<meta property="og:description" content="一张九焊盘双层板，故意改两处铜线。点两次看清开路和搭桥，再试一个测遍所有端点也找不到的缺口。附嘉立创 EDA 导出样本与离线复算源码。">
+<meta property="og:image" content="https://qin-z-x.github.io/ProbeSplit/pair.jpg">
+<meta property="og:type" content="article">
+<link rel="canonical" href="https://qin-z-x.github.io/ProbeSplit/case.html">
+<style>
+*{box-sizing:border-box}
+html{color:#11363a;background:#faf9f3;font:17px/1.9 "Segoe UI",system-ui,"Microsoft YaHei",sans-serif;text-underline-offset:.22em}
+body,h1,h2,figure,p{margin:0}
+a{color:#006960;text-decoration-thickness:1px;font-weight:650}
+a:hover{color:#9f421f}
+a:focus-visible{outline:3px solid #e17c37;outline-offset:5px}
+header{background:#0b3439;color:#fdfbf2;border-top:5px solid #fbb960}
+nav,.wrap,main,footer{width:min(90vw,810px);margin:auto}
+nav{display:flex;align-items:center;justify-content:space-between;padding:18px 0;border-bottom:1px solid #38706c;gap:8px}
+nav a{font-size:16px}
+nav span{color:#a9cdc6;font:600 13px/1.3 Consolas,monospace;letter-spacing:.1em}
+header a{color:#97e9ce;text-decoration:none}
+header a:hover{color:#ffcb73}
+.wrap{padding:clamp(30px,5.5vw,68px) 0 44px}
+.tag,figcaption b,small{font:700 14px/1.6 Consolas,monospace;letter-spacing:.08em}
+.tag{color:#90d8c3}
+h1{font-size:clamp(32px,5.5vw,58px);line-height:1.28;letter-spacing:-.025em;margin:12px 0 22px;text-wrap:balance}
+h1 em{color:#ffc573;font-style:normal}
+.lead{font-size:clamp(17px,2.3vw,20px);color:#e2f2eb;max-width:35em;line-height:1.83}
+.actions{display:flex;gap:22px;align-items:center;margin:27px 0 0;flex-wrap:wrap}
+.actions a{font-size:16px}
+.primary{background:#ffca77;color:#092d30;display:inline-block;border-radius:6px;padding:11px 21px;font-weight:730;text-decoration:none}
+.primary:hover{background:#ffdaa1;color:#123b3d}
+main{padding:18px 0 22px}
+section{margin-top:2.8em}
+h2{font-size:clamp(22px,3vw,28px);line-height:1.45;text-wrap:balance}
+small{color:#09776a;display:block;margin:0 0 5px}
+p{margin-top:1em;overflow-wrap:anywhere}
+p strong{font-weight:750;background:linear-gradient(transparent 62%,#ffe3ad 62%)}
+figure{margin:26px -4% 32px}
+figure a{display:block}
+figure img{display:block;width:100%;height:auto;border-radius:8px;border:1px solid #c2cfc4;background:#f4f3ea}
+figcaption{color:#536664;font-size:14px;line-height:1.65;margin-top:11px;padding:0 3%}
+figcaption b{color:#08685c;margin-right:10px}
+pre{white-space:pre-wrap;word-break:break-word;background:#0b3439;color:#dcfcf0;border-left:5px solid #69bfa2;border-radius:4px;padding:16px 22px;line-height:1.6}
+code{font:15px/1.65 Consolas,monospace}
+aside{border-top:1px solid #b6c2b8;padding:20px 0;margin-top:32px;font-size:15px;color:#405e5e}
+footer{padding:20px 0 44px;border-top:1px solid #afbfb6;font-size:15px;color:#4c6967;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+@media(max-width:680px){html{font-size:16px}.wrap{padding:26px 0 30px}.actions{gap:16px;margin-top:20px}.actions a{font-size:15px}.primary{padding:10px 14px}figure{margin:22px -2%}nav span{font-size:11px}nav a{font-size:15px}section{margin-top:2em}figcaption{font-size:13px}pre{padding:13px}}
+@media print{html{font-size:11pt;color:black;background:white}.wrap{padding:12px 0}nav,.actions,footer{display:none}header,h1 em,.lead,.tag{background:none;color:black}h1{font-size:23pt}figure{break-inside:avoid;margin:12px auto;width:85%}section{margin-top:16px}h2{font-size:15pt;break-after:avoid}pre,code{background:none;color:black}}
+</style>
+</head>
+<body>
+<header>
+<nav><a href="index.html">断点罗盘　ProbeSplit</a><span>SPLITLAB / 09 PADS</span></nav>
+<div class="wrap">
+<div class="tag">制版文件复查　/　嘉立创 EDA　/　K04</div>
+<h1><em>3 组、10 对导通</em>都没变，<br>PCB 怎么还接错了？</h1>
+<p class="lead">手上有两张 PCB 铜图，各有 9 个焊盘。两张图都是 3 组，组里各有 2、3、4 个焊盘。把 36 种两两组合全查一遍，导通的也都是 10 对。可以收工了吗？</p>
+<div class="actions"><a class="primary" href="check.html#K04">先点两个焊盘 →</a><a href="#read">直接看图解 ↓</a></div>
+</div>
+</header>
+<main id="read">
+<section><small>01 / 04</small><h2>固定一支表笔，另一支只换一次位置</h2>
+<p>这道题用的是断点罗盘的 SplitLab 练习板。K04 是它的一份副本，只动了两处。先把 A2 下方的竖线截开，两个圆头之间留 0.508 mm。再从 B1 向右上拉一根线，接到 A2。</p>
+<figure><a href="01-copper.png" target="_blank" rel="noopener"><img src="01-copper.png" width="1440" height="900" alt="设计与 K04 铜图的逐层比较，打开大图"></a>
+<figcaption><b>图 01</b>A2 下方少一截竖线，左边多一根搭线。圆头间距按导出坐标和线宽计算。</figcaption></figure>
+<p>如果第一支表笔留在 A2，第二支先放 B2，图纸上应该通，铜图里却断了。再把第二支移到 B1，原本应该隔离的两个点又连在了一起。</p>
+<p>原来 A2 和 B2、C2、D2 在同一条网上。改完，A2 和这三个点都断开了，却和左上方的 A1、B1、C1 接通了。少三对，多三对，正好抵消。</p>
+<figure><a href="02-matrix.png" target="_blank" rel="noopener"><img src="02-matrix.png" width="1440" height="962" alt="36 对端点的逐对结果，橙色三对失去连接，紫色三对多出连接，打开大图"></a>
+<figcaption><b>图 02</b>每对焊盘只出现一次。六个发生变化的格子，都和 A2 有关。</figcaption></figure>
+<p>两处改动，影响六对读数。刚才那两笔足以说明开路和搭桥同时存在。至于板上是否还有别的问题，光靠这两笔就没法回答了。</p>
+</section>
+<section><small>02 / 04</small><h2>为什么把设计快照单独留下</h2>
+<p>嘉立创 EDA 的 DRC 已经在 K04 报出了间距和连接问题。那为什么还要做这一步？</p>
+<p>复查归档的制版包时，想知道的是另一件事。<strong>手里这份制造文件，和当初确认的设计，到底在哪些焊盘上不一致？</strong> 如果参考答案也从待查铜图里拿，连错的地方就可能被一起当成答案。</p>
+<p>Karel Tavernier 在 <a href="https://www.ucamco.com/files/downloads/file_en/184/the-gerber-guide-pcb-design-magazine_en.pdf#page=19">The Gerber Guide 第 8 章</a> 讨论了如何用独立网表核对制造图。Rick Meraw 和 Todd Kolmodin 的<a href="https://www.ipc.org/system/files/technical_resource/E2%26S26_01.pdf#page=1">裸板电测文章</a>把裸板电测分成两个值得分开问的问题。一条网里各点都通吗？本来分开的网还隔离吗？这次借用了这两个问题，读数全部从文件推导。</p>
+<p>实验先固定一份原工程快照。用嘉立创 EDA 专业版 4.1.140 从八份副本各自导出制版包。飞针表帮忙对齐位号、针号、板面和坐标。八份表的引脚区相同，实际连接还得读顶底铜层和金属化钻孔。两种栅格和矢量计算只要有分歧，工具就停止给结论。</p>
+</section>
+<section><small>03 / 04</small><h2>还有一处，36 对全查也看不见</h2>
+<p>换到 <a href="check.html#K05">K05</a>，看左下角的 A3 和 B3。下方支路少了一段铜，它们还是通的。上方那条路一直在。</p>
+<figure><a href="03-loop.png" target="_blank" rel="noopener"><img src="03-loop.png" width="1440" height="828" alt="K05 的下方支路缺铜，另一条路仍能导通，打开大图"></a>
+<figcaption><b>图 03</b>K05 少了下方的一段铜。A3 和 B3 仍能经过上方路径相连。</figcaption></figure>
+<p>这次连逐对比较都找不到差异。所以报告分两步，先看谁和谁连通，再逐层叠看两版铜图。点“顶层缺铜”就能放大到那段支路。是否属于有意改版，要回到设计要求判断。</p>
+</section>
+<section><small>04 / 04</small><h2>自己用导出文件复算</h2>
+<p><a href="https://qin-z-x.github.io/ProbeSplit/ProbeSplit-lab.zip">下载样板和源码</a>。解压后可直接打开 docs/check.html。想核对程序，在解压目录按 README 安装依赖，然后用 Python 3.11 或更新版本运行下面一行。</p>
+<pre><code>python -m probesplit audit examples/splitlab.json examples/cross/K04 --html K04.html</code></pre>
+<p>这条命令返回 1，表示发现差异。改查 K01，记得换个输出文件名，结果应为 0。返回 2 表示没能完成核对，不能把它当成通过。</p>
+<aside>这里只覆盖工具支持的双层正片、直线和部分焊盘、孔型。尚未制板或做实物电测。样本故意包含错误，请勿下单生产。代码和文字整理使用了 AI 辅助。</aside>
+<p>留一道题给你。换到 <a href="check.html#K07">K07</a>，底层新增的线在图上经过 C1 下方。你会先看哪一层，查哪一对？欢迎写下样本编号和实际看到的读数。无需上传自己的工程或联系方式。</p>
+<div class="actions"><a class="primary" href="check.html#K07">去看 K07 →</a>
+<a href="https://github.com/Qin-z-x/ProbeSplit/issues/new?template=lab.md" rel="noreferrer">记录试用结果 ↗</a>
+<a href="https://github.com/Qin-z-x/ProbeSplit/blob/main/plan/audit.md" rel="noreferrer">查完整数据 ↗</a></div>
+</section>
+</main>
+<footer><span>ProbeSplit　·　文件复算　·　未做实物电测</span><span>#嘉立创EDA AI生态热身赛</span></footer>
+</body>
+</html>

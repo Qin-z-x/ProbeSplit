@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from .audit_geometry import EDGE_MM, ROUNDING_MM, changes, derive
 from .audit_input import align, read_export
-from .board import fingerprint, validate
+from .board import fingerprint, require, validate
 from .partition import compare_partitions
 
 OUTCOMES = {
@@ -81,6 +81,15 @@ def run(args):
     board = load(args.board)
     art = read_export(args.artwork, board)
     result = audit(board, art, fine_um=args.pitch_um, isolate_unnamed=args.isolate_unnamed)
+    if args.html:
+        from .audit_page import write_page
+
+        if args.output:
+            require(
+                not args.output.exists() and args.output.resolve() != args.html.resolve(),
+                "请为 JSON 与网页选择不同且未使用的文件名",
+            )
+        write_page(args.html, board, art, result)
     if args.output:
         save_json(args.output, result)
     print(json.dumps(result, indent=2, ensure_ascii=False) if args.json else summary(result))

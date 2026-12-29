@@ -1,0 +1,126 @@
+"""Small public replication kit. Deterministic allow-list, no history or private reports."""
+
+from __future__ import annotations
+
+import argparse
+import hashlib
+import zipfile
+from pathlib import Path
+
+from probesplit.board import require
+from probesplit.cam_input import NAMES
+from tools.native_cross import SETTINGS
+from tools.pack_windows import FILES, ROOT
+
+EXTRA = (
+    "plan/audit.md",
+    "docs/case.html",
+    "docs/01-copper.png",
+    "docs/02-matrix.png",
+    "docs/03-loop.png",
+    "examples/cross/origin.json",
+    "evidence/cross.json",
+    "examples/pulse-ground.json",
+    "examples/practice.json",
+    "tools/__init__.py",
+    "tools/native_cases.py",
+    "tools/native_sweep.py",
+    "tools/native_cross.py",
+    "tools/make_coupon.py",
+    "tools/omission_cam.py",
+    "tools/plot_regions.py",
+    "tools/cross_score.py",
+    "tools/cross_web.py",
+    "tools/check_cross.cjs",
+    "tests/__init__.py",
+    "tests/test_audit.py",
+    "tests/test_audit_page.py",
+)
+# The original SHA list for practice-cam also includes the non-electrical
+# layers. The four required members suffice for the audit run in this kit.
+SAMPLES = (
+    *(f"cross/{case}" for case in SETTINGS),
+    "cam/pulse",
+    "cam/pulse-ground",
+    "practice-cam",
+)
+README = """# 断点罗盘 · 九焊盘复现包
+
+先用浏览器打开 docs/check.html，点 A2 和 B2，再点 A2 和 B1。选择 K05，检查环路上的缺口。
+网页已内嵌八份样本，断网也能操作。打开 docs/case.html 读图解。若想用自己的快照与双层制版 ZIP，在 Windows x64 上
+可按 plan/windows.md 准备环境，然后用菜单 8。本包没有捆绑原厂编辑器、Python 或第三方依赖。
+
+## 从文件复算
+
+在包根目录、已获准使用的 Python 3.11+ 环境中，安装 pyproject.toml 指定依赖后运行。
+
+```sh
+python -m pip install .
+python -m probesplit audit examples/splitlab.json examples/cross/K04 --html K04.html
+python -m tools.cross_score
+python -m unittest tests.test_audit tests.test_audit_page
+```
+
+K04 检出 3 对应通未通和 3 对意外连通，退出码应为 1。K01 对照样本返回 0。输入不支持或失败返回 2。
+可选 Node.js 用于网页互验，在本目录运行 `python -c "from tools.cross_web import verify;print(verify(True))"`。
+每份样本包含原厂导出的四个相关文件，复现方法、分组枚举口径和来源在 [实验笔记](plan/audit.md)。
+限定用途的源码包只带该实验需要的测试和数据。包内样本含故意的断线、短接，不可用于生产。
+
+文件分析没有测量真实工件，不能证明制造合格。个人报告含网名和布局，请按权限保管。
+如要交流，建议只发样本编号、实际点过的端点对及读数。不要提交自己的制版文件或联系方式。
+
+ProbeSplit · AI 辅助开发与文档整理 · #嘉立创EDA AI生态热身赛
+"""
+
+
+def snapshot():
+    names = (*FILES, *EXTRA, *(f"examples/{p}/{n}" for p in SAMPLES for n in NAMES))
+    data = {}
+    for name in names:
+        path = ROOT / name
+        require(
+            name not in data and path.resolve() == path and path.is_file(),
+            f"无法核对复现包文件 {name}",
+        )
+        raw = path.read_bytes()
+        if not name.startswith("examples/") and not name.endswith((".cmd", ".png")):
+            raw = raw.replace(b"\r\n", b"\n")
+        if name.endswith(".cmd"):
+            raw = raw.replace(b"\r\n", b"\n").replace(b"\n", b"\r\n")
+        data[name] = raw
+    data["README.md"] = README.encode()
+    data["pyproject.toml"] = (ROOT / "pyproject.toml").read_text("utf8").encode()
+    data["MANIFEST.sha256"] = "".join(
+        f"{hashlib.sha256(v).hexdigest()}  {k}\n" for k, v in sorted(data.items())
+    ).encode()
+    return data
+
+
+def build(path: Path):
+    require(path.suffix.lower() == ".zip", "请使用 .zip 后缀")
+    data = snapshot()
+    with zipfile.ZipFile(path, "x") as pack:
+        for key, value in sorted(data.items()):
+            info = zipfile.ZipInfo(key)
+            info.create_system = 3
+            info.external_attr = 0o100644 << 16
+            pack.writestr(info, value, compress_type=zipfile.ZIP_DEFLATED, compresslevel=9)
+    return check(path, data)
+
+
+def check(path, expected=None):
+    expected = expected or snapshot()
+    with zipfile.ZipFile(path) as pack:
+        require(
+            sorted(expected) == pack.namelist()
+            and all(pack.read(k) == v for k, v in expected.items()),
+            "九焊盘复现包与当前源文件不同",
+        )
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+if __name__ == "__main__":
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("out", type=Path)
+    args = ap.parse_args()
+    print(build(args.out))

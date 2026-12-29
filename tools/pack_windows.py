@@ -17,6 +17,7 @@ MODULES = [
     "audit",
     "audit_geometry",
     "audit_input",
+    "audit_page",
     "benchmark",
     "board",
     "bridge",
@@ -40,6 +41,11 @@ MODULES = [
     "witness",
 ]
 STATIC = [
+    "audit.html",
+    "audit.css",
+    "audit-core.js",
+    "audit-draw.js",
+    "audit-view.js",
     "bench.js",
     "board.js",
     "engine.js",
@@ -69,6 +75,7 @@ FILES = (
     "examples/SplitLab/sch/Schematic1/Schematic1.ecfg",
     "docs/index.html",
     "docs/practice.html",
+    "docs/check.html",
 )
 
 

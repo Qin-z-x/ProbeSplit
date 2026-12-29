@@ -254,6 +254,57 @@ def inspect_board(source, cli=None):
     return destination / "index.html"
 
 
+def compare_files(source, archive, *, isolate_unnamed=False, pitch_um=10):
+    """Compare a saved design with a separate native manufacturing export."""
+    from probesplit.audit import audit, summary
+    from probesplit.audit_input import read_export
+    from probesplit.audit_page import write_page
+    from probesplit.board import load, save_json
+    from probesplit.desktop import Request
+
+    regular(source)
+    regular(archive)
+    ensure(
+        source.suffix.lower() == ".json" and archive.suffix.lower() == ".zip",
+        "请依次选择设计快照 JSON 和双层制版 ZIP",
+    )
+    board = load(source)
+    art = read_export(archive, board)
+    report = audit(board, art, fine_um=pitch_um, isolate_unnamed=isolate_unnamed)
+    out = LOCAL / "reports"
+    out.mkdir(exist_ok=True)
+    regular(out, True)
+    dest = Request(source, out).destination()
+    dest.mkdir(exist_ok=False)
+    regular(dest, True)
+    save_json(dest / "audit.json", report)
+    write_page(dest / "index.html", board, art, report)
+    print("\n" + summary(report))
+    print("  报告含板图与网名，只保存在本地。")
+    return dest / "index.html"
+
+
+def choose_comparison():
+    source = choose("选择原设计的 ProbeSplit 快照", "*.json", ROOT / "examples")
+    if source is None:
+        return None
+    archive = choose("选择待查的嘉立创双层制版 ZIP", "*.zip", source.parent)
+    if archive is None:
+        return None
+    from probesplit.board import load
+
+    unnamed = [p["label"] for p in load(source)["pads"] if not p["net"]]
+    if unnamed:
+        print("  未命名端点", "、".join(unnamed))
+        if input("  确认每个未命名端点都应独立隔离？ [y/N] ").strip().lower() != "y":
+            return None
+    value = input("  栅格间距，回车 10 / 20 µm，输入 2 选较大板 20 / 30 µm   ").strip()
+    ensure(value in ("", "1", "2"), "请输入 1、2 或回车")
+    return compare_files(
+        source, archive, isolate_unnamed=bool(unnamed), pitch_um=20 if value == "2" else 10
+    )
+
+
 def menu():
     print("""
   只使用可信的工程和官方客户端。原生文件须先在编辑器内保存、关闭。
@@ -262,39 +313,47 @@ def menu():
   1   复算三网样板              2   复算 555 全板快照
   3   选择自己的工程或快照       4   用官方客户端复查原生样板
   5   打开离线诊断台            6   打开十六区练习板
+  7   打开九焊盘挑战            8   核对设计快照与制版 ZIP
   0   退出
 """)
     while True:
-        action = input("  请选择 0–6，回车默认 1   ").strip() or "1"
+        action = input("  请选择 0–8，回车默认 1   ").strip() or "1"
         if action == "0":
             return
         try:
-            if action in ("5", "6"):
-                os.startfile(ROOT / "docs" / ("index.html" if action == "5" else "practice.html"))
+            if action in ("5", "6", "7"):
+                leaf = {"5": "index.html", "6": "practice.html", "7": "check.html"}[action]
+                os.startfile(ROOT / "docs" / leaf)
                 continue
-            if action == "3":
-                source = choose(
-                    "选择已保存的嘉立创工程或 ProbeSplit 快照", "*.eprj3;*.json", ROOT / "examples"
-                )
-            elif action in ("1", "2", "4"):
-                source = (
-                    ROOT
-                    / "examples"
-                    / {"1": "splitlab.json", "2": "pulse.json", "4": "SplitLab/SplitLab.eprj3"}[
-                        action
-                    ]
-                )
-            else:
-                print("  请输入数字 0 到 6")
-                continue
-            if source is None:
-                continue
-            cli = None
-            if source.suffix.lower() == ".eprj3":
-                cli = local_cli()
-                if not cli:
+            if action == "8":
+                path = choose_comparison()
+                if path is None:
                     continue
-            path = inspect_board(source, cli)
+            else:
+                if action == "3":
+                    source = choose(
+                        "选择已保存的嘉立创工程或 ProbeSplit 快照",
+                        "*.eprj3;*.json",
+                        ROOT / "examples",
+                    )
+                elif action in ("1", "2", "4"):
+                    leaf = {
+                        "1": "splitlab.json",
+                        "2": "pulse.json",
+                        "4": "SplitLab/SplitLab.eprj3",
+                    }[action]
+                    source = ROOT / "examples" / leaf
+                else:
+                    print("  请输入数字 0 到 8")
+                    continue
+                if source is None:
+                    continue
+                cli = None
+                if source.suffix.lower() == ".eprj3":
+                    cli = local_cli()
+                    if not cli:
+                        continue
+                path = inspect_board(source, cli)
             print("  本地报告", path)
             if input("  回车打开报告，输入 N 留在菜单   ").strip().lower() != "n":
                 os.startfile(path)

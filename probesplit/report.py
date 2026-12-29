@@ -101,6 +101,13 @@ def render(bundle: Bundle) -> str:
         token = "<!--" + asset + "-->"
         require(page.count(token) == 1, f"模板插槽错误 {asset}")
         page = page.replace(token, (STATIC / asset).read_text(encoding="utf8"))
+    # Keep external navigation out of private reports.
+    page = page.replace(
+        "<!--cross-link-->",
+        '<a class="cross-link" href="check.html" target="_blank" rel="noreferrer">九焊盘挑战 ↗</a>'
+        if bundle.lab is not None
+        else "",
+    )
     # Only the public sample has data for the missing-copper exercise.
     for name, tag in (("lab.js", "script"), ("lab.css", "style")):
         token = "<!--" + name + "-->"

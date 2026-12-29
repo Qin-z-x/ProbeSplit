@@ -1,0 +1,2301 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<title>同样 10 对导通，接法一样吗？ · 断点罗盘 ProbeSplit</title>
+<meta name="description" content="在嘉立创 EDA 的八份双层板制版文件中找出开路、搭桥与隐蔽缺铜。点两个焊盘，自己核对。">
+<meta property="og:title" content="同样 10 对导通，接法一样吗？">
+<meta property="og:description" content="两支表笔，一张九焊盘小板。你会先测哪一对？">
+<meta property="og:image" content="https://qin-z-x.github.io/ProbeSplit/pair.jpg">
+<meta property="og:url" content="https://qin-z-x.github.io/ProbeSplit/check.html">
+<style>/* local */* {
+  box-sizing: border-box;
+}
+[hidden] {
+  display: none !important;
+}
+:root {
+  --ink: #112f34;
+  --soft: #54696a;
+  --pine: #096457;
+  --wood: #ae491c;
+  --paper: #f5f5ef;
+  --line: #d3dbd3;
+  --mono: Consolas, "SFMono-Regular", monospace;
+  --accent: #f9b651;
+  font:
+    16px/1.65 "Microsoft YaHei UI",
+    "PingFang SC",
+    "Noto Sans SC",
+    system-ui,
+    sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+  font-synthesis: none;
+}
+body,
+h1,
+h2,
+h3,
+p,
+ul {
+  margin: 0;
+}
+button,
+a,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+button,
+a,
+select {
+  touch-action: manipulation;
+}
+button,
+select {
+  cursor: pointer;
+  border: 1px solid transparent;
+  background: transparent;
+  border-radius: 7px;
+  padding: 8px 13px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+a {
+  color: var(--pine);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+button:focus-visible,
+a:focus-visible,
+select:focus-visible,
+summary:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid #cb611d;
+  outline-offset: 4px;
+}
+button:not(:disabled):hover {
+  background: #dfe9e3;
+}
+button:not(:disabled):active {
+  transform: translateY(1px);
+}
+.wrap {
+  width: min(1216px, 92%);
+  margin: auto;
+}
+header {
+  border-bottom: 1px solid var(--line);
+  background: #fafaf5;
+}
+.bar,
+.brand,
+.top-actions,
+.overline,
+.board-head,
+.legend,
+.reading,
+.step,
+.footline,
+.heading,
+.links,
+.filters,
+.selectpair,
+#paging,
+.score,
+.zoom {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.bar {
+  min-height: 72px;
+  gap: 22px;
+}
+.brand {
+  gap: 10px;
+  font-size: 18px;
+  font-weight: 750;
+  line-height: 1.1;
+}
+.brand small {
+  display: block;
+  font: 600 10px/1 var(--mono);
+  letter-spacing: 0.12em;
+  margin-top: 6px;
+  color: var(--pine);
+}
+#barTitle {
+  padding-left: 22px;
+  border-left: 1px solid var(--line);
+  font-size: 14px;
+  color: var(--soft);
+  letter-spacing: 0.045em;
+}
+.top-actions {
+  margin-left: auto;
+  font-size: 14px;
+}
+.top-actions button {
+  border-color: var(--line);
+  padding: 6px 15px;
+}
+#version {
+  font: 13px var(--mono);
+  color: var(--soft);
+}
+.intro {
+  display: grid;
+  grid-template-columns: 1fr minmax(268px, 25%);
+  gap: 32px;
+  align-items: center;
+  padding: 34px 0 29px;
+}
+.overline {
+  font-weight: 600;
+  font-size: 13px;
+  letter-spacing: 0.07em;
+  color: var(--pine);
+}
+#code {
+  font: 700 14px/1.35 var(--mono);
+  padding: 2px 8px;
+  color: var(--paper);
+  background: var(--pine);
+  border-radius: 4px;
+}
+h1 {
+  font-size: clamp(28px, 3.1vw, 44px);
+  font-weight: 750;
+  letter-spacing: -0.03em;
+  line-height: 1.33;
+  margin: 9px 0;
+}
+p {
+  color: var(--soft);
+  overflow-wrap: anywhere;
+}
+.counters {
+  border-left: 1px solid var(--line);
+  padding-left: 26px;
+  display: grid;
+  gap: 5px;
+  align-content: center;
+}
+.counters > div {
+  display: grid;
+  grid-template-columns: minmax(74px, 1fr) 1fr 1fr;
+  align-items: center;
+  color: var(--soft);
+  font-size: 14px;
+}
+.counters > div > *:not(:first-child) {
+  text-align: right;
+}
+.counters b {
+  font: 700 clamp(17px, 2vw, 26px) / 1.25 var(--mono);
+  color: var(--ink);
+}
+.counters b:last-child {
+  color: var(--pine);
+}
+.counters .counts-head {
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 5px;
+  margin-bottom: 2px;
+  font-size: 12px;
+}
+.bench {
+  display: grid;
+  grid-template-columns: minmax(0, 1.94fr) minmax(326px, 1fr);
+  border-radius: 17px;
+  background: white;
+  border: 1px solid #cdd8cf;
+  box-shadow: 0 7px 24px #1c44360b;
+  overflow: hidden;
+}
+.board {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: #082a30;
+  color: #edfaf6;
+  min-width: 0;
+}
+.board-head,
+.legend,
+.step,
+.footline,
+.heading {
+  justify-content: space-between;
+}
+.board-head {
+  padding: 18px 22px 4px;
+  gap: 4px;
+}
+#views,
+.zoom {
+  display: flex;
+  gap: 3px;
+  align-items: center;
+}
+#views {
+  background: #021e24;
+  padding: 3px;
+  border: 1px solid #285056;
+  border-radius: 9px;
+}
+.board button {
+  font-size: 14px;
+  color: #c3d6d6;
+  padding: 6px 14px;
+}
+.board button:not(:disabled):hover {
+  background: #25474d;
+}
+.board #views button[aria-pressed="true"] {
+  background: #e1f1ec;
+  color: #113a38;
+}
+.zoom button {
+  padding-inline: 8px;
+  min-width: 34px;
+}
+.zoom button:not(#fit) {
+  font: 500 20px/1 var(--mono);
+}
+#drawing {
+  overflow: hidden;
+  position: relative;
+}
+#pcb {
+  display: block;
+  width: 100%;
+  overflow: hidden;
+  user-select: none;
+  touch-action: pan-y;
+}
+#pcb.movable {
+  touch-action: none;
+  cursor: grab;
+}
+#pcb.drag {
+  cursor: grabbing;
+}
+#pcb [role="button"] {
+  cursor: pointer;
+  outline: none;
+}
+#pcb [role="button"]:hover .hit,
+#pcb [role="button"]:focus-visible .hit {
+  fill: #fdfdfb36;
+  stroke: white;
+  stroke-width: 2;
+}
+#pcb text {
+  font-family: var(--mono);
+  pointer-events: none;
+  paint-order: stroke;
+  stroke-linejoin: round;
+}
+#pcb .hot {
+  stroke: #fff;
+  stroke-width: 2.25;
+  fill: #ffffff0e;
+}
+.legend {
+  justify-content: flex-start;
+  gap: 21px;
+  padding: 5px 23px 18px;
+  font-size: 12px;
+  color: #bdcfce;
+}
+.legend span {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.legend i {
+  display: inline-block;
+  width: 16px;
+  height: 3px;
+  border-radius: 1px;
+}
+.top {
+  background: #f1b968;
+}
+.bottom {
+  background: #83ceff;
+}
+.legend .absent,
+.legend .extra {
+  width: 12px;
+  height: 10px;
+  border: 2px dashed #ff916f;
+}
+.legend .extra {
+  border: 2px solid #9eea8b;
+  margin-left: 5px;
+}
+#scale {
+  font: 12px var(--mono);
+  margin-left: auto;
+}
+#task {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: clamp(23px, 2.25vw, 36px);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.step {
+  font: 600 13px/1.4 var(--mono);
+  color: var(--pine);
+  letter-spacing: 0.04em;
+}
+#progress {
+  display: flex;
+  gap: 4px;
+}
+#progress i {
+  width: 25px;
+  height: 4px;
+  border-radius: 2px;
+  background: #e0e9e4;
+}
+#progress .active {
+  background: var(--pine);
+}
+h2 {
+  font-size: clamp(20px, 1.9vw, 26px);
+  line-height: 1.45;
+  letter-spacing: -0.015em;
+}
+#question {
+  margin: 18px 0 8px;
+}
+#nudge {
+  font-size: 15px;
+  line-height: 1.8;
+}
+#choices,
+.actions {
+  display: grid;
+  gap: 10px;
+}
+#choices {
+  margin: auto 0;
+}
+#choices button {
+  background: #fafbf9;
+  text-align: left;
+  border: 1px solid #cad7d1;
+  padding: 14px;
+  display: flex;
+  gap: 13px;
+  align-items: center;
+}
+#choices button:hover {
+  background: #edf8f2;
+  border-color: var(--pine);
+}
+#choices span {
+  font: 600 15px var(--mono);
+  padding: 6px 9px;
+  background: #e2ece5;
+  color: var(--pine);
+  border-radius: 5px;
+}
+#choices button:hover span {
+  background: var(--pine);
+  color: #fff;
+}
+.actions {
+  margin-top: auto;
+}
+.actions button {
+  min-height: 42px;
+}
+button.main-cta {
+  background: var(--pine);
+  color: white;
+  padding: 13px 12px;
+}
+button.main-cta:not(:disabled):hover {
+  background: #094d44;
+}
+.quiet {
+  color: var(--pine);
+  font-size: 14px;
+}
+#readout {
+  border-block: 1px solid var(--line);
+  padding: 14px 0;
+}
+#pair {
+  font: 700 23px var(--mono);
+  margin-bottom: 12px;
+}
+.reading {
+  gap: 8px;
+  font-size: 13px;
+  color: var(--soft);
+}
+.reading b {
+  color: var(--ink);
+  background: #edf0ee;
+  border-radius: 5px;
+  font-size: 16px;
+  padding: 2px 12px;
+}
+.reading b[data-changed="true"] {
+  color: #9b3c1d;
+  background: #fff0e8;
+}
+.reading span:nth-child(3) {
+  margin-left: auto;
+}
+#score {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+#score div {
+  font-size: 13px;
+  border: 1px solid #e8ddd2;
+  background: #fcf7f0;
+  border-radius: 7px;
+  color: #84411f;
+  padding: 10px 14px;
+}
+#score div:last-child {
+  background: #f1f0fb;
+  color: #4a4885;
+  border-color: #dddcf3;
+}
+#score b {
+  display: block;
+  font: 700 25px var(--mono);
+  margin-top: 4px;
+}
+#failure,
+#pairWarning {
+  color: #a33514;
+  background: #fff5ec;
+  padding: 12px;
+}
+.footline {
+  padding: 13px 0;
+  color: var(--soft);
+  font-size: 13px;
+  align-items: flex-start;
+}
+.footline span:first-child {
+  color: var(--pine);
+  font-weight: 600;
+}
+.heading {
+  margin: 34px 0 16px;
+  align-items: baseline;
+}
+.heading p {
+  font-size: 14px;
+}
+.results,
+.next {
+  display: grid;
+  grid-template-columns: minmax(0, 1.38fr) minmax(0, 1fr);
+  gap: 24px;
+}
+.results > div,
+details {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 23px;
+}
+.filters {
+  gap: 5px;
+  flex-wrap: wrap;
+}
+.filters button,
+.selectpair button,
+#paging button {
+  font-size: 14px;
+  padding: 6px 11px;
+  color: #24554d;
+}
+.filters button[aria-pressed="true"] {
+  background: #dcefe7;
+  color: #064a3c;
+}
+.selectpair {
+  margin: 16px 0;
+  gap: 6px;
+}
+select {
+  background: #f6f7f4;
+  border-color: var(--line);
+  font: 15px var(--mono);
+  min-width: 0;
+  flex: 1;
+}
+.selectpair button,
+#paging button,
+.links button,
+#saveResult {
+  border-color: var(--line);
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 14px;
+  table-layout: fixed;
+}
+th {
+  font-size: 13px;
+  color: var(--soft);
+}
+th:first-child {
+  width: 43%;
+}
+th:last-child {
+  width: 25%;
+}
+td,
+th {
+  padding: 8px 4px;
+  border-bottom: 1px solid #e4e9e4;
+  overflow-wrap: anywhere;
+}
+tr[data-current="true"] {
+  background: #fff4dc;
+}
+td button {
+  font: 600 15px var(--mono);
+  text-align: left;
+  color: var(--pine);
+  overflow-wrap: anywhere;
+  max-width: 100%;
+  padding: 6px;
+}
+td[data-kind="open"] {
+  color: #a8411d;
+}
+td[data-kind="short"] {
+  color: #52419b;
+}
+#paging {
+  justify-content: center;
+  margin-top: 16px;
+  font-size: 13px;
+}
+#empty {
+  padding: 30px 0;
+  color: var(--soft);
+  text-align: center;
+}
+h3 {
+  font-size: 18px;
+  margin: 0 0 8px;
+}
+.explain h3:not(:first-child) {
+  margin-top: 24px;
+}
+.explain p,
+.next p,
+details p,
+.math p,
+#private {
+  font-size: 14px;
+  margin: 7px 0;
+  line-height: 1.85;
+}
+#patches,
+#witnesses {
+  display: grid;
+  gap: 7px;
+  margin: 12px 0;
+}
+#patches button,
+#witnesses button {
+  background: #f4f6f3;
+  text-align: left;
+  font-size: 14px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+#patches button:hover,
+#witnesses button:hover {
+  background: #e2efe9;
+}
+#patches small,
+#witnesses small {
+  display: block;
+  color: var(--soft);
+  font-weight: 400;
+  overflow-wrap: anywhere;
+}
+#drc {
+  border-top: 1px solid var(--line);
+  padding-top: 10px;
+}
+.peer-field {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  color: var(--soft);
+}
+.peer-field select {
+  max-width: 60%;
+  margin-left: auto;
+}
+.peer-groups {
+  padding: 6px 0;
+  overflow-wrap: anywhere;
+  max-height: 240px;
+  overflow: auto;
+}
+.peer-groups p {
+  display: flex;
+  gap: 12px;
+  margin: 3px 0;
+  color: var(--ink);
+}
+.peer-groups b {
+  color: var(--pine);
+  width: 40%;
+  flex-shrink: 0;
+}
+.math {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr;
+  align-items: center;
+  gap: 16px;
+  background: #e5ece5;
+  padding: 22px 30px;
+  margin: 22px 0;
+  border-radius: 13px;
+}
+.math div {
+  font-size: 17px;
+  font-weight: 600;
+}
+.large {
+  font: 700 40px var(--mono);
+  color: var(--pine);
+  display: block;
+}
+details {
+  margin-top: 18px;
+  padding: 16px 22px;
+}
+summary {
+  font-weight: 600;
+  cursor: pointer;
+}
+#hashes {
+  font: 12px/1.8 var(--mono);
+  color: var(--soft);
+  overflow-wrap: anywhere;
+  margin: 14px 0;
+}
+#caseList {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 11px;
+}
+#caseList button {
+  min-width: 0;
+  border: 1px solid var(--line);
+  background: #fff;
+  text-align: left;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 6px;
+  align-items: center;
+  padding: 14px 16px;
+}
+#caseList button:hover {
+  border-color: var(--pine);
+  background: #f1f8f4;
+}
+#caseList button[aria-pressed="true"] {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: white;
+}
+#caseList b {
+  font: 700 18px var(--mono);
+}
+#caseList small {
+  font-size: 12px;
+  font-weight: 400;
+  opacity: 0.88;
+}
+#caseList span {
+  grid-column: 1/-1;
+  font-size: 14px;
+}
+.next {
+  border-top: 1px solid var(--line);
+  padding: 30px 0;
+  margin-top: 38px;
+  gap: 32px;
+  grid-template-columns: 1fr 1fr;
+}
+.next h2 {
+  font-size: 19px;
+}
+.links {
+  flex-wrap: wrap;
+  gap: 12px 20px;
+  margin-top: 14px;
+}
+.links > * {
+  font-size: 14px;
+  font-weight: 600;
+}
+#fallback {
+  width: 100%;
+  resize: vertical;
+  height: 104px;
+  font-size: 13px;
+}
+footer,
+#private {
+  border-top: 1px solid var(--line);
+  padding: 20px 0 28px;
+  color: var(--soft);
+  font-size: 12px;
+}
+#private {
+  margin-top: 24px;
+}
+@media (min-width: 791px) and (max-height: 790px) {
+  .bar {
+    min-height: 56px;
+  }
+  .intro {
+    padding: 16px 0 18px;
+  }
+  h1 {
+    font-size: 33px;
+    margin: 5px 0;
+  }
+  #task {
+    gap: 14px;
+    padding: 22px 25px;
+  }
+  .board-head {
+    padding-top: 14px;
+  }
+  .legend {
+    padding-bottom: 14px;
+  }
+  #pcb {
+    max-height: 53vh;
+  }
+}
+@media (max-width: 1010px) {
+  .wrap {
+    width: 94%;
+  }
+  #task {
+    gap: 14px;
+    padding: 21px;
+  }
+  .board-head {
+    padding: 15px 14px 0;
+  }
+  .legend {
+    padding: 4px 15px 14px;
+    gap: 12px;
+  }
+  #choices button {
+    padding: 10px;
+  }
+  #question {
+    margin-top: 12px;
+  }
+  .intro {
+    gap: 20px;
+  }
+  #deck {
+    font-size: 14px;
+  }
+  .results {
+    grid-template-columns: minmax(0, 1.22fr) minmax(0, 1fr);
+    gap: 12px;
+  }
+  .results > div {
+    padding: 16px;
+  }
+  .filters button {
+    padding: 6px 8px;
+  }
+  #caseList button {
+    padding: 12px;
+  }
+}
+@media (max-width: 790px) {
+  .wrap {
+    width: 92%;
+  }
+  .bar {
+    min-height: 60px;
+    gap: 12px;
+  }
+  #barTitle {
+    font-size: 12px;
+    padding-left: 13px;
+  }
+  .intro {
+    grid-template-columns: 1fr;
+    padding: 23px 0 16px;
+    gap: 14px;
+  }
+  .counters {
+    padding: 0;
+    border: 0;
+    gap: 8px;
+    grid-template-columns: 1fr 1fr;
+  }
+  .counters > div {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 5px 10px;
+    border-radius: 5px;
+    background: #e8ede6;
+    font-size: 13px;
+  }
+  .counters .counts-head {
+    display: none;
+  }
+  .counters b {
+    font-size: 17px;
+  }
+  .counters b:first-of-type {
+    margin-left: auto;
+  }
+  .counters b:last-child:before {
+    content: "→";
+    margin-right: 8px;
+    color: var(--soft);
+    font-weight: 400;
+  }
+  .bench,
+  .results,
+  .math,
+  .next {
+    grid-template-columns: 1fr;
+  }
+  .bench {
+    border-radius: 14px;
+  }
+  .board-head {
+    padding: 12px 14px 0;
+  }
+  #task {
+    gap: 12px;
+  }
+  #choices {
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  #choices button {
+    font-size: 14px;
+    gap: 7px;
+  }
+  .actions {
+    gap: 6px;
+  }
+  .quiet {
+    padding: 5px;
+    font-size: 14px;
+  }
+  .actions .quiet {
+    min-height: 36px;
+  }
+  #score div {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  #score b {
+    margin: 0;
+    font-size: 22px;
+  }
+  #question {
+    margin: 6px 0 4px;
+  }
+  #nudge {
+    font-size: 14px;
+    line-height: 1.6;
+  }
+  #caseList {
+    grid-template-columns: 1fr 1fr;
+  }
+  .heading,
+  .footline {
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+  .math {
+    gap: 0;
+    padding: 18px 20px;
+  }
+  .large {
+    display: inline-block;
+    font-size: 31px;
+    margin-right: 10px;
+  }
+  .next {
+    gap: 20px;
+  }
+  .heading {
+    margin: 24px 0 11px;
+  }
+}
+@media (max-width: 520px) {
+  #barTitle {
+    display: none;
+  }
+  .bar,
+  .top-actions {
+    gap: 7px;
+    white-space: nowrap;
+  }
+  .top-actions button {
+    padding: 7px 10px;
+    font-size: 13px;
+  }
+  .brand {
+    font-size: 16px;
+  }
+  .brand svg {
+    width: 29px;
+  }
+  .brand small {
+    font-size: 9px;
+  }
+  .intro {
+    padding: 17px 0 14px;
+    gap: 10px;
+  }
+  .overline {
+    font-size: 12px;
+  }
+  h1 {
+    font-size: clamp(22px, 6.04vw, 30px);
+    margin: 6px 0;
+  }
+  .counters > div {
+    gap: 4px;
+    font-size: 12px;
+    padding: 5px 8px;
+  }
+  .board button {
+    font-size: 12px;
+    padding: 5px 9px;
+    min-height: 36px;
+    white-space: nowrap;
+  }
+  .zoom button {
+    padding-inline: 4px;
+    min-width: 28px;
+  }
+  .legend {
+    font-size: 11px;
+    gap: 12px;
+    padding: 2px 14px 12px;
+  }
+  #scale {
+    font-size: 10px;
+  }
+  #legendDiff:not([hidden]) + #scale {
+    display: none;
+  }
+  #task {
+    padding: 15px 16px;
+    gap: 12px;
+  }
+  #choices button {
+    font-size: 13px;
+    padding: 10px 7px;
+  }
+  #choices button span {
+    padding: 4px 6px;
+    font-size: 12px;
+  }
+  #choices {
+    grid-template-columns: 0.9fr 1.1fr;
+  }
+  .filters {
+    gap: 2px;
+    justify-content: space-between;
+  }
+  .filters button {
+    padding: 7px 5px;
+    font-size: 13px;
+  }
+  .results > div {
+    padding: 14px 11px;
+  }
+  .explain {
+    padding-inline: 16px !important;
+  }
+  td button {
+    font-size: 13px;
+    padding: 5px 0;
+  }
+  td,
+  th {
+    padding-inline: 2px;
+    font-size: 13px;
+  }
+  #caseList button {
+    padding: 10px;
+  }
+  .footline {
+    font-size: 12px;
+    display: block;
+  }
+  .footline span {
+    display: block;
+  }
+  #readout {
+    padding: 7px 0;
+  }
+  #pair {
+    font-size: 19px;
+    margin-bottom: 6px;
+  }
+}
+@media (max-width: 370px) {
+  #version {
+    display: none;
+  }
+  .top-actions button {
+    padding-inline: 7px;
+  }
+  .brand {
+    gap: 6px;
+  }
+  .board-head {
+    padding-inline: 8px;
+  }
+  #views,
+  .zoom {
+    gap: 1px;
+  }
+  .counters b:last-child:before {
+    margin-right: 4px;
+  }
+  .counters > div {
+    padding: 6px;
+  }
+  .counters b {
+    font-size: 15px;
+  }
+  #choices button span {
+    display: none;
+  }
+  .board button {
+    padding-inline: 5px;
+  }
+  .zoom button {
+    padding-inline: 3px;
+    min-width: 27px;
+  }
+}
+@media print {
+  body {
+    background: white;
+  }
+  .wrap {
+    width: 100%;
+  }
+  .bar {
+    min-height: 42px;
+  }
+  .intro {
+    padding: 18px 0;
+  }
+  .board {
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+  .bench {
+    border: 1px solid #999;
+    box-shadow: none;
+    grid-template-columns: 1.6fr 1fr;
+  }
+  #task {
+    padding: 15px;
+  }
+  #details {
+    display: block !important;
+  }
+  #cases,
+  .next,
+  .zoom,
+  #views,
+  #choices,
+  .actions,
+  .top-actions,
+  .filters,
+  .selectpair,
+  #paging,
+  #saveResult {
+    display: none !important;
+  }
+  .results {
+    grid-template-columns: 1fr 1fr;
+  }
+  .results > div {
+    padding: 8px;
+  }
+  button {
+    font-size: 12px !important;
+  }
+  .math,
+  .explain,
+  tr {
+    break-inside: avoid;
+  }
+  details {
+    display: block;
+  }
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <div class="brand">
+      <svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true">
+        <g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 3a17 17 0 1 0 17 17M20 3v4M3 20h4m13 13v-5m13-15h-4"/><path stroke="#c15f25" d="M12 26l6-6V10m5 11 6-6v-5"/><circle stroke="#c15f25" cx="29" cy="7" r="2.5"/><circle cx="11" cy="27" r="2.6"/></g>
+      </svg>
+      <div>断点罗盘<small>PROBESPLIT</small></div>
+    </div>
+    <span id="barTitle">端点与铜图核对</span>
+    <div class="top-actions">
+      <button id="restart" hidden>重做 K04</button>
+      <button id="print" hidden>打印报告</button>
+      <span id="version"></span>
+    </div>
+  </div>
+</header>
+<main class="wrap">
+  <noscript>本页需要启用 JavaScript，全部数据已包含在文件内。</noscript>
+  <div id="failure" role="alert" hidden></div>
+  <section class="intro">
+    <div>
+      <div class="overline"><span id="code"></span><span id="kicker"></span></div>
+      <h1 id="headline"></h1>
+      <p id="deck"></p>
+    </div>
+    <div class="counters" aria-label="设计与制造图的总数">
+      <div class="counts-head"><span>端点统计</span><span>设计</span><span>制造图</span></div>
+      <div><span>连通组</span><b id="netCount"></b><b id="regionCount"></b></div>
+      <div><span>导通对</span><b id="wantedOn"></b><b id="actualOn"></b></div>
+    </div>
+  </section>
+  <section class="bench" aria-label="焊盘交互与文件读数">
+    <div class="board">
+      <div class="board-head">
+        <div id="views" role="group" aria-label="切换图层资料">
+          <button data-mode="design" aria-pressed="true">设计图</button>
+          <button data-mode="plot" aria-pressed="false">制造图</button>
+          <button data-mode="diff" aria-pressed="false">差异</button>
+        </div>
+        <div class="zoom" role="group" aria-label="查看板图细节">
+          <button id="smaller" aria-label="缩小">−</button>
+          <button id="fit" aria-label="还原整板">全板</button>
+          <button id="larger" aria-label="放大">＋</button>
+        </div>
+      </div>
+      <div id="drawing">
+        <svg id="pcb" viewBox="0 0 920 520" role="group" aria-label="顶视铜图。依次选择两个焊盘对比连接关系"></svg>
+      </div>
+      <div class="legend">
+        <span><i class="top"></i>顶层</span>
+        <span><i class="bottom"></i>底层</span>
+        <span id="legendDiff" hidden><i class="absent"></i>缺铜<i class="extra"></i>多铜</span>
+        <span id="scale"></span>
+      </div>
+    </div>
+    <section id="task" aria-label="判断及复核">
+      <div id="taskHeader">
+        <div class="step"><span id="step"></span><span id="progress"></span></div>
+        <h2 id="question"></h2>
+        <p id="nudge"></p>
+      </div>
+      <div id="readout" aria-live="polite" aria-atomic="true" hidden>
+        <div id="pair"></div>
+        <div class="reading"><span>设计应为</span><b id="left"></b><span>制造图</span><b id="right"></b></div>
+      </div>
+      <div id="choices" hidden>
+        <button data-guess="same"><span>A</span> 接法相同</button>
+        <button data-guess="unsure"><span>B</span> 总数还不够判断</button>
+      </div>
+      <div id="score" hidden><div>应通未通 <b id="lost"></b></div><div>意外连通 <b id="gained"></b></div></div>
+      <div class="actions">
+        <button id="next" class="main-cta" hidden></button>
+        <button id="reveal" class="quiet" hidden>直接查看差异 →</button>
+        <button id="resetPair" class="quiet" hidden>清除选点</button>
+      </div>
+    </section>
+  </section>
+  <div class="footline"><span id="instruction">点两个焊盘，核对这一对的通断。</span><span>读数来自文件，未做实物电测。</span></div>
+  <section id="details" hidden>
+    <div class="heading">
+      <h2>逐对核对</h2>
+      <p id="pairTotal"></p>
+    </div>
+    <div class="results">
+      <div class="tablecard">
+        <div class="filters" role="group" aria-label="筛选端点对">
+          <button data-filter="changed">仅差异</button>
+          <button data-filter="open">应通未通</button>
+          <button data-filter="short">意外连通</button>
+          <button data-filter="all">全部</button>
+        </div>
+        <div class="selectpair">
+          <select id="pinA" aria-label="第一个端点"></select>
+          <span aria-hidden="true">↔</span>
+          <select id="pinB" aria-label="第二个端点"></select>
+          <button id="testPair">核对</button>
+        </div>
+        <p id="pairWarning" role="alert" hidden></p>
+        <table aria-label="端点通断差异">
+          <thead><tr><th>端点对</th><th>设计</th><th>铜图</th><th>结果</th></tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+        <div id="empty" hidden>这一类没有差异。</div>
+        <div id="paging"><button id="prevRows">上一页</button><span id="rowCount"></span><button id="nextRows">下一页</button></div>
+      </div>
+      <div class="explain">
+        <h3>回到铜图上找</h3>
+        <p id="geometryNote"></p>
+        <div id="patches"></div>
+        <h3>分组怎么变了</h3>
+        <label class="peer-field">从这里看同组端点<select id="focusPin" aria-label="比较该端点的同组焊盘"></select></label>
+        <div class="peer-groups" aria-live="polite">
+          <p><b id="designName"></b><span id="designPeers"></span></p>
+          <p><b id="plotName"></b><span id="plotPeers"></span></p>
+        </div>
+        <div id="witnesses"></div>
+        <p id="drc"></p>
+      </div>
+    </div>
+    <section class="math" id="abstract" hidden>
+      <div><span class="large">1,260</span><span>种分法，总数都一样。</span></div>
+      <p>九个有名字的点，共有 21,147 种分组。只留下三组、十对导通的情况，还剩 1,260 种。与这份设计逐对相同的只有一种。这是集合划分的枚举，无法推算生产缺陷率。</p>
+    </section>
+    <details id="verification">
+      <summary>计算依据、文件摘要与限制</summary>
+      <p id="limits"></p>
+      <p id="isolated"></p>
+      <p>只比较端点关系及钻孔前的正片。示例对用于说明差异，未核查探针可达性。可见差异的数量不等于物理故障数。没有评估阻焊、铣切、电阻、载流能力或实物质量。</p>
+      <div id="hashes"></div>
+      <button id="saveResult">保存完整 JSON 结果</button>
+    </details>
+  </section>
+  <section id="cases" hidden>
+    <div class="heading"><h2>八份制造图，换一份试试</h2><p>同一份设计快照　·　9 个焊盘</p></div>
+    <div id="caseList"></div>
+  </section>
+
+<section class="next" aria-label="复现与分享">
+  <div>
+    <h2>把题带回工位</h2>
+    <p>八份制版文件来自嘉立创 EDA 专业版 4.1.140。练习板故意带错，请勿下单生产。</p>
+    <div class="links">
+      <a href="ProbeSplit-lab.zip" download>下载样本与源码</a>
+      <a href="check.html" download>离线保存此页</a>
+      <a href="case.html">看图解与复算方法</a>
+      <a href="index.html#lab-M17">再试单网断点题 ↗</a>
+    </div>
+  </div>
+  <div>
+    <h2>你先测了哪一对？</h2>
+    <p>欢迎在原帖留言或提交一条复测记录。只需样本编号和你实际点过的端点，不要公开真实板图、姓名或联系方式。</p>
+    <div class="links">
+      <button id="copyChallenge" type="button">复制这道题</button>
+      <button id="copyTrial" type="button">复制本次试用记录</button>
+      <a href="https://github.com/Qin-z-x/ProbeSplit/issues/new?template=lab.md" rel="noreferrer" target="_blank">反馈复测结果 ↗</a>
+    </div>
+    <p id="copyStatus" role="status"></p>
+    <textarea id="fallback" readonly hidden aria-label="可手工复制的文字"></textarea>
+  </div>
+</section>
+<footer>ProbeSplit　·　AI 辅助开发与排版　·　#嘉立创EDA AI生态热身赛</footer>
+
+  <p id="private" hidden>这份离线报告含有板图、网名和文件摘要。请按工程权限保管。</p>
+</main>
+<script type="application/json" id="packet">{"abstract":{"all_partitions":21147,"different_despite_equal_counts":1259,"identical_partitions":1,"independent_pair_checks":761292,"same_component_and_connected_counts":1260},"cases":{"K01":{"drawing":[[1,"C",4.572,22.86,1.4224,1.4224,0],[1,"C",23.876,22.86,1.4224,1.4224,0],[1,"C",14.224,29.21,1.4224,1.4224,0],[1,"C",33.782,26.67,1.4224,1.4224,0],[1,"C",33.782,6.35,1.4224,1.4224,0],[1,"C",4.572,9.652,1.4224,1.4224,0],[1,"C",23.876,9.652,1.4224,1.4224,0],[1,"C",54.102,16.51,0.6604,0.6604,0],[1,"line",4.572,22.86,14.224,22.86,0.3048],[1,"line",14.224,22.86,23.876,22.86,0.3048],[1,"line",14.224,22.86,14.224,29.21,0.3048],[1,"line",33.782,26.67,33.782,16.51,0.3048],[1,"line",33.782,16.51,33.782,6.35,0.3048],[1,"line",33.782,16.51,54.102,16.51,0.3048],[1,"line",4.572,9.652,9.398,14.478,0.3048],[1,"line",9.398,14.478,19.05,14.478,0.3048],[1,"line",19.05,14.478,23.876,9.652,0.3048],[1,"line",4.572,9.652,9.398,4.826,0.3048],[1,"line",9.398,4.826,19.05,4.826,0.3048],[1,"line",19.05,4.826,23.876,9.652,0.3048],[2,"C",54.102,26.67,1.4224,1.4224,0],[2,"C",54.102,6.35,1.4224,1.4224,0],[2,"C",54.102,16.51,0.6604,0.6604,0],[2,"line",54.102,26.67,54.102,16.51,0.3048],[2,"line",54.102,16.51,54.102,6.35,0.3048]],"drc":[],"holes":[[54.102,16.51,54.102,16.51,0.3048]],"lesson":"36 对读数一致，顶底正片也没有超出文件舍入范围的变化。这里只核对了文件。","outcome":"在本次范围内未发现差异","ratlines":0,"report":{"artwork":{"C001":["A1.1","B1.1","C1.1"],"C002":["A2.1","B2.1","C2.1","D2.1"],"C003":["A3.1","B3.1"]},"board_sha256":"e58ffe7aba1a9f63465e5ccbaba4084bc997be20de934d029446cead6db59df6","counts":{"artwork_connected":10,"both_connected":10,"both_separate":26,"components":3,"design_connected":10,"networks":3,"open":0,"pairs":36,"short":0,"terminals":9},"design":{"LINK":["A2.1","B2.1","C2.1","D2.1"],"LOOP":["A3.1","B3.1"],"STAR":["A1.1","B1.1","C1.1"]},"findings":[],"from_members":{"Drill_PTH_Through.DRL":"5fe5d7c1445c6ffa329b35f0ec4b0715c9e5685f129455ee583187b1482074a1","FlyingProbeTesting.json":"e9e1dcac24c83ac0decfd2913fd8755028bb3dbc55e907c7a1d2843f991636ab","Gerber_BottomLayer.GBL":"604f75c315e6f8cbb1dc81bfca4f525270d99dacd12e3e382b4920f07b54ae52","Gerber_TopLayer.GTL":"c8ae1885f52134fdc78e92665d3115d9c68b4c5bd9f408c9882345caffae6136"},"grid_um":[10,20],"isolated_by_request":[],"physical_test":false,"plated_holes":1,"positive_copper_changes":[],"rounding_um":3,"schema":"probesplit.audit/1","status":"same_partition","vector_edge_um":[0,-5,5],"verdict":"no_difference_found"},"title":"完好对照"},"K02":{"drawing":[[1,"C",4.572,22.86,1.4224,1.4224,0],[1,"C",23.876,22.86,1.4224,1.4224,0],[1,"C",14.224,29.21,1.4224,1.4224,0],[1,"C",33.782,26.67,1.4224,1.4224,0],[1,"C",33.782,6.35,1.4224,1.4224,0],[1,"C",4.572,9.652,1.4224,1.4224,0],[1,"C",23.876,9.652,1.4224,1.4224,0],[1,"C",54.102,16.51,0.6604,0.6604,0],[1,"line",4.572,22.86,14.224,22.86,0.3048],[1,"line",14.224,22.86,23.876,22.86,0.3048],[1,"line",14.224,22.86,14.224,29.21,0.3048],[1,"line",33.782,16.51,33.782,6.35,0.3048],[1,"line",33.782,16.51,54.102,16.51,0.3048],[1,"line",4.572,9.652,9.398,14.478,0.3048],[1,"line",9.398,14.478,19.05,14.478,0.3048],[1,"line",19.05,14.478,23.876,9.652,0.3048],[1,"line",4.572,9.652,9.398,4.826,0.3048],[1,"line",9.398,4.826,19.05,4.826,0.3048],[1,"line",19.05,4.826,23.876,9.652,0.3048],[1,"line",33.782,26.67,33.782,21.9964,0.3048],[1,"line",33.782,21.1836,33.782,16.51,0.3048],[2,"C",54.102,26.67,1.4224,1.4224,0],[2,"C",54.102,6.35,1.4224,1.4224,0],[2,"C",54.102,16.51,0.6604,0.6604,0],[2,"line",54.102,26.67,54.102,16.51,0.3048],[2,"line",54.102,16.51,54.102,6.35,0.3048]],"drc":["Connection Error"],"holes":[[54.102,16.51,54.102,16.51,0.3048]],"lesson":"A2 下方的竖线留了 0.508 mm 的空隙。A2 到 B2、C2、D2 的三对连接一起消失。","outcome":"端点关系不同","ratlines":1,"report":{"artwork":{"C001":["A1.1","B1.1","C1.1"],"C002":["A2.1"],"C003":["A3.1","B3.1"],"C004":["B2.1","C2.1","D2.1"]},"board_sha256":"e58ffe7aba1a9f63465e5ccbaba4084bc997be20de934d029446cead6db59df6","counts":{"artwork_connected":7,"both_connected":7,"both_separate":26,"components":4,"design_connected":10,"networks":3,"open":3,"pairs":36,"short":0,"terminals":9},"design":{"LINK":["A2.1","B2.1","C2.1","D2.1"],"LOOP":["A3.1","B3.1"],"STAR":["A1.1","B1.1","C1.1"]},"findings":[{"affected":3,"group":"LINK","kind":"open","parts":[["B2.1","C2.1","D2.1"],["A2.1"]],"witnesses":[["A2.1","B2.1"]]}],"from_members":{"Drill_PTH_Through.DRL":"04abaeecc170d84c8e401c787b00016f50e91762cc11e58421bd7862c00c2b73","FlyingProbeTesting.json":"47606bb608c7548a2b1c8781fbaf61c1a71aef764d492ae76dc80aba9d6cd558","Gerber_BottomLayer.GBL":"af62c10e3f5147d71e300e9900f2de4b67980424868cf19328d2a7252be965fe","Gerber_TopLayer.GTL":"686c78d1ada98275b886979468aff9fe6c6413cdb9da154c69b251c40aa7fb0e"},"grid_um":[10,20],"isolated_by_request":[],"physical_test":false,"plated_holes":1,"positive_copper_changes":[{"area_mm2":0.172129701,"kind":"missing","largest_bounds_mm":[[33.6296,21.213984,33.9344,21.966016]],"layer":1,"regions":1}],"rounding_um":3,"schema":"probesplit.audit/1","status":"different","vector_edge_um":[0,-5,5],"verdict":"changed_connections"},"title":"竖线断了"},"K03":{"drawing":[[1,"C",4.572,22.86,1.4224,1.4224,0],[1,"C",23.876,22.86,1.4224,1.4224,0],[1,"C",14.224,29.21,1.4224,1.4224,0],[1,"C",33.782,26.67,1.4224,1.4224,0],[1,"C",33.782,6.35,1.4224,1.4224,0],[1,"C",4.572,9.652,1.4224,1.4224,0],[1,"C",23.876,9.652,1.4224,1.4224,0],[1,"C",54.102,16.51,0.6604,0.6604,0],[1,"line",4.572,22.86,14.224,22.86,0.3048],[1,"line",14.224,22.86,23.876,22.86,0.3048],[1,"line",14.224,22.86,14.224,29.21,0.3048],[1,"line",33.782,26.67,33.782,16.51,0.3048],[1,"line",33.782,16.51,33.782,6.35,0.3048],[1,"line",33.782,16.51,54.102,16.51,0.3048],[1,"line",4.572,9.652,9.398,14.478,0.3048],[1,"line",9.398,14.478,19.05,14.478,0.3048],[1,"line",19.05,14.478,23.876,9.652,0.3048],[1,"line",4.572,9.652,9.398,4.826,0.3048],[1,"line",9.398,4.826,19.05,4.826,0.3048],[1,"line",19.05,4.826,23.876,9.652,0.3048],[1,"line",23.876,22.86,33.782,26.67,0.3048],[2,"C",54.102,26.67,1.4224,1.4224,0],[2,"C",54.102,6.35,1.4224,1.4224,0],[2,"C",54.102,16.51,0.6604,0.6604,0],[2,"line",54.102,26.67,54.102,16.51,0.3048],[2,"line",54.102,16.51,54.102,6.35,0.3048]],"drc":["Clearance Error"],"holes":[[54.102,16.51,54.102,16.51,0.3048]],"lesson":"B1 和 A2 相连。左上 3 个点分别与右侧 4 个点导通，一处搭桥改变 12 对读数。","outcome":"端点关系不同","ratlines":0,"report":{"artwork":{"C001":["A1.1","A2.1","B1.1","B2.1","C1.1","C2.1","D2.1"],"C002":["A3.1","B3.1"]},"board_sha256":"e58ffe7aba1a9f63465e5ccbaba4084bc997be20de934d029446cead6db59df6","counts":{"artwork_connected":22,"both_connected":10,"both_separate":14,"components":2,"design_connected":10,"networks":3,"open":0,"pairs":36,"short":12,"terminals":9},"design":{"LINK":["A2.1","B2.1","C2.1","D2.1"],"LOOP":["A3.1","B3.1"],"STAR":["A1.1","B1.1","C1.1"]},"findings":[{"affected":12,"group":"C001","kind":"short","parts":[["A2.1","B2.1","C2.1","D2.1"],["A1.1","B1.1","C1.1"]],"witnesses":[["A2.1","B1.1"]]}],"from_members":{"Drill_PTH_Through.DRL":"9b2b0a3c662d5a394a6980d66c09023f2f31702479294fe27381afac5fb1df01","FlyingProbeTesting.json":"e9e1dcac24c83ac0decfd2913fd8755028bb3dbc55e907c7a1d2843f991636ab","Gerber_BottomLayer.GBL":"bc6ef964b3070488666e3da80bb35b300a18fd3c0ba59e34b6148553c98858e0","Gerber_TopLayer.GTL":"9d9007f2945e1ceda4219488ee44d9d5d4d6687eafcd7e8ec25d511f29896e2f"},"grid_um":[10,20],"isolated_by_request":[],"physical_test":false,"plated_holes":1,"positive_copper_changes":[{"area_mm2":2.802963678,"kind":"extra","largest_bounds_mm":[[24.472474,22.968204,33.185526,26.561796]],"layer":1,"regions":1}],"rounding_um":3,"schema":"probesplit.audit/1","status":"different","vector_edge_um":[0,-5,5],"verdict":"changed_connections"},"title":"一根线搭了两张网"},"K04":{"drawing":[[1,"C",4.572,22.86,1.4224,1.4224,0],[1,"C",23.876,22.86,1.4224,1.4224,0],[1,"C",14.224,29.21,1.4224,1.4224,0],[1,"C",33.782,26.67,1.4224,1.4224,0],[1,"C",33.782,6.35,1.4224,1.4224,0],[1,"C",4.572,9.652,1.4224,1.4224,0],[1,"C",23.876,9.652,1.4224,1.4224,0],[1,"C",54.102,16.51,0.6604,0.6604,0],[1,"line",4.572,22.86,14.224,22.86,0.3048],[1,"line",14.224,22.86,23.876,22.86,0.3048],[1,"line",14.224,22.86,14.224,29.21,0.3048],[1,"line",33.782,16.51,33.782,6.35,0.3048],[1,"line",33.782,16.51,54.102,16.51,0.3048],[1,"line",4.572,9.652,9.398,14.478,0.3048],[1,"line",9.398,14.478,19.05,14.478,0.3048],[1,"line",19.05,14.478,23.876,9.652,0.3048],[1,"line",4.572,9.652,9.398,4.826,0.3048],[1,"line",9.398,4.826,19.05,4.826,0.3048],[1,"line",19.05,4.826,23.876,9.652,0.3048],[1,"line",33.782,26.67,33.782,21.9964,0.3048],[1,"line",33.782,21.1836,33.782,16.51,0.3048],[1,"line",23.876,22.86,33.782,26.67,0.3048],[2,"C",54.102,26.67,1.4224,1.4224,0],[2,"C",54.102,6.35,1.4224,1.4224,0],[2,"C",54.102,16.51,0.6604,0.6604,0],[2,"line",54.102,26.67,54.102,16.51,0.3048],[2,"line",54.102,16.51,54.102,6.35,0.3048]],"drc":["Clearance Error","Connection Error"],"holes":[[54.102,16.51,54.102,16.51,0.3048]],"lesson":"A2 和 B2、C2、D2 断开，却连上了 A1、B1、C1。少三对，多三对，导通总数正好没变。","outcome":"端点关系不同","ratlines":1,"report":{"artwork":{"C001":["A1.1","A2.1","B1.1","C1.1"],"C002":["A3.1","B3.1"],"C003":["B2.1","C2.1","D2.1"]},"board_sha256":"e58ffe7aba1a9f63465e5ccbaba4084bc997be20de934d029446cead6db59df6","counts":{"artwork_connected":10,"both_connected":7,"both_separate":23,"components":3,"design_connected":10,"networks":3,"open":3,"pairs":36,"short":3,"terminals":9},"design":{"LINK":["A2.1","B2.1","C2.1","D2.1"],"LOOP":["A3.1","B3.1"],"STAR":["A1.1","B1.1","C1.1"]},"findings":[{"affected":3,"group":"LINK","kind":"open","parts":[["B2.1","C2.1","D2.1"],["A2.1"]],"witnesses":[["A2.1","B2.1"]]},{"affected":3,"group":"C001","kind":"short","parts":[["A1.1","B1.1","C1.1"],["A2.1"]],"witnesses":[["A2.1","B1.1"]]}],"from_members":{"Drill_PTH_Through.DRL":"cae38fe1f8d304c3a33023074d1bb7c03fe395630782be8f80b207b50b7b3706","FlyingProbeTesting.json":"47606bb608c7548a2b1c8781fbaf61c1a71aef764d492ae76dc80aba9d6cd558","Gerber_BottomLayer.GBL":"da58cd3e7bb1de6f57f957a9d3628e9241049a3514dcc223003c2958d87c3eff","Gerber_TopLayer.GTL":"a0ab9a8d7a8e96b8bae1e09255afee89c12dde6318d4de2b6de3ac36c149bb6a"},"grid_um":[10,20],"isolated_by_request":[],"physical_test":false,"plated_holes":1,"positive_copper_changes":[{"area_mm2":0.172129701,"kind":"missing","largest_bounds_mm":[[33.6296,21.213984,33.9344,21.966016]],"layer":1,"regions":1},{"area_mm2":2.802963678,"kind":"extra","largest_bounds_mm":[[24.472474,22.968204,33.185526,26.561796]],"layer":1,"regions":1}],"rounding_um":3,"schema":"probesplit.audit/1","status":"different","vector_edge_um":[0,-5,5],"verdict":"changed_connections"},"title":"A2 换了一条网"},"K05":{"drawing":[[1,"C",4.572,22.86,1.4224,1.4224,0],[1,"C",23.876,22.86,1.4224,1.4224,0],[1,"C",14.224,29.21,1.4224,1.4224,0],[1,"C",33.782,26.67,1.4224,1.4224,0],[1,"C",33.782,6.35,1.4224,1.4224,0],[1,"C",4.572,9.652,1.4224,1.4224,0],[1,"C",23.876,9.652,1.4224,1.4224,0],[1,"C",54.102,16.51,0.6604,0.6604,0],[1,"line",4.572,22.86,14.224,22.86,0.3048],[1,"line",14.224,22.86,23.876,22.86,0.3048],[1,"line",14.224,22.86,14.224,29.21,0.3048],[1,"line",33.782,26.67,33.782,16.51,0.3048],[1,"line",33.782,16.51,33.782,6.35,0.3048],[1,"line",33.782,16.51,54.102,16.51,0.3048],[1,"line",4.572,9.652,9.398,14.478,0.3048],[1,"line",9.398,14.478,19.05,14.478,0.3048],[1,"line",19.05,14.478,23.876,9.652,0.3048],[1,"line",4.572,9.652,9.398,4.826,0.3048],[1,"line",19.05,4.826,23.876,9.652,0.3048],[2,"C",54.102,26.67,1.4224,1.4224,0],[2,"C",54.102,6.35,1.4224,1.4224,0],[2,"C",54.102,16.51,0.6604,0.6604,0],[2,"line",54.102,26.67,54.102,16.51,0.3048],[2,"line",54.102,16.51,54.102,6.35,0.3048]],"drc":[],"holes":[[54.102,16.51,54.102,16.51,0.3048]],"lesson":"A3 到 B3 还能走上方那条路。即使把 36 对都测完，也看不出下方缺了铜。看一眼差异框。","outcome":"端点关系相同，铜图有变化","ratlines":0,"report":{"artwork":{"C001":["A1.1","B1.1","C1.1"],"C002":["A2.1","B2.1","C2.1","D2.1"],"C003":["A3.1","B3.1"]},"board_sha256":"e58ffe7aba1a9f63465e5ccbaba4084bc997be20de934d029446cead6db59df6","counts":{"artwork_connected":10,"both_connected":10,"both_separate":26,"components":3,"design_connected":10,"networks":3,"open":0,"pairs":36,"short":0,"terminals":9},"design":{"LINK":["A2.1","B2.1","C2.1","D2.1"],"LOOP":["A3.1","B3.1"],"STAR":["A1.1","B1.1","C1.1"]},"findings":[],"from_members":{"Drill_PTH_Through.DRL":"4060c892e8c0d465b148f1ce410d5da7bcbacea9f17c3e71d599f26fd31be7b9","FlyingProbeTesting.json":"e9e1dcac24c83ac0decfd2913fd8755028bb3dbc55e907c7a1d2843f991636ab","Gerber_BottomLayer.GBL":"0b705881aecd68f8742a506291295dbe810f2e0b671099e2b5527d137ae72c49","Gerber_TopLayer.GTL":"6b41d025eafabd77cd0ad0ec8633f54b90152ce003ef932639aada506a512f83"},"grid_um":[10,20],"isolated_by_request":[],"physical_test":false,"plated_holes":1,"positive_copper_changes":[{"area_mm2":2.865549707,"kind":"missing","largest_bounds_mm":[[9.428384,4.6736,19.019616,4.9784]],"layer":1,"regions":1}],"rounding_um":3,"schema":"probesplit.audit/1","status":"same_partition","vector_edge_um":[0,-5,5],"verdict":"changed_copper"},"title":"环路少了半边"},"K06":{"drawing":[[1,"C",4.572,22.86,1.4224,1.4224,0],[1,"C",23.876,22.86,1.4224,1.4224,0],[1,"C",14.224,29.21,1.4224,1.4224,0],[1,"C",33.782,26.67,1.4224,1.4224,0],[1,"C",33.782,6.35,1.4224,1.4224,0],[1,"C",4.572,9.652,1.4224,1.4224,0],[1,"C",23.876,9.652,1.4224,1.4224,0],[1,"C",54.102,16.51,0.6604,0.6604,0],[1,"line",4.572,22.86,14.224,22.86,0.3048],[1,"line",14.224,22.86,23.876,22.86,0.3048],[1,"line",14.224,22.86,14.224,29.21,0.3048],[1,"line",33.782,26.67,33.782,16.51,0.3048],[1,"line",33.782,16.51,33.782,6.35,0.3048],[1,"line",33.782,16.51,54.102,16.51,0.3048],[1,"line",4.572,9.652,9.398,14.478,0.3048],[1,"line",9.398,14.478,19.05,14.478,0.3048],[1,"line",19.05,14.478,23.876,9.652,0.3048],[1,"line",4.572,9.652,9.398,4.826,0.3048],[1,"line",9.398,4.826,19.05,4.826,0.3048],[1,"line",19.05,4.826,23.876,9.652,0.3048],[1,"line",23.876,22.86,33.782,26.67,0.3048],[1,"line",23.876,22.86,23.876,9.652,0.3048],[2,"C",54.102,26.67,1.4224,1.4224,0],[2,"C",54.102,6.35,1.4224,1.4224,0],[2,"C",54.102,16.51,0.6604,0.6604,0],[2,"line",54.102,26.67,54.102,16.51,0.3048],[2,"line",54.102,16.51,54.102,6.35,0.3048]],"drc":["Clearance Error"],"holes":[[54.102,16.51,54.102,16.51,0.3048]],"lesson":"两根搭线把三张网连起来，原本需要隔离的 26 对端点全部导通。示例对只是线索。","outcome":"端点关系不同","ratlines":0,"report":{"artwork":{"C001":["A1.1","A2.1","A3.1","B1.1","B2.1","B3.1","C1.1","C2.1","D2.1"]},"board_sha256":"e58ffe7aba1a9f63465e5ccbaba4084bc997be20de934d029446cead6db59df6","counts":{"artwork_connected":36,"both_connected":10,"both_separate":0,"components":1,"design_connected":10,"networks":3,"open":0,"pairs":36,"short":26,"terminals":9},"design":{"LINK":["A2.1","B2.1","C2.1","D2.1"],"LOOP":["A3.1","B3.1"],"STAR":["A1.1","B1.1","C1.1"]},"findings":[{"affected":26,"group":"C001","kind":"short","parts":[["A2.1","B2.1","C2.1","D2.1"],["A1.1","B1.1","C1.1"],["A3.1","B3.1"]],"witnesses":[["A2.1","B1.1"],["B2.1","B3.1"]]}],"from_members":{"Drill_PTH_Through.DRL":"7aff3be771710f1d0531129b06667561221098accf94992945d0038cbb80775e","FlyingProbeTesting.json":"e9e1dcac24c83ac0decfd2913fd8755028bb3dbc55e907c7a1d2843f991636ab","Gerber_BottomLayer.GBL":"407f1e85a425c5f835bdbc95f97045f369ec4089f95ee3fe65e52a026b4e0830","Gerber_TopLayer.GTL":"ec8423c59ffc97f75323f451521567f7b93d0f0923af699dbbf8ef5b06420e29"},"grid_um":[10,20],"isolated_by_request":[],"physical_test":false,"plated_holes":1,"positive_copper_changes":[{"area_mm2":6.396751848,"kind":"extra","largest_bounds_mm":[[23.7236,10.349655,24.0284,22.162345],[24.472474,22.968204,33.185526,26.561796]],"layer":1,"regions":2}],"rounding_um":3,"schema":"probesplit.audit/1","status":"different","vector_edge_um":[0,-5,5],"verdict":"changed_connections"},"title":"三条网连成一组"},"K07":{"drawing":[[1,"C",4.572,22.86,1.4224,1.4224,0],[1,"C",23.876,22.86,1.4224,1.4224,0],[1,"C",14.224,29.21,1.4224,1.4224,0],[1,"C",33.782,26.67,1.4224,1.4224,0],[1,"C",33.782,6.35,1.4224,1.4224,0],[1,"C",4.572,9.652,1.4224,1.4224,0],[1,"C",23.876,9.652,1.4224,1.4224,0],[1,"C",54.102,16.51,0.6604,0.6604,0],[1,"line",4.572,22.86,14.224,22.86,0.3048],[1,"line",14.224,22.86,23.876,22.86,0.3048],[1,"line",14.224,22.86,14.224,29.21,0.3048],[1,"line",33.782,26.67,33.782,16.51,0.3048],[1,"line",33.782,16.51,33.782,6.35,0.3048],[1,"line",33.782,16.51,54.102,16.51,0.3048],[1,"line",4.572,9.652,9.398,14.478,0.3048],[1,"line",9.398,14.478,19.05,14.478,0.3048],[1,"line",19.05,14.478,23.876,9.652,0.3048],[1,"line",4.572,9.652,9.398,4.826,0.3048],[1,"line",9.398,4.826,19.05,4.826,0.3048],[1,"line",19.05,4.826,23.876,9.652,0.3048],[2,"C",54.102,26.67,1.4224,1.4224,0],[2,"C",54.102,6.35,1.4224,1.4224,0],[2,"C",54.102,16.51,0.6604,0.6604,0],[2,"line",54.102,26.67,54.102,16.51,0.3048],[2,"line",54.102,16.51,54.102,6.35,0.3048],[2,"line",54.102,26.67,14.224,26.67,0.3048],[2,"line",14.224,26.67,14.224,20.066,0.3048]],"drc":[],"holes":[[54.102,16.51,54.102,16.51,0.3048]],"lesson":"新增的底层支线从顶层走线下方经过。交叉处没有过孔，铜图变了，焊盘的连接关系没变。","outcome":"端点关系相同，铜图有变化","ratlines":0,"report":{"artwork":{"C001":["A1.1","B1.1","C1.1"],"C002":["A2.1","B2.1","C2.1","D2.1"],"C003":["A3.1","B3.1"]},"board_sha256":"e58ffe7aba1a9f63465e5ccbaba4084bc997be20de934d029446cead6db59df6","counts":{"artwork_connected":10,"both_connected":10,"both_separate":26,"components":3,"design_connected":10,"networks":3,"open":0,"pairs":36,"short":0,"terminals":9},"design":{"LINK":["A2.1","B2.1","C2.1","D2.1"],"LOOP":["A3.1","B3.1"],"STAR":["A1.1","B1.1","C1.1"]},"findings":[],"from_members":{"Drill_PTH_Through.DRL":"03460e5a88d01304271422eaf451050bb90160098b1c9901814cb914f25b34ed","FlyingProbeTesting.json":"e9e1dcac24c83ac0decfd2913fd8755028bb3dbc55e907c7a1d2843f991636ab","Gerber_BottomLayer.GBL":"d75136c0d41d8fb74ab795648d3a386bc79e999bdf0e17eeca058aac73bbfd50","Gerber_TopLayer.GTL":"ac2fa6c6bc83dbdc47f53f9828ecb939927562a7a182f6db5ed593f7a7e78396"},"grid_um":[10,20],"isolated_by_request":[],"physical_test":false,"plated_holes":1,"positive_copper_changes":[{"area_mm2":13.983197365,"kind":"extra","largest_bounds_mm":[[14.0716,19.9136,53.404345,26.8224]],"layer":2,"regions":1}],"rounding_um":3,"schema":"probesplit.audit/1","status":"same_partition","vector_edge_um":[0,-5,5],"verdict":"changed_copper"},"title":"隔着一层相遇"},"K08":{"drawing":[[1,"C",4.572,22.86,1.4224,1.4224,0],[1,"C",23.876,22.86,1.4224,1.4224,0],[1,"C",14.224,29.21,1.4224,1.4224,0],[1,"C",33.782,26.67,1.4224,1.4224,0],[1,"C",33.782,6.35,1.4224,1.4224,0],[1,"C",4.572,9.652,1.4224,1.4224,0],[1,"C",23.876,9.652,1.4224,1.4224,0],[1,"C",54.102,16.51,0.6604,0.6604,0],[1,"line",4.572,22.86,14.224,22.86,0.3048],[1,"line",14.224,22.86,14.224,29.21,0.3048],[1,"line",33.782,16.51,33.782,6.35,0.3048],[1,"line",33.782,16.51,54.102,16.51,0.3048],[1,"line",4.572,9.652,9.398,14.478,0.3048],[1,"line",9.398,14.478,19.05,14.478,0.3048],[1,"line",19.05,14.478,23.876,9.652,0.3048],[1,"line",4.572,9.652,9.398,4.826,0.3048],[1,"line",9.398,4.826,19.05,4.826,0.3048],[1,"line",19.05,4.826,23.876,9.652,0.3048],[1,"line",33.782,26.67,33.782,21.9964,0.3048],[1,"line",33.782,21.1836,33.782,16.51,0.3048],[1,"line",23.876,22.86,33.782,26.67,0.3048],[2,"C",54.102,26.67,1.4224,1.4224,0],[2,"C",54.102,6.35,1.4224,1.4224,0],[2,"C",54.102,16.51,0.6604,0.6604,0],[2,"line",54.102,26.67,54.102,16.51,0.3048],[2,"line",54.102,16.51,54.102,6.35,0.3048]],"drc":["Clearance Error","Connection Error"],"holes":[[54.102,16.51,54.102,16.51,0.3048]],"lesson":"A2 和 B1 各自脱离原网，又彼此相连。五对该通未通，仅一对意外连通。","outcome":"端点关系不同","ratlines":2,"report":{"artwork":{"C001":["A1.1","C1.1"],"C002":["A2.1","B1.1"],"C003":["A3.1","B3.1"],"C004":["B2.1","C2.1","D2.1"]},"board_sha256":"e58ffe7aba1a9f63465e5ccbaba4084bc997be20de934d029446cead6db59df6","counts":{"artwork_connected":6,"both_connected":5,"both_separate":25,"components":4,"design_connected":10,"networks":3,"open":5,"pairs":36,"short":1,"terminals":9},"design":{"LINK":["A2.1","B2.1","C2.1","D2.1"],"LOOP":["A3.1","B3.1"],"STAR":["A1.1","B1.1","C1.1"]},"findings":[{"affected":3,"group":"LINK","kind":"open","parts":[["B2.1","C2.1","D2.1"],["A2.1"]],"witnesses":[["A2.1","B2.1"]]},{"affected":2,"group":"STAR","kind":"open","parts":[["A1.1","C1.1"],["B1.1"]],"witnesses":[["B1.1","C1.1"]]},{"affected":1,"group":"C002","kind":"short","parts":[["A2.1"],["B1.1"]],"witnesses":[["A2.1","B1.1"]]}],"from_members":{"Drill_PTH_Through.DRL":"2a7d98b7f03952c583fc77b0391036f7ca5289976a334440f1ddc2c8d9750698","FlyingProbeTesting.json":"47606bb608c7548a2b1c8781fbaf61c1a71aef764d492ae76dc80aba9d6cd558","Gerber_BottomLayer.GBL":"bce60f454541e077f193a4a4f23ea89b97d8dbd579cad51ad6fd38aef63860e4","Gerber_TopLayer.GTL":"34758909b29ff99d214a28c2875ab79b05a834690f02a205420a2679d8572b8b"},"grid_um":[10,20],"isolated_by_request":[],"physical_test":false,"plated_holes":1,"positive_copper_changes":[{"area_mm2":2.855468291,"kind":"missing","largest_bounds_mm":[[14.254384,22.7076,23.178345,23.0124],[33.6296,21.213984,33.9344,21.966016]],"layer":1,"regions":2},{"area_mm2":2.802963678,"kind":"extra","largest_bounds_mm":[[24.472474,22.968204,33.185526,26.561796]],"layer":1,"regions":1}],"rounding_um":3,"schema":"probesplit.audit/1","status":"different","vector_edge_um":[0,-5,5],"verdict":"changed_connections"},"title":"两座孤岛接到一起"}},"drawing":[[1,"line",33.782,26.67,33.782,16.51,0.3048],[1,"line",33.782,16.51,54.102,16.51,0.3048],[2,"line",54.102,26.67,54.102,16.51,0.3048],[1,"line",19.05,4.826,23.876,9.652,0.3048],[1,"line",19.05,14.478,23.876,9.652,0.3048],[1,"line",14.224,22.86,14.224,29.21,0.3048],[1,"line",4.572,9.652,9.398,4.826,0.3048],[2,"line",54.102,16.51,54.102,6.35,0.3048],[1,"line",9.398,4.826,19.05,4.826,0.3048],[1,"line",9.398,14.478,19.05,14.478,0.3048],[1,"line",33.782,16.51,33.782,6.35,0.3048],[1,"line",14.224,22.86,23.876,22.86,0.3048],[1,"line",4.572,22.86,14.224,22.86,0.3048],[1,"line",4.572,9.652,9.398,14.478,0.3048],[1,"C",4.572,22.86,1.4224,1.4224,0],[1,"C",33.782,26.67,1.4224,1.4224,0],[1,"C",4.572,9.652,1.4224,1.4224,0],[1,"C",23.876,22.86,1.4224,1.4224,0],[1,"C",33.782,6.35,1.4224,1.4224,0],[1,"C",23.876,9.652,1.4224,1.4224,0],[1,"C",14.224,29.21,1.4224,1.4224,0],[2,"C",54.102,26.67,1.4224,1.4224,0],[2,"C",54.102,6.35,1.4224,1.4224,0],[12,"C",54.102,16.51,0.6604,0.6604,0]],"holes":[[54.102,16.51,54.102,16.51,0.3048]],"outline":[[0,0],[0,33.020066040132086],[60.96012192024385,33.020066040132086],[60.96012192024385,0],[0,0]],"pads":[["A1.1",4.572,22.86,1],["A2.1",33.782,26.67,1],["A3.1",4.572,9.652,1],["B1.1",23.876,22.86,1],["B2.1",33.782,6.35,1],["B3.1",23.876,9.652,1],["C1.1",14.224,29.21,1],["C2.1",54.102,26.67,2],["D2.1",54.102,6.35,2]],"public":true,"version":"0.7.0"}</script>
+<script>/* Pure pair lookup. Compare the two actual partitions independently of the supplied totals. */
+const AuditCore = (() => {
+  "use strict";
+  const relation = { open: "应通未通", short: "意外连通", same: "相符" };
+  function check(condition) {
+    if (!condition) throw new Error("报告与端点分组不一致，已停止显示。请从原文件重新生成。");
+  }
+
+  function index(partition, names) {
+    const lookup = new Map();
+    for (const [key, part] of Object.entries(partition)) {
+      check(Array.isArray(part) && part.length > 0);
+      for (const name of part) {
+        check(names.has(name) && !lookup.has(name));
+        lookup.set(name, key);
+      }
+    }
+    check(lookup.size === names.size);
+    return lookup;
+  }
+
+  function model(pads, report) {
+    check(report.schema === "probesplit.audit/1" && report.physical_test === false);
+    const names = new Set(pads.map((p) => p[0]));
+    check(pads.length >= 2 && pads.length <= 512 && names.size === pads.length);
+    const design = index(report.design, names);
+    const actual = index(report.artwork, names);
+    function pair(a, b) {
+      check(a !== b && names.has(a) && names.has(b));
+      const want = design.get(a) === design.get(b);
+      const got = actual.get(a) === actual.get(b);
+      return { a, b, want, got, kind: want === got ? "same" : want ? "open" : "short" };
+    }
+    const rows = [];
+    const counts = {
+      terminals: names.size,
+      networks: new Set(design.values()).size,
+      components: new Set(actual.values()).size,
+      design_connected: 0,
+      artwork_connected: 0,
+      open: 0,
+      short: 0,
+      both_connected: 0,
+      both_separate: 0,
+    };
+    for (let i = 0; i < pads.length; i++) {
+      for (let j = i + 1; j < pads.length; j++) {
+        const p = pair(pads[i][0], pads[j][0]);
+        rows.push(p);
+        if (p.want) counts.design_connected++;
+        if (p.got) counts.artwork_connected++;
+        if (p.kind !== "same") counts[p.kind]++;
+        else counts[p.got ? "both_connected" : "both_separate"]++;
+      }
+    }
+    check(rows.length === report.counts.pairs);
+    for (const [k, value] of Object.entries(counts)) check(report.counts[k] === value);
+    const different = counts.open + counts.short > 0;
+    check(report.status === (different ? "different" : "same_partition"));
+    check(
+      report.verdict ===
+        (different
+          ? "changed_connections"
+          : report.positive_copper_changes.length
+            ? "changed_copper"
+            : "no_difference_found"),
+    );
+    const witnesses = [];
+    for (const item of report.findings) {
+      check(item.kind === "short" || item.kind === "open");
+      for (const key of item.witnesses) {
+        const p = pair(...key);
+        check(p.kind === item.kind);
+        witnesses.push(p);
+      }
+    }
+    check(Boolean(witnesses.length) === different);
+    function filter(mode) {
+      if (mode === "all") return rows;
+      return rows.filter((p) => (mode === "changed" ? p.kind !== "same" : p.kind === mode));
+    }
+    return { design, actual, pair, rows, filter, witnesses, different };
+  }
+
+  function trialText(code, log, report) {
+    // Only a public exercise ID and the reader's explicit clicks are shared.
+    check(/^K0[1-8]$/.test(code));
+    const recent = log.slice(-12).map((p) => {
+      check([p.a, p.b].every((k) => /^[ABCD][1-3]\.1$/.test(k)));
+      return p.a + " ↔ " + p.b + "，文件读数" + (p.got ? "通" : "断");
+    });
+    const items = ["断点罗盘 · " + code + " · 制造文件复算，未做实物电测"];
+    if (recent.length) items.push((log.length > 12 ? "最近 12 对" : "已查") + "  " + recent.join(" / "));
+    if (report) {
+      const c = report.counts;
+      items.push(
+        "程序核对 " + c.pairs + " 对，应通未通 " + c.open + " 对，意外连通 " + c.short + " 对。",
+      );
+    }
+    return items.join("\n");
+  }
+  return { model, relation, trialText };
+})();
+if (typeof module !== "undefined") module.exports = AuditCore;
+</script>
+<script>/* All coordinates stay in the top-view design frame. No mirrored bottom layer. */
+const AuditDrawing = (() => {
+  "use strict";
+  const W = 920,
+    H = 520,
+    NS = "http://www.w3.org/2000/svg";
+  const colors = { 1: "#f3b969", 2: "#80cafa", 12: "#f5d693" };
+  const clamp = (n, low, high) => Math.min(high, Math.max(low, n));
+  function add(parent, tag, attributes, text) {
+    const node = document.createElementNS(NS, tag);
+    for (const [key, value] of Object.entries(attributes)) node.setAttribute(key, String(value));
+    if (text != null) node.textContent = text;
+    parent.append(node);
+    return node;
+  }
+  function create(svg, packet, select) {
+    const axis = [0, 1].map((index) => packet.outline.map((p) => p[index]));
+    const xmin = Math.min(...axis[0]),
+      xmax = Math.max(...axis[0]);
+    const ymin = Math.min(...axis[1]),
+      ymax = Math.max(...axis[1]);
+    const unit = Math.min((W - 86) / (xmax - xmin), (H - 68) / (ymax - ymin));
+    const at = (x, y) => [
+      W / 2 + (x - (xmin + xmax) / 2) * unit,
+      H / 2 - (y - (ymin + ymax) / 2) * unit,
+    ];
+    const format = (label) => (packet.public ? label.replace(/\.1$/, "") : label);
+    const locations = new Map(packet.pads.map(([id, x, y]) => [id, at(x, y)]));
+    const sparse =
+      packet.pads.length <= 16 &&
+      packet.pads.every(([id]) =>
+        packet.pads.every(
+          ([other]) =>
+            id === other ||
+            Math.hypot(
+              locations.get(id)[0] - locations.get(other)[0],
+              locations.get(id)[1] - locations.get(other)[1],
+            ) > 88,
+        ),
+      );
+    const path = packet.outline
+      .map((p) =>
+        at(...p)
+          .map((n) => n.toFixed(3))
+          .join(","),
+      )
+      .join(" ");
+    const scale = (xmax - xmin).toFixed(2) + " × " + (ymax - ymin).toFixed(2) + " mm";
+    let zoom = 1,
+      center = [W / 2, H / 2],
+      start = null,
+      ignore = false;
+    let active = [],
+      mode,
+      scene;
+
+    function frame() {
+      const w = W / zoom,
+        h = H / zoom;
+      center = [clamp(center[0], w / 2, W - w / 2), clamp(center[1], h / 2, H - h / 2)];
+      svg.setAttribute("viewBox", [center[0] - w / 2, center[1] - h / 2, w, h].join(" "));
+      svg.classList.toggle("movable", zoom > 1);
+      document.getElementById("smaller").disabled = zoom <= 1;
+      document.getElementById("larger").disabled = zoom >= 10;
+    }
+    function adjust(factor) {
+      if (!factor) {
+        zoom = 1;
+        center = [W / 2, H / 2];
+      } else {
+        if (zoom === 1 && active.length) center = locations.get(active.at(-1)).slice();
+        zoom = clamp(zoom * factor, 1, 10);
+      }
+      draw();
+    }
+    function target(bounds) {
+      const [x, y, z, t] = bounds;
+      center = at((x + z) / 2, (y + t) / 2);
+      zoom = clamp(Math.min(W / ((z - x) * unit + 95), H / ((t - y) * unit + 95)), 1.25, 6);
+      draw();
+    }
+
+    function mark(parent, m, ghost = false) {
+      const [face, shape, x, y, a, b, v] = m;
+      const [cx, cy] = at(x, y),
+        c = ghost ? "#ff9477" : colors[face];
+      if (shape === "line") {
+        const [ex, ey] = at(a, b);
+        add(parent, "line", {
+          x1: cx,
+          y1: cy,
+          x2: ex,
+          y2: ey,
+          stroke: c,
+          "stroke-width": v * unit,
+          "stroke-linecap": "round",
+          ...(ghost ? { "stroke-dasharray": "5 7" } : {}),
+        });
+        return;
+      }
+      const w = a * unit,
+        h = b * unit;
+      const attrs = { fill: c, transform: "rotate(" + -v + " " + cx + " " + cy + ")" };
+      if (shape === "C") add(parent, "ellipse", { cx, cy, rx: w / 2, ry: h / 2, ...attrs });
+      else
+        add(parent, "rect", {
+          x: cx - w / 2,
+          y: cy - h / 2,
+          width: w,
+          height: h,
+          rx: shape === "O" ? Math.min(w, h) / 2 : 0,
+          ...attrs,
+        });
+    }
+
+    function pin(parent, row) {
+      const [label, , , face] = row;
+      const [x, y] = locations.get(label);
+      const picked = active.indexOf(label);
+      const selected = picked >= 0;
+      const pad = add(parent, "g", {
+        role: "button",
+        tabindex: 0,
+        "aria-pressed": String(selected),
+        "aria-label": label + " " + { 1: "顶层", 2: "底层", 12: "通孔" }[face],
+        "data-pin": label,
+      });
+      add(
+        pad,
+        "title",
+        {},
+        label +
+          " · " +
+          row
+            .slice(1, 3)
+            .map((n) => n.toFixed(3))
+            .join(", ") +
+          " mm",
+      );
+      const radius = sparse
+        ? 44 / Math.sqrt(zoom)
+        : Math.max(2.7, Math.min(10, unit * 0.48)) / Math.sqrt(zoom);
+      if (sparse || selected) {
+        const r = sparse ? 18 / Math.sqrt(zoom) : Math.max(9 / zoom, Math.min(18, unit * 0.54));
+        add(pad, "circle", {
+          cx: x,
+          cy: y,
+          r,
+          fill: "none",
+          stroke: colors[face],
+          "stroke-width": 1.6 / zoom,
+          opacity: 0.8,
+        });
+        if (selected) {
+          const edge = picked === 0 ? "#fff6c5" : "#a3ffe7";
+          add(pad, "circle", {
+            cx: x,
+            cy: y,
+            r: r + 7 / zoom,
+            stroke: edge,
+            "stroke-width": 3 / zoom,
+            fill: "none",
+          });
+          add(pad, "path", {
+            d:
+              "M" +
+              (x - r - 13 / zoom) +
+              " " +
+              y +
+              "h" +
+              7 / zoom +
+              " M" +
+              (x + r + 6 / zoom) +
+              " " +
+              y +
+              "h" +
+              7 / zoom,
+            stroke: edge,
+            "stroke-width": 3 / zoom,
+          });
+        }
+        const textScale = sparse ? 1 / Math.sqrt(zoom) : 0.82 / zoom;
+        const beside = sparse && y < 100;
+        const dy = beside ? 10 : sparse ? (y > H * 0.6 ? 58 : -34) : y > 80 ? -34 : 46;
+        const fs = (packet.public ? 32 : 26) * textScale;
+        const name = format(label);
+        const short = name.length > 17 ? name.slice(0, 15) + "…" : name;
+        const space = fs * 0.32 * short.length;
+        const tx = beside ? x + (x > W / 2 ? -1 : 1) * (32 * textScale + space) : x;
+        add(
+          pad,
+          "text",
+          {
+            x: clamp(tx, space + 8, W - space - 8),
+            y: y + dy * textScale,
+            "font-size": fs,
+            "text-anchor": "middle",
+            "font-weight": selected ? 800 : 600,
+            fill: selected ? "#fcffec" : "#e8f2ee",
+            stroke: "#0b3439",
+            "stroke-width": 6 * textScale,
+          },
+          short,
+        );
+      }
+      add(pad, "circle", { cx: x, cy: y, r: radius, class: "hit", fill: "transparent" });
+      function choose() {
+        select(label);
+      }
+      pad.addEventListener("click", () => {
+        if (!ignore) choose();
+      });
+      pad.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          choose();
+          const next = [...svg.querySelectorAll("[data-pin]")].find(
+            (n) => n.getAttribute("data-pin") === label,
+          );
+          if (next) next.focus({ preventScroll: true });
+        }
+      });
+    }
+
+    function draw() {
+      if (!scene) return;
+      svg.replaceChildren();
+      frame();
+      const defs = add(svg, "defs", {});
+      const pattern = add(defs, "pattern", {
+        id: "points",
+        width: 22,
+        height: 22,
+        patternUnits: "userSpaceOnUse",
+      });
+      add(pattern, "circle", { cx: 2, cy: 2, r: 1.1, fill: "#589092", opacity: 0.36 });
+      const clip = add(defs, "clipPath", { id: "pcbEdge" });
+      add(clip, "polygon", { points: path });
+      const gradient = add(defs, "linearGradient", {
+        id: "mask",
+        x1: "0%",
+        y1: "0%",
+        x2: "95%",
+        y2: "85%",
+      });
+      add(gradient, "stop", { offset: 0, "stop-color": "#124b49" });
+      add(gradient, "stop", { offset: 1, "stop-color": "#0b373f" });
+      add(svg, "polygon", { points: path, fill: "#041b20", transform: "translate(0,6)" });
+      add(svg, "polygon", { points: path, fill: "url(#mask)", stroke: "#529089", "stroke-width": 1.5 });
+      add(svg, "polygon", { points: path, fill: "url(#points)" });
+      const copper = add(svg, "g", { "clip-path": "url(#pcbEdge)" });
+      const marks = mode === "design" ? packet.drawing : scene.drawing;
+      if (mode === "diff") {
+        const ghost = add(copper, "g", { opacity: 0.95 });
+        for (const m of packet.drawing) if (m[1] === "line") mark(ghost, m, true);
+      }
+      for (const face of [2, 1, 12]) {
+        const group = add(copper, "g", { opacity: face === 2 ? 0.94 : 1 });
+        for (const m of marks) if (m[0] === face) mark(group, m);
+      }
+      for (const [x, y, z, t, d] of mode === "design" ? packet.holes : scene.holes) {
+        const [ax, ay] = at(x, y),
+          [bx, by] = at(z, t);
+        add(copper, "line", {
+          x1: ax,
+          y1: ay,
+          x2: bx,
+          y2: by,
+          stroke: "#02191f",
+          "stroke-width": d * unit,
+          "stroke-linecap": "round",
+        });
+      }
+      if (mode === "diff") {
+        for (const change of scene.report.positive_copper_changes) {
+          for (const [x, y, z, t] of change.largest_bounds_mm) {
+            const [left, top] = at(x, t),
+              [right, bottom] = at(z, y);
+            const missing = change.kind === "missing";
+            const color = missing ? "#ff9877" : "#a8fa94",
+              offset = (packet.public ? 10 : 5) / Math.sqrt(zoom);
+            add(svg, "rect", {
+              x: left - offset,
+              y: top - offset,
+              width: right - left + 2 * offset,
+              height: bottom - top + 2 * offset,
+              rx: offset * 0.6,
+              fill: color,
+              "fill-opacity": 0.1,
+              stroke: color,
+              "stroke-width": 2.7 / zoom,
+              "stroke-dasharray": missing ? 7 / zoom + " " + 5 / zoom : "none",
+            });
+          }
+        }
+      }
+      for (const row of packet.pads) if (!active.includes(row[0])) pin(svg, row);
+      for (const row of packet.pads) if (active.includes(row[0])) pin(svg, row);
+    }
+
+    svg.addEventListener("pointerdown", (e) => {
+      ignore = false;
+      if (zoom <= 1 || !e.isPrimary || e.button !== 0) return;
+      start = { x: e.clientX, y: e.clientY, center: [...center], id: e.pointerId };
+    });
+    svg.addEventListener("pointermove", (e) => {
+      if (!start || e.pointerId !== start.id) return;
+      const dx = e.clientX - start.x,
+        dy = e.clientY - start.y;
+      if (!ignore && Math.hypot(dx, dy) < 5) return;
+      if (!ignore) {
+        svg.setPointerCapture(e.pointerId);
+        svg.classList.add("drag");
+      }
+      ignore = true;
+      const rect = svg.getBoundingClientRect();
+      const factor = Math.max(W / rect.width, H / rect.height) / zoom;
+      center = [start.center[0] - dx * factor, start.center[1] - dy * factor];
+      frame();
+    });
+    const stop = () => {
+      start = null;
+      svg.classList.remove("drag");
+    };
+    for (const event of ["pointerup", "pointercancel", "lostpointercapture"])
+      svg.addEventListener(event, stop);
+    svg.addEventListener("pointerleave", () => {
+      if (!ignore) stop();
+    });
+    function show(data, view, chosen) {
+      scene = data;
+      mode = view;
+      active = chosen;
+      draw();
+    }
+    return { show, adjust, target, scale, format };
+  }
+  return { create };
+})();
+</script>
+<script>(() => {
+  "use strict";
+  const $ = (id) => document.getElementById(id);
+  const set = (id, text) => {
+    $(id).textContent = text;
+  };
+  const show = (id, visible = true) => {
+    $(id).hidden = !visible;
+  };
+  const el = (tag, text, attrs = {}) => {
+    const node = document.createElement(tag);
+    for (const [key, value] of Object.entries(attrs)) node.setAttribute(key, String(value));
+    if (text != null) node.textContent = text;
+    return node;
+  };
+  const button = (text, fn) => {
+    const b = el("button", text, { type: "button" });
+    b.addEventListener("click", fn);
+    return b;
+  };
+  const topOfBench = () => document.querySelector(".bench").scrollIntoView({ block: "start" });
+  const packet = JSON.parse($("packet").textContent);
+  const publicPage = packet.public;
+  const board = AuditDrawing.create($("pcb"), packet, pick);
+  const fmt = board.format;
+  const label = (p) => fmt(p.a) + " ↔ " + fmt(p.b);
+  const connected = (yes) => (yes ? "通" : "断");
+  let id,
+    item,
+    m,
+    c,
+    active = [],
+    phase = 0,
+    mode = "design",
+    guess = "",
+    step = 0;
+  let filter = "changed",
+    offset = 0,
+    history = [],
+    rowSet = [];
+  const limit = 10;
+  const guided = () => publicPage && id === "K04" && phase !== 2;
+  const listed = (code) => Object.hasOwn(packet.cases, code);
+  function launch(code) {
+    id = code;
+    item = packet.cases[id];
+    c = item.report.counts;
+    m = AuditCore.model(packet.pads, item.report);
+    active = [];
+    history = [];
+    guess = "";
+    step = 0;
+    offset = 0;
+    phase = publicPage && id === "K04" ? 0 : 2;
+    mode = phase === 2 ? "diff" : "design";
+    filter = m.different ? "changed" : "all";
+    rowSet = m.filter(filter);
+    set(
+      "headline",
+      publicPage && code === "K04" ? "同样 10 对导通，接法一样吗？" : item.title || item.outcome,
+    );
+    set(
+      "deck",
+      publicPage
+        ? "点两个焊盘，比较设计和制版文件里的读数。无需安装或登录。"
+        : "设计快照与制造文件逐对核对。坐标按顶视方向显示，点选两个焊盘可复核任意一对。",
+    );
+    set("code", publicPage ? id : "LOCAL");
+    set("barTitle", publicPage ? "九焊盘挑战" : "端点与铜图核对");
+    set(
+      "kicker",
+      publicPage ? "SplitLab   /   9 个焊盘 · 36 对" : "离线报告   /   " + c.terminals + " 个端点",
+    );
+    set("netCount", c.networks);
+    set("regionCount", c.components);
+    set("wantedOn", c.design_connected);
+    set("actualOn", c.artwork_connected);
+    set("lost", c.open);
+    set("gained", c.short);
+    set("pairTotal", "共 " + c.pairs.toLocaleString("zh-CN") + " 对，" + (c.open + c.short) + " 对改变");
+    set("instruction", "点两个焊盘核对通断。放大后，可拖动查看细节。");
+    set("version", "v" + packet.version);
+    set("scale", board.scale);
+    show("private", !publicPage);
+    show("restart", publicPage);
+    if (publicPage) {
+      set("copyStatus", "");
+      show("fallback", false);
+      if (location.protocol !== "file:" && location.hash !== "#" + code) {
+        try {
+          window.history.replaceState(null, "", "#" + code);
+        } catch {
+          /* local embed */
+        }
+      }
+    }
+    $("verification").open = false;
+    for (const select of [$("pinA"), $("pinB"), $("focusPin")]) {
+      select.replaceChildren(...packet.pads.map((row) => el("option", fmt(row[0]), { value: row[0] })));
+    }
+    $("pinB").selectedIndex = 1;
+    $("focusPin").value = m.witnesses[0]?.a || packet.pads[0][0];
+    show("pairWarning", false);
+    if (phase === 2) reveal(false);
+    else update();
+    board.adjust(0);
+    buildCases();
+  }
+
+  function buildCases() {
+    show("cases", publicPage);
+    if (!publicPage) return;
+    $("caseList").replaceChildren();
+    for (const [key, sample] of Object.entries(packet.cases)) {
+      const n = sample.report.counts;
+      const b = button(null, () => {
+        launch(key);
+        document.querySelector(".intro").scrollIntoView({ block: "start" });
+      });
+      b.setAttribute("aria-pressed", String(key === id));
+      b.append(
+        el("b", key),
+        el("small", n.components + " 组 · " + n.artwork_connected + " 对通"),
+        el("span", key === "K04" ? "重做推理题 →" : sample.title),
+      );
+      $("caseList").append(b);
+    }
+  }
+
+  function remember(p) {
+    history.push(p);
+    if (history.length > 96) history.shift();
+  }
+  function pick(name) {
+    if (phase === 1) {
+      phase = 0;
+      guess = "";
+      step = 0;
+    }
+    if (active.length !== 1) active = [name];
+    else if (active[0] === name) active = [];
+    else {
+      active = [active[0], name];
+      remember(m.pair(...active));
+    }
+    update();
+  }
+  function inspectPair(p, focus = true) {
+    active = [p.a, p.b];
+    remember(p);
+    update();
+    board.adjust(0);
+    if (focus) topOfBench();
+  }
+
+  function update() {
+    const done = phase === 2,
+      p = active.length === 2 ? m.pair(...active) : null;
+    for (const b of $("views").querySelectorAll("button")) {
+      b.disabled = !done && b.dataset.mode !== "design";
+      b.setAttribute("aria-pressed", String(mode === b.dataset.mode));
+    }
+    show("legendDiff", mode === "diff");
+    show("details", done);
+    show("print", done);
+    show("choices", phase === 0 && !p);
+    show("score", done);
+    show("readout", !!p);
+    show("next", phase === 1 || !!p || done);
+    show("reveal", !done);
+    show("resetPair", active.length > 0 && phase !== 1);
+    show("progress", !done);
+    if (p) {
+      set("pair", label(p));
+      set("left", connected(p.want));
+      set("right", connected(p.got));
+      $("right").dataset.changed = String(p.want !== p.got);
+      $("pinA").value = p.a;
+      $("pinB").value = p.b;
+    }
+    if (!done) {
+      $("progress").replaceChildren(
+        ...[0, 1, 2].map((n) => el("i", null, { class: n <= step ? "active" : "" })),
+      );
+    }
+    if (active.length === 1) {
+      set("step", "选点  1 / 2");
+      set("question", "已选 " + fmt(active[0]));
+      set("nudge", "再点一个焊盘，查看这一对的设计读数和制造图读数。重复点选可取消。");
+      show("next", false);
+      show("choices", false);
+      show("resetPair", true);
+    } else if (!done && p) {
+      const hint =
+        step === 1
+          ? guess === "unsure"
+            ? "总数没告诉我们谁和谁相连。"
+            : guess === "same"
+              ? "先看 A2 和 B2。"
+              : ""
+          : "";
+      set("step", phase === 1 ? "复核  " + step + " / 2" : "自由选点");
+      set(
+        "question",
+        p.kind === "same" ? "这一对相符" : p.kind === "open" ? "少了一对连接" : "多了一对连接",
+      );
+      set(
+        "nudge",
+        hint +
+          (p.kind === "same"
+            ? "这一对相同，还不能代表整块板。"
+            : p.kind === "open"
+              ? "图纸上两点应连在一起，铜图中却已分开。"
+              : "图纸上这两点应隔离，铜图中却连在了一起。"),
+      );
+      set(
+        "next",
+        step === 0 ? "从 A2 ↔ B2 开始复核" : step === 1 ? "再查 A2 ↔ B1 →" : "揭晓全部 36 对 →",
+      );
+    } else if (!done) {
+      set("step", "先猜一猜　/　01");
+      set("question", "只看总数，能判断吗？");
+      set("nudge", "两份文件都有三组、十对导通。你可以先选一个判断，也可以直接点图上的两个焊盘。");
+    } else {
+      set("step", publicPage ? "复盘  /  " + id : "文件核对");
+      set("question", item.title || item.outcome);
+      set(
+        "nudge",
+        item.lesson ||
+          (m.different
+            ? "点下方示例对，检查哪些设计网被拆开、哪些焊盘发生意外连通。"
+            : item.report.positive_copper_changes.length
+              ? "端点读数相同。请逐层检查标记出的正片变化。"
+              : "本次端点关系和正片比较未见差异。该结果不涵盖其他制造资料及实物。"),
+      );
+      set("next", m.different ? "看 " + (c.open + c.short) + " 对差异 ↓" : "查看分组和铜图 ↓");
+    }
+    if (done) {
+      if (active.length) $("focusPin").value = active[0];
+      peers();
+      renderTable();
+    }
+    board.show(item, mode, active);
+  }
+
+  function guidedStep() {
+    if (!guided()) return;
+    phase = 1;
+    step++;
+    if (step === 3) {
+      reveal();
+      return;
+    }
+    inspectPair(m.pair("A2.1", step === 1 ? "B2.1" : "B1.1"), false);
+  }
+  function reveal(move = true) {
+    phase = 2;
+    mode = "diff";
+    active = [];
+    const r = item.report;
+    const list = $("patches");
+    list.replaceChildren();
+    set(
+      "geometryNote",
+      r.positive_copper_changes.length
+        ? "选一个差异区放大。虚线框标缺铜，实线框标多铜。每类最多列出面积最大的八处。"
+        : "两层正片比较没有超出 " + r.rounding_um + " µm 文件舍入范围的变化。",
+    );
+    for (const delta of r.positive_copper_changes) {
+      delta.largest_bounds_mm.forEach((bounds, index) => {
+        const [x, y, z, t] = bounds;
+        const title =
+          (delta.layer === 1 ? "顶层" : "底层") + (delta.kind === "missing" ? "缺铜" : "多铜");
+        const b = button(title + "　" + (index + 1) + " / " + delta.regions + "　↗", () => {
+          mode = "diff";
+          active = [];
+          update();
+          board.target(bounds);
+          topOfBench();
+        });
+        b.append(
+          el("small", "中心 X " + ((x + z) / 2).toFixed(3) + " · Y " + ((y + t) / 2).toFixed(3) + " mm"),
+        );
+        list.append(b);
+      });
+    }
+    const examples = $("witnesses");
+    examples.replaceChildren();
+    if (!m.different) examples.append(el("p", "设计与铜图的端点分组逐一相同。"));
+    for (const q of m.witnesses) {
+      const b = button(label(q) + "　" + AuditCore.relation[q.kind], () => inspectPair(q));
+      b.append(
+        el(
+          "small",
+          m.design.get(q.a) +
+            " / " +
+            m.design.get(q.b) +
+            "　→　" +
+            m.actual.get(q.a) +
+            " / " +
+            m.actual.get(q.b),
+        ),
+      );
+      examples.append(b);
+    }
+    show("drc", publicPage);
+    if (publicPage) {
+      const drc = item.drc.map(
+        (x) => ({ "Clearance Error": "间距", "Connection Error": "连接" })[x] || x,
+      );
+      set(
+        "drc",
+        "嘉立创 EDA 回读　·　" +
+          item.ratlines +
+          " 条飞线，" +
+          (drc.length ? "DRC 报出" + drc.join("和") + "问题。" : "DRC 未报错。"),
+      );
+    }
+    show("abstract", publicPage && id === "K04");
+    set(
+      "limits",
+      r.grid_um.join(" / ") +
+        " µm 栅格与矢量分组一致。铜边内缩和外扩各 5 µm 后分组不变。正片比较保留超过 3 µm 舍入范围的变化。这些数字只用于检查算法稳定性。",
+    );
+    show("isolated", r.isolated_by_request.length > 0);
+    set("isolated", "按指定假设各自独立的未命名端点　" + r.isolated_by_request.join("、"));
+    $("hashes").replaceChildren();
+    for (const [name, hash] of [["设计快照", r.board_sha256], ...Object.entries(r.from_members)]) {
+      $("hashes").append(el("div", name + " · SHA-256"), el("div", hash));
+    }
+    update();
+    if (move) {
+      board.adjust(0);
+      buildCases();
+    }
+  }
+
+  function peers() {
+    const key = $("focusPin").value;
+    const others = (groups) => {
+      const name = groups.get(key);
+      const found = [...groups.entries()].filter(([pin, group]) => pin !== key && name === group);
+      return found.map(([pin]) => fmt(pin)).join("、") || "无其他端点";
+    };
+    set("designName", "设计 · " + m.design.get(key));
+    set("plotName", "铜图 · " + m.actual.get(key));
+    set("designPeers", others(m.design));
+    set("plotPeers", others(m.actual));
+  }
+  function renderTable() {
+    const rows = $("rows");
+    rows.replaceChildren();
+    for (const b of $("details").querySelectorAll("[data-filter]"))
+      b.setAttribute("aria-pressed", String(b.dataset.filter === filter));
+    const page = rowSet.slice(offset, offset + limit);
+    for (const p of page) {
+      const selected = active.length === 2 && active.includes(p.a) && active.includes(p.b);
+      const tr = el("tr", null, { "data-current": selected });
+      const td = el("td");
+      td.append(button(label(p), () => inspectPair(p)));
+      tr.append(
+        td,
+        el("td", connected(p.want)),
+        el("td", connected(p.got)),
+        el("td", AuditCore.relation[p.kind], { "data-kind": p.kind }),
+      );
+      rows.append(tr);
+    }
+    show("empty", page.length === 0);
+    show("paging", rowSet.length > limit);
+    $("prevRows").disabled = !offset;
+    $("nextRows").disabled = offset + limit >= rowSet.length;
+    set("rowCount", offset + 1 + "–" + (offset + page.length) + " / " + rowSet.length);
+  }
+  function events() {
+    $("focusPin").addEventListener("change", peers);
+    for (const b of $("views").querySelectorAll("button"))
+      b.addEventListener("click", () => {
+        if (phase !== 2) return;
+        mode = b.dataset.mode;
+        update();
+      });
+    for (const b of document.querySelectorAll("[data-guess]"))
+      b.addEventListener("click", () => {
+        guess = b.dataset.guess;
+        guidedStep();
+      });
+    for (const b of document.querySelectorAll("[data-filter]"))
+      b.addEventListener("click", () => {
+        filter = b.dataset.filter;
+        rowSet = m.filter(filter);
+        offset = 0;
+        renderTable();
+      });
+    $("next").addEventListener("click", () => {
+      if (phase === 2) $("details").scrollIntoView({ block: "start" });
+      else guidedStep();
+    });
+    $("reveal").addEventListener("click", () => reveal());
+    $("resetPair").addEventListener("click", () => {
+      active = [];
+      phase = phase === 1 ? 0 : phase;
+      step = 0;
+      guess = "";
+      update();
+    });
+    $("larger").addEventListener("click", () => board.adjust(1.6));
+    $("smaller").addEventListener("click", () => board.adjust(1 / 1.6));
+    $("fit").addEventListener("click", () => board.adjust(0));
+    $("prevRows").addEventListener("click", () => {
+      offset = Math.max(0, offset - limit);
+      renderTable();
+    });
+    $("nextRows").addEventListener("click", () => {
+      if (offset + limit < rowSet.length) offset += limit;
+      renderTable();
+    });
+    $("testPair").addEventListener("click", () => {
+      const a = $("pinA").value,
+        b = $("pinB").value;
+      show("pairWarning", a === b);
+      if (a === b) {
+        set("pairWarning", "需要两个不同端点。");
+        return;
+      }
+      inspectPair(m.pair(a, b));
+    });
+    $("restart").addEventListener("click", () => {
+      launch("K04");
+      document.querySelector(".intro").scrollIntoView({ block: "start" });
+    });
+    $("print").addEventListener("click", () => window.print());
+    $("saveResult").addEventListener("click", () => {
+      const blob = new Blob([JSON.stringify(item.report, null, 2) + "\n"], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const link = el("a", "", { download: "ProbeSplit-" + id + ".json", href: url });
+      document.body.append(link);
+      link.click();
+      link.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1500);
+    });
+  }
+
+  function sharing() {
+    const base = "https://qin-z-x.github.io/ProbeSplit/";
+    if (location.protocol === "file:") {
+      for (const a of document.querySelectorAll(".next a[href]")) {
+        if (a.getAttribute("href") === "check.html") {
+          a.remove();
+          continue;
+        }
+        a.href = new URL(a.getAttribute("href"), base).href;
+        a.removeAttribute("download");
+      }
+    }
+    async function copy(text) {
+      try {
+        await navigator.clipboard.writeText(text);
+        set("copyStatus", "已复制。请自行选择分享对象。");
+        show("fallback", false);
+      } catch {
+        $("fallback").value = text;
+        show("fallback");
+        $("fallback").focus();
+        $("fallback").select();
+        set("copyStatus", "浏览器未允许复制，请手动复制选中的文字。");
+      }
+    }
+    $("copyChallenge").addEventListener("click", () =>
+      copy("九个焊盘，三组，十对导通。只看总数能判断接法吗？\n" + base + "check.html#K04"),
+    );
+    $("copyTrial").addEventListener("click", () => {
+      if (!history.length && phase !== 2) {
+        set("copyStatus", "先核对一对焊盘，再复制本次读数。");
+        return;
+      }
+      copy(
+        AuditCore.trialText(id, history, phase === 2 ? item.report : null) +
+          "\n" +
+          base +
+          "check.html#" +
+          id,
+      );
+    });
+  }
+  function initial() {
+    if (!publicPage) return "LOCAL";
+    const key = location.hash.slice(1);
+    return /^K0[1-8]$/.test(key) && listed(key) ? key : "K04";
+  }
+  try {
+    events();
+    if (publicPage) sharing();
+    launch(initial());
+    if (publicPage) window.addEventListener("hashchange", () => launch(initial()));
+  } catch (error) {
+    set("failure", "核对页无法使用。请重新生成或取得完整文件。" + error.message);
+    show("failure");
+    document.querySelector(".bench").hidden = true;
+  }
+})();
+</script>
+</body>
+</html>

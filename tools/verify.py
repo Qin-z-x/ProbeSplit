@@ -17,7 +17,9 @@ from tools import (
     check_practice,
     check_web,
     cross_score,
+    cross_web,
     omission_score,
+    pack_lab,
     pair_score,
     recheck_cam,
     recheck_landings,
@@ -131,12 +133,15 @@ def verify(require_web=False):
     require(confirmations == read_json(ROOT / "evidence/partitions.json"), "端点核对复算不一致")
     stage(7, "复算八份整板对照，枚举九端点分组并逐对核验")
     cross = cross_score.replay()
+    pack_lab.check(ROOT / "docs/ProbeSplit-lab.zip")
     stage(8, "用 Node.js 比较网页端与 Python 的每一步决策")
     book = sheet_web.verify(with_node=bool(shutil.which("node")))
+    table = cross_web.verify(with_node=bool(shutil.which("node")))
     web = None
     if shutil.which("node"):
         web = check_web.main(bundle)
         web["practice"] = book
+        web["cross"] = table
         print(
             f"练习板 {book['zones']} 区，{book['subsets']:,} 种测量集合，{book['manual']} 项手工输入与回放检查"
         )

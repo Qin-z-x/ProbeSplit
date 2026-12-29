@@ -271,6 +271,29 @@ nav button.on:after {
   padding-left: 16px;
   border-left: 1px solid #c8d4cf;
 }
+.cross-link {
+  white-space: nowrap;
+  text-decoration: none;
+  color: #096457;
+  font-size: 13px;
+  font-weight: 650;
+  padding: 6px 9px;
+  border-radius: 6px;
+  background: #e2eee8;
+  margin-left: auto;
+}
+.cross-link:hover {
+  text-decoration: underline;
+}
+.context .cross-link + .hint {
+  margin-left: 0;
+}
+@media (max-width: 480px) {
+  .cross-link {
+    font-size: 12px;
+    padding: 5px 4px;
+  }
+}
 .hint {
   font-size: 13px;
   color: var(--muted);

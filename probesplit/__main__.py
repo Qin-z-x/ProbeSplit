@@ -63,6 +63,7 @@ def parser():
     audit.add_argument("--isolate-unnamed", action="store_true", help="逐个视未命名端点为独立单点")
     audit.add_argument("--json", action="store_true", help="打印完整的机器可读结果")
     audit.add_argument("--output", "-o", type=Path, help="另存新的 JSON 结果文件")
+    audit.add_argument("--html", type=Path, help="另存本地交互式铜图报告，含板图与网名")
     desktop = s.add_parser("desktop", help="打开本地选板窗口，生成离线诊断台")
     desktop.add_argument("source", type=Path, nargs="?", help="预选原生工程或快照，不自动执行")
     desktop.add_argument("--folder", type=Path, default=Path("out"), help="每次检查的输出父目录")

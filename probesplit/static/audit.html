@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<!--head-->
+<style>/* local */<!--audit.css--></style>
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <div class="brand">
+      <svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true">
+        <g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 3a17 17 0 1 0 17 17M20 3v4M3 20h4m13 13v-5m13-15h-4"/><path stroke="#c15f25" d="M12 26l6-6V10m5 11 6-6v-5"/><circle stroke="#c15f25" cx="29" cy="7" r="2.5"/><circle cx="11" cy="27" r="2.6"/></g>
+      </svg>
+      <div>断点罗盘<small>PROBESPLIT</small></div>
+    </div>
+    <span id="barTitle">端点与铜图核对</span>
+    <div class="top-actions">
+      <button id="restart" hidden>重做 K04</button>
+      <button id="print" hidden>打印报告</button>
+      <span id="version"></span>
+    </div>
+  </div>
+</header>
+<main class="wrap">
+  <noscript>本页需要启用 JavaScript，全部数据已包含在文件内。</noscript>
+  <div id="failure" role="alert" hidden></div>
+  <section class="intro">
+    <div>
+      <div class="overline"><span id="code"></span><span id="kicker"></span></div>
+      <h1 id="headline"></h1>
+      <p id="deck"></p>
+    </div>
+    <div class="counters" aria-label="设计与制造图的总数">
+      <div class="counts-head"><span>端点统计</span><span>设计</span><span>制造图</span></div>
+      <div><span>连通组</span><b id="netCount"></b><b id="regionCount"></b></div>
+      <div><span>导通对</span><b id="wantedOn"></b><b id="actualOn"></b></div>
+    </div>
+  </section>
+  <section class="bench" aria-label="焊盘交互与文件读数">
+    <div class="board">
+      <div class="board-head">
+        <div id="views" role="group" aria-label="切换图层资料">
+          <button data-mode="design" aria-pressed="true">设计图</button>
+          <button data-mode="plot" aria-pressed="false">制造图</button>
+          <button data-mode="diff" aria-pressed="false">差异</button>
+        </div>
+        <div class="zoom" role="group" aria-label="查看板图细节">
+          <button id="smaller" aria-label="缩小">−</button>
+          <button id="fit" aria-label="还原整板">全板</button>
+          <button id="larger" aria-label="放大">＋</button>
+        </div>
+      </div>
+      <div id="drawing">
+        <svg id="pcb" viewBox="0 0 920 520" role="group" aria-label="顶视铜图。依次选择两个焊盘对比连接关系"></svg>
+      </div>
+      <div class="legend">
+        <span><i class="top"></i>顶层</span>
+        <span><i class="bottom"></i>底层</span>
+        <span id="legendDiff" hidden><i class="absent"></i>缺铜<i class="extra"></i>多铜</span>
+        <span id="scale"></span>
+      </div>
+    </div>
+    <section id="task" aria-label="判断及复核">
+      <div id="taskHeader">
+        <div class="step"><span id="step"></span><span id="progress"></span></div>
+        <h2 id="question"></h2>
+        <p id="nudge"></p>
+      </div>
+      <div id="readout" aria-live="polite" aria-atomic="true" hidden>
+        <div id="pair"></div>
+        <div class="reading"><span>设计应为</span><b id="left"></b><span>制造图</span><b id="right"></b></div>
+      </div>
+      <div id="choices" hidden>
+        <button data-guess="same"><span>A</span> 接法相同</button>
+        <button data-guess="unsure"><span>B</span> 总数还不够判断</button>
+      </div>
+      <div id="score" hidden><div>应通未通 <b id="lost"></b></div><div>意外连通 <b id="gained"></b></div></div>
+      <div class="actions">
+        <button id="next" class="main-cta" hidden></button>
+        <button id="reveal" class="quiet" hidden>直接查看差异 →</button>
+        <button id="resetPair" class="quiet" hidden>清除选点</button>
+      </div>
+    </section>
+  </section>
+  <div class="footline"><span id="instruction">点两个焊盘，核对这一对的通断。</span><span>读数来自文件，未做实物电测。</span></div>
+  <section id="details" hidden>
+    <div class="heading">
+      <h2>逐对核对</h2>
+      <p id="pairTotal"></p>
+    </div>
+    <div class="results">
+      <div class="tablecard">
+        <div class="filters" role="group" aria-label="筛选端点对">
+          <button data-filter="changed">仅差异</button>
+          <button data-filter="open">应通未通</button>
+          <button data-filter="short">意外连通</button>
+          <button data-filter="all">全部</button>
+        </div>
+        <div class="selectpair">
+          <select id="pinA" aria-label="第一个端点"></select>
+          <span aria-hidden="true">↔</span>
+          <select id="pinB" aria-label="第二个端点"></select>
+          <button id="testPair">核对</button>
+        </div>
+        <p id="pairWarning" role="alert" hidden></p>
+        <table aria-label="端点通断差异">
+          <thead><tr><th>端点对</th><th>设计</th><th>铜图</th><th>结果</th></tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+        <div id="empty" hidden>这一类没有差异。</div>
+        <div id="paging"><button id="prevRows">上一页</button><span id="rowCount"></span><button id="nextRows">下一页</button></div>
+      </div>
+      <div class="explain">
+        <h3>回到铜图上找</h3>
+        <p id="geometryNote"></p>
+        <div id="patches"></div>
+        <h3>分组怎么变了</h3>
+        <label class="peer-field">从这里看同组端点<select id="focusPin" aria-label="比较该端点的同组焊盘"></select></label>
+        <div class="peer-groups" aria-live="polite">
+          <p><b id="designName"></b><span id="designPeers"></span></p>
+          <p><b id="plotName"></b><span id="plotPeers"></span></p>
+        </div>
+        <div id="witnesses"></div>
+        <p id="drc"></p>
+      </div>
+    </div>
+    <section class="math" id="abstract" hidden>
+      <div><span class="large">1,260</span><span>种分法，总数都一样。</span></div>
+      <p>九个有名字的点，共有 21,147 种分组。只留下三组、十对导通的情况，还剩 1,260 种。与这份设计逐对相同的只有一种。这是集合划分的枚举，无法推算生产缺陷率。</p>
+    </section>
+    <details id="verification">
+      <summary>计算依据、文件摘要与限制</summary>
+      <p id="limits"></p>
+      <p id="isolated"></p>
+      <p>只比较端点关系及钻孔前的正片。示例对用于说明差异，未核查探针可达性。可见差异的数量不等于物理故障数。没有评估阻焊、铣切、电阻、载流能力或实物质量。</p>
+      <div id="hashes"></div>
+      <button id="saveResult">保存完整 JSON 结果</button>
+    </details>
+  </section>
+  <section id="cases" hidden>
+    <div class="heading"><h2>八份制造图，换一份试试</h2><p>同一份设计快照　·　9 个焊盘</p></div>
+    <div id="caseList"></div>
+  </section>
+<!--public-->
+  <p id="private" hidden>这份离线报告含有板图、网名和文件摘要。请按工程权限保管。</p>
+</main>
+<script type="application/json" id="packet"><!--data--></script>
+<script><!--audit-core.js--></script>
+<script><!--audit-draw.js--></script>
+<script><!--audit-view.js--></script>
+</body>
+</html>

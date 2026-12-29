@@ -1,5 +1,11 @@
 # 断点罗盘 ProbeSplit
 
+[![九焊盘挑战。设计和制造图都有十对导通，能看出哪里接错了吗？](docs/pair.jpg)](https://qin-z-x.github.io/ProbeSplit/check.html)
+
+**[点两个焊盘，试试这道题](https://qin-z-x.github.io/ProbeSplit/check.html)**　九个焊盘，三条网，十对导通。两份文件的总数完全相同，A2 却换了一条网。先查 A2–B2，再查 A2–B1，就能看到一对该通未通，另一对意外连通。再试 K05，看环路断了一边时为什么所有端点的读数都没变。
+
+v0.7 增加整板文件核对。把嘉立创 EDA 的设计快照和单独导出的双层制版 ZIP 交给工具，它会列出通断有变化的端点对，并在顶底铜图上框出差异。[三张图看懂这道题](https://qin-z-x.github.io/ProbeSplit/case.html)　·　[八份原生实验与适用范围](plan/audit.md)　·　[带源码的复现包](https://qin-z-x.github.io/ProbeSplit/ProbeSplit-lab.zip)
+
 **四个焊盘，六对全测完，为什么还是分不清主干断线和过孔失联？**
 
 在小批量 PCB 打样和来料复核中，知道某条网不通后，还要决定下一次把两支表笔放在哪。断点罗盘读取嘉立创 EDA 专业版的双层板设计，推荐下一对焊盘。读数已经无法分辨时，它会保留全部可能，计算下一版在哪个位置增加测试点最有价值。
@@ -85,6 +91,16 @@ python -m pip install .
 实际验证平台为 Windows x64，命令行使用 Python 3.13，便携版使用嵌入式 Python 3.14.11。桌面版 `desktop` 命令需要 Tk，便携版使用 Windows 文件选择器。浏览器脚本与 Python 互验还需要 Node.js。原生工程接入需要[嘉立创 EDA 专业版](https://lceda.cn/page/download)，本项目使用 4.1.140。运行快照案例无须启动客户端，无须配置模型密钥。
 
 ## 可直接运行的案例
+
+### 先问一件事，拿到的制版图和设计还一致吗
+
+```sh
+python -m probesplit audit examples/splitlab.json examples/cross/K04 --html K04.html -o K04.json
+```
+
+这条指令应返回 1，表示发现差异。打开新生成的 K04.html，可切换设计图、制造图和差异区。换 K01 返回 0，表示在本次范围内未见差异。无法核对返回 2。Windows 便携版按 **7** 打开互动题，按 **8** 选择自己的设计快照和双层 ZIP。报告含真实网名和铜图，请留在有权限的环境中。
+
+跨网连接与单网诊断分开处理。发现搭桥时先复查版本和铜图，排除外部路径后再考虑下列单开路模型。
 
 以下命令互不依赖。open 表示断，closed 表示通，skip 表示暂不测。每个案例都能输入不同读数或改变限制。
 
