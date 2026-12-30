@@ -10,11 +10,37 @@ from pathlib import Path
 from probesplit.audit_input import VIA
 from probesplit.board import require
 from probesplit.cam_input import MASK_NAMES, NAMES
+from tools.fab_samples import MEMBERS
+from tools.ipc_samples import BASE, VARIANTS
 from tools.native_cross import SETTINGS
 from tools.pack_windows import FILES, ROOT
 
 EXTRA = (
     "plan/audit.md",
+    "tools/ipc_cli.cjs",
+    "tools/check_ipc.cjs",
+    "tools/check_ipc_edges.cjs",
+    "tools/check_ipc_review.cjs",
+    "tools/ipc_samples.py",
+    "tools/ipc_variants.py",
+    "tools/ipc_score.py",
+    "tools/ipc_web.py",
+    "tests/test_ipc.py",
+    "evidence/ipc.json",
+    "examples/ipc/origin.json",
+    "examples/ipc/README.md",
+    *(f"examples/ipc/{tag}.356a" for tag in BASE + VARIANTS),
+    *(f"examples/ipc/{tag}-cam/{file}" for tag in VARIANTS for file in MEMBERS),
+    *(
+        f"examples/ipc/{tag}/{name}"
+        for tag in VARIANTS
+        for name in (
+            tag + ".eprj3",
+            "pcb/PCB1.epcb2",
+            "sch/Schematic1/P1.esch2",
+            "sch/Schematic1/Schematic1.ecfg",
+        )
+    ),
     "plan/motion.md",
     "evidence/motion.json",
     "tools/check_motion.cjs",
@@ -33,6 +59,7 @@ EXTRA = (
     f"examples/fab/Practice/{VIA}",
     "tools/check_fab.cjs",
     "tools/fab_cli.cjs",
+    "tools/read_bounded.cjs",
     "tools/fab_web.py",
     "tools/fab_samples.py",
     "tools/fab_score.py",
@@ -163,7 +190,9 @@ SAMPLES = (
 )
 README = """# 断点罗盘 · 裸板复现包
 
-先打开 docs/blind.html。在 B39 量完旧点六对，再读 A–F 和 F–G。点击判断后，试删一笔，看哪些解释重新成立。这 44 份公开样板只用于文件复算。详见 plan/blind.md。
+先打开 docs/ipc.html。把 B1–A2 换成 B1–C1，看存档网表和待查铜图各自预期。再标记 A2 和 B1，看看是否漏掉差异。复核方法见 plan/ipc.md。
+
+也可打开 docs/blind.html。在 B39 量完旧点六对，再读 A–F 和 F–G。点击判断后，试删一笔，看哪些解释重新成立。这 44 份公开样板只用于文件复算。详见 plan/blind.md。
 已有专业版并想用自己的工程，可用 Windows 菜单 17。先保存、关闭可信的本地目录工程，确认允许在此环境打开。生成的本机页含板图，请保密。详见 plan/bench.md。
 
 打开 docs/contact.html。在电池网上把接触直径从 0.30 换成 0.20 mm，再点「模拟复测」。若换到 J2 底面还是断，能否确认断线？再点「三次都断」和「模拟复测」做对照。详见 plan/contact.md 和 plan/touch.md。
@@ -199,11 +228,13 @@ python -m unittest tests.test_zipopen tests.test_zipopen_page
 python -m unittest tests.test_contact tests.test_contact_page tests.test_touch
 python -m unittest tests.test_bench tests.test_blind
 python -m tools.blind_score
+python -m unittest tests.test_ipc
 ```
 
 K04 检出 3 对应通未通和 3 对意外连通，退出码应为 1。K01 对照样本返回 0。输入不支持或失败返回 2。
 可选 Node.js 用于网页互验，在本目录运行 `python -c "from tools.cross_web import verify;print(verify(True))"`。
 两版各含八份样本。配套板框、过孔分表和完整来源索引在 examples/fab 等目录。复现方法、分组枚举口径和来源在 [实验笔记](plan/audit.md)。
+IPC 页面和独立几何复算需新版 Node.js，可执行 python -m tools.ipc_web。包含原版、换线、改名和分成两对的可编辑样板。
 有新版 Node.js 可执行 `node tools/check_fab.cjs --page`，再用 `python -m tools.fab_web` 交叉核对 18 份导出的 5,196 对端点。
 同层间距可运行 `node tools/check_gap.cjs --page` 与 `python -m tools.gap_score`。105 条模拟直线均为在内存副本上单独加入，未实测。
 八对挑战可运行 `node tools/check_eight.cjs --page` 与 `python -m tools.eight_web`。更换条件时重用同样八对。

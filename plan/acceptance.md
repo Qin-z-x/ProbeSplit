@@ -1,5 +1,7 @@
 # 目标验收表
 
+**A1、A7、A8 追加对照**　[两版各通 10 对](https://qin-z-x.github.io/ProbeSplit/ipc.html#swap)，但两版原理图和 PCB 都通过各自检查。用独立导出的 IPC 网表定位跨版差异，再用[四点分组](https://qin-z-x.github.io/ProbeSplit/ipc.html#fork)检查两组同样简短的复核方案。[方法](ipc.md)和[原始结果](../evidence/ipc.json)分列原厂文件与人工反例。该补充不改变原交件和测试范围。
+
 **加入接触解释后再看 A3 与 A4**　[三笔都断](https://qin-z-x.github.io/ProbeSplit/contact.html#fourth)与[换面仍断](https://qin-z-x.github.io/ProbeSplit/contact.html#touch)对照。前者的第四笔能分开两种解释，后者仍要保留 T04 和 J2 两面都没接触好的可能。续测须核对原文件，复算失败不能改动已有读数。见[验证范围](touch.md)。
 
 **先试一轮**　[从原版六个端点对开始](https://qin-z-x.github.io/ProbeSplit/blind.html#B39.both.AB-AC-AD-BC-BD-CD)。A3、A4、A5 的追加对照采用 44 份嘉立创原生导出。[核对实验](blind.md)后也可以用 [Windows 菜单 17 或 bench](bench.md) 从工程副本直接生成本机落针页。新增实验均为文件复算，保留原立项的验收范围。

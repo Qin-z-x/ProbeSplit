@@ -62,6 +62,7 @@ const FabMap = (() => {
       scale = 1,
       drag = null,
       pins = [],
+      captions = [],
       frame = 0;
     function render() {
       if (!model || !svg.clientWidth || !svg.clientHeight) return;
@@ -69,7 +70,9 @@ const FabMap = (() => {
       const w = svg.clientWidth,
         h = svg.clientHeight,
         small = w < 520;
-      const margin = small ? 12 : 20;
+      const compact = small && model.compactLabels && board.pins.length <= 12;
+      const margin = compact ? 19 : small ? 12 : 20;
+      captions = [];
       const [x, y, u, v] = board.outline;
       const dx = u - x,
         dy = v - y;
@@ -190,7 +193,7 @@ const FabMap = (() => {
         };
         return avoid.some((shape) => FabGeometry.intersects(shape, caption));
       };
-      const font = small ? 12 : 14;
+      const font = compact ? 11 : small ? 12 : 14;
       for (const { i, a, b, r, selected } of labels) {
         const main = selected >= 0;
         if (!main && pins.length > 24) continue;
@@ -198,9 +201,10 @@ const FabMap = (() => {
         if (title.length > 10) title = title.slice(0, 7) + "…";
         const color = main ? (selected === 0 || trace?.closed ? AMBER : SKY) : "#ddf0e3";
         const width =
-          Array.from(title).reduce((s, c) => s + (c.charCodeAt(0) < 128 ? 0.62 : 1), 0) * font + 12;
-        const height = font + 7,
-          radius = r + (main ? 10 : 5),
+          Array.from(title).reduce((s, c) => s + (c.charCodeAt(0) < 128 ? 0.62 : 1), 0) * font +
+          (compact ? 8 : 12);
+        const height = font + (compact ? 5 : 7),
+          radius = r + (compact ? (main ? 7 : 4) : main ? 10 : 5),
           sx = radius + width / 2,
           sy = radius + height / 2;
         let position = null;
@@ -232,6 +236,7 @@ const FabMap = (() => {
         }
         if (!position) continue;
         boundaries.push(position);
+        if (model.pickLabels) captions.push({ i, position });
         const [left, top] = position;
         add(view, "rect", {
           x: left,
@@ -277,6 +282,7 @@ const FabMap = (() => {
       if (!model) {
         center = null;
         pins = [];
+        captions = [];
         svg.replaceChildren();
         return;
       }
@@ -329,6 +335,13 @@ const FabMap = (() => {
       const rect = svg.getBoundingClientRect();
       const a = e.clientX - rect.left,
         b = e.clientY - rect.top;
+      const label = captions.find(
+        ({ position: [x, y, u, v] }) => x <= a && a <= u && y <= b && b <= v,
+      );
+      if (label) {
+        choose(label.i);
+        return;
+      }
       const nearest = pins
         .map((p) => ({ ...p, d: Math.hypot(p.a - a, p.b - b) }))
         .filter((p) => p.d <= Math.max(13, p.r + 4))

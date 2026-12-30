@@ -224,7 +224,7 @@ const FabGeometry = (() => {
       return assigned.get(value);
     });
   }
-  function solve(art) {
+  function solve(art, { includeViaGroups = false } = {}) {
     const objects = [];
     for (const [side, marks] of art.layers.entries())
       for (const m of marks) objects.push({ ...m, id: objects.length, face: side + 1 });
@@ -270,6 +270,15 @@ const FabGeometry = (() => {
       throw new UncertainEnvelope(
         "铜边内缩与外扩 5 µm 时分组不一致，可能存在狭缝或相切。请复查原图。",
       );
+    if (includeViaGroups && fragile) {
+      // IPC identifies vias as well as pins. Agreement on pins alone cannot
+      // rule out a marginal connection to an otherwise isolated barrel.
+      const points = pins.concat(bridges.filter((b) => b.via).map((b) => ({ object: b.top })));
+      const a = group(points, (p) => solid.get(p.object));
+      const b = group(points, (p) => possible.get(p.object));
+      if (a.some((v, i) => v !== b[i]))
+        throw new UncertainEnvelope("过孔与铜区的关系在 ±5 µm 下变化，无法核对 IPC 过孔分组。");
+    }
     return {
       objects,
       pins,

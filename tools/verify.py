@@ -25,6 +25,7 @@ from tools import (
     eight_web,
     fab_web,
     gap_score,
+    ipc_web,
     motion_score,
     netcheck_web,
     omission_score,
@@ -107,7 +108,7 @@ def metrics(bundle):
 
 def verify(require_web=False):
     def stage(i, title):
-        print(f"[{i}/17] {title}", flush=True)
+        print(f"[{i}/18] {title}", flush=True)
 
     require(not sys.flags.optimize, "请关闭 -O 优化再验收")
     stage(1, "单元测试、反例与输入保护")
@@ -214,6 +215,12 @@ def verify(require_web=False):
         web["contact_review"] = touch_score.replay()["summary"]
     else:
         print("部分验收 · 接触复测与记录回放需要 Node.js")
+    stage(18, "对照独立 IPC 网表、飞针表和实际导出铜图，复核最小方案和并列解")
+    ipc = ipc_web.verify(with_node=web is not None)
+    if web is not None:
+        web["ipc"] = ipc
+    else:
+        print("部分验收 · 仅重建 IPC 页，其余文件交叉核对和最小方案互验需要 Node.js")
     return {
         "schema": "probesplit.verification/1",
         "version": __version__,

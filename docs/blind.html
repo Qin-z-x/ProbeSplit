@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#123f38">
   <meta name="referrer" content="no-referrer">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-6E7KmDZq3kxT+5shSfA3shvTRY2oFx5J/ufZVoCFXfw=' 'sha256-C95VD+l8v7Iz+rfJQ/y9CH1eNm3TUah23i6ud0xcDIM=' 'sha256-waJBKiIf/pY7HNdsBqcokmV0ds2CjjoDFkJyQELs5eg='; style-src 'sha256-7VlJ8/vs6Rt2BPuwP0ICCMYbroOvwUR1AjvaGZkE2HI='; img-src data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-P8i1wGKTnnQdG+GcA0XaTtJtykgBV+csEx8VrPRwWVY=' 'sha256-C95VD+l8v7Iz+rfJQ/y9CH1eNm3TUah23i6ud0xcDIM=' 'sha256-waJBKiIf/pY7HNdsBqcokmV0ds2CjjoDFkJyQELs5eg='; style-src 'sha256-7VlJ8/vs6Rt2BPuwP0ICCMYbroOvwUR1AjvaGZkE2HI='; img-src data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
   <title>走线断了，还是过孔断了？｜断点罗盘 · 裸板盲测</title>
   <meta property="og:title" content="六对都量完了。第七笔，量哪儿？">
   <meta property="og:description" content="打开一道双层裸板盲测。亲自选两个点，再揭晓两张等比例制版图。">
@@ -2744,7 +2744,7 @@ const FabGeometry = (() => {
       return assigned.get(value);
     });
   }
-  function solve(art) {
+  function solve(art, { includeViaGroups = false } = {}) {
     const objects = [];
     for (const [side, marks] of art.layers.entries())
       for (const m of marks) objects.push({ ...m, id: objects.length, face: side + 1 });
@@ -2790,6 +2790,15 @@ const FabGeometry = (() => {
       throw new UncertainEnvelope(
         "铜边内缩与外扩 5 µm 时分组不一致，可能存在狭缝或相切。请复查原图。",
       );
+    if (includeViaGroups && fragile) {
+      // IPC identifies vias as well as pins. Agreement on pins alone cannot
+      // rule out a marginal connection to an otherwise isolated barrel.
+      const points = pins.concat(bridges.filter((b) => b.via).map((b) => ({ object: b.top })));
+      const a = group(points, (p) => solid.get(p.object));
+      const b = group(points, (p) => possible.get(p.object));
+      if (a.some((v, i) => v !== b[i]))
+        throw new UncertainEnvelope("过孔与铜区的关系在 ±5 µm 下变化，无法核对 IPC 过孔分组。");
+    }
     return {
       objects,
       pins,

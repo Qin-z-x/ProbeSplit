@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#0a282e">
   <meta name="referrer" content="no-referrer">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Wb8T3lVQYq2+cKz+lS0mTsDV/cLtLNn+PFg9Yxl0xvM=' 'sha256-2L40Ha08zr/Fo57MfvLqLz2+VayraOEo1g/VBx1fIJw=' 'sha256-6itS9C5n56x4qpdkMinoUZJvpz+dhIhWCrhkDLjqa3s=' 'sha256-M4O6Ea39tR8d2So8uYpi3FwiptaCPyJ87vhSqdiRWyg=' 'sha256-jXm1WWDTmc7KPfcd90VlrdIV2PVTAcewNoyRI+YRbfE='; worker-src blob:; style-src 'sha256-SkQasji20CBWScgrSeHvE6Ze2T8pQ6gRuFyDGD8SZrg='; img-src data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-vyHUiN5xW+l6I9S5t1o/EhDebClrQTSJaMMwOAmtLxw=' 'sha256-2L40Ha08zr/Fo57MfvLqLz2+VayraOEo1g/VBx1fIJw=' 'sha256-50HSuBqaKY/z7s/QIvMJktfR1SyfuL20hZWqusGU1js=' 'sha256-M4O6Ea39tR8d2So8uYpi3FwiptaCPyJ87vhSqdiRWyg=' 'sha256-jXm1WWDTmc7KPfcd90VlrdIV2PVTAcewNoyRI+YRbfE='; worker-src blob:; style-src 'sha256-SkQasji20CBWScgrSeHvE6Ze2T8pQ6gRuFyDGD8SZrg='; img-src data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
   <title>两笔都通，能判好板吗？落针余量 · 断点罗盘</title>
   <meta name="description" content="导入嘉立创 EDA 专业版双层制版 ZIP，逐面核对焊盘、阻焊开窗和孔边。按通断记录建议下一笔，核对接触问题与断线能否分开。支持在本机保存记录和逐笔复算续测。">
   <style>* {
@@ -1227,7 +1227,7 @@ dialog::backdrop {
   </section>
 </main>
 <footer><div class="wrap">
-  <span>断点罗盘 v0.16.0　·　AI 辅助开发与验证</span>
+  <span>断点罗盘 v0.17.0　·　AI 辅助开发与验证</span>
   <a href="https://github.com/Qin-z-x/ProbeSplit/blob/main/plan/contact.md" target="_blank" rel="noopener noreferrer">复算方法</a>
   <a id="feedback" href="https://github.com/Qin-z-x/ProbeSplit/issues/new?template=contact.md" target="_blank" rel="noopener noreferrer">只反馈公开样板</a>
   <a href="https://oshwhub.com/activities/ai-hardware-tool-ecosystem" target="_blank" rel="noopener noreferrer">#嘉立创EDA AI生态热身赛</a>
@@ -2487,7 +2487,7 @@ const FabGeometry = (() => {
       return assigned.get(value);
     });
   }
-  function solve(art) {
+  function solve(art, { includeViaGroups = false } = {}) {
     const objects = [];
     for (const [side, marks] of art.layers.entries())
       for (const m of marks) objects.push({ ...m, id: objects.length, face: side + 1 });
@@ -2533,6 +2533,15 @@ const FabGeometry = (() => {
       throw new UncertainEnvelope(
         "铜边内缩与外扩 5 µm 时分组不一致，可能存在狭缝或相切。请复查原图。",
       );
+    if (includeViaGroups && fragile) {
+      // IPC identifies vias as well as pins. Agreement on pins alone cannot
+      // rule out a marginal connection to an otherwise isolated barrel.
+      const points = pins.concat(bridges.filter((b) => b.via).map((b) => ({ object: b.top })));
+      const a = group(points, (p) => solid.get(p.object));
+      const b = group(points, (p) => possible.get(p.object));
+      if (a.some((v, i) => v !== b[i]))
+        throw new UncertainEnvelope("过孔与铜区的关系在 ±5 µm 下变化，无法核对 IPC 过孔分组。");
+    }
     return {
       objects,
       pins,
@@ -4177,6 +4186,7 @@ const FabMap = (() => {
       scale = 1,
       drag = null,
       pins = [],
+      captions = [],
       frame = 0;
     function render() {
       if (!model || !svg.clientWidth || !svg.clientHeight) return;
@@ -4184,7 +4194,9 @@ const FabMap = (() => {
       const w = svg.clientWidth,
         h = svg.clientHeight,
         small = w < 520;
-      const margin = small ? 12 : 20;
+      const compact = small && model.compactLabels && board.pins.length <= 12;
+      const margin = compact ? 19 : small ? 12 : 20;
+      captions = [];
       const [x, y, u, v] = board.outline;
       const dx = u - x,
         dy = v - y;
@@ -4305,7 +4317,7 @@ const FabMap = (() => {
         };
         return avoid.some((shape) => FabGeometry.intersects(shape, caption));
       };
-      const font = small ? 12 : 14;
+      const font = compact ? 11 : small ? 12 : 14;
       for (const { i, a, b, r, selected } of labels) {
         const main = selected >= 0;
         if (!main && pins.length > 24) continue;
@@ -4313,9 +4325,10 @@ const FabMap = (() => {
         if (title.length > 10) title = title.slice(0, 7) + "…";
         const color = main ? (selected === 0 || trace?.closed ? AMBER : SKY) : "#ddf0e3";
         const width =
-          Array.from(title).reduce((s, c) => s + (c.charCodeAt(0) < 128 ? 0.62 : 1), 0) * font + 12;
-        const height = font + 7,
-          radius = r + (main ? 10 : 5),
+          Array.from(title).reduce((s, c) => s + (c.charCodeAt(0) < 128 ? 0.62 : 1), 0) * font +
+          (compact ? 8 : 12);
+        const height = font + (compact ? 5 : 7),
+          radius = r + (compact ? (main ? 7 : 4) : main ? 10 : 5),
           sx = radius + width / 2,
           sy = radius + height / 2;
         let position = null;
@@ -4347,6 +4360,7 @@ const FabMap = (() => {
         }
         if (!position) continue;
         boundaries.push(position);
+        if (model.pickLabels) captions.push({ i, position });
         const [left, top] = position;
         add(view, "rect", {
           x: left,
@@ -4392,6 +4406,7 @@ const FabMap = (() => {
       if (!model) {
         center = null;
         pins = [];
+        captions = [];
         svg.replaceChildren();
         return;
       }
@@ -4444,6 +4459,13 @@ const FabMap = (() => {
       const rect = svg.getBoundingClientRect();
       const a = e.clientX - rect.left,
         b = e.clientY - rect.top;
+      const label = captions.find(
+        ({ position: [x, y, u, v] }) => x <= a && a <= u && y <= b && b <= v,
+      );
+      if (label) {
+        choose(label.i);
+        return;
+      }
       const nearest = pins
         .map((p) => ({ ...p, d: Math.hypot(p.a - a, p.b - b) }))
         .filter((p) => p.d <= Math.max(13, p.r + 4))

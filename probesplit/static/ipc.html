@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f6f6f0">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src <!--scripts-->; worker-src blob:; style-src <!--styles-->; img-src data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>两版各通 10 对，哪一对能认版？ · 断点罗盘 ProbeSplit</title>
+<meta name="description" content="本地比对嘉立创 EDA 专业版 IPC-D-356A 与双层制版 ZIP。点两颗焊盘看设计、飞针表和实际导出铜图各自的预测，再找出最少需要复核的端点。">
+<style><!--css--></style>
+</head>
+<body>
+<header><div class="shell mast">
+<a class="brand" href="https://qin-z-x.github.io/ProbeSplit/" target="_blank" rel="noreferrer noopener">
+<svg width="38" height="38" viewBox="0 0 44 44" aria-hidden="true">
+<rect width="44" height="44" rx="10" fill="#0a3736"/>
+<g stroke="#93f1c9" stroke-width="3.3" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<path d="M10 26l8-8h5m-3 8 8-8h6"/><circle cx="10" cy="26" r="2.5"/><circle cx="34" cy="18" r="2.5"/>
+</g></svg>
+<strong>断点罗盘<small>PROBESPLIT</small></strong></a>
+<span class="product">出图核对</span>
+<div class="grow"></div>
+<span class="private">本机计算 · 不上传</span>
+<button id="mine" class="dark" aria-expanded="false" aria-controls="files">核对自己的文件</button>
+</div></header>
+<main class="shell">
+<noscript>本页需要 JavaScript 和 Web Worker。可下载单页文件，用新版浏览器离线打开。</noscript>
+<section id="files" hidden aria-labelledby="privateTitle">
+<div class="row"><h1 id="privateTitle">这份制版图符合存档设计吗？</h1><button id="leave">回到样板</button></div>
+<p>从已经确认的设计导出 IPC-D-356A。用另一天收到的制版包与它比。若两份资料都来自同一份错图，这一步可能发现不了。</p>
+<div class="file-grid">
+<label><b>01　存档网表</b><span>专业版 .356a，最多 1 MiB</span><input id="designFile" type="file" accept=".356a"></label>
+<label><b>02　待查制版包</b><span>双层原厂 ZIP，最多 8 MiB</span><input id="jobFile" type="file" accept=".zip"></label>
+<label><b>03　存档制版包 <small>可选</small></b><span>另查少铜或多铜，最多 8 MiB</span><input id="baseFile" type="file" accept=".zip"></label>
+</div>
+<label class="confirm"><input id="isolate" type="checkbox"><span>我已核实设计里的每个 N/C 都应独立。没有 N/C 时不用选。</span></label>
+<div class="actions"><button id="run" class="dark">在本机核对</button><button id="wipe">清空文件与结果</button><button id="noBase" hidden>移除存档 ZIP</button><button id="limitsButton">导出要求</button></div>
+<p class="muted">只在这个标签页处理。换文件或改变选项就清除上次结果。报告中含坐标和网名，请自行保管。</p>
+</section>
+<div class="intro" id="intro">
+<div class="intro-copy">
+<div class="eyebrow">IPC-D-356A　/　GERBER　<span>双层裸板 · 文件演练</span></div>
+<h1 id="headline">两版各通 10 对，哪一对能认版？</h1>
+<p id="lead">两个版本只对调 B1 和 A2 的去向。直接量这两点，能分清吗？</p>
+</div>
+<label class="picker"><span>换个例子</span><select id="demo" aria-label="选择对照样板">
+<option value="swap">01　拿错版本</option>
+<option value="same">02　换回同版网表</option>
+<option value="names">03　九个网名全改</option>
+<option value="fork">04　四点分成两对</option>
+<option value="copper">05　开路与搭桥 · K04</option>
+<option value="loop">06　少铜仍通 · K05</option>
+<option value="table">07　人工改飞针表 · K03X</option>
+<option value="pulse">08　555 练习板</option>
+<option value="practice">09　十六区练习板</option>
+<option value="original">10　完整原图 · K01</option>
+</select></label>
+</div>
+<div id="message" class="message" role="status" aria-live="polite">正在读取存档网表和制版包…</div>
+<button id="cancel" hidden>停止本次计算</button>
+<div id="output" hidden>
+<section class="workbench" id="probe" aria-label="点选焊盘看三份预测">
+<div class="viewer">
+<div class="rail">
+<div class="seg tabs" role="group" aria-label="选择铜图"><button id="target" aria-pressed="true">待查铜图</button><button id="before" aria-pressed="false">存档铜图</button></div>
+<div class="seg" role="group" aria-label="显示层"><button id="all" aria-pressed="true">两层</button><button id="top" aria-pressed="false">顶面</button><button id="bottom" aria-pressed="false">底面</button></div>
+</div>
+<svg id="pcb" role="img" aria-label="制版铜图，俯视，两面不镜像。可用旁边的选择框选焊盘。"></svg>
+<div class="rail footrail"><span id="onBoard"></span><div class="seg zoom"><button id="minus" aria-label="缩小">−</button><button id="plus" aria-label="放大">＋</button><button id="locate">看近处</button><button id="home">全板</button></div></div>
+</div>
+<div class="readings">
+<div class="row"><span id="pickTitle" class="eyebrow">挑两个焊盘</span><span id="range" class="muted"></span></div>
+<div class="contacts"><select id="p" aria-label="第一个焊盘"></select><span aria-hidden="true">↔</span><select id="q" aria-label="第二个焊盘"></select></div>
+<div class="forecast">
+<div><div><b>存档网表</b><span id="ipcPair"></span></div><strong id="ipcValue"></strong></div>
+<div><div><b>包内飞针表</b><span id="tablePair"></span></div><strong id="flyValue"></strong></div>
+<div><div><b>待查铜图</b><span id="camPair"></span></div><strong id="copperValue"></strong></div>
+</div>
+<p id="pairNote" role="status"></p>
+<div class="actions" id="quick"></div>
+</div></section>
+<div class="under" id="under"><span id="explainMap"></span><button id="share" class="link">复制本题链接</button></div>
+<p id="copyStatus" class="muted" role="status" hidden></p>
+<section id="record" aria-labelledby="verdict">
+<div class="part-title"><span class="part">01</span><h2 id="verdict"></h2></div>
+<div class="summary">
+<div><p id="narrative"></p><p id="caution" class="note" hidden></p></div>
+<div class="summary-table">
+<table>
+<caption class="sr">按左侧资料作预期，计算右侧少通或多通的焊盘对数</caption>
+<thead><tr><th>逐对核对</th><th>少通</th><th>多通</th><th>总差异</th></tr></thead>
+<tbody id="numbers"></tbody>
+</table>
+<small>每行以左边为预期。计数单位为焊盘对。</small>
+</div>
+</div></section>
+<section id="cover" aria-labelledby="coverTitle">
+<div class="part-title"><span class="part">02</span><h2 id="coverTitle">最少标几个点，能盖住所有差异？</h2></div>
+<p id="explainCover"></p>
+<div class="game">
+<div class="mark">
+<div class="row"><b>标出要复核的焊盘</b><button id="resetMarks" class="link">清除标记</button></div>
+<div class="actions" id="markers"></div>
+<div class="meter"><progress id="progress" value="0" max="1"></progress><strong id="score" role="status"></strong></div>
+<p id="remaining" class="muted"></p>
+<div class="actions"><button class="dark" id="solution">看最小方案</button><button id="alternate" hidden>换一组同样少的点</button></div>
+<div id="proof" hidden><p id="fixed"></p><p id="choices"></p><p id="why" class="muted"></p></div>
+</div>
+<div class="diff">
+<div class="row"><b id="listTitle">设计与铜图不同的焊盘对</b><button id="onlyMissing" class="link" aria-pressed="false">只看未覆盖</button></div>
+<p class="muted">点一对回到板图。− 为少通，＋ 为多通，打勾表示已标到其中至少一点。</p>
+<div id="pairs"></div>
+<div class="actions" id="pageNav" hidden><button id="prev">上页</button><span id="pageNumber"></span><button id="next">下页</button></div>
+</div></div>
+<p class="fine">这是缩小核对范围的方法。标记不改文件，也不能证明焊盘损坏。只按焊盘对计算，另查过孔。</p>
+</section>
+<section id="geometry" aria-labelledby="artTitle">
+<div class="part-title"><span class="part" id="artPart">03</span><h2 id="artTitle">再看铜区和过孔</h2></div>
+<div class="geo-grid">
+<div><h3 id="metalTitle"></h3><p id="metalInfo"></p><div class="actions" id="metalSamples"></div></div>
+<div><h3 id="viaTitle"></h3><p id="viaInfo"></p><details id="viaExample"><summary>查看原始行号</summary><div id="viaList"></div></details></div>
+</div></section>
+<section id="records">
+<details id="details"><summary>逐点查原始行号、位置和分组</summary>
+<p id="binding"></p>
+<div class="scroll" tabindex="0" role="region" aria-label="可滚动的端点核对表">
+<table><thead><tr><th>端点</th><th>IPC 行</th><th>设计网名</th><th>飞针网名</th><th>铜区</th><th>面</th><th>飞针 XY / mm</th><th>尺寸备注</th></tr></thead><tbody id="grid"></tbody></table>
+</div>
+<p class="muted">点击端点把它放在第一个选择框。重复脚号按位置区分。表内铜区编号仅在这张板上有效，数字本身不用于跨版对照。</p>
+</details>
+<details id="inputs"><summary>文件来源、摘要与下载</summary>
+<p id="sourceNote"></p><div id="hashes"></div>
+<div class="actions" id="downloads"></div>
+</details>
+<div class="deliver"><span id="downloadNote">报告包含焊盘位置和网名。仅在本机保存。</span><button id="report" class="dark">保存核对报告 · JSON</button></div>
+</section>
+</div>
+<details id="limits"><summary>怎样导出文件？哪些板暂时不能核对？</summary>
+<ol>
+<li>在已核实的嘉立创 EDA 专业版 PCB 中，选「导出 → IPC-D-356A」，独立保存 .356a。用另一次一键导出的 ZIP 作待查件。不要从待查铜图反推设计网表。另有早期制版包时，可选作存档铜图。</li>
+<li>验证范围为专业版 4.1.148 导出的双层、UTF-8、CUST 0、原点起始的矩形板框及本文样例的固定列格式。网名限已支持的 14 位以内 ASCII 标记。程序只从焊盘和过孔记录取设计关系，378、078 只检查记录格式。N/C 必须逐个确认独立。</li>
+<li>制版 ZIP 支持专业版 4.1.140 与 4.1.148 样例所用的双层正片、矩形板框、飞针表、受支持的金属化孔。每轴允许 0.0014 mm 的 IPC 对齐差，最多 512 个焊盘、512 个过孔和 2,048 个铜图元。存在内层、覆铜区、未知图层、坐标错位或分组对铜边 ±5 µm 敏感时停止。</li>
+<li>铜图以顶视坐标表示。钻孔跨面视作按图金属化。未核实阻焊开窗、可接触面积、制造偏差、阻抗或实物通断。几何采样只能证明找到的差异。需要查表笔位置，请用含阻焊层的原厂 ZIP 打开<a href="https://qin-z-x.github.io/ProbeSplit/contact.html" target="_blank" rel="noreferrer noopener">落针页</a>。</li>
+</ol>
+<a href="https://prodocs.lceda.cn/cn/pcb/export-ipcd356a/" target="_blank" rel="noreferrer noopener">官方 IPC 导出说明 ↗</a>
+</details>
+<aside id="practiceLinks"><h2>再试一次</h2>
+<div class="actions"><button data-demo="swap">拿错版本</button><button data-demo="same">换回同版</button><button data-demo="names">只改网名</button><button data-demo="fork">试并列解</button><button data-demo="loop">少铜仍通</button></div>
+<p>有一对和预期不同？欢迎带上公开样板号和那对焊盘，到 <a href="https://github.com/Qin-z-x/ProbeSplit/issues/new?template=ipc.md" target="_blank" rel="noreferrer noopener">GitHub 反馈</a>。请勿附自己的工程、核对报告或联系方式。</p></aside>
+</main>
+<footer><div class="shell"><nav>
+<a href="https://qin-z-x.github.io/ProbeSplit/inspect.html#K04" target="_blank" rel="noreferrer noopener">只有制版 ZIP</a>
+<a href="https://qin-z-x.github.io/ProbeSplit/six.html" target="_blank" rel="noreferrer noopener">43 秒开路挑战</a>
+<a href="https://github.com/Qin-z-x/ProbeSplit/blob/main/plan/ipc.md" target="_blank" rel="noreferrer noopener">算法和复算数据</a>
+<a href="https://github.com/Qin-z-x/ProbeSplit/releases/latest/download/ProbeSplit-ipc.html" target="_blank" rel="noreferrer noopener">下载离线单页</a>
+</nav><p>ProbeSplit <!--version-->　文件复算，未做实物电测。开发和文档使用 AI 辅助。　#嘉立创EDA AI生态热身赛</p></div></footer>
+<script type="application/json" id="samples"><!--samples--></script>
+<script id="logic"><!--logic--></script>
+<script type="text/plain" id="task"><!--worker--></script>
+<script><!--map--></script>
+<script><!--game--></script>
+<script><!--probe--></script>
+<script><!--findings--></script>
+<script><!--view--></script>
+</body>
+</html>

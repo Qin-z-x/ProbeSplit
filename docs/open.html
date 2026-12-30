@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#f7f7f0">
   <meta name="referrer" content="no-referrer">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-RVH9QtGit9lJqP8wuf98GP1K3ICDS93AIXIw+X+aAjk=' 'sha256-rKxs60prAinJeRC/a0tMNqvefdlyEJE2ympaZSZ9T+s=' 'sha256-6itS9C5n56x4qpdkMinoUZJvpz+dhIhWCrhkDLjqa3s=' 'sha256-ByRW/jjE1oMf9YTh1+1l2N2xF2Zpzdy03jNMBcGn4fc=' 'sha256-4aF/kBPNwSgo6kDKTTAkrwyNVDczi7+fLOEYOM1ZkyA='; worker-src blob:; style-src 'sha256-xLOTLL4eobRWq9r7YZ0DEZavyhd0jrLZTNx4gOVW16Y='; img-src data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-183dD2ViiN2p7TO2S2JCH4+ppzRNoLMNsqRKHqiYzoQ=' 'sha256-rKxs60prAinJeRC/a0tMNqvefdlyEJE2ympaZSZ9T+s=' 'sha256-50HSuBqaKY/z7s/QIvMJktfR1SyfuL20hZWqusGU1js=' 'sha256-ByRW/jjE1oMf9YTh1+1l2N2xF2Zpzdy03jNMBcGn4fc=' 'sha256-4aF/kBPNwSgo6kDKTTAkrwyNVDczi7+fLOEYOM1ZkyA='; worker-src blob:; style-src 'sha256-xLOTLL4eobRWq9r7YZ0DEZavyhd0jrLZTNx4gOVW16Y='; img-src data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
   <title>断在哪一段？制版包开路台 · 断点罗盘</title>
   <meta name="description" content="在原版上选两个焊盘。按副本文件逐笔读通断，或手录自己的数据。把最后的候选与实际缺铜对照。自带 555 与分叉样例，下载单页可断网用。">
   <style>.swap {
@@ -1327,7 +1327,7 @@ dialog p {
       <p class="tiny">每网 2–32 个端点、至多 512 个铜图元和 384 个故障位置。每轮最多 200 条记录。对铜边做 ±5 µm 的敏感性检查，分组不稳就停止。该数值仅用于几何复核。</p>
     </section>
     <footer>
-      <span>ProbeSplit 0.16.0 · AI 辅助开发 · 样例未实物电测</span>
+      <span>ProbeSplit 0.17.0 · AI 辅助开发 · 样例未实物电测</span>
       <nav><a href="https://github.com/Qin-z-x/ProbeSplit/blob/main/plan/open.md" target="_blank" rel="noreferrer noopener">计算与复现</a>
         <a href="https://qin-z-x.github.io/ProbeSplit/inspect.html" target="_blank" rel="noreferrer noopener">制版包自查</a>
         <a href="https://qin-z-x.github.io/ProbeSplit/eight.html" target="_blank" rel="noreferrer noopener">只测八对</a>
@@ -2592,7 +2592,7 @@ const FabGeometry = (() => {
       return assigned.get(value);
     });
   }
-  function solve(art) {
+  function solve(art, { includeViaGroups = false } = {}) {
     const objects = [];
     for (const [side, marks] of art.layers.entries())
       for (const m of marks) objects.push({ ...m, id: objects.length, face: side + 1 });
@@ -2638,6 +2638,15 @@ const FabGeometry = (() => {
       throw new UncertainEnvelope(
         "铜边内缩与外扩 5 µm 时分组不一致，可能存在狭缝或相切。请复查原图。",
       );
+    if (includeViaGroups && fragile) {
+      // IPC identifies vias as well as pins. Agreement on pins alone cannot
+      // rule out a marginal connection to an otherwise isolated barrel.
+      const points = pins.concat(bridges.filter((b) => b.via).map((b) => ({ object: b.top })));
+      const a = group(points, (p) => solid.get(p.object));
+      const b = group(points, (p) => possible.get(p.object));
+      if (a.some((v, i) => v !== b[i]))
+        throw new UncertainEnvelope("过孔与铜区的关系在 ±5 µm 下变化，无法核对 IPC 过孔分组。");
+    }
     return {
       objects,
       pins,
@@ -3894,6 +3903,7 @@ const FabMap = (() => {
       scale = 1,
       drag = null,
       pins = [],
+      captions = [],
       frame = 0;
     function render() {
       if (!model || !svg.clientWidth || !svg.clientHeight) return;
@@ -3901,7 +3911,9 @@ const FabMap = (() => {
       const w = svg.clientWidth,
         h = svg.clientHeight,
         small = w < 520;
-      const margin = small ? 12 : 20;
+      const compact = small && model.compactLabels && board.pins.length <= 12;
+      const margin = compact ? 19 : small ? 12 : 20;
+      captions = [];
       const [x, y, u, v] = board.outline;
       const dx = u - x,
         dy = v - y;
@@ -4022,7 +4034,7 @@ const FabMap = (() => {
         };
         return avoid.some((shape) => FabGeometry.intersects(shape, caption));
       };
-      const font = small ? 12 : 14;
+      const font = compact ? 11 : small ? 12 : 14;
       for (const { i, a, b, r, selected } of labels) {
         const main = selected >= 0;
         if (!main && pins.length > 24) continue;
@@ -4030,9 +4042,10 @@ const FabMap = (() => {
         if (title.length > 10) title = title.slice(0, 7) + "…";
         const color = main ? (selected === 0 || trace?.closed ? AMBER : SKY) : "#ddf0e3";
         const width =
-          Array.from(title).reduce((s, c) => s + (c.charCodeAt(0) < 128 ? 0.62 : 1), 0) * font + 12;
-        const height = font + 7,
-          radius = r + (main ? 10 : 5),
+          Array.from(title).reduce((s, c) => s + (c.charCodeAt(0) < 128 ? 0.62 : 1), 0) * font +
+          (compact ? 8 : 12);
+        const height = font + (compact ? 5 : 7),
+          radius = r + (compact ? (main ? 7 : 4) : main ? 10 : 5),
           sx = radius + width / 2,
           sy = radius + height / 2;
         let position = null;
@@ -4064,6 +4077,7 @@ const FabMap = (() => {
         }
         if (!position) continue;
         boundaries.push(position);
+        if (model.pickLabels) captions.push({ i, position });
         const [left, top] = position;
         add(view, "rect", {
           x: left,
@@ -4109,6 +4123,7 @@ const FabMap = (() => {
       if (!model) {
         center = null;
         pins = [];
+        captions = [];
         svg.replaceChildren();
         return;
       }
@@ -4161,6 +4176,13 @@ const FabMap = (() => {
       const rect = svg.getBoundingClientRect();
       const a = e.clientX - rect.left,
         b = e.clientY - rect.top;
+      const label = captions.find(
+        ({ position: [x, y, u, v] }) => x <= a && a <= u && y <= b && b <= v,
+      );
+      if (label) {
+        choose(label.i);
+        return;
+      }
       const nearest = pins
         .map((p) => ({ ...p, d: Math.hypot(p.a - a, p.b - b) }))
         .filter((p) => p.d <= Math.max(13, p.r + 4))

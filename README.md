@@ -2,7 +2,7 @@
 
 给打样、来料复核和教学用的双层裸板开路诊断工具。读嘉立创 EDA 专业版工程或制版文件，标出表笔能落在哪里，按现有读数建议下一对焊盘。若所有可测点都分不开两处故障，保留这两种解释，再算改版时值得加哪个测试点。
 
-**[从空表试一题](https://qin-z-x.github.io/ProbeSplit/blind.html#B39)　·　[用自己的制版 ZIP](https://qin-z-x.github.io/ProbeSplit/contact.html#bat)　·　[项目演示 2:27](https://qin-z-x.github.io/ProbeSplit/video.html)　·　[离线下载](https://github.com/Qin-z-x/ProbeSplit/releases)　·　[验收表](plan/acceptance.md)**
+**[两版各通 10 对，哪一对能认版？](https://qin-z-x.github.io/ProbeSplit/ipc.html#swap)　·　[从空表试一题](https://qin-z-x.github.io/ProbeSplit/blind.html#B39)　·　[用自己的制版 ZIP](https://qin-z-x.github.io/ProbeSplit/contact.html#bat)　·　[项目演示 2:27](https://qin-z-x.github.io/ProbeSplit/video.html)　·　[离线下载](https://github.com/Qin-z-x/ProbeSplit/releases)　·　[验收表](plan/acceptance.md)**
 
 [![六对都量完了，第七笔量哪儿？A–B 和 C–D 通，其余四对断。点图重读 B39，选下一对。](docs/blind-plate.png)](https://qin-z-x.github.io/ProbeSplit/blind.html#B39.both.AB-AC-AD-BC-BD-CD)
 
@@ -19,6 +19,14 @@ B39 上量 A–C 得到断，F–G 也断，只有右段符合这两笔。删掉
 
 </details>
 
+## 制版包自己能对上，为什么还要存一份网表？
+
+[在样板上点 B1–A2](https://qin-z-x.github.io/ProbeSplit/ipc.html#swap)。两版都断。换成 B1–C1，设计要通，飞针表和铜图却都说断。新旧版本各自的原理图、PCB 都通过检查，用错版才会看到这一对差异。
+
+在「最少标几个点」里试 A2 和 B1。它们能覆盖全部十对差异。[把四点分为两对](https://qin-z-x.github.io/ProbeSplit/ipc.html#fork)再试一次，就会出现两组并列答案。拿自己的板试时，保留确认过的设计导出的 `.356a`，再选待查制版 ZIP。另有存档 ZIP 时可以查[少铜仍通](https://qin-z-x.github.io/ProbeSplit/ipc.html#loop)。
+
+[下载离线核对页](https://github.com/Qin-z-x/ProbeSplit/releases/latest/download/ProbeSplit-ipc.html)　·　[五组对照命令和预期结果](plan/ipc.md)　·　[下载源码及样例](https://github.com/Qin-z-x/ProbeSplit)　·　[复查原始数据](evidence/ipc.json)
+
 ## 手上有一块板，从哪里开始
 
 **三次都碰 A1，三次都断。** [试量第四笔](https://qin-z-x.github.io/ProbeSplit/contact.html#fourth)。前面三次都用了 A1。再量 A1 和 X1，看看能否排除 A1 没接触好。[换到 J2 底面](https://qin-z-x.github.io/ProbeSplit/contact.html#touch)则是另一种结果。若还是断，两种解释就算量遍这张网的 13 种板面组合也分不开。[复测方法及续测记录](plan/touch.md)
@@ -26,6 +34,7 @@ B39 上量 A–C 得到断，F–G 也断，只有右段符合这两笔。删掉
 | 有什么 | 从哪儿开始 | 能检查什么 |
 |---|---|---|
 | 只有浏览器 | [交互诊断台](https://qin-z-x.github.io/ProbeSplit/) 或 [下载盲测单页](https://github.com/Qin-z-x/ProbeSplit/releases/latest/download/ProbeSplit-blind.html) | 用公开样板试通断、矛盾复测与测试点改版 |
+| 存档 IPC-D-356A 和制版 ZIP | [出图核对](https://qin-z-x.github.io/ProbeSplit/ipc.html) 或 Windows 菜单 19 | 看各焊盘对的三份预测、最小复核方案和并列解。可再选存档 ZIP 对比铜图 |
 | 一份双层制版 ZIP | [先查端点和铜图](https://qin-z-x.github.io/ProbeSplit/inspect.html#K04)，再看[哪里能落针](https://qin-z-x.github.io/ProbeSplit/contact.html#bat) | 在浏览器本地核对铜区、阻焊、孔边与可测位置 |
 | 已核实的完好版和一份待查副本 | [制版包开路台](https://qin-z-x.github.io/ProbeSplit/open.html) | 用实际制版图逐笔复算，比较不同选点的得失 |
 | 已保存的本地 `.eprj3` 工程 | [Windows 菜单 17 或 bench 命令](plan/bench.md) | 在副本上核对设计和制版图，生成只留在本机的落针页 |

@@ -1,27 +1,11 @@
 /* Optional Node.js entry for the same read-only ZIP check as the browser.
    The Python audit command is a separate comparator with its own design input. */
 "use strict";
-const fs = require("node:fs");
+const { regular } = require("./read_bounded.cjs");
 const Z = require("../probesplit/static/fab-zip.js");
 const C = require("../probesplit/static/fab-compare.js");
 function read(file) {
-  const stat = fs.lstatSync(file);
-  if (!stat.isFile() || stat.size > Z.MAX_BYTES || !/\.zip$/i.test(file))
-    throw Error("请选择小于等于 8 MiB 的本机普通 ZIP。");
-  const fd = fs.openSync(file, "r");
-  try {
-    const buf = Buffer.alloc(stat.size + 1);
-    let used = 0;
-    while (used < buf.length) {
-      const n = fs.readSync(fd, buf, used, buf.length - used, null);
-      if (!n) break;
-      used += n;
-    }
-    if (used !== stat.size) throw Error("读取期间 ZIP 大小发生变化。");
-    return buf.subarray(0, used);
-  } finally {
-    fs.closeSync(fd);
-  }
+  return regular(file, Z.MAX_BYTES, /\.zip$/i, "请选择小于等于 8 MiB 的本机普通 ZIP。");
 }
 function options(args) {
   const out = {};

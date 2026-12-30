@@ -108,6 +108,7 @@ def render(bundle: Bundle) -> str:
         '<a class="cross-link" href="blind.html" target="_blank" rel="noreferrer">裸板盲测 ↗</a>'
         '<a class="cross-link" href="open.html" target="_blank" rel="noreferrer">用 ZIP 查开路 ↗</a>'
         '<a class="cross-link" href="contact.html" target="_blank" rel="noreferrer">落针余量 ↗</a>'
+        '<a class="cross-link" href="ipc.html" target="_blank" rel="noreferrer">网表认版 ↗</a>'
         '<a class="cross-link" href="inspect.html" target="_blank" rel="noreferrer">查制版 ZIP ↗</a>'
         '<a class="cross-link" href="eight.html" target="_blank" rel="noreferrer">八对挑战 ↗</a>'
         '<a class="cross-link" href="check.html" target="_blank" rel="noreferrer">九焊盘挑战 ↗</a>'

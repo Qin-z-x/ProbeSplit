@@ -198,6 +198,96 @@
         "Gerber_BottomLayer.GBL": "7bb923d17e232f8891d795a2ee1be0d7c07c35cbaf9dd95ad205da5e46c621c8",
         "Gerber_TopLayer.GTL": "db2e5ee5146de8c2468011b888dc07a868b12a3b6f6ad37d7c5294a78443a977"
       }
+    },
+    "SplitLabFork": {
+      "project_sha256": "680937677f73fd8f43bf7eb35b1b632b17f36b3b2fc9f81d823cfe8b91a1944d",
+      "client": "4.1.148.7025a4ca",
+      "ipc_sha256": "d419acf13e89c956aaf3fd1687a3394ee732f20ad59ed2cb1f1455722f0e6517",
+      "unconnected": 0,
+      "schDrc": 0,
+      "drc": 0,
+      "schematic_pins": [
+        {
+          "ref": "A1",
+          "pin": "1",
+          "net": "STAR"
+        },
+        {
+          "ref": "A2",
+          "pin": "1",
+          "net": "WEST"
+        },
+        {
+          "ref": "A3",
+          "pin": "1",
+          "net": "LOOP"
+        },
+        {
+          "ref": "B1",
+          "pin": "1",
+          "net": "STAR"
+        },
+        {
+          "ref": "B2",
+          "pin": "1",
+          "net": "WEST"
+        },
+        {
+          "ref": "B3",
+          "pin": "1",
+          "net": "LOOP"
+        },
+        {
+          "ref": "C1",
+          "pin": "1",
+          "net": "STAR"
+        },
+        {
+          "ref": "C2",
+          "pin": "1",
+          "net": "EAST"
+        },
+        {
+          "ref": "D2",
+          "pin": "1",
+          "net": "EAST"
+        }
+      ],
+      "format": {
+        "epcb2": {
+          "error": 0,
+          "warning": 0,
+          "info": 1,
+          "byCode": {
+            "REF_UNVERIFIABLE": 1
+          }
+        },
+        "esch2": {
+          "error": 0,
+          "warning": 0,
+          "info": 1,
+          "byCode": {
+            "REF_UNVERIFIABLE": 1
+          }
+        },
+        "ecfg": {
+          "error": 0,
+          "warning": 0,
+          "info": 1,
+          "byCode": {
+            "REF_UNVERIFIABLE": 1
+          }
+        }
+      },
+      "native_zip_sha256": "9bbb2801b0c1e202c4b6ecf808ec1d5c49bb56c5b332076435ea5e11eef42dde",
+      "members": {
+        "Drill_PTH_Through.DRL": "dd5bc5fbd86c822bb40152c88a9a93bc18a9efab2862d8182365652ff3efb55e",
+        "Drill_PTH_Through_Via.DRL": "0da00fbe9bd777c3c1f2a3d3be25163c6ca7a9872cd0aa0ae81fa49eb35b332b",
+        "FlyingProbeTesting.json": "6be8f7bbdce2721d0aa932eb886bfd55df1d1b5bb05ee6bd90e19e51f03e759c",
+        "Gerber_BoardOutlineLayer.GKO": "8cfa4dc68ba51c55015afdfd56534329a6267aacfe98bb045ef0a8981222f75f",
+        "Gerber_BottomLayer.GBL": "6d3e6b4681e290ce991ac0e41a7ba2a5840391f4bd86c32242c54a59dc47a881",
+        "Gerber_TopLayer.GTL": "98a5f714c084541257d7bb250472e84d934f530af712cc8447e039c4fd65a965"
+      }
     }
   }
 }

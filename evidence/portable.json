@@ -1,11 +1,11 @@
 {
   "schema": "probesplit.verification/1",
-  "version": "0.16.0",
+  "version": "0.17.0",
   "method": "saved inputs and simulation",
   "physical_test": false,
   "eda_reopened": false,
-  "unit_tests": 320,
-  "html_sha256_lf": "45481a71e2e01cbfb4a1c40e93a013ed466bb0f04d2bb528a648d48de43a0ffd",
+  "unit_tests": 336,
+  "html_sha256_lf": "0cc2ec7cec5f07e92877a410b17d6655c94210ed3cf6f26c744acbba8c01cbf9",
   "manufacturing_bits": 29802,
   "recorded_native_omissions": [
     {
@@ -613,6 +613,39 @@
       "unique_persistent_tie": 886,
       "unique_separable": 15,
       "unique_with_contact": 901
+    },
+    "ipc": {
+      "page": {
+        "jobs": 9,
+        "inputs": 6,
+        "comparisons": 10,
+        "pairs": 4908,
+        "via_pairs": 1699,
+        "refused": 86
+      },
+      "comparison": {
+        "native": {
+          "comparisons": 78,
+          "pad_pairs": 7356,
+          "via_pairs": 2311,
+          "ties": 9,
+          "artwork_spots": 32
+        },
+        "synthetic_flying_table": {
+          "comparisons": 4,
+          "pad_pairs": 144,
+          "via_pairs": 36,
+          "ties": 0,
+          "artwork_spots": 1
+        },
+        "review": {
+          "exhaustive_boards": 44168,
+          "equal_optima": 26974,
+          "seeded_boards": 288,
+          "max_pads": 512
+        },
+        "rejections": 86
+      }
     }
   },
   "summary": {

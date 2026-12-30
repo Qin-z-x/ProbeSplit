@@ -37,6 +37,8 @@ python -m tools.verify --require-web --out out/verification.json
 
 第 17 步在装有 Node.js 时核对[接触复测与记录续测](touch.md)。从 18 份文件中核对拒绝和同版样本后，保留 5 个不同样板。对 50 个网络的 1,000 套流程建独立真值表，比较每个复测分支与同表关系，并检查全部 4,598 个状态的记录重放。结果见 `web.contact_review`。跳过和跨直径补测另作测试，未列入上述路径计数。
 
+第 18 步重建[独立网表页](ipc.md)，核对 6 份 IPC、21 份原厂制版资料及 1 份人工改表对照。装有 Node.js 时另做 82 组配对、孔环几何复算与最小复核方案穷举，记录在 `web.ipc`。同一设计会配多份制造资料。
+
 ## 统计口径
 
 全板对照新增一步，见[九焊盘实验](audit.md)。输出中的 cross_checks 记录原生样本与抽象分组枚举，web.cross 逐对核验网页与文件。端点对、数学划分、模型中的步骤使用各自的分母，不合并统计。第 7 步也会逐文件核对发行的九焊盘复现包。改动源码后可运行 `python -m tools.pack_lab out.zip` 制作新的复现包，核对差异后再更新 docs/ProbeSplit-lab.zip。

@@ -1,0 +1,35 @@
+C  Project Name:SplitLabFork
+C  Board Name:
+C  PCB Name:PCB1
+C  Date:2026/12/30
+C  Time:12:18:53
+C  --------------- Layer Stackup --------------------
+C  TOP
+C  BOTTOM
+C  ------------- Replace The Group ------------------
+C  --------------------------------------------------
+P  JOB 
+P  CODE  UTF-8
+P  UNITS  CUST 0
+P  TITLE  
+P  NUM   1.0
+P  REV   A
+P  VER   IPC-D-356A
+327STAR             A1    -1         PA01X 001800Y 009000X0560Y         S2
+327STAR             B1    -1         PA01X 009400Y 009000X0560Y         S2
+327STAR             C1    -1         PA01X 005600Y 011500X0560Y         S2
+327WEST             A2    -1         PA01X 013300Y 010500X0560Y         S2
+327WEST             B2    -1         PA01X 013300Y 002500X0560Y         S2
+327EAST             C2    -1         PA02X 021300Y 010500X0560Y         S1
+327EAST             D2    -1         PA02X 021300Y 002500X0560Y         S1
+327LOOP             A3    -1         PA01X 001800Y 003800X0560Y         S2
+327LOOP             B3    -1         PA01X 009400Y 003800X0560Y         S2
+317EAST             VIA   -     D0120PA00X 021300Y 006500X0260Y         S3
+378STAR           L01 X120 X1800Y9000 X5600  Y11500
+378STAR           L01 X120 X5600Y9000 X9400
+378WEST           L01 X120 X13300Y10500 Y6500  Y2500
+378EAST           L02 X120 X21300Y10500 Y6500  Y2500
+378LOOP           L01 X120 X1800Y3800 X3700Y5700  X7500  X9400Y3800  
+078 X7500Y1900  X3700  X1800Y3800
+389BOARD_EDGE         X40Y40 X0Y0 X24000  Y13000  X0  Y0
+999

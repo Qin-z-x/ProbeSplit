@@ -208,6 +208,17 @@ if loader.errors or not discovered.countTestCases():
         self.assertTrue((dest / "index.html").is_file())
         self.assertFalse((dest / "gerber.zip").exists())
 
+    def test_ipc_shortcut_never_opens_a_project(self):
+        with (
+            patch("builtins.input", side_effect=["19", "0"]),
+            patch.object(os, "startfile", create=True) as opened,
+            patch.object(start, "local_cli") as native,
+            redirect_stdout(io.StringIO()),
+        ):
+            start.menu()
+        opened.assert_called_once_with(start.ROOT / "docs" / "ipc.html")
+        native.assert_not_called()
+
     def test_native_cancel_never_opens_the_engineering_file(self):
         with (
             patch.object(start, "LOCAL", self.root),

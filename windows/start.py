@@ -440,14 +440,15 @@ def menu():
   13  浏览器本机自查制版 ZIP     14   只测八对，换掉最近的一对？
   15  直接用制版 ZIP 查开路      16   落针余量 · 焊盘、阻焊与孔边
   17  从原生工程生成本机落针页    18   四种断法，六笔读数都一样
+  19  核对 IPC 网表与制版 ZIP
   0   退出
 """)
     while True:
-        action = input("  请选择 0–18，回车默认 1   ").strip() or "1"
+        action = input("  请选择 0–19，回车默认 1   ").strip() or "1"
         if action == "0":
             return
         try:
-            if action in ("5", "6", "7", "9", "11", "13", "14", "15", "16", "18"):
+            if action in ("5", "6", "7", "9", "11", "13", "14", "15", "16", "18", "19"):
                 leaf = {
                     "5": "index.html",
                     "6": "practice.html",
@@ -459,6 +460,7 @@ def menu():
                     "15": "open.html",
                     "16": "contact.html",
                     "18": "blind.html",
+                    "19": "ipc.html",
                 }[action]
                 os.startfile(ROOT / "docs" / leaf)
                 continue
@@ -488,7 +490,7 @@ def menu():
                     }[action]
                     source = ROOT / "examples" / leaf
                 else:
-                    print("  请输入数字 0 到 18")
+                    print("  请输入数字 0 到 19")
                     continue
                 if source is None:
                     continue
