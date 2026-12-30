@@ -8,7 +8,7 @@
 
 点图就从第七笔开始。左段、中段、右段和过孔，四种情况都能解释这六笔。试试 A–F。读到通以后，剩下的两种情况你会怎么分？
 
-[允许跨面](https://qin-z-x.github.io/ProbeSplit/blind.html#B39.both.AC-FG)　·　[改成只能碰顶面](https://qin-z-x.github.io/ProbeSplit/blind.html#B39.top.FG)　·　[故意记反一笔](https://qin-z-x.github.io/ProbeSplit/blind.html#repeat)　·　[查看 44 份原生对照](plan/blind.md)
+[看 43 秒铜图回放，试把八笔删到两笔](https://qin-z-x.github.io/ProbeSplit/six.html)　·　[允许跨面](https://qin-z-x.github.io/ProbeSplit/blind.html#B39.both.AC-FG)　·　[改成只能碰顶面](https://qin-z-x.github.io/ProbeSplit/blind.html#B39.top.FG)　·　[故意记反一笔](https://qin-z-x.github.io/ProbeSplit/blind.html#repeat)　·　[查看 44 份原生对照](plan/blind.md)
 
 <details>
 <summary>做完再看，哪两笔能解释这次结果？</summary>

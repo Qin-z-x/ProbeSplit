@@ -1,0 +1,971 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#062928" />
+    <meta name="referrer" content="no-referrer" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; connect-src 'none'; form-action 'none'; media-src 'self' file:; img-src 'self' file:; style-src 'sha256-Y/2CELUw/HxJaWhHDiAwjXT/uvddlh3eyne/ELtUx8U='; script-src 'sha256-FugyYfdW0Iyv2W3Cnn499O19G1gYwoaU3g5LBLZcEWo='" />
+    <meta
+      name="description"
+      content="A 到 B 通，C 到 D 也通。跨面四对全断。看 43 秒铜图回放，再从八笔记录中挑两笔，看看还剩哪几种解释。"
+    />
+    <meta property="og:title" content="八笔删到两笔，还能锁定断点吗？｜断点罗盘" />
+    <meta
+      property="og:description"
+      content="四个焊盘量了六对，还剩四种可能。把表笔挪两次，试试哪一笔都不能删。"
+    />
+    <meta property="og:image" content="https://qin-z-x.github.io/ProbeSplit/blind-plate.png" />
+    <meta
+      property="og:image:alt"
+      content="B39 的四个焊盘和三个补充测点。黄色为顶面，蓝色为底面。"
+    />
+    <title>八笔删到两笔 | 断点罗盘 ProbeSplit</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      :root {
+        --ink: #0b332f;
+        --paper: #f7f7ee;
+        --white: #fffffa;
+        --shade: #42635d;
+        --brand: #062928;
+        --leaf: #cff38b;
+        --hot: #a03a18;
+        --rule: #c5d4c9;
+        --line: #42685e;
+        --link: #075f53;
+      }
+      body {
+        margin: 0;
+        background: var(--paper);
+        color: var(--ink);
+        font:
+          16px/1.6 system-ui,
+          -apple-system,
+          "PingFang SC",
+          "Microsoft Yahei",
+          sans-serif;
+      }
+      h1,
+      h2,
+      p,
+      figure,
+      ol {
+        margin: 0;
+      }
+      button,
+      input,
+      a {
+        font: inherit;
+      }
+      a {
+        color: var(--link);
+        text-underline-offset: 0.23em;
+        text-decoration-thickness: 1px;
+      }
+      a:hover {
+        text-decoration-thickness: 2px;
+      }
+      :focus-visible {
+        outline: 3px solid #c3541d;
+        outline-offset: 4px;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      button,
+      summary {
+        cursor: pointer;
+      }
+      button {
+        color: inherit;
+        font-weight: 650;
+      }
+      .wrap {
+        width: min(1104px, calc(100% - 64px));
+        margin-inline: auto;
+      }
+      header {
+        background: var(--brand);
+        color: #fff;
+      }
+      header .wrap,
+      .sign,
+      nav,
+      .actions,
+      .bar,
+      .tools,
+      .below,
+      .metrics,
+      .method,
+      .next,
+      .tag {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+      }
+      header .wrap,
+      .bar,
+      .below,
+      .metrics,
+      .method,
+      .next,
+      .tag {
+        justify-content: space-between;
+      }
+      header .wrap {
+        min-height: 70px;
+      }
+      .sign {
+        font-size: 18px;
+        font-weight: 750;
+        line-height: 1.19;
+        gap: 10px;
+      }
+      .sign small {
+        display: block;
+        color: var(--leaf);
+        font:
+          700 12px/1.6 ui-monospace,
+          Consolas,
+          monospace;
+        letter-spacing: 0.13em;
+      }
+      header a {
+        color: #fff;
+        text-decoration: none;
+      }
+      header a:hover {
+        color: var(--leaf);
+      }
+      nav {
+        gap: clamp(14px, 2.5vw, 30px);
+        font-size: 15px;
+        font-weight: 650;
+      }
+      main {
+        padding-top: clamp(28px, 4.5vh, 55px);
+      }
+      .lead {
+        display: grid;
+        grid-template-columns: minmax(266px, min(38vw, 47vh, 397px)) minmax(0, 1fr);
+        align-items: start;
+        column-gap: clamp(40px, 6vw, 96px);
+        row-gap: 25px;
+      }
+      .summary,
+      .game {
+        grid-column: 2;
+      }
+      .game {
+        align-self: start;
+      }
+      .summary {
+        align-self: end;
+      }
+      .film {
+        grid-row: 1/3;
+        grid-column: 1;
+        align-self: start;
+      }
+      video {
+        display: block;
+        background: var(--brand);
+        width: 100%;
+        height: auto;
+        aspect-ratio: 9/16;
+        border-radius: 16px;
+        box-shadow: 0 12px 42px -26px #173e36b0;
+      }
+      figcaption {
+        padding-top: 14px;
+        color: var(--shade);
+        font-size: 14px;
+        line-height: 1.35;
+      }
+      .below span:last-child {
+        white-space: nowrap;
+      }
+      .kicker {
+        color: var(--link);
+        font-size: 14px;
+        font-weight: 700;
+        letter-spacing: 0.065em;
+      }
+      h1 {
+        font-size: clamp(33px, 3.6vw, 51px);
+        line-height: 1.32;
+        letter-spacing: -0.035em;
+        margin: 7px 0 10px;
+      }
+      .summary p,
+      .muted {
+        color: var(--shade);
+      }
+      .actions {
+        gap: 11px;
+        flex-wrap: wrap;
+        margin-top: 21px;
+      }
+      .actions > * {
+        font-size: 16px;
+        font-weight: 700;
+        min-height: 48px;
+        padding: 0 19px;
+        border: 1px solid var(--ink);
+        border-radius: 9px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 11px;
+        color: var(--ink);
+        text-decoration: none;
+      }
+      .actions button {
+        background: var(--ink);
+        color: var(--leaf);
+      }
+      .actions button:hover {
+        background: #155643;
+      }
+      .actions button[disabled] {
+        opacity: 0.6;
+        cursor: default;
+      }
+      .actions a:hover {
+        background: #e9f2db;
+      }
+      #error {
+        color: var(--hot);
+        padding-top: 10px;
+      }
+      .game {
+        border-top: 1px solid var(--rule);
+        padding-top: 21px;
+        scroll-margin: 22px;
+      }
+      h2 {
+        font-size: 22px;
+        line-height: 1.4;
+      }
+      .metrics b {
+        font:
+          700 17px/1.2 ui-monospace,
+          Consolas,
+          monospace;
+      }
+      .muted {
+        font-size: 14px;
+        margin-top: 6px;
+      }
+      .cells {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 8px;
+        margin: 14px 0;
+      }
+      .cells button {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+        gap: 12px;
+        min-height: 62px;
+        padding: 9px 11px;
+        background: var(--white);
+        border-radius: 10px;
+        border: 1px solid #6f8d82;
+        font-weight: 700;
+        line-height: 1.2;
+      }
+      .cells button[aria-pressed="true"] {
+        background: var(--ink);
+        color: #fff;
+        border-color: var(--ink);
+      }
+      .cells strong {
+        font:
+          700 21px/1.15 ui-monospace,
+          Consolas,
+          monospace;
+        white-space: nowrap;
+      }
+      .cells span {
+        font-size: 17px;
+      }
+      .cells [data-value="0"] {
+        color: var(--hot);
+      }
+      .cells [aria-pressed="true"] [data-value="0"] {
+        color: #ffbc91;
+      }
+      .cells [aria-pressed="true"] [data-value="1"] {
+        color: var(--leaf);
+      }
+      .cells button[aria-pressed="false"] strong {
+        text-decoration: line-through;
+        text-decoration-thickness: 2px;
+        font-weight: 400;
+      }
+      .cells button:hover {
+        box-shadow: inset 0 0 0 2px #86aa6b;
+      }
+      .tools {
+        flex-wrap: wrap;
+        gap: 8px;
+        justify-content: flex-start;
+      }
+      .tools button {
+        background: transparent;
+        padding: 3px 12px;
+        border: 1px solid #9fb7a9;
+        min-height: 38px;
+        border-radius: 20px;
+        font-size: 14px;
+      }
+      .tools button:hover {
+        background: #e2eddc;
+        border-color: #548174;
+      }
+      .result {
+        padding: 16px 20px 18px;
+        background: #e2edda;
+        border-left: 4px solid #48845f;
+        border-radius: 0 12px 12px 0;
+        margin-top: 17px;
+      }
+      #status {
+        font-size: 20px;
+        font-weight: 750;
+        line-height: 1.42;
+      }
+      #reason {
+        font-size: 15px;
+        margin: 6px 0 9px;
+      }
+      #replay {
+        font-weight: 650;
+        font-size: 15px;
+      }
+      .method {
+        padding-top: 18px;
+        gap: 6px;
+        align-items: flex-start;
+        flex-wrap: wrap;
+        font-size: 14px;
+      }
+      .solution {
+        margin: clamp(35px, 5vw, 70px) auto 0;
+        padding-block: 20px;
+        border-block: 1px solid var(--rule);
+      }
+      summary {
+        font-size: 19px;
+        font-weight: 700;
+      }
+      .explain {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 38px;
+        margin-top: 17px;
+      }
+      .explain p {
+        margin: 0 0 10px;
+      }
+      .steps {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 14px;
+      }
+      .steps button {
+        border: 1px solid var(--rule);
+        padding: 8px 12px;
+        border-radius: 6px;
+        font-size: 14px;
+        background: #fff;
+      }
+      .steps button:hover {
+        background: #e6f1e1;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 15px;
+        line-height: 1.4;
+        text-align: center;
+        font-variant-numeric: tabular-nums;
+      }
+      td,
+      th {
+        padding: 10px 6px;
+        border-bottom: 1px solid var(--rule);
+      }
+      th {
+        text-align: left;
+      }
+      thead th {
+        text-align: center;
+      }
+      tr[data-keep="true"] {
+        background: #d9edcd;
+      }
+      tr[data-keep="true"] th::before {
+        content: "✓ ";
+      }
+      caption {
+        text-align: left;
+        font-weight: 700;
+        padding-bottom: 10px;
+      }
+      .next {
+        padding: 27px 0 0;
+        align-items: start;
+        flex-wrap: wrap;
+      }
+      .next a {
+        font-weight: 650;
+      }
+      footer {
+        padding: 31px 0 41px;
+        color: var(--shade);
+        font-size: 14px;
+        line-height: 1.75;
+      }
+      footer p + p {
+        margin-top: 7px;
+      }
+      @media (max-width: 940px) {
+        .cells button {
+          flex-direction: column;
+          gap: 4px;
+          padding: 7px 3px;
+        }
+        .lead {
+          column-gap: 30px;
+        }
+        .wrap {
+          width: calc(100% - 42px);
+        }
+        .summary p {
+          font-size: 15px;
+        }
+        .tools button {
+          padding-inline: 10px;
+        }
+        .film {
+          align-self: center;
+        }
+        h1 {
+          font-size: 33px;
+        }
+        .actions > * {
+          font-size: 15px;
+          padding: 0 13px;
+        }
+        .explain {
+          gap: 20px;
+        }
+      }
+      @media (max-width: 740px) {
+        .wrap {
+          width: min(530px, calc(100% - 32px));
+        }
+        header .wrap {
+          min-height: 60px;
+        }
+        .sign {
+          font-size: 16px;
+        }
+        .sign svg {
+          width: 33px;
+        }
+        .sign small {
+          font-size: 10px;
+        }
+        nav {
+          font-size: 14px;
+        }
+        main {
+          padding-top: 20px;
+        }
+        .lead {
+          display: flex;
+          flex-direction: column;
+          gap: 20px;
+        }
+        .summary {
+          align-self: center;
+          text-align: center;
+        }
+        .summary p {
+          font-size: 14px;
+        }
+        h1 {
+          font-size: clamp(28px, 6.6vw, 36px);
+        }
+        .kicker {
+          font-size: 13px;
+        }
+        .actions {
+          justify-content: center;
+          margin-top: 13px;
+          gap: 9px;
+        }
+        .actions > * {
+          font-size: 15px;
+          padding-inline: 14px;
+          min-height: 44px;
+        }
+        .film {
+          width: min(100%, max(250px, 34svh));
+          align-self: center;
+        }
+        .game {
+          align-self: stretch;
+          padding-top: 16px;
+        }
+        .explain {
+          display: block;
+        }
+        .explain section + section {
+          margin-top: 24px;
+        }
+        .result {
+          padding: 13px 16px 15px;
+        }
+        h2 {
+          font-size: 20px;
+        }
+        .next {
+          gap: 14px;
+          font-size: 15px;
+        }
+      }
+      @media (max-width: 410px) {
+        .wrap {
+          width: calc(100% - 26px);
+        }
+        .sign small {
+          display: none;
+        }
+        .sign {
+          gap: 6px;
+        }
+        .bar,
+        .below {
+          gap: 8px;
+        }
+        .cells {
+          gap: 5px;
+        }
+        .tools {
+          gap: 6px;
+        }
+        .tools button {
+          font-size: 13px;
+          padding-inline: 9px;
+        }
+        .cells strong {
+          font-size: 18px;
+        }
+        .cells span {
+          font-size: 15px;
+        }
+        .cells button {
+          border-radius: 8px;
+        }
+        .actions > * {
+          font-size: 14px;
+          padding-inline: 10px;
+        }
+        .metrics b {
+          font-size: 15px;
+        }
+        #status {
+          font-size: 18px;
+        }
+        h2 {
+          font-size: 18px;
+        }
+        .result {
+          padding-inline: 12px;
+        }
+        .next {
+          font-size: 14px;
+        }
+        table {
+          font-size: 13px;
+        }
+        td,
+        th {
+          padding: 9px 3px;
+        }
+        summary {
+          font-size: 17px;
+        }
+        .film {
+          width: min(100%, max(245px, 32svh));
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="wrap">
+        <a class="sign" href="index.html">
+          <svg width="41" height="41" viewBox="0 0 42 42" aria-hidden="true">
+            <rect width="42" height="42" rx="10" fill="#cff38b" />
+            <g
+              fill="none"
+              stroke="#062928"
+              stroke-width="3"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M10 30V14h7m8 0h7v16h-7" />
+              <circle cx="10" cy="30" r="2.4" />
+              <circle cx="25" cy="14" r="2.4" />
+            </g>
+          </svg>
+          <span>断点罗盘<small>PROBESPLIT</small></span>
+        </a>
+        <nav aria-label="项目导航">
+          <a href="video.html">完整演示</a
+          ><a href="https://github.com/Qin-z-x/ProbeSplit">GitHub</a>
+        </nav>
+      </div>
+    </header>
+    <main class="wrap">
+      <div class="lead">
+        <div class="summary">
+          <div class="kicker">制版图复盘　/　B39　·　LINK</div>
+          <h1>八笔，能删到两笔吗？</h1>
+          <p>
+            A 到 B 通，C 到 D
+            也通，跨面的四对全断。再补两笔，就能锁定右段。回头看，哪两笔足以说服接班的同事？
+          </p>
+          <div class="actions">
+            <button type="button" id="play" aria-controls="film" disabled>播放 43 秒</button>
+            <a href="#edit">直接试着删 →</a>
+          </div>
+          <p id="error" role="status" hidden>
+            此处暂时无法播放，可下载 MP4，或直接试下方的八笔记录。
+          </p>
+        </div>
+        <figure class="film">
+          <video
+            id="film"
+            controls
+            playsinline
+            width="1080"
+            height="1920"
+            preload="metadata"
+            poster="six-poster.jpg"
+            aria-label="B39 探针位置与缺口对照。普通话解说，画面含中文字幕。"
+          >
+            <source src="six.mp4" type="video/mp4" />
+            <track kind="captions" src="six.zh.vtt" srclang="zh" label="中文（含测点）" />
+            <a href="six.mp4">下载演示短片 MP4</a>
+          </video>
+          <figcaption class="below">
+            <span>金色顶面　蓝色底面</span
+            ><span><a href="six.mp4" download>MP4</a>　<a href="six.zh.vtt" download>字幕</a></span>
+          </figcaption>
+        </figure>
+        <section id="edit" class="game" aria-labelledby="goal">
+          <div class="metrics">
+            <h2 id="goal">删到只剩两笔</h2>
+            <b id="tally">保留 8 / 8</b>
+          </div>
+          <p class="muted" id="help">深色保留，点一下划掉，再点恢复。目标是让右段仍是唯一解释。</p>
+          <div class="cells" role="group" aria-label="选择要保留的记录" aria-describedby="help">
+            <button type="button" data-pair="AB" aria-pressed="true">
+              <strong>A–B</strong><span data-value="1">通</span>
+            </button>
+            <button type="button" data-pair="AC" aria-pressed="true">
+              <strong>A–C</strong><span data-value="0">断</span>
+            </button>
+            <button type="button" data-pair="AD" aria-pressed="true">
+              <strong>A–D</strong><span data-value="0">断</span>
+            </button>
+            <button type="button" data-pair="BC" aria-pressed="true">
+              <strong>B–C</strong><span data-value="0">断</span>
+            </button>
+            <button type="button" data-pair="BD" aria-pressed="true">
+              <strong>B–D</strong><span data-value="0">断</span>
+            </button>
+            <button type="button" data-pair="CD" aria-pressed="true">
+              <strong>C–D</strong><span data-value="1">通</span>
+            </button>
+            <button type="button" data-pair="AF" aria-pressed="true">
+              <strong>A–F</strong><span data-value="1">通</span>
+            </button>
+            <button type="button" data-pair="FG" aria-pressed="true">
+              <strong>F–G</strong><span data-value="0">断</span>
+            </button>
+          </div>
+          <div class="tools">
+            <button type="button" id="first">退回原六笔</button>
+            <button type="button" id="full">恢复八笔</button>
+            <button type="button" id="clear">从零选两笔</button>
+          </div>
+          <div class="result">
+            <div role="status" aria-live="polite" aria-atomic="true">
+              <p id="status">只剩右段断开</p>
+              <p id="reason">先划掉一笔。看少了它，哪种故障也讲得通。</p>
+            </div>
+            <a id="replay" href="blind.html#B39.both.AB-AC-AD-BC-BD-CD-AF-FG">去原图重放这八笔 →</a>
+          </div>
+          <div class="method">
+            <a href="blind.html#B39.both.AB-AC-AD-BC-BD-CD">回到第七笔，自己选点</a>
+            <a href="blind.html#B39.top.FG">如果只能碰顶面呢？</a>
+          </div>
+          <noscript>开启 JavaScript 可以逐笔删改。下方可直接查看表格和答案。</noscript>
+        </section>
+      </div>
+      <details class="solution" id="details">
+        <summary>展开六张制版图的读数，核对答案</summary>
+        <div class="explain">
+          <section aria-label="解法">
+            <p>
+              <strong>八笔里，F–G 必须保留。</strong>拿掉这笔，过孔缺失也能解释其余七笔。单留 F–G
+              断，又分不开右段与短支线。
+            </p>
+            <p>
+              再留一笔跨面断，例如 A–C。短支线断时 A 和 C 仍通，因此现在只剩右段。A–D、B–C、B–D
+              也能起同样的作用。想验证，点「从零选两笔」再试一组。
+            </p>
+            <p>
+              <strong>下一块板能直接照量这两笔吗？</strong
+              >六种情况，两笔通断最多给出四种结果。这一题是做完后核对证据。事先要保证区分全部六种情况，最坏得量三笔。<a
+                href="blind.html#B39"
+                >换种测法，从空表试</a
+              >。
+            </p>
+            <p>两个圆头间的 0.508 mm 来自 B36 和 B39 制版图的差异，靠通断表读不出长度。</p>
+            <div class="steps" aria-label="跳到视频片段">
+              <button type="button" data-at="10.1" disabled>00:10 四种断法</button>
+              <button type="button" data-at="22.3" disabled>00:22 第七笔</button>
+              <button type="button" data-at="30.3" disabled>00:30 第八笔</button>
+              <button type="button" data-at="35.15" disabled>00:35 缺口</button>
+            </div>
+          </section>
+          <section aria-label="参考表">
+            <table id="table">
+              <caption>
+                符合当前记录的行会标 ✓
+              </caption>
+              <thead>
+                <tr>
+                  <th scope="col">样板</th>
+                  <th scope="col">A–B<br />C–D</th>
+                  <th scope="col">跨面<br />四对</th>
+                  <th scope="col">A–F</th>
+                  <th scope="col">F–G</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr data-code="OK" data-keep="false" data-name="完好" data-bits="11111111">
+                  <th scope="row">B36 完好</th>
+                  <td>通</td>
+                  <td>通</td>
+                  <td>通</td>
+                  <td>通</td>
+                </tr>
+                <tr data-code="L" data-keep="false" data-name="左段" data-bits="10000101">
+                  <th scope="row">B37 左段</th>
+                  <td>通</td>
+                  <td>断</td>
+                  <td>断</td>
+                  <td>通</td>
+                </tr>
+                <tr data-code="M" data-keep="false" data-name="中段" data-bits="10000101">
+                  <th scope="row">B38 中段</th>
+                  <td>通</td>
+                  <td>断</td>
+                  <td>断</td>
+                  <td>通</td>
+                </tr>
+                <tr data-code="R" data-keep="true" data-name="右段" data-bits="10000110">
+                  <th scope="row">B39 右段</th>
+                  <td>通</td>
+                  <td>断</td>
+                  <td>通</td>
+                  <td>断</td>
+                </tr>
+                <tr data-code="V" data-keep="false" data-name="过孔" data-bits="10000111">
+                  <th scope="row">B40 过孔</th>
+                  <td>通</td>
+                  <td>断</td>
+                  <td>通</td>
+                  <td>通</td>
+                </tr>
+                <tr data-code="S" data-keep="false" data-name="支线" data-bits="11111110">
+                  <th scope="row">B44 支线</th>
+                  <td>通</td>
+                  <td>通</td>
+                  <td>通</td>
+                  <td>断</td>
+                </tr>
+              </tbody>
+            </table>
+            <p class="muted">
+              跨面四对指
+              A–C、A–D、B–C、B–D。上表按本次六份样板中相同的读数合并列。每组每一对都单独参与计算。
+            </p>
+          </section>
+        </div>
+      </details>
+      <div class="next">
+        <a href="contact.html#fourth">三笔都断，检查是不是没接触好</a>
+        <a href="arm.html">上一题，第二笔换一对</a>
+        <a href="https://github.com/Qin-z-x/ProbeSplit/issues/new?template=blind.md"
+          >发现反例？只反馈公开题号与测点</a
+        >
+      </div>
+      <footer>
+        <p>
+          本题只比较同一布局的六份文件，假定每笔接触可靠。实物可能存在接触不良或多处故障。画面按嘉立创
+          EDA 专业版导出的铜层与孔位绘制，读数来自文件复算，未做实物电测。开发和配音使用 AI 辅助。
+        </p>
+        <p>
+          <a href="https://github.com/Qin-z-x/ProbeSplit/blob/v0.16.0/plan/blind.md"
+            >样板与复算方法</a
+          >　·　<a href="https://github.com/Qin-z-x/ProbeSplit/blob/v0.16.0/evidence/blind.json"
+            >原始读数表</a
+          >　·　<a href="https://oshwhub.com/activities/ai-hardware-tool-ecosystem"
+            >#嘉立创EDA AI生态热身赛</a
+          >
+        </p>
+      </footer>
+    </main>
+    <script>
+      "use strict";
+      const id = (key) => document.getElementById(key);
+      const cells = [...document.querySelectorAll(".cells button")];
+      const rows = [...id("table").tBodies[0].rows];
+      const observed = rows.find((row) => row.dataset.code === "R").dataset.bits;
+
+      function explain(choices, left) {
+        const keep = new Set(choices);
+        const across = ["AC", "AD", "BC", "BD"].filter((pair) => keep.has(pair));
+        if (choices.length === 0) return "把一笔加回来。试一下 F–G，看看单凭这笔能排除谁。";
+        if (left.length === 1) {
+          if (choices.length === 2)
+            return (
+              "两笔就够了。去掉 F–G，过孔又有可能。去掉 " +
+              across[0].split("").join("–") +
+              "，短支线又有可能。"
+            );
+          return (
+            "现在还可以删 " +
+            (choices.length - 2) +
+            " 笔。先划掉一笔，看看有没有其他解释重新出现。"
+          );
+        }
+        if (keep.has("FG")) return "两者都能让 F–G 不通。哪对跨面的焊盘能把它们分开？";
+        if (across.length && keep.has("AF"))
+          return "A–F 通，排除了左段和中段。在顶面量哪两点能绕开过孔？";
+        if (across.length) return "用原来的四个焊盘，再测也分不开这些情况。试试带 F 的读数。";
+        if (keep.has("AF"))
+          return "A–F 通，排除了左段和中段。再保留一笔跨面读数，看看能排除谁。";
+        return "六张图上，A–B 和 C–D 都通。看看跨面或者新增测点的读数。";
+      }
+      function sync() {
+        const choices = [];
+        const left = rows.filter((row) =>
+          cells.every(
+            (b, i) =>
+              b.getAttribute("aria-pressed") !== "true" || row.dataset.bits[i] === observed[i],
+          ),
+        );
+        for (const b of cells) {
+          const yes = b.getAttribute("aria-pressed") === "true";
+          if (yes) choices.push(b.dataset.pair);
+          b.title = yes ? "点击划掉" : "点击恢复";
+        }
+        for (const row of rows) row.dataset.keep = String(left.includes(row));
+        const n = choices.length;
+        const names = left.map((row) => row.dataset.name).join("、");
+        id("tally").textContent = "保留 " + n + " / 8";
+        id("status").textContent =
+          left.length === 1
+            ? n === 2
+              ? "两笔锁定右段"
+              : "只剩右段断开"
+            : "还有 " + left.length + " 种可能";
+        id("reason").textContent = (left.length > 1 ? names + "。" : "") + explain(choices, left);
+        id("replay").href = "blind.html#B39" + (n ? ".both." + choices.join("-") : "");
+        id("replay").textContent = n ? "去原图重放这 " + n + " 笔 →" : "去原图从第一笔开始 →";
+      }
+      function preset(n) {
+        cells.forEach((b, i) => b.setAttribute("aria-pressed", String(i < n)));
+        sync();
+      }
+      for (const b of cells)
+        b.addEventListener("click", () => {
+          b.setAttribute("aria-pressed", String(b.getAttribute("aria-pressed") !== "true"));
+          sync();
+        });
+      id("clear").addEventListener("click", () => preset(0));
+      id("first").addEventListener("click", () => preset(6));
+      id("full").addEventListener("click", () => preset(8));
+      sync();
+
+      const film = id("film"),
+        play = id("play"),
+        stops = [...document.querySelectorAll("[data-at]")];
+      function fail() {
+        id("error").hidden = false;
+        for (const b of stops) b.disabled = true;
+        play.disabled = true;
+      }
+      function revealPlayer() {
+        if (matchMedia("(max-width:740px)").matches || film.getBoundingClientRect().top < -48)
+          film.scrollIntoView({ block: "center", behavior: "instant" });
+      }
+      function label() {
+        play.textContent = film.ended
+          ? "再看一遍"
+          : !film.paused
+            ? "暂停"
+            : film.currentTime > 0
+              ? "继续播放"
+              : "播放 43 秒";
+      }
+      function ready() {
+        if (film.error || !Number.isFinite(film.duration)) return;
+        for (const b of stops) b.disabled = Number(b.dataset.at) >= film.duration;
+      }
+      for (const b of stops)
+        b.addEventListener("click", () => {
+          film.pause();
+          film.currentTime = Number(b.dataset.at);
+          revealPlayer();
+        });
+      play.disabled = false;
+      play.addEventListener("click", () => {
+        if (!film.paused) return film.pause();
+        revealPlayer();
+        if (film.ended) film.currentTime = 0;
+        film.play().catch((error) => {
+          if (error.name !== "AbortError") fail();
+        });
+      });
+      for (const name of ["play", "pause", "ended", "timeupdate", "seeked"])
+        film.addEventListener(name, label);
+      film.addEventListener("loadedmetadata", ready);
+      film.addEventListener("playing", () => {
+        id("error").hidden = true;
+        play.disabled = false;
+      });
+      film.addEventListener("error", fail);
+      film.querySelector("source").addEventListener("error", fail);
+      ready();
+      if (film.error) fail();
+    </script>
+  </body>
+</html>
