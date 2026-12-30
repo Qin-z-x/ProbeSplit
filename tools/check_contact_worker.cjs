@@ -18,6 +18,7 @@ function worker() {
   const sandbox = vm.createContext(
     {
       self,
+      crypto: require("node:crypto").webcrypto,
       TextDecoder,
       TextEncoder,
       DecompressionStream,
@@ -78,6 +79,39 @@ async function main() {
   assert.equal(one.route.rows[2].value, "open");
   assert.deepEqual(one.route.remaining, ["T04"]);
   assert.equal(one.extra, null);
+  const request = (s, value) => ({
+    revision: s.revision,
+    faces: s.review.next.faces,
+    index: s.review.next.index,
+    value,
+  });
+  const j2 = { terminal: "J2_1", face: null },
+    top = { terminal: "J2_1", face: 1 };
+  assert.equal(first.review, null);
+  assert.deepEqual(one.review.contacts, [j2, top]);
+  assert.deepEqual(one.review.groups, [
+    { board: true, loss: [0] },
+    { board: false, loss: [1] },
+  ]);
+  assert.equal(one.review.poses, 13);
+  assert.equal(one.review.pairs, 6);
+  assert.equal(one.review.depth, 1);
+  assert.deepEqual(one.review.next.faces, [1, 2]);
+  assert.deepEqual(one.review.next.pair, ["C2_1", "J2_1"]);
+  assert.deepEqual(one.review.next.closed, { board: false, loss: [1] });
+  await send("review", request(one, "open"), true);
+  await send("review", { ...request(one, "simulate"), faces: [1, 1] }, true);
+  const measured = await send("review", request(one, "simulate"));
+  assert.deepEqual(measured.review.board, ["T04"]);
+  assert.deepEqual(measured.review.contacts, [j2]);
+  assert.equal(measured.review.controls[0].value, "open");
+  assert.equal(measured.review.next, null);
+  await send("review", request(one, "simulate"), true);
+  await send("run", {}, true);
+  await send("supplement", next, true);
+  const rewind = await send("undo");
+  assert.deepEqual(rewind.review, one.review);
+  await send("review", request(one, "simulate"), true);
   await send("supplement", next, true);
   const normal = await send("configure", { config: config(300, "OK"), run: true });
   assert.deepEqual(normal.route.rows, first.route.rows);
@@ -143,6 +177,29 @@ async function main() {
   assert.equal(saved.route.index, 0);
   const redo = await send("step", { index: 0, value: "open" });
   assert.deepEqual(redo.route.remaining, ["T04"]);
+  assert.deepEqual(redo.review, one.review);
+  await send("review", request(redo, "simulate"), true);
+  await send("review", { ...request(redo, "closed"), index: 1 }, true);
+  const flip = await send("review", request(redo, "closed"));
+  assert.deepEqual(flip.review.contacts, [top]);
+  assert.deepEqual(flip.review.board, []);
+  assert.deepEqual(flip.route.rows, redo.route.rows);
+  assert.equal(flip.review.controls[0].diameter, 200);
+  assert.equal(flip.review.next, null);
+  const retry = await send("undo");
+  const omit = await send("review", request(retry, "skip"));
+  assert.equal(omit.review.skipped, 1);
+  assert.equal(omit.review.pairs, 5);
+  assert.equal(omit.review.poses, 11);
+  assert.deepEqual(omit.review.contacts, [j2, top]);
+  assert.deepEqual(omit.review.next.pair, ["J2_1", "JP1_1"]);
+  assert.deepEqual(omit.review.next.faces, [2, 2]);
+  const bottom = await send("review", request(omit, "open"));
+  assert.deepEqual(bottom.review.contacts, [j2]);
+  assert.deepEqual(bottom.review.board, ["T04"]);
+  assert.equal(bottom.review.next, null);
+  assert.deepEqual((await send("undo")).review, omit.review);
+  assert.deepEqual((await send("undo")).review, redo.review);
   const reset = await send("start");
   assert.equal(reset.route.rows.length, 0);
   assert.equal(reset.config.diameter, 200);
@@ -152,6 +209,17 @@ async function main() {
     "skip",
   );
   assert.equal((await send("undo")).route.rows.length, 0);
+  const restricted = await send("configure", { config: config(200, "T04", "top"), run: true });
+  assert.equal(restricted.review.next, null);
+  assert.equal(restricted.review.depth, 0);
+  assert.equal(restricted.review.poses, 6);
+  assert.deepEqual(restricted.review.groups, [{ board: true, loss: [0, 1] }]);
+  const same = await send("configure", { config: config(200, "T04", "same"), run: true });
+  assert.deepEqual(same.review.next.faces, [2, 2]);
+  assert.deepEqual(same.review.next.pair, ["J2_1", "JP1_1"]);
+  const blank = await send("configure", { config: config(200, null, "both") });
+  assert.equal(blank.review, null);
+  await send("review", request(same, "closed"), true);
   const slots = await send("net", { net: "GND", config: config(200, "T02"), run: true });
   assert.equal(slots.status.count, 18);
   assert.equal(slots.plan.all, 22);
@@ -181,6 +249,92 @@ async function main() {
       assert.equal(loop.route.state, "indistinguishable");
     }
   }
+  // Restore only freshly computed rows, including a change of diameter, a
+  // skipped pair, a simulation and a manual reading that rules out copper.
+  for (const result of [
+    first,
+    one,
+    measured,
+    manual,
+    redo,
+    flip,
+    omit,
+    bottom,
+    restricted,
+    blank,
+    slots,
+  ]) {
+    const again = worker();
+    const restored = await again("begin", {
+      bytes: zip("Pulse"),
+      notes: JSON.stringify(result.notes),
+    });
+    assert.deepEqual(restored.notes, result.notes);
+    assert.deepEqual(restored.route, result.route);
+    assert.deepEqual(restored.review, result.review);
+    assert.deepEqual(restored.config, result.config);
+  }
+  assert.deepEqual(flip.notes.remaining, []);
+  assert.deepEqual(flip.notes.primary_remaining, ["T04"]);
+  assert.equal(flip.notes.rechecks[0].points[1].face, 2);
+  assert.equal(flip.notes.readings[2].points[1].face, 1);
+  assert.equal(flip.notes.source, "manual");
+  assert.equal(measured.notes.source, "simulation");
+  assert.match(redo.notes.reference_sha256, /^[\da-f]{64}$/);
+  const change = async (fn, original = flip.notes) => {
+    const doc = structuredClone(original);
+    fn(doc);
+    return worker()("begin", { bytes: zip("Pulse"), notes: JSON.stringify(doc) }, true);
+  };
+  for (const fn of [
+    (x) => (x.schema = "probesplit.contact.notes/1"),
+    (x) => (x.reference_sha256 = "1".repeat(64)),
+    (x) => (x.sample = "Pulse"),
+    (x) => (x.mode = "top"),
+    (x) => (x.source = "simulation"),
+    (x) => (x.assumption = "T04"),
+    (x) => (x.diameter_um = 100),
+    (x) => (x.net = "unlisted"),
+    (x) => (x.net = "GND"),
+    (x) => (x.remaining = ["OK"]),
+    (x) => (x.primary_remaining = []),
+    (x) => (x.alternative_contacts = []),
+    (x) => (x.readings[0].points[0].xy_mm[0] += 0.001),
+    (x) => (x.readings[1].points[1].face = 2),
+    (x) => (x.readings[0].points[0].terminal = "fake"),
+    (x) => (x.readings[1].value = "open"),
+    (x) => x.readings.reverse(),
+    (x) => (x.readings[1].diameter_um = 301),
+    (x) => (x.rechecks[0].points[1].face = 1),
+    (x) => (x.rechecks[0].value = "open"),
+    (x) => x.rechecks.push(x.rechecks[0]),
+    (x) => (x.readings = Array(101).fill(x.readings[0])),
+    (x) => (x.review.minimum_worst_case = 9),
+    (x) => (x.review.classes = []),
+    (x) => (x.extra = "<b>unauthorised</b>"),
+    (x) => (x.capture = {}),
+  ])
+    await change(fn);
+  await change((x) => (x.rechecks[0].value = "closed"), measured.notes);
+  await change((x) => (x.readings[0].value = "skip"), measured.notes);
+  await worker()("begin", { bytes: zip("K01"), notes: JSON.stringify(flip.notes) }, true);
+  for (const notes of ["", "{", "null", "x".repeat(512 * 1024 + 1)]) {
+    await worker()("begin", { bytes: zip("Pulse"), notes }, true);
+  }
+  const replay = worker();
+  const after = await replay("begin", { bytes: zip("Pulse"), notes: JSON.stringify(redo.notes) });
+  assert.deepEqual((await replay("review", request(after, "closed"))).notes, flip.notes);
+  const fourth = await worker()("begin", {
+    bytes: zip("Practice"),
+    net: "R01A",
+    config: config(200, "T02"),
+    run: true,
+  });
+  assert.equal(fourth.route.rows.length, 3);
+  assert(fourth.route.rows.every((row) => row.value === "open"));
+  assert.deepEqual(fourth.review.next.pair, ["A1_1", "X1_1"]);
+  assert.deepEqual(fourth.review.next.closed, { board: true, loss: [] });
+  assert.deepEqual(fourth.review.next.open, { board: false, loss: [0] });
   const damaged = zip("K01");
   new Uint8Array(damaged)[1234] ^= 1;
   assert.equal((await worker()("begin", { ...bat, bytes: damaged }, true)).reset, true);

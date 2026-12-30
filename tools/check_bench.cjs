@@ -17,6 +17,8 @@ const logic = [
   "zipopen-geometry.js",
   "contact-geometry.js",
   "contact-plan.js",
+  "contact-review.js",
+  "contact-notes.js",
 ]
   .map(read)
   .join("\n");
@@ -85,6 +87,14 @@ async function test(input) {
     run: true,
   });
   assert(simulation.route.remaining.includes("OK"));
+  assert.equal(simulation.notes.capture.packet_sha256, capture.packet);
+  assert.equal(simulation.notes.reference_sha256, capture.packet);
+  assert.equal(simulation.notes.sample, null);
+  const continued = await fresh()({ ...begin, notes: JSON.stringify(simulation.notes) });
+  assert.deepEqual(continued.notes, simulation.notes);
+  const mismatched = structuredClone(continued.notes);
+  mismatched.capture.project_sha256 = "0".repeat(64);
+  await fresh()({ ...begin, notes: JSON.stringify(mismatched) }, /工程或样板/);
   // A plain user ZIP must still fail if any layer's clock differs.
   const mixed = new Set(Object.values(capture.times)).size > 1;
   await fresh()({ ...begin, capture: undefined }, mixed ? /版本、时间或配置/ : null);

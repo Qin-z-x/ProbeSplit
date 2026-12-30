@@ -21,12 +21,17 @@ B39 上量 A–C 得到断，F–G 也断，只有右段符合这两笔。删掉
 
 ## 手上有一块板，从哪里开始
 
+**三次都碰 A1，三次都断。** [试量第四笔](https://qin-z-x.github.io/ProbeSplit/contact.html#fourth)。前面三次都用了 A1。再量 A1 和 X1，看看能否排除 A1 没接触好。[换到 J2 底面](https://qin-z-x.github.io/ProbeSplit/contact.html#touch)则是另一种结果。若还是断，两种解释就算量遍这张网的 13 种板面组合也分不开。[复测方法及续测记录](plan/touch.md)
+
 | 有什么 | 从哪儿开始 | 能检查什么 |
 |---|---|---|
 | 只有浏览器 | [交互诊断台](https://qin-z-x.github.io/ProbeSplit/) 或 [下载盲测单页](https://github.com/Qin-z-x/ProbeSplit/releases/latest/download/ProbeSplit-blind.html) | 用公开样板试通断、矛盾复测与测试点改版 |
 | 一份双层制版 ZIP | [先查端点和铜图](https://qin-z-x.github.io/ProbeSplit/inspect.html#K04)，再看[哪里能落针](https://qin-z-x.github.io/ProbeSplit/contact.html#bat) | 在浏览器本地核对铜区、阻焊、孔边与可测位置 |
 | 已核实的完好版和一份待查副本 | [制版包开路台](https://qin-z-x.github.io/ProbeSplit/open.html) | 用实际制版图逐笔复算，比较不同选点的得失 |
 | 已保存的本地 `.eprj3` 工程 | [Windows 菜单 17 或 bench 命令](plan/bench.md) | 在副本上核对设计和制版图，生成只留在本机的落针页 |
+| 有上一轮落针记录 | 先打开同一份制版文件或样板，选「从记录继续」 | 核对新版 JSON 的文件摘要、落点、读数与复测。旧版记录只可查阅 |
+
+如果习惯先看两张铜图，可以读立创上的[《3 组、10 对导通都没变，PCB 怎么还接错了？》](https://oshwhub.com/article/article_xfiyqxnx)。用公开样板号就能交流，不用上传自己的工程。
 
 样板均由文件复算，未做实物电测。适用范围限于未装件、无电、无外接通路的双层裸板和已支持的几何子集。开发与解说制作使用 AI 辅助，诊断在本地运行，无需模型密钥。个人报告含板图，请勿公开。
 

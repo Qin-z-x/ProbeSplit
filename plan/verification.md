@@ -35,6 +35,8 @@ python -m tools.verify --require-web --out out/verification.json
 
 [工程落针页](bench.md)使用已有样板和专门的跨秒测试副本进入第 1 步的单元测试。实际运行 `bench` 另需原厂程序。脚本不会擅自启动编辑器或结束后台服务。
 
+第 17 步在装有 Node.js 时核对[接触复测与记录续测](touch.md)。从 18 份文件中核对拒绝和同版样本后，保留 5 个不同样板。对 50 个网络的 1,000 套流程建独立真值表，比较每个复测分支与同表关系，并检查全部 4,598 个状态的记录重放。结果见 `web.contact_review`。跳过和跨直径补测另作测试，未列入上述路径计数。
+
 ## 统计口径
 
 全板对照新增一步，见[九焊盘实验](audit.md)。输出中的 cross_checks 记录原生样本与抽象分组枚举，web.cross 逐对核验网页与文件。端点对、数学划分、模型中的步骤使用各自的分母，不合并统计。第 7 步也会逐文件核对发行的九焊盘复现包。改动源码后可运行 `python -m tools.pack_lab out.zip` 制作新的复现包，核对差异后再更新 docs/ProbeSplit-lab.zip。

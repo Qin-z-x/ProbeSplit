@@ -7,7 +7,7 @@
   <meta name="referrer" content="no-referrer">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src <!--scripts-->; worker-src blob:; style-src <!--styles-->; img-src data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
   <title><!--title--></title>
-  <meta name="description" content="导入嘉立创 EDA 专业版双层制版 ZIP，逐面核对焊盘、阻焊开窗和孔边。改变接触直径与偏移，观察哪些原本能分开的开路会混在一起。只在浏览器内计算。">
+  <meta name="description" content="导入嘉立创 EDA 专业版双层制版 ZIP，逐面核对焊盘、阻焊开窗和孔边。按通断记录建议下一笔，核对接触问题与断线能否分开。支持在本机保存记录和逐笔复算续测。">
   <style><!--contact.css--></style>
 </head>
 <body class="<!--screen-->">
@@ -76,9 +76,15 @@
         <div id="signal" class="tag"></div>
         <h2 id="readout" aria-live="polite"></h2>
         <p id="why"></p>
+        <section id="touchReview" aria-label="接触复测" hidden>
+          <div class="line" id="reviewPair"></div>
+          <div id="reviewOutcomes"></div>
+          <div class="line" id="reviewButtons"></div>
+          <p class="fine" id="reviewScope"></p>
+        </section>
         <div id="actionLine" class="line"></div>
         <div class="chart">
-          <div class="line between"><h3 id="barTitle">能分成几组</h3><span id="score"></span></div>
+          <div class="line between"><h3 id="barTitle">仅看铜路，能分成几组</h3><span id="score"></span></div>
           <div id="bars" role="group" aria-labelledby="barTitle"></div>
           <p id="countNote" class="fine"></p>
         </div>
@@ -108,7 +114,13 @@
         <button id="closed">通</button><button id="openReading">断</button><button id="skip">跳过</button>
       </div>
       <p id="left"></p>
-      <div class="line"><button id="save">保存本轮记录</button><small>JSON 含网名、坐标与本轮读数，仅留在本机。请勿上传。</small></div>
+      <div class="line">
+        <button id="save">保存本轮记录</button>
+        <button id="loadNotes">从记录继续</button>
+        <input type="file" id="notesFile" hidden accept=".json,application/json" autocomplete="off" aria-label="续测记录 JSON">
+      </div>
+      <div id="restoreStatus" role="status" aria-live="polite"></div>
+      <p class="fine">先打开同一份原始文件或同一块样板，再选新版 JSON。记录含网名、坐标和读数，请只在本机保管。旧版记录缺少文件校验值，仅可查阅。</p>
     </section>
     <details id="seeAll"><summary id="tableTitle">查看全部焊盘和板面</summary>
       <p class="fine">点焊盘名回到放大图。余量按半径下界计算。表内列出两面的几何结果，推荐时再按板面与针距筛选。</p>
@@ -125,6 +137,8 @@
       <li><b>再看通断。</b>只考虑正常、单段完全断开、单个过孔层间不通。能一直给出相同读数的情况算一组。各个直径比较使用同一批假设。板面和接触圆减少了允许的测量对，可能令更多情况混在一起。程序以可复核落点作推荐，不能用一个体积更大的探头强行替代。</li>
       <li><b>只补有用的一笔。</b>当已有读数用尽了当前可测的差异，若减小直径还能拆分剩余假设，可选择保留本轮。偏移和板面限制保持不变。请先确认旧读数可靠、板况未变，并逐笔核对实际接触条件。含跳过记录时不自动接续。直接点上方直径会从头开始。</li>
       <li><b>留意边界。</b>低于所需半径的落点不予推荐。显示的临界区间是模型中共同所需半径的下界与上界。计算上界时允许同一焊盘连续移动落点，无法确证的窄区间按保守一侧处理。缺少匹配开窗的面不参与。两支笔同面时扩大的接触圆不能相互重叠。</li>
+      <li><b>同一个点反复不通。</b>有过断读数才检查。假设板上铜路完好，一个焊盘每次都没有接触好，或双面焊盘仅一个面每次没接触好。按记录中的建议面逐笔核对。若你实际换过面，请核对原记录。持续接触不良与铜路故障分开考虑，不叠加。不会推断接触概率。</li>
+      <li><b>需要复测时。</b>先走完铜路测量，再把剩下的解释按所有可用面组合分组，优先选择最坏情况下追加次数最少的一笔。跳过整对会排除这对的所有板面，但保留旧读数。最多记录 100 笔。若要先换细再补测铜路，先撤销复测部分。</li>
     </ol>
     <p>适用于嘉立创 EDA 专业版 4.1 已验证的双层一键导出子集，最大 8 MiB。要求直线、无铺铜、矩形板框、标准钻孔表、飞针表、双面焊盘开窗。暂不处理任意阻焊图案、任意光圈宏或混合故障。请先用<a href="https://qin-z-x.github.io/ProbeSplit/inspect.html" target="_blank" rel="noopener noreferrer">制版包自查</a>核实原版。</p>
     <p>样板来自文件复算，未做实物电测。仅考虑未装配、无电且没有外接通路的裸板。实际接触还取决于镀层、针尖、治具、遮挡与制造偏差。只用于辅助选点，不可作为机台落针指令或判定良品的依据。</p>
@@ -136,7 +150,7 @@
   <a id="feedback" href="https://github.com/Qin-z-x/ProbeSplit/issues/new?template=contact.md" target="_blank" rel="noopener noreferrer">只反馈公开样板</a>
   <a href="https://oshwhub.com/activities/ai-hardware-tool-ecosystem" target="_blank" rel="noopener noreferrer">#嘉立创EDA AI生态热身赛</a>
 </div></footer>
-<dialog id="confirm"><h2>重置手录结果？</h2><p>这项操作会清空当前手录。需要保留时，请返回保存本轮记录。</p><div class="line"><button id="cancel">保留本轮</button><button class="dark" id="accept">清空并继续</button></div></dialog>
+<dialog id="confirm" aria-labelledby="confirmTitle" aria-describedby="confirmText"><h2 id="confirmTitle">重置手录结果？</h2><p id="confirmText">这项操作会清空当前手录。需要保留时，请返回保存本轮记录。</p><div class="line"><button id="cancel">保留本轮</button><button class="dark" id="accept">清空并继续</button></div></dialog>
 <script id="zips" type="application/json"><!--zips--></script>
 <script id="logic"><!--logic--></script>
 <script id="job" type="text/plain"><!--contact-worker.js--></script>

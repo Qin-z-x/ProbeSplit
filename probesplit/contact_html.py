@@ -19,6 +19,8 @@ LOGIC = [
     "zipopen-geometry.js",
     "contact-geometry.js",
     "contact-plan.js",
+    "contact-review.js",
+    "contact-notes.js",
 ]
 UI = ["contact-worker.js", "fab-map.js", "contact-plot.js", "contact-view.js"]
 

@@ -36,6 +36,7 @@ from tools import (
     recheck_stencil,
     recheck_trials,
     sheet_web,
+    touch_score,
     zipopen_web,
 )
 from tools.demo import EX, ROOT, build
@@ -106,7 +107,7 @@ def metrics(bundle):
 
 def verify(require_web=False):
     def stage(i, title):
-        print(f"[{i}/16] {title}", flush=True)
+        print(f"[{i}/17] {title}", flush=True)
 
     require(not sys.flags.optimize, "请关闭 -O 优化再验收")
     stage(1, "单元测试、反例与输入保护")
@@ -208,6 +209,11 @@ def verify(require_web=False):
         web["blind"] = checked_blind
     else:
         print("部分验收 · 已重建盲测页面，网页读数和删行互验需要 Node.js")
+    stage(17, "核查持续接触不良、换面复测、同表解释及逐笔续测")
+    if web is not None:
+        web["contact_review"] = touch_score.replay()["summary"]
+    else:
+        print("部分验收 · 接触复测与记录回放需要 Node.js")
     return {
         "schema": "probesplit.verification/1",
         "version": __version__,

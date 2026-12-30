@@ -36,6 +36,24 @@
       head: "两笔都通，能判好板吗？",
       intro: "555 样板的 BAT 网。模拟 T04 完全断开，比较 0.30 和 0.20 mm，看看哪次能排除正常板。",
     },
+    touch: {
+      label: "换面复测",
+      key: "Pulse",
+      net: "BAT",
+      d: 200,
+      fault: "T04",
+      head: "J2 顶面不通，换到底面呢？",
+      intro: "同一张 BAT 网。试着区分断线、整个焊盘没接触好和只在顶面没接触好。",
+    },
+    fourth: {
+      label: "三次都断",
+      key: "Practice",
+      net: "R01A",
+      d: 200,
+      fault: "T02",
+      head: "连量三次都断，可以断定是走线吗？",
+      intro: "练习板第 1 区。A1 到 Y1、B1、C1 都不通，三次都用到了 A1。再看 A1 到 X1。",
+    },
     slot: {
       label: "四个长槽",
       key: "Pulse",
@@ -98,6 +116,8 @@
   let local = false,
     scene = "bat",
     worker = null,
+    reference = null,
+    pending = null,
     gen = 0,
     busy = false,
     timer = 0,
@@ -111,9 +131,17 @@
     faces = [],
     whole = false;
   const readingNow = () => state?.route?.rows.length && state.config.fault === null;
-  function promptReset(fn) {
+  function promptReset(fn, loading = false) {
     if (!readingNow()) return fn();
     callback = fn;
+    msg("confirmTitle", loading ? "用这份记录继续测量？" : "重置手录结果？");
+    msg(
+      "confirmText",
+      loading
+        ? "逐笔复算成功后才会替换手录。校验失败会保留本轮。需要保留两份时，请先保存本轮记录。"
+        : "这项操作会清空当前手录。需要保留时，请返回保存本轮记录。",
+    );
+    msg("accept", loading ? "先核对，再替换" : "清空并继续");
     $("confirm").showModal();
   }
   $("cancel").onclick = () => $("confirm").close();
@@ -146,6 +174,9 @@
   }
   function clearView() {
     show("dashboard", false);
+    $("notesFile").value = "";
+    empty("restoreStatus");
+    show("touchReview", false);
     state = plan = board = null;
     whole = false;
     selected = 0;
@@ -177,6 +208,10 @@
       "coords",
       "orient",
       "methodLine",
+      "reviewPair",
+      "reviewOutcomes",
+      "reviewButtons",
+      "reviewScope",
       "countNote",
       "tableTitle",
       "need",
@@ -193,6 +228,9 @@
     ++gen;
     worker?.terminate();
     worker = null;
+    pending?.terminate();
+    pending = null;
+    reference = null;
     $("file").value = "";
     empty("pending");
     wait(false);
@@ -214,29 +252,109 @@
       fail("未能开始本机复算。");
     }
   }
-  function launch(bytes, net, config, run) {
-    const tag = gen;
+  function newWorker() {
+    const link = URL.createObjectURL(new Blob([code], { type: "text/javascript" }));
     try {
-      const link = URL.createObjectURL(new Blob([code], { type: "text/javascript" }));
-      try {
-        worker = new Worker(link);
-      } finally {
-        URL.revokeObjectURL(link);
-      }
+      return new Worker(link);
+    } finally {
+      URL.revokeObjectURL(link);
+    }
+  }
+  function listen(target, tag) {
+    target.onerror = (e) => {
+      e.preventDefault();
+      if (tag === gen && target === worker) fail("本地计算未完成。请检查文件格式与浏览器支持。");
+    };
+    target.onmessage = (e) => {
+      if (tag === gen && target === worker) receive(e.data);
+    };
+  }
+  function startRequest(bytes) {
+    const request = { type: "begin", bytes, sample: local || bound ? null : examples[scene].key };
+    if (bound) request.capture = stock.capture ?? null;
+    return request;
+  }
+  function launch(bytes, net, config, run) {
+    try {
+      worker = newWorker();
+      reference = bytes.slice(0);
     } catch {
       return fail("请在允许本地 Worker 的现代浏览器里打开。");
     }
-    worker.onerror = (e) => {
-      e.preventDefault();
-      if (tag === gen) fail("本地计算未完成。请检查文件格式与浏览器支持。");
-    };
-    worker.onmessage = (e) => {
-      if (tag === gen) receive(e.data);
-    };
-    const request = { type: "begin", bytes, net, config, run };
-    if (bound) request.capture = stock.capture ?? null;
-    send(request, [bytes]);
+    listen(worker, gen);
+    send({ ...startRequest(bytes), net, config, run }, [bytes]);
   }
+  // Never mutate a working session while checking a replacement. The spare
+  // worker rebuilds the net and replays all readings against the original ZIP.
+  async function restore(file) {
+    if (!file || busy || !state || !reference) return;
+    if (!file.size || file.size > ContactNotes.limit)
+      return msg("restoreStatus", "请选不超过 512 KiB 的新版记录。原结果已保留。");
+    const tag = gen;
+    let draft;
+    const reject = (reason) => {
+      if (tag !== gen || pending !== draft) return;
+      draft?.terminate();
+      pending = null;
+      wait(false);
+      msg("restoreStatus", reason + " 本轮已保留。");
+    };
+    try {
+      draft = newWorker();
+    } catch {
+      return msg("restoreStatus", "未能启动复算。原结果已保留。");
+    }
+    pending = draft;
+    wait(true);
+    clearTimeout(timer);
+    timer = setTimeout(() => reject("复算超时。"), 25000);
+    msg("restoreStatus", "正在对照原文件，逐笔复算…");
+    draft.onerror = (e) => {
+      e.preventDefault();
+      reject("未能复算这份记录。");
+    };
+    draft.onmessage = (e) => {
+      if (tag !== gen || draft !== pending) return;
+      const d = e.data;
+      if (d.type === "catalog") return;
+      if (d.type !== "result") return reject(d.message || "没有得到复算结果。");
+      worker.terminate();
+      worker = draft;
+      pending = null;
+      listen(worker, tag);
+      clearView();
+      receive(d);
+      const origin = d.config.fault === null ? "手录" : "模拟 " + d.config.fault;
+      msg(
+        "restoreStatus",
+        "已复算 " +
+          d.net +
+          " · " +
+          origin +
+          " · " +
+          d.notes.readings.length +
+          " 笔，复测 " +
+          d.notes.rechecks.length +
+          " 笔。仅核对文件与计算，不证明读数来源。",
+      );
+    };
+    try {
+      const notes = new TextDecoder("utf-8", { fatal: true }).decode(await file.arrayBuffer());
+      if (tag !== gen || draft !== pending) return;
+      const bytes = reference.slice(0);
+      draft.postMessage({ ...startRequest(bytes), notes }, [bytes]);
+    } catch {
+      reject("无法读取这份 UTF-8 记录。");
+    }
+  }
+  $("loadNotes").onclick = () => {
+    if (!busy && state) $("notesFile").click();
+  };
+  $("notesFile").onchange = () => {
+    const file = $("notesFile").files[0];
+    $("notesFile").value = "";
+    if (file) promptReset(() => restore(file), true);
+  };
   function setHash(key) {
     try {
       history.replaceState(null, "", location.href.split("#")[0] + (key ? "#" + key : ""));
@@ -422,8 +540,15 @@
       status: d.status,
       route: d.route,
       extra: d.extra,
+      review: d.review,
+      revision: d.revision,
+      notes: d.notes,
     };
     sync();
+    empty("restoreStatus");
+    $("loadNotes").disabled = !d.notes.reference_sha256;
+    if (!d.notes.reference_sha256)
+      msg("restoreStatus", "浏览器缺少本机文件校验功能。仍可保存记录，但无法续测。");
     const demo = examples[scene];
     const original = !local && state.net === demo.net;
     if (bound) {
@@ -467,6 +592,19 @@
       const edge = plan.edges.find((e) => e.index === state.route.index);
       if (edge) selected = weaker(edge);
     }
+    // Centre the next suggested contact, including the actual opposite face.
+    const tip = state.review?.next ?? state.review?.controls.at(-1);
+    if (tip) {
+      const oldPair = state.route.rows.find(
+        (r) => r.value === "open" && r.pair.every((k, i) => k === tip.pair[i]),
+      );
+      const preferred = oldPair && plan.edges.find((e) => e.index === tip.index)?.poses[0].faces;
+      const changed = tip.faces.findIndex((f, i) => preferred && f !== preferred[i]);
+      const suspect = tip.pair.findIndex((k) =>
+        state.review.contacts.some((c) => c.terminal === k),
+      );
+      selected = positions(tip)[changed >= 0 ? changed : suspect >= 0 ? suspect : 0];
+    }
     show("dashboard", true);
     render();
   }
@@ -479,7 +617,7 @@
   }
   function positions(edge) {
     return edge.pair.map((k, i) =>
-      faces.findIndex((t) => t.k === k && t.f.face === edge.poses[0].faces[i]),
+      faces.findIndex((t) => t.k === k && t.f.face === (edge.faces ?? edge.poses[0].faces)[i]),
     );
   }
   function weaker(edge) {
@@ -586,6 +724,110 @@
         : f.reason + "。这面不用于推荐。",
     );
   }
+  function copper(keys) {
+    if (!keys.length) return "无";
+    if (keys.length > 4) return keys.length + " 种铜路假设";
+    return keys.map((k) => (k === "OK" ? "正常" : k)).join("、");
+  }
+  function lossText(c) {
+    const both = pads.find((p) => p.name === c.terminal).faces.length > 1;
+    const side = c.face === null ? (both ? "两面都" : "一直") : "仅" + name(c.face);
+    return c.terminal + " " + side + "没接触好";
+  }
+  function completeLabel(at, group) {
+    return [
+      ...(group.board ? [copper(at.board)] : []),
+      ...group.loss.map((i) => lossText(at.contacts[i])),
+    ].join(" 或 ");
+  }
+  function verdict(at) {
+    const { board, contacts, next, controls } = at;
+    const last = controls.at(-1);
+    const note = last && last.value !== "skip" ? "复测" + reading(last.value) + "，" : "";
+    if (!board.length && !contacts.length)
+      return ["复测与所列解释都不符", "复核手录、板面和参考设计。偶发接触或多处异常可能超出模型。"];
+    if (!contacts.length)
+      return [
+        note +
+          (board.length === 1 ? "只剩 " + copper(board) : "还剩 " + board.length + " 种铜路假设"),
+        "若只有一个点一直没接触好，就不会得到这组读数。仍需核对偶发接触和板上其他故障。",
+      ];
+    const alt = contacts.map(lossText).join("，或 ");
+    if (!board.length)
+      return [
+        note +
+          (state.route.remaining.length === 1
+            ? "排除了 " + copper(state.route.remaining)
+            : "铜路假设都不符"),
+        "若板上铜路完好，" + alt + "就能解释这些读数。请独立检查接触情况。",
+      ];
+    const lead = board.length === 1 ? copper(board) : board.length + " 种铜路假设";
+    if (controls.length && !next && !at.limit)
+      return [note + "仍分不开", "可能是 " + lead + "，也可能是 " + alt + "。"];
+    return [
+      lead + (next ? " 之外，还要查接触" : " 与接触问题分不开"),
+      "即使铜路完好，" + alt + "也会留下这组读数。",
+    ];
+  }
+  function contactPanel() {
+    const at = state.review;
+    const enabled = at && !at.pending && (at.contacts.length || at.controls.length);
+    show("touchReview", !!enabled);
+    empty("reviewPair", "reviewOutcomes", "reviewButtons", "reviewScope");
+    if (!enabled) return;
+    const { next, controls } = at;
+    const pair = $("reviewPair"),
+      result = $("reviewOutcomes"),
+      actions = $("reviewButtons");
+    const manual = state.config.fault === null;
+    const instruction = "请按建议面测量。这里假设同一处每次都接触不到。";
+    let scope = "";
+    if (next) {
+      put(pair, "b", "再量一笔");
+      linkPair(pair, next);
+      for (const value of ["closed", "open"]) {
+        const row = put(result, "div", "", "reviewRow");
+        put(row, "b", "若" + reading(value), value);
+        put(row, "span", completeLabel(at, next[value]));
+      }
+      const revision = state.revision;
+      const apply = (value) =>
+        send({ type: "review", index: next.index, faces: next.faces, revision, value });
+      if (manual) {
+        button(actions, "复测通", () => apply("closed")).className = "dark";
+        button(actions, "复测断", () => apply("open"));
+        button(actions, "跳过这对", () => apply("skip"));
+      } else button(actions, "模拟复测", () => apply("simulate")).className = "dark";
+      scope = at.depth > 1 ? "不再跳过，最多还需 " + at.depth + " 笔达到当前可分极限。" : "";
+    } else if (at.limit && at.depth) {
+      scope = "已到 100 笔记录上限，还有未分开的情况。请先保存。";
+    } else if (at.contacts.length) {
+      put(pair, "b", "本轮的区分极限");
+      put(
+        result,
+        "p",
+        "当前可用 " +
+          at.pairs +
+          " 对焊盘、" +
+          at.poses +
+          " 种板面组合。" +
+          (at.board.length || at.contacts.length > 1
+            ? "量遍它们也分不开剩下的解释。"
+            : "仍要独立核实接触状况。"),
+      );
+      scope = "请换独立的接触方式或另查铜路。";
+    } else if (controls.length) {
+      const row = controls.at(-1);
+      put(pair, "b", "上笔复测");
+      linkPair(pair, row);
+      put(pair, "strong", reading(row.value));
+      scope = "一次只考虑一个问题，不含断线与接触不良同时发生。";
+    }
+    if (controls.length) button(actions, "撤销复测", () => send({ type: "undo" }));
+    button(actions, "看逐笔记录 ↓", () => $("path").scrollIntoView({ block: "start" }));
+    if (at.skipped) scope += "跳过的 " + at.skipped + " 对不再推荐。";
+    msg("reviewScope", scope + instruction);
+  }
   function overview() {
     const { config: c, route: u, status: z } = state;
     msg("need", fmt(z.required / 1000, 1) + " µm");
@@ -597,7 +839,14 @@
     const mixed = u.rows.filter((x) => x.diameter !== c.diameter).length;
     msg(
       "signal",
-      source + "　/　" + (mixed ? "现用 " : "") + size + "　·　" + u.rows.length + " 笔",
+      source +
+        "　/　" +
+        (mixed ? "现用 " : "") +
+        size +
+        "　·　" +
+        u.rows.length +
+        " 笔" +
+        (state.review?.controls.length ? " + " + state.review.controls.length + " 笔复测" : ""),
     );
     const left = u.remaining;
     let headline, reason;
@@ -646,6 +895,10 @@
           ? "它们对全体端点的读数相同。"
           : "在当前可测范围内，继续量也分不开。");
     }
+    const at = state.review;
+    if (at?.pending && at.contacts.length) reason += " 也可能有一处一直没接触好。";
+    if (at && !at.pending && (at.contacts.length || at.controls.length))
+      [headline, reason] = verdict(at);
     if (mixed) reason += " 沿用前 " + mixed + " 笔，直径逐笔注明。";
     if (z.upper > z.count) reason += " 存在临界圆，按已核实的落点保守计算。";
     const extra = state.extra;
@@ -657,7 +910,7 @@
         diam(extra.diameter) +
         " 可补测 " +
         extra.pair.join(" 与 ") +
-        "。断指向" +
+        "。仅按铜路，断指向" +
         side(extra.open) +
         "，通指向" +
         side(extra.closed) +
@@ -665,6 +918,7 @@
     }
     msg("readout", headline);
     msg("why", reason);
+    contactPanel();
     const actions = $("actionLine");
     actions.replaceChildren();
     if (u.next)
@@ -675,6 +929,7 @@
         "保留 " + u.rows.length + " 笔，" + (c.fault === null ? "准备补测" : "模拟补一笔"),
         () => send({ type: "supplement", index: extra.index, diameter: extra.diameter }),
       );
+    else if (at && (at.contacts.length || at.controls.length)) return chart(ideal, z, c);
     else if (diff && plan.critical?.low) {
       const best = Math.floor((plan.critical.low - 1000 * c.offset - ContactPlan.reserve) / 500);
       const target = presets.filter((d) => d <= best).at(-1) ?? best;
@@ -688,6 +943,10 @@
     } else if (!diff && state.config.fault !== null && ideal > 1 && c.diameter < 300) {
       button(actions, "换 0.30 mm 对照", () => update({ diameter: 300 }));
     }
+    chart(ideal, z, c);
+  }
+  function chart(ideal, z, c) {
+    const diff = ideal - z.count;
     msg("score", z.count + " / " + ideal + " 组");
     empty("bars");
     const sorted = [...new Set([...presets, c.diameter])].sort((a, b) => a - b);
@@ -788,6 +1047,13 @@
       linkPair(tick, resolve(r.pair));
       put(tick, "strong", reading(r.value), r.value === "open" ? "warn" : "");
     }
+    for (const [i, row] of (state.review?.controls ?? []).entries()) {
+      const tick = put($("sequence"), "div", "", "line");
+      put(tick, "b", "复测 " + (i + 1));
+      put(tick, "span", diam(row.diameter), "fine");
+      linkPair(tick, row);
+      put(tick, "strong", reading(row.value), row.value === "open" ? "warn" : "");
+    }
     if (next) {
       put($("next"), "b", "第 " + (rows.length + 1) + " 笔建议");
       put($("next"), "span", diam(state.config.diameter), "fine");
@@ -799,15 +1065,18 @@
     show("buttons", !!next);
     for (const id of ["run", "step"]) show(id, auto);
     for (const id of ["closed", "openReading", "skip"]) show(id, !auto);
+    const current = state.review?.board ?? remaining;
     const shortlist =
-      remaining.length > 32
-        ? remaining.slice(0, 32).join("、") + " 等 " + remaining.length + " 种"
-        : remaining.join("、");
+      current.length > 32
+        ? current.slice(0, 32).join("、") + " 等 " + current.length + " 种"
+        : current.join("、");
+    const loss = state.review?.contacts.map(lossText) ?? [];
     msg(
       "left",
-      remaining.length
-        ? "本轮还可能是 " + shortlist + "。OK 表示正常，T 为走线，V 为过孔。"
-        : "当前没有相符假设，请先复核上面的记录。",
+      (current.length
+        ? "铜路假设剩 " + shortlist + "。OK 表示正常，T 为走线，V 为过孔。"
+        : "没有相符的铜路假设，请先复核上面的记录。") +
+        (loss.length ? " 也可能是 " + loss.join("、") + "。" : ""),
     );
   }
   function table() {
@@ -836,48 +1105,7 @@
   }
   $("save").onclick = () => {
     if (!state) return;
-    const { config, net, status, route } = state;
-    const doc = {
-      schema: "probesplit.contact.notes/1",
-      source: config.fault === null ? "manual" : "simulation",
-      sample: local ? null : examples[scene].key,
-      version: board.version,
-      net,
-      diameter_um: config.diameter,
-      offset_um: config.offset,
-      mode: config.mode,
-      calculation_reserve_um: 5,
-      required_radius_um: status.required / 1000,
-      coordinates: "mm, top-view artwork; not machine instructions",
-      nominal_classes: plan.groups.length,
-      visible_classes: status.count,
-      assumption: config.fault,
-      readings: route.rows.map((s) => {
-        const pair = plan.edges.find((e) => e.pair.every((k, i) => k === s.pair[i]));
-        return {
-          value: s.value,
-          diameter_um: s.diameter,
-          required_radius_um: ContactPlan.radius(s.diameter, config.offset) / 1000,
-          points: positions(pair).map((i) => {
-            const { k, f } = faces[i];
-            return { terminal: k, face: f.face, xy_mm: f.point, radius_floor_nm: f.low };
-          }),
-        };
-      }),
-      remaining: route.remaining,
-      conflicts: route.conflict,
-    };
-    if (bound) {
-      const { project, route, archive, packet, editor, isolated } = stock.capture;
-      doc.capture = {
-        editor,
-        project_sha256: project,
-        route_sha256: route,
-        archive_sha256: archive,
-        packet_sha256: packet,
-        isolated,
-      };
-    }
+    const doc = state.notes;
     const a = document.createElement("a");
     const url = URL.createObjectURL(
       new Blob([JSON.stringify(doc, null, 2) + "\n"], { type: "application/json" }),

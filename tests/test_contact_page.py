@@ -96,9 +96,17 @@ class ContactPage(unittest.TestCase):
 
     def test_tab_lifetime_and_manual_vs_simulation(self):
         fields = [a for tag, a in self.doc.attributes if tag == "input" and a.get("type") == "file"]
-        self.assertEqual(len(fields), 1)
-        self.assertEqual(fields[0].get("autocomplete"), "off")
-        self.assertEqual(fields[0]["id"], "file")
+        self.assertEqual(
+            [(f["id"], f["accept"]) for f in fields],
+            [("file", ".zip"), ("notesFile", ".json,application/json")],
+        )
+        for field in fields:
+            self.assertEqual(field.get("autocomplete"), "off")
+            self.assertTrue(field.get("aria-label"))
+        logic = self.doc.script[1][1]
+        self.assertIn('source: config.fault === null ? "manual" : "simulation"', logic)
+        self.assertIn("reference_sha256", logic)
+        self.assertIn("ContactNotes.replay", self.doc.script[2][1])
         script = self.doc.script[-1][1]
         for feature in [
             'show("feedback", !v)',
@@ -107,8 +115,13 @@ class ContactPage(unittest.TestCase):
             'setHash("")',
             '"pagehide"',
             '"pageshow"',
-            'source: config.fault === null ? "manual" : "simulation"',
-            "sample: local ? null : examples[scene].key",
+            "sample: local || bound ? null : examples[scene].key",
+            "pending?.terminate()",
+            "reference = null",
+            "target === worker",
+            "draft !== pending",
+            "reference.slice(0)",
+            'empty("restoreStatus")',
             "新文件还未读取",
             "function promptReset",
             "if (tag === gen)",

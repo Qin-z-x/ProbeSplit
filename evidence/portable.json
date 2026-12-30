@@ -1,11 +1,11 @@
 {
   "schema": "probesplit.verification/1",
-  "version": "0.15.0",
+  "version": "0.16.0",
   "method": "saved inputs and simulation",
   "physical_test": false,
   "eda_reopened": false,
-  "unit_tests": 311,
-  "html_sha256_lf": "0c5193f75959c94ee336f10fd44e1244c449dda39b127cabd7f399dd28d84495",
+  "unit_tests": 320,
+  "html_sha256_lf": "45481a71e2e01cbfb4a1c40e93a013ed466bb0f04d2bb528a648d48de43a0ffd",
   "manufacturing_bits": 29802,
   "recorded_native_omissions": [
     {
@@ -582,6 +582,37 @@
       "flips": 1342,
       "packetRejections": 44,
       "invalidLinks": 11
+    },
+    "contact_review": {
+      "contact": 178,
+      "contact_mimics_unique": 1107,
+      "contact_only_leaves": 146,
+      "contact_only_scenarios": 146,
+      "contact_scenarios": 3560,
+      "contact_tied_scenarios": 1788,
+      "copper": 299,
+      "copper_scenarios": 5980,
+      "depth_0": 1799,
+      "depth_1": 146,
+      "followup_roots": 146,
+      "leaves": 2799,
+      "nets": 50,
+      "note_replays": 4598,
+      "observed_contact_scenarios": 1934,
+      "open_leaves": 1653,
+      "open_with_contact": 1408,
+      "primary_leaves": 2653,
+      "primary_nodes": 1653,
+      "review_nodes": 146,
+      "silent_contact_scenarios": 1626,
+      "states": 4598,
+      "terminal_ties": 1303,
+      "trees": 1000,
+      "unique_has_followup": 30,
+      "unique_open_leaves": 1002,
+      "unique_persistent_tie": 886,
+      "unique_separable": 15,
+      "unique_with_contact": 901
     }
   },
   "summary": {

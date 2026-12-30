@@ -66,6 +66,11 @@ EXTRA = (
     "tools/check_contact.cjs",
     "tools/check_contact_worker.cjs",
     "tools/check_contact_edges.cjs",
+    "tools/check_touch.cjs",
+    "tools/check_touch_edges.cjs",
+    "tools/touch_score.py",
+    "tests/test_touch.py",
+    "evidence/touch.json",
     "tools/check_bench.cjs",
     "tests/test_bench.py",
     "plan/blind-protocol.md",
@@ -161,7 +166,7 @@ README = """# 断点罗盘 · 裸板复现包
 先打开 docs/blind.html。在 B39 量完旧点六对，再读 A–F 和 F–G。点击判断后，试删一笔，看哪些解释重新成立。这 44 份公开样板只用于文件复算。详见 plan/blind.md。
 已有专业版并想用自己的工程，可用 Windows 菜单 17。先保存、关闭可信的本地目录工程，确认允许在此环境打开。生成的本机页含板图，请保密。详见 plan/bench.md。
 
-打开 docs/contact.html。在电池网上把接触直径从 0.30 换成 0.20 mm，看看多出的读数能否排除正常板。再看「缩小开窗」。详见 plan/contact.md。
+打开 docs/contact.html。在电池网上把接触直径从 0.30 换成 0.20 mm，再点「模拟复测」。若换到 J2 底面还是断，能否确认断线？再点「三次都断」和「模拟复测」做对照。详见 plan/contact.md 和 plan/touch.md。
 打开 docs/open.html。从 K02 读三笔，放大铜图看断口，再改第二笔。也可直接在浏览器读自己的双层制版包，详见 plan/open.md。
 打开 docs/inspect.html。K04 有一对 A2 和 B2 应通却断，A2 和 B1 应断却通。
 点“环路缺口”再点“定位”，对照 K05 与 K01。点“改网名”，先查本包，再和 K01 比。
@@ -191,7 +196,7 @@ python -m unittest tests.test_netcheck tests.test_netcheck_cli tests.test_netche
 python -m unittest tests.test_fab tests.test_fab_page tests.test_gap
 python -m unittest tests.test_eight tests.test_eight_page
 python -m unittest tests.test_zipopen tests.test_zipopen_page
-python -m unittest tests.test_contact tests.test_contact_page
+python -m unittest tests.test_contact tests.test_contact_page tests.test_touch
 python -m unittest tests.test_bench tests.test_blind
 python -m tools.blind_score
 ```
@@ -204,6 +209,7 @@ K04 检出 3 对应通未通和 3 对意外连通，退出码应为 1。K01 对�
 八对挑战可运行 `node tools/check_eight.cjs --page` 与 `python -m tools.eight_web`。更换条件时重用同样八对。
 用 python -m tools.zipopen_web 从文件重算开路表，交叉检查直线区间、孔环、测量顺序与副本缺铜。
 用 python -m tools.contact_web 复算 18 份导出的焊盘、开窗、圆孔与长槽，再按四种板面条件核对可辨组和全部测量路径。
+用 python -m tools.touch_score 重算 1,000 套测量流程，逐笔比对铜路与接触解释，检查 4,598 个状态的保存与续测。需要 Node.js。
 用 python -m tools.blind_web 核对盲测页面的 44 份样板、四种板面、测量建议和删行对照。需要 Node.js。
 打开 docs/netcheck.html，从 K04 读取九笔。试删第 3 笔，再切换到 23 笔表。Windows 菜单 11、12 分别对应示例和本机板。
 若装有 Node.js，可运行 python -m tools.netcheck_web，重算两张测量表、检查删行反例和网页读数。详见 [九笔推导](plan/netcheck.md)。

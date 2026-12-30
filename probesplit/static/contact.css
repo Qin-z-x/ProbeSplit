@@ -510,6 +510,67 @@ button.dark {
 #actionLine:not(:empty) {
   margin-top: 14px;
 }
+#touchReview {
+  margin: 14px 0 0;
+  padding: 13px 15px;
+  border-radius: 0 10px 10px 0;
+  border-inline-start: 4px solid var(--green);
+  background: #fff;
+  color: var(--ink);
+}
+#reviewPair,
+#reviewButtons {
+  gap: 7px;
+}
+#reviewPair button {
+  padding: 5px 8px;
+  min-height: 36px;
+  font-size: 15px;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+#reviewPair button[aria-pressed="true"] {
+  background: #e2efe2;
+  border-color: var(--green);
+}
+#reviewOutcomes:not(:empty) {
+  margin: 10px 0;
+}
+.reviewRow {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: baseline;
+  gap: 10px;
+  padding: 6px 0;
+  border-top: 1px solid #e0e6de;
+}
+.reviewRow b {
+  font-family: var(--mono);
+  color: var(--green);
+}
+.reviewRow b.open {
+  color: var(--warn);
+}
+#reviewButtons {
+  margin-top: 10px;
+}
+#reviewScope {
+  font-size: 14px;
+  line-height: 1.55;
+  margin: 9px 0 0;
+}
+@media (max-width: 440px) {
+  #touchReview {
+    padding: 12px 10px;
+  }
+  #reviewPair b {
+    flex: 0 0 100%;
+  }
+  #reviewButtons button {
+    font-size: 15px;
+    padding: 7px 10px;
+  }
+}
 #actionLine button {
   background: var(--ink);
   color: var(--mint);
@@ -629,6 +690,12 @@ button.dark {
 }
 #save {
   color: var(--green);
+}
+#restoreStatus:not(:empty) {
+  margin: 12px 0;
+  padding: 9px 12px;
+  background: #edf4ef;
+  font-weight: 620;
 }
 details {
   padding: 12px 0 18px;

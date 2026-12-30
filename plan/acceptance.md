@@ -1,5 +1,7 @@
 # 目标验收表
 
+**加入接触解释后再看 A3 与 A4**　[三笔都断](https://qin-z-x.github.io/ProbeSplit/contact.html#fourth)与[换面仍断](https://qin-z-x.github.io/ProbeSplit/contact.html#touch)对照。前者的第四笔能分开两种解释，后者仍要保留 T04 和 J2 两面都没接触好的可能。续测须核对原文件，复算失败不能改动已有读数。见[验证范围](touch.md)。
+
 **先试一轮**　[从原版六个端点对开始](https://qin-z-x.github.io/ProbeSplit/blind.html#B39.both.AB-AC-AD-BC-BD-CD)。A3、A4、A5 的追加对照采用 44 份嘉立创原生导出。[核对实验](blind.md)后也可以用 [Windows 菜单 17 或 bench](bench.md) 从工程副本直接生成本机落针页。新增实验均为文件复算，保留原立项的验收范围。
 
 **交件后的补充实验**　[九焊盘挑战](https://qin-z-x.github.io/ProbeSplit/check.html)用整板设计快照和八份原生导出文件比较端点通断、跨网连接与正片差异。K04 表明导通总数相同仍可能接错，K05 表明端点读数相同仍可能缺铜。[方法与数据](audit.md)单独列出。原先 A1–A8 的目标与交件版本保持原样。
