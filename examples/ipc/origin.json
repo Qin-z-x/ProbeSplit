@@ -1,0 +1,203 @@
+{
+  "schema": "probesplit.ipc-exports/1",
+  "projects": {
+    "SplitLab": {
+      "project_sha256": "effed7eed1f1bea10052fe43693a2da55959563a08105ba9099f80268e6cd73b",
+      "client": "4.1.148.7025a4ca",
+      "ipc_sha256": "6c102a11ad204ec4c39511c3501cec210a25ab0bb8773c0900cbd5e95530bfef",
+      "unconnected": 0
+    },
+    "Pulse": {
+      "project_sha256": "9d916a01eaa724e164a468d667c017cd5a63f10c0a7e0efed61648fc1191f40d",
+      "client": "4.1.148.7025a4ca",
+      "ipc_sha256": "3071c562aaf3daf7548db9307c478be1f605b44fade990fac60d4bd3ce1c9e96",
+      "unconnected": 0
+    },
+    "Practice": {
+      "project_sha256": "2efa8febfb3d33f5e67bd2156c7b4107d6621f0bbbab322296e5204349363f16",
+      "client": "4.1.148.7025a4ca",
+      "ipc_sha256": "fa3f856a393cbe2ba63e110c4206b9e4e795bf961387c2d51c10e52d31a15e28",
+      "unconnected": 0
+    },
+    "SplitLabSwap": {
+      "project_sha256": "79256698d03252e8ed76192ac261ac07d9c650c5c9ef1f600ed60487be13b8d0",
+      "client": "4.1.148.7025a4ca",
+      "ipc_sha256": "6a4a4c3006bbae62ca89d4ea885501efea1533e571cce225704f93f20511e84a",
+      "unconnected": 0,
+      "schDrc": 0,
+      "drc": 0,
+      "schematic_pins": [
+        {
+          "ref": "A1",
+          "pin": "1",
+          "net": "STAR"
+        },
+        {
+          "ref": "A2",
+          "pin": "1",
+          "net": "STAR"
+        },
+        {
+          "ref": "A3",
+          "pin": "1",
+          "net": "LOOP"
+        },
+        {
+          "ref": "B1",
+          "pin": "1",
+          "net": "LINK"
+        },
+        {
+          "ref": "B2",
+          "pin": "1",
+          "net": "LINK"
+        },
+        {
+          "ref": "B3",
+          "pin": "1",
+          "net": "LOOP"
+        },
+        {
+          "ref": "C1",
+          "pin": "1",
+          "net": "STAR"
+        },
+        {
+          "ref": "C2",
+          "pin": "1",
+          "net": "LINK"
+        },
+        {
+          "ref": "D2",
+          "pin": "1",
+          "net": "LINK"
+        }
+      ],
+      "format": {
+        "epcb2": {
+          "error": 0,
+          "warning": 0,
+          "info": 1,
+          "byCode": {
+            "REF_UNVERIFIABLE": 1
+          }
+        },
+        "esch2": {
+          "error": 0,
+          "warning": 0,
+          "info": 1,
+          "byCode": {
+            "REF_UNVERIFIABLE": 1
+          }
+        },
+        "ecfg": {
+          "error": 0,
+          "warning": 0,
+          "info": 1,
+          "byCode": {
+            "REF_UNVERIFIABLE": 1
+          }
+        }
+      },
+      "native_zip_sha256": "9bd6b359a0a0b135399898a922e1e25f2acb28d07861d275e2e45016130c1df6",
+      "members": {
+        "Drill_PTH_Through.DRL": "ba0fb6b360940910b16e76ac76c0c2e2ceb0279d652830f7520e04323b0e38ee",
+        "Drill_PTH_Through_Via.DRL": "cbe41f945fdd55f1511430c7ae46a70a9d3551865bc804bab6c4ee9fad2664b8",
+        "FlyingProbeTesting.json": "d44fbb2882189fab31aa0398d1dbfb534bb3374cca66cf9bde66dbb3c74b37c5",
+        "Gerber_BoardOutlineLayer.GKO": "d79386580e8fdd780f192200403996f5b15365d4bed6c62638f6a4f1122889c8",
+        "Gerber_BottomLayer.GBL": "d3a8450e76c3014110572e1ed2c1612636b4c44bbac383c535277c0161301bea",
+        "Gerber_TopLayer.GTL": "df1676265eeb31d52c0b31cde6bc7ce9bb328ff8c56230ea8996bcbf2da79c26"
+      }
+    },
+    "SplitLabNames": {
+      "project_sha256": "83064e215709ac6da32407fbc7c0ca9829f38622ad7868baf52cc49208aebd79",
+      "client": "4.1.148.7025a4ca",
+      "ipc_sha256": "3c086a941cf0a5efc60295db2351582bea84d1648158f5624656c14ee924cfb2",
+      "unconnected": 0,
+      "schDrc": 0,
+      "drc": 0,
+      "schematic_pins": [
+        {
+          "ref": "A1",
+          "pin": "1",
+          "net": "BUS3"
+        },
+        {
+          "ref": "A2",
+          "pin": "1",
+          "net": "BUS4"
+        },
+        {
+          "ref": "A3",
+          "pin": "1",
+          "net": "PAIR"
+        },
+        {
+          "ref": "B1",
+          "pin": "1",
+          "net": "BUS3"
+        },
+        {
+          "ref": "B2",
+          "pin": "1",
+          "net": "BUS4"
+        },
+        {
+          "ref": "B3",
+          "pin": "1",
+          "net": "PAIR"
+        },
+        {
+          "ref": "C1",
+          "pin": "1",
+          "net": "BUS3"
+        },
+        {
+          "ref": "C2",
+          "pin": "1",
+          "net": "BUS4"
+        },
+        {
+          "ref": "D2",
+          "pin": "1",
+          "net": "BUS4"
+        }
+      ],
+      "format": {
+        "epcb2": {
+          "error": 0,
+          "warning": 0,
+          "info": 1,
+          "byCode": {
+            "REF_UNVERIFIABLE": 1
+          }
+        },
+        "esch2": {
+          "error": 0,
+          "warning": 0,
+          "info": 1,
+          "byCode": {
+            "REF_UNVERIFIABLE": 1
+          }
+        },
+        "ecfg": {
+          "error": 0,
+          "warning": 0,
+          "info": 1,
+          "byCode": {
+            "REF_UNVERIFIABLE": 1
+          }
+        }
+      },
+      "native_zip_sha256": "b4cbcf2b2edce71ed4bc8fa85b9fe0b666b5d956ced342f11f8586b2a6753152",
+      "members": {
+        "Drill_PTH_Through.DRL": "60f556cdaf2e4d1b2652f66887f2492cb91b3cfddb029c2b112f665ce1b47b6f",
+        "Drill_PTH_Through_Via.DRL": "e9b6edf4547997091bde6c5d89f2ddb2b64a7e0395da38553607369adc08d9aa",
+        "FlyingProbeTesting.json": "1e991b21781000e5279a9d045b38dabbbf25e23ffe93197f6e7b9e08dbda27ba",
+        "Gerber_BoardOutlineLayer.GKO": "24b6090c63f0ebdc1877f777882cca968c58a27331fd51cb36efc6b6352acd36",
+        "Gerber_BottomLayer.GBL": "7bb923d17e232f8891d795a2ee1be0d7c07c35cbaf9dd95ad205da5e46c621c8",
+        "Gerber_TopLayer.GTL": "db2e5ee5146de8c2468011b888dc07a868b12a3b6f6ad37d7c5294a78443a977"
+      }
+    }
+  }
+}

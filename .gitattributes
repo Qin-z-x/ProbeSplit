@@ -15,6 +15,9 @@ examples/contact/**/*.GBS -text whitespace=-blank-at-eof
 examples/fab/**/*.GKO -text whitespace=-blank-at-eof
 examples/fab/**/*.DRL -text whitespace=-blank-at-eof
 examples/practice-cam/** -text whitespace=-blank-at-eof
+# Fixed columns and trailing spaces are data in these native IPC exports.
+*.356a binary
+examples/ipc/*-cam/** -text whitespace=-blank-at-eof
 examples/stencil/** -text whitespace=-blank-at-eof
 # Preserve the manufacturer's terminal blank line and exact member checksums.
 examples/cam/**/*.GTL whitespace=-blank-at-eof
