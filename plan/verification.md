@@ -31,6 +31,10 @@ python -m tools.verify --require-web --out out/verification.json
 
 第 15 步重建[落针余量](contact.md)。`web.contact` 分列焊盘面、假设、分组临界点、路径及补测。执行 `python -m tools.contact_web` 可从 18 组文件重建并互验。开窗合成题、随机几何与原生样本分别检查。建议补测时，必须能把尚未排除的假设拆成两个非空子集。未装 Node.js 时只重建页面，依赖它的单元测试会显式跳过，完整验收不会通过。
 
+第 16 步复算[裸板盲测](blind.md)。`blind.counts` 是每份制造文件及端点的统计，`blind.verification` 是独立组合检查，`web.blind` 逐项对照页面行为。用 Python 多边形、两档网格及网页算法核验的 2,231 对都来自同一批文件。1,236 个精简记录和 1,039 个删行反例是自动化检查，未当作用户试用。`python -m tools.blind_score` 无需客户端即可从保存的图层重算，`python -m tools.blind_web` 再用 Node.js 核对页面。
+
+[工程落针页](bench.md)使用已有样板和专门的跨秒测试副本进入第 1 步的单元测试。实际运行 `bench` 另需原厂程序。脚本不会擅自启动编辑器或结束后台服务。
+
 ## 统计口径
 
 全板对照新增一步，见[九焊盘实验](audit.md)。输出中的 cross_checks 记录原生样本与抽象分组枚举，web.cross 逐对核验网页与文件。端点对、数学划分、模型中的步骤使用各自的分母，不合并统计。第 7 步也会逐文件核对发行的九焊盘复现包。改动源码后可运行 `python -m tools.pack_lab out.zip` 制作新的复现包，核对差异后再更新 docs/ProbeSplit-lab.zip。

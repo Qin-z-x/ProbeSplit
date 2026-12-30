@@ -193,7 +193,7 @@ const ContactGeometry = (() => {
       return { name: p.label, faces };
     });
   }
-  function parse(archive) {
+  function parseLayers(archive, capture) {
     const stamp = new Set(),
       layers = [];
     for (const key of ["top", "bottom", "outline", "topMask", "bottomMask"]) {
@@ -208,10 +208,24 @@ const ContactGeometry = (() => {
           lines[10] === "%FSLAX45Y45*%",
         "图层头含未验证的格式、极性或扩展属性。请使用同一次一键导出的原始文件。",
       );
-      stamp.add(lines.slice(1, 10).join("\n"));
+      if (capture) {
+        const clock = capture.times?.[key];
+        check(
+          typeof clock === "string" &&
+            /^\d{4}-\d\d-\d\d \d\d:\d\d:\d\d$/.test(clock) &&
+            lines[1] === "G04 EasyEDA Pro v" + capture.editor + ", " + clock + "*",
+          "本机核对记录与制版图的版本或时间不符。",
+        );
+      }
+      // Ordinary ZIPs must share the entire header. Direct editor captures
+      // have a pinned packet and each actual timestamp is checked above.
+      stamp.add(lines.slice(capture ? 2 : 1, 10).join("\n"));
       if (key.endsWith("Mask")) layers.push(A.layer(s, key).marks);
     }
-    check(stamp.size === 1, "铜、板框或阻焊的导出版本、时间或配置不一致。请使用同一次完整导出。");
+    check(
+      stamp.size === 1,
+      "铜、板框或阻焊的导出版本、时间或配置不一致。若同一次导出跨秒，可用 Windows 菜单 17 从原工程重新生成落针页。",
+    );
     const board = G.solve(A.parse(archive));
     for (const [side, flashes] of layers.entries()) {
       const registered = new Set();
@@ -227,7 +241,62 @@ const ContactGeometry = (() => {
     }
     return { board, masks: layers };
   }
+  const parse = (archive) => parseLayers(archive, null);
   const read = async (bytes) => parse(await Z.read(bytes, true));
-  return { read, parse, contacts, place, inside, rounded, distance };
+  async function readCapture(bytes, capture) {
+    check(
+      capture?.schema === "probesplit.project-contact/1" &&
+        capture.physical_test === false &&
+        typeof capture.editor === "string" &&
+        /^4\.1\.\d{1,5}$/.test(capture.editor) &&
+        Array.isArray(capture.grid_um) &&
+        capture.grid_um.length === 2 &&
+        [10, 15, 20].includes(capture.grid_um[0]) &&
+        capture.grid_um[1] === capture.grid_um[0] + 10 &&
+        Number.isSafeInteger(capture.isolated) &&
+        capture.isolated >= 0 &&
+        Number.isSafeInteger(capture.masks) &&
+        capture.masks > 0 &&
+        ["project", "route", "packet", "archive"].every(
+          (k) => typeof capture[k] === "string" && /^[0-9a-f]{64}$/.test(capture[k]),
+        ),
+      "工程直出的核对记录不完整。",
+    );
+    check(globalThis.crypto?.subtle, "当前浏览器不支持本机文件校验。请用新版浏览器打开原始 HTML。");
+    const hash = new Uint8Array(await globalThis.crypto.subtle.digest("SHA-256", bytes));
+    check(
+      Array.from(hash, (b) => b.toString(16).padStart(2, "0")).join("") === capture.packet,
+      "本机复算包摘要与记录不同，请在已保存的工程上重新生成。",
+    );
+    const result = parseLayers(await Z.read(bytes, true), capture);
+    const { board, masks } = result;
+    const n = board.pins.length;
+    const counts = capture.counts;
+    const classes = new Set(board.classes);
+    let closed = 0;
+    for (let i = 0; i < n; i++)
+      for (let j = i + 1; j < n; j++) {
+        const same = board.classes[i] === board.classes[j];
+        check(same === (board.declared[i] === board.declared[j]), "制版铜图与飞针表不一致。");
+        if (same) closed++;
+      }
+    check(
+      n === counts?.terminals &&
+        counts.pairs === (n * (n - 1)) / 2 &&
+        capture.isolated <= n &&
+        counts.open === 0 &&
+        counts.short === 0 &&
+        counts.both_connected === closed &&
+        counts.both_separate === counts.pairs - closed &&
+        counts.networks === classes.size &&
+        counts.components === classes.size &&
+        counts.design_connected === closed &&
+        counts.artwork_connected === closed &&
+        masks[0].length + masks[1].length === capture.masks,
+      "浏览器对端点、连接或开窗的复算与本机记录不同。",
+    );
+    return result;
+  }
+  return { read, readCapture, parse, contacts, place, inside, rounded, distance };
 })();
 if (typeof module !== "undefined" && module.exports) module.exports = ContactGeometry;

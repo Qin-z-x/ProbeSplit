@@ -14,6 +14,8 @@ from probesplit.board import load, read_json, require, save_json
 from probesplit.bridge import digest
 from probesplit.report import render
 from tools import (
+    blind_score,
+    blind_web,
     check_practice,
     check_web,
     compare_exports,
@@ -104,7 +106,7 @@ def metrics(bundle):
 
 def verify(require_web=False):
     def stage(i, title):
-        print(f"[{i}/15] {title}", flush=True)
+        print(f"[{i}/16] {title}", flush=True)
 
     require(not sys.flags.optimize, "请关闭 -O 优化再验收")
     stage(1, "单元测试、反例与输入保护")
@@ -199,6 +201,13 @@ def verify(require_web=False):
         web["contact"] = contact
     else:
         print("部分验收 · 仅重建落针页面，几何与路径复算需要 Node.js")
+    stage(16, "从 44 份制版图核对通断、可分组、固定表、自适应决策和误读")
+    blind = blind_score.replay()
+    checked_blind = blind_web.verify(with_node=web is not None)
+    if web is not None:
+        web["blind"] = checked_blind
+    else:
+        print("部分验收 · 已重建盲测页面，网页读数和删行互验需要 Node.js")
     return {
         "schema": "probesplit.verification/1",
         "version": __version__,
@@ -220,6 +229,7 @@ def verify(require_web=False):
         "client_checks": clients["summary"],
         "motion_checks": motion,
         "netcheck": netcheck,
+        "blind": {k: blind[k] for k in ("counts", "verification", "cross_second")},
         "web": web,
         "summary": {
             k: sum(r[k] for r in rows)
@@ -253,6 +263,8 @@ def main():
         f"错误唯一定位 {summary['false_unique']}。不代表实物测试。"
     )
     checks = report["misread_recovery"]
+    blind = report["blind"]["counts"]
+    print(f"盲测 {blind['boards']} 份原生样板、{blind['pairs']:,} 对端点，未做实物电测。")
     print(
         f"单次注错后恢复原有分组 {checks['restored_after_strict']} 条路径，复核时错误唯一定位 {checks['false_unique']} 次。"
     )

@@ -83,7 +83,8 @@
     },
   };
   const stock = JSON.parse($("zips").textContent),
-    code = $("logic").textContent + "\n" + $("job").textContent;
+    code = $("logic").textContent + "\n" + $("job").textContent,
+    bound = document.body.classList.contains("project");
   const name = (f) => (f === 1 ? "顶层" : "底层");
   const reading = (v) => ({ closed: "通", open: "断", skip: "跳过" })[v];
   const mm = (n) => (n % 10 === 0 ? (n / 1000).toFixed(2) : (n / 1000).toFixed(3));
@@ -184,6 +185,11 @@
     if (local) localHeader();
   }
   function clear() {
+    if (bound) {
+      show("originDetails", false);
+      $("originDetails").open = false;
+      empty("originFields");
+    }
     ++gen;
     worker?.terminate();
     worker = null;
@@ -196,6 +202,7 @@
   }
   function fail(text) {
     clear();
+    if (bound) msg("originSummary", "未完成本机复算，请核对下方提示。");
     notice(text);
   }
   function send(d, transfer = []) {
@@ -226,7 +233,9 @@
     worker.onmessage = (e) => {
       if (tag === gen) receive(e.data);
     };
-    send({ type: "begin", bytes, net, config, run }, [bytes]);
+    const request = { type: "begin", bytes, net, config, run };
+    if (bound) request.capture = stock.capture ?? null;
+    send(request, [bytes]);
   }
   function setHash(key) {
     try {
@@ -244,10 +253,16 @@
     show("feedback", !v);
   }
   function localHeader() {
+    if (bound) {
+      msg("headline", "本机工程 · 落针余量");
+      msg("intro", "先完成工程副本与内置制版图的核对，再选网络。");
+      return;
+    }
     msg("headline", "检查自己的裸板");
     msg("intro", "读入的网名、图形和记录不进入链接。切换时会清空这份数据。");
   }
   function sample(key) {
+    if (bound) return;
     const x = Object.hasOwn(examples, key) ? examples[key] : examples.bat;
     clear();
     scene = x === examples.bat ? "bat" : key;
@@ -259,10 +274,11 @@
     const bytes = Uint8Array.from(atob(stock[x.key]), (c) => c.charCodeAt(0)).buffer;
     launch(bytes, x.net, initial(x.d, x.fault), true);
   }
-  for (const [key, info] of Object.entries(examples)) {
-    const b = button($("samples"), info.label, () => promptReset(() => sample(key)));
-    b.dataset.lesson = key;
-  }
+  if (!bound)
+    for (const [key, info] of Object.entries(examples)) {
+      const b = button($("samples"), info.label, () => promptReset(() => sample(key)));
+      b.dataset.lesson = key;
+    }
   $("personal").onclick = () =>
     promptReset(() => {
       if (local) return sample(scene);
@@ -283,6 +299,7 @@
     if (!busy) notice();
   };
   $("open").onclick = () => {
+    if (bound) return;
     const file = $("file").files[0];
     if (!file || busy) return;
     promptReset(async () => {
@@ -359,6 +376,7 @@
     $(id).onclick = () => send({ type: "step", value, index: state.route.index });
   function receive(d) {
     if (d.type === "catalog") {
+      if (bound) originInfo(stock.capture);
       for (const k of d.nets) {
         const opt = new Option(
           k.name + " · " + k.count + " 点" + (k.stop ? "（" + k.stop + "）" : ""),
@@ -372,6 +390,8 @@
     }
     wait(false);
     if (d.type === "error") {
+      if (bound && !$("net").options.length)
+        msg("originSummary", "本机核对未通过。请核对下方提示。");
       if (d.reset) clearView();
       if (!state) $("mode").disabled = true;
       sync();
@@ -406,7 +426,10 @@
     sync();
     const demo = examples[scene];
     const original = !local && state.net === demo.net;
-    if (original && state.config.fault === demo.fault) {
+    if (bound) {
+      msg("headline", state.net + " · 落针余量");
+      msg("intro", "选一个网络，手录通断或切换到单处开路模拟。读数只在当前页面内保留。");
+    } else if (original && state.config.fault === demo.fault) {
       msg("headline", demo.head);
       msg("intro", demo.intro);
     } else {
@@ -844,6 +867,17 @@
       remaining: route.remaining,
       conflicts: route.conflict,
     };
+    if (bound) {
+      const { project, route, archive, packet, editor, isolated } = stock.capture;
+      doc.capture = {
+        editor,
+        project_sha256: project,
+        route_sha256: route,
+        archive_sha256: archive,
+        packet_sha256: packet,
+        isolated,
+      };
+    }
     const a = document.createElement("a");
     const url = URL.createObjectURL(
       new Blob([JSON.stringify(doc, null, 2) + "\n"], { type: "application/json" }),
@@ -862,7 +896,60 @@
     empty("intro");
   });
   addEventListener("pageshow", (e) => {
-    if (e.persisted) sample(scene);
+    if (e.persisted) openPage();
   });
-  sample(location.hash.slice(1));
+  function originInfo(meta) {
+    const { counts: c, times: t } = meta;
+    const tone =
+      new Set(Object.values(t)).size > 1 ? "图层跨秒写入，已核对各自时刻。" : "五层导出时刻相同。";
+    msg(
+      "originSummary",
+      c.terminals +
+        " 个端点，" +
+        c.pairs +
+        " 对通断相符，" +
+        meta.masks +
+        " 处开窗已配准。" +
+        tone +
+        (meta.isolated ? " 已按指定假设隔离 " + meta.isolated + " 个未命名端点。" : ""),
+    );
+    const box = $("originFields");
+    box.replaceChildren();
+    for (const [label, value] of [
+      ["EDA 专业版", meta.editor],
+      ["两档复算网格", meta.grid_um.join(" / ") + " µm"],
+      ["顶层铜", t.top],
+      ["底层铜", t.bottom],
+      ["顶面阻焊", t.topMask],
+      ["底面阻焊", t.bottomMask],
+      ["板框", t.outline],
+      ["工程 SHA-256", meta.project],
+      ["路由 SHA-256", meta.route],
+      ["原生 ZIP SHA-256", meta.archive],
+      ["内置子集 SHA-256", meta.packet],
+    ]) {
+      const dt = document.createElement("dt"),
+        dd = document.createElement("dd");
+      dt.textContent = label;
+      dd.textContent = value;
+      box.append(dt, dd);
+    }
+    show("originDetails", true);
+  }
+  function openPage() {
+    if (!bound) return sample(location.hash.slice(1));
+    clear();
+    privateView(true);
+    localHeader();
+    msg("originSummary", "已取得本机工程副本数据，正在独立核对内置图层。");
+    try {
+      if (!stock.capture || typeof stock.packet !== "string")
+        return fail("缺少原生工程的内置复算数据。");
+      const bytes = Uint8Array.from(atob(stock.packet), (c) => c.charCodeAt(0)).buffer;
+      launch(bytes, null, initial(), false);
+    } catch {
+      fail("无法读取内置制版包，请从本地工程重新生成。");
+    }
+  }
+  openPage();
 })();

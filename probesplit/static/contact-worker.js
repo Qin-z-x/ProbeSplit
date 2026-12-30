@@ -75,7 +75,8 @@
   async function answer(d) {
     if (d.type === "begin") {
       check(d.bytes instanceof ArrayBuffer, "请选择完整的双层制版包。");
-      data = await G.read(new Uint8Array(d.bytes));
+      const bytes = new Uint8Array(d.bytes);
+      data = d.capture === undefined ? await G.read(bytes) : await G.readCapture(bytes, d.capture);
       const catalog = T.catalog(data.board).map((n) => ({
         name: n.name,
         count: n.pins.length,

@@ -105,6 +105,7 @@ def render(bundle: Bundle) -> str:
     page = page.replace(
         "<!--cross-link-->",
         '<div class="more-tools" role="group" aria-label="公开样例与制版工具">'
+        '<a class="cross-link" href="blind.html" target="_blank" rel="noreferrer">裸板盲测 ↗</a>'
         '<a class="cross-link" href="open.html" target="_blank" rel="noreferrer">用 ZIP 查开路 ↗</a>'
         '<a class="cross-link" href="contact.html" target="_blank" rel="noreferrer">落针余量 ↗</a>'
         '<a class="cross-link" href="inspect.html" target="_blank" rel="noreferrer">查制版 ZIP ↗</a>'

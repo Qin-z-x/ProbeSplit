@@ -1,11 +1,11 @@
 {
   "schema": "probesplit.verification/1",
-  "version": "0.14.0",
+  "version": "0.15.0",
   "method": "saved inputs and simulation",
   "physical_test": false,
   "eda_reopened": false,
-  "unit_tests": 283,
-  "html_sha256_lf": "62f906bf56161bd51d6420aebe4ab99d5746c8a336cfd652f848df50b8784f78",
+  "unit_tests": 311,
+  "html_sha256_lf": "0c5193f75959c94ee336f10fd44e1244c449dda39b127cabd7f399dd28d84495",
   "manufacturing_bits": 29802,
   "recorded_native_omissions": [
     {
@@ -356,6 +356,40 @@
       }
     ]
   },
+  "blind": {
+    "counts": {
+      "boards": 44,
+      "file_members": 424,
+      "pins": 464,
+      "tests": 68,
+      "pairs": 2231,
+      "link_pairs": 571,
+      "gaps": 28,
+      "drc_clean": 8,
+      "ratlines": 36,
+      "matched_control_pairs": 1260,
+      "spur_control_pairs": 144
+    },
+    "verification": {
+      "tables": 48,
+      "fixed_subsets": 861820,
+      "tree_paths": 256,
+      "guided_reads": 295,
+      "detected_flips": 570,
+      "corrected_flips": 772,
+      "stuck_examples": 4,
+      "stuck_comparisons": 61
+    },
+    "cross_second": [
+      "B02",
+      "B03",
+      "B09",
+      "B13",
+      "B37",
+      "B41",
+      "B43"
+    ]
+  },
   "web": {
     "lab": {
       "samples": 28,
@@ -531,6 +565,23 @@
       "exports": 18,
       "unique_nets": 50,
       "unique_hypotheses": 299
+    },
+    "blind": {
+      "boards": 44,
+      "pairs": 2231,
+      "oldPairs": 234,
+      "geometries": 44,
+      "tables": 48,
+      "guided": 256,
+      "states": 707,
+      "manualChoices": 6992,
+      "replays": 707,
+      "summaries": 1236,
+      "deletions": 1039,
+      "variants": 5632,
+      "flips": 1342,
+      "packetRejections": 44,
+      "invalidLinks": 11
     }
   },
   "summary": {

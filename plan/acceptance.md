@@ -1,5 +1,7 @@
 # 目标验收表
 
+**先试一轮**　[从原版六个端点对开始](https://qin-z-x.github.io/ProbeSplit/blind.html#B39.both.AB-AC-AD-BC-BD-CD)。A3、A4、A5 的追加对照采用 44 份嘉立创原生导出。[核对实验](blind.md)后也可以用 [Windows 菜单 17 或 bench](bench.md) 从工程副本直接生成本机落针页。新增实验均为文件复算，保留原立项的验收范围。
+
 **交件后的补充实验**　[九焊盘挑战](https://qin-z-x.github.io/ProbeSplit/check.html)用整板设计快照和八份原生导出文件比较端点通断、跨网连接与正片差异。K04 表明导通总数相同仍可能接错，K05 表明端点读数相同仍可能缺铜。[方法与数据](audit.md)单独列出。原先 A1–A8 的目标与交件版本保持原样。
 
 立项原文见 [proposal.md](proposal.md)。[开发前的约定](https://github.com/Qin-z-x/ProbeSplit/blob/378295b/plan/acceptance.md)保留在历史版本中。以下为开发者的核对记录，主办方评审另行进行。复现入口见[一键复验](verification.md)。

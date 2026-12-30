@@ -76,6 +76,14 @@ def parser():
     export = s.add_parser("capture", help="在隔离副本上读取嘉立创 EDA 工程并交叉验证")
     common_eda(export)
     export.add_argument("-o", "--output", type=Path, required=True, help="新快照路径")
+    bench = s.add_parser("bench", help="从工程副本生成已核对制版数据的本机落针页")
+    common_eda(bench)
+    bench.add_argument("-o", "--output", type=Path, required=True, help="工程目录外的新 .html 文件")
+    bench.add_argument(
+        "--isolate-unnamed",
+        action="store_true",
+        help="仅在确认每个未命名焊盘都应独立后使用",
+    )
     inspect = s.add_parser("inspect", help="校验并列出快照网络")
     inspect.add_argument("board", type=Path)
     survey = s.add_parser("scan", help="从原生工程或快照逐网生成检查清单与离线诊断台")
@@ -211,6 +219,21 @@ def execute(args):
         print(
             f"可分析 {info['passed']} 网 · 未判定 {info['unavailable']} 网。详情见 {args.dest / 'index.html'}"
         )
+    elif args.action == "bench":
+        from .bench import generate
+
+        receipt = generate(
+            args.project,
+            args.output,
+            args.cli,
+            args.scratch,
+            isolate_unnamed=args.isolate_unnamed,
+        )
+        print(
+            f"已核对 {receipt['counts']['pairs']} 对端点、{receipt['masks']} 处开窗"
+            f" · 按要求视作独立的未命名焊盘 {receipt['isolated']} 个"
+        )
+        print(f"仅做文件复算。页面含板图与网名，请勿公开。已写入 {args.output}")
     elif args.action == "capture":
         if args.output.exists() or args.output.resolve().is_relative_to(
             args.project.parent.resolve()

@@ -5,11 +5,63 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#0a282e">
   <meta name="referrer" content="no-referrer">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-We10JaubZE/yVjFCaT75xB190dPfmYWl2tynyfHJ4PA=' 'sha256-/vC3gstVAaouWKnS6IvFa8tXcTeI/TkFDT/CyVa4Fhg=' 'sha256-6itS9C5n56x4qpdkMinoUZJvpz+dhIhWCrhkDLjqa3s=' 'sha256-M4O6Ea39tR8d2So8uYpi3FwiptaCPyJ87vhSqdiRWyg=' 'sha256-LiVmYqskOmT/urano5DTpIlBWfu95d9lC9blGcZhrys='; worker-src blob:; style-src 'sha256-wxWNS+Zkk2aJS2JKmH+r68ZL4q4H5IvOFyS2zuKQh+0='; img-src data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-4pusgAOaioiyGrB7FhYJojWkAcXQ1GoDUqE9JZZi19g=' 'sha256-jRqix7+rA3lA+pZ3QHdr+1Rjweb3T17enb2cRlX4hNA=' 'sha256-6itS9C5n56x4qpdkMinoUZJvpz+dhIhWCrhkDLjqa3s=' 'sha256-M4O6Ea39tR8d2So8uYpi3FwiptaCPyJ87vhSqdiRWyg=' 'sha256-u3szGF/wnnvLL0ITv4Gx/uzNlUwefARIFmv+seuSEMc='; worker-src blob:; style-src 'sha256-pJYKddG0irIrAQDuXeRfk234Vz5ulaNqgmHP0S8QfqU='; img-src data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
   <title>两笔都通，能判好板吗？落针余量 · 断点罗盘</title>
   <meta name="description" content="导入嘉立创 EDA 专业版双层制版 ZIP，逐面核对焊盘、阻焊开窗和孔边。改变接触直径与偏移，观察哪些原本能分开的开路会混在一起。只在浏览器内计算。">
   <style>* {
   box-sizing: border-box;
+}
+.demo #capture,
+.project :is(#samples, #local, #personal, .offline, footer a) {
+  display: none;
+}
+#capture {
+  background: #eef5ed;
+  border-left: 4px solid var(--green);
+  padding: 14px 19px;
+  margin: 17px 0 10px;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+#capture .line {
+  justify-content: flex-start;
+  align-items: baseline;
+}
+#capture .line span {
+  color: #6a430b;
+}
+#capture p {
+  margin: 7px 0;
+}
+#capture summary {
+  cursor: pointer;
+  color: var(--green);
+  font-weight: 600;
+}
+#originFields {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 5px 16px;
+  margin: 13px 0 2px;
+}
+#originFields dt {
+  font-weight: 600;
+}
+#originFields dd {
+  margin: 0;
+  font:
+    13px/1.65 Consolas,
+    "Microsoft YaHei",
+    monospace;
+}
+@media (max-width: 550px) {
+  #originFields {
+    grid-template-columns: 1fr;
+    gap: 2px;
+  }
+  #originFields dt {
+    margin-top: 7px;
+  }
 }
 :root {
   color-scheme: light;
@@ -973,7 +1025,7 @@ dialog::backdrop {
 }
 </style>
 </head>
-<body>
+<body class="demo">
 <header>
   <div class="wrap nav">
     <a class="brand" href="https://qin-z-x.github.io/ProbeSplit/" target="_blank" rel="noopener noreferrer">
@@ -987,6 +1039,14 @@ dialog::backdrop {
   </div>
 </header>
 <main class="wrap">
+  <section id="capture" aria-label="工程副本核对记录">
+    <div class="line"><strong>工程直出 · 仅供本机使用</strong><span>文件内含板图、网名和坐标，请勿公开。</span></div>
+    <p id="originSummary">等待浏览器独立复算。</p>
+    <details id="originDetails" hidden><summary>查看各层时间与文件摘要</summary>
+      <p>原理图、PCB、路由数据和制版 ZIP 取自同一份独立工程副本。先对照设计与铜图，再用本页内置图层复算通断。不同图层可能跨秒写入。摘要用于核对文件一致性，不能证明文件的作者或实物合格。</p>
+      <dl id="originFields"></dl>
+    </details>
+  </section>
   <div id="samples" class="bar" role="group" aria-label="公开样板"></div>
   <section id="local" hidden>
     <h2>只用核对过的正常原版</h2>
@@ -1086,7 +1146,7 @@ dialog::backdrop {
   </section>
 </main>
 <footer><div class="wrap">
-  <span>断点罗盘 v0.14.0　·　AI 辅助开发与验证</span>
+  <span>断点罗盘 v0.15.0　·　AI 辅助开发与验证</span>
   <a href="https://github.com/Qin-z-x/ProbeSplit/blob/main/plan/contact.md" target="_blank" rel="noopener noreferrer">复算方法</a>
   <a id="feedback" href="https://github.com/Qin-z-x/ProbeSplit/issues/new?template=contact.md" target="_blank" rel="noopener noreferrer">只反馈公开样板</a>
   <a href="https://oshwhub.com/activities/ai-hardware-tool-ecosystem" target="_blank" rel="noopener noreferrer">#嘉立创EDA AI生态热身赛</a>
@@ -3016,7 +3076,7 @@ const ContactGeometry = (() => {
       return { name: p.label, faces };
     });
   }
-  function parse(archive) {
+  function parseLayers(archive, capture) {
     const stamp = new Set(),
       layers = [];
     for (const key of ["top", "bottom", "outline", "topMask", "bottomMask"]) {
@@ -3031,10 +3091,24 @@ const ContactGeometry = (() => {
           lines[10] === "%FSLAX45Y45*%",
         "图层头含未验证的格式、极性或扩展属性。请使用同一次一键导出的原始文件。",
       );
-      stamp.add(lines.slice(1, 10).join("\n"));
+      if (capture) {
+        const clock = capture.times?.[key];
+        check(
+          typeof clock === "string" &&
+            /^\d{4}-\d\d-\d\d \d\d:\d\d:\d\d$/.test(clock) &&
+            lines[1] === "G04 EasyEDA Pro v" + capture.editor + ", " + clock + "*",
+          "本机核对记录与制版图的版本或时间不符。",
+        );
+      }
+      // Ordinary ZIPs must share the entire header. Direct editor captures
+      // have a pinned packet and each actual timestamp is checked above.
+      stamp.add(lines.slice(capture ? 2 : 1, 10).join("\n"));
       if (key.endsWith("Mask")) layers.push(A.layer(s, key).marks);
     }
-    check(stamp.size === 1, "铜、板框或阻焊的导出版本、时间或配置不一致。请使用同一次完整导出。");
+    check(
+      stamp.size === 1,
+      "铜、板框或阻焊的导出版本、时间或配置不一致。若同一次导出跨秒，可用 Windows 菜单 17 从原工程重新生成落针页。",
+    );
     const board = G.solve(A.parse(archive));
     for (const [side, flashes] of layers.entries()) {
       const registered = new Set();
@@ -3050,8 +3124,63 @@ const ContactGeometry = (() => {
     }
     return { board, masks: layers };
   }
+  const parse = (archive) => parseLayers(archive, null);
   const read = async (bytes) => parse(await Z.read(bytes, true));
-  return { read, parse, contacts, place, inside, rounded, distance };
+  async function readCapture(bytes, capture) {
+    check(
+      capture?.schema === "probesplit.project-contact/1" &&
+        capture.physical_test === false &&
+        typeof capture.editor === "string" &&
+        /^4\.1\.\d{1,5}$/.test(capture.editor) &&
+        Array.isArray(capture.grid_um) &&
+        capture.grid_um.length === 2 &&
+        [10, 15, 20].includes(capture.grid_um[0]) &&
+        capture.grid_um[1] === capture.grid_um[0] + 10 &&
+        Number.isSafeInteger(capture.isolated) &&
+        capture.isolated >= 0 &&
+        Number.isSafeInteger(capture.masks) &&
+        capture.masks > 0 &&
+        ["project", "route", "packet", "archive"].every(
+          (k) => typeof capture[k] === "string" && /^[0-9a-f]{64}$/.test(capture[k]),
+        ),
+      "工程直出的核对记录不完整。",
+    );
+    check(globalThis.crypto?.subtle, "当前浏览器不支持本机文件校验。请用新版浏览器打开原始 HTML。");
+    const hash = new Uint8Array(await globalThis.crypto.subtle.digest("SHA-256", bytes));
+    check(
+      Array.from(hash, (b) => b.toString(16).padStart(2, "0")).join("") === capture.packet,
+      "本机复算包摘要与记录不同，请在已保存的工程上重新生成。",
+    );
+    const result = parseLayers(await Z.read(bytes, true), capture);
+    const { board, masks } = result;
+    const n = board.pins.length;
+    const counts = capture.counts;
+    const classes = new Set(board.classes);
+    let closed = 0;
+    for (let i = 0; i < n; i++)
+      for (let j = i + 1; j < n; j++) {
+        const same = board.classes[i] === board.classes[j];
+        check(same === (board.declared[i] === board.declared[j]), "制版铜图与飞针表不一致。");
+        if (same) closed++;
+      }
+    check(
+      n === counts?.terminals &&
+        counts.pairs === (n * (n - 1)) / 2 &&
+        capture.isolated <= n &&
+        counts.open === 0 &&
+        counts.short === 0 &&
+        counts.both_connected === closed &&
+        counts.both_separate === counts.pairs - closed &&
+        counts.networks === classes.size &&
+        counts.components === classes.size &&
+        counts.design_connected === closed &&
+        counts.artwork_connected === closed &&
+        masks[0].length + masks[1].length === capture.masks,
+      "浏览器对端点、连接或开窗的复算与本机记录不同。",
+    );
+    return result;
+  }
+  return { read, readCapture, parse, contacts, place, inside, rounded, distance };
 })();
 if (typeof module !== "undefined" && module.exports) module.exports = ContactGeometry;
 
@@ -3353,7 +3482,8 @@ if (typeof module !== "undefined" && module.exports) module.exports = ContactPla
   async function answer(d) {
     if (d.type === "begin") {
       check(d.bytes instanceof ArrayBuffer, "请选择完整的双层制版包。");
-      data = await G.read(new Uint8Array(d.bytes));
+      const bytes = new Uint8Array(d.bytes);
+      data = d.capture === undefined ? await G.read(bytes) : await G.readCapture(bytes, d.capture);
       const catalog = T.catalog(data.board).map((n) => ({
         name: n.name,
         count: n.pins.length,
@@ -4095,7 +4225,8 @@ const ContactPlot = (() => {
     },
   };
   const stock = JSON.parse($("zips").textContent),
-    code = $("logic").textContent + "\n" + $("job").textContent;
+    code = $("logic").textContent + "\n" + $("job").textContent,
+    bound = document.body.classList.contains("project");
   const name = (f) => (f === 1 ? "顶层" : "底层");
   const reading = (v) => ({ closed: "通", open: "断", skip: "跳过" })[v];
   const mm = (n) => (n % 10 === 0 ? (n / 1000).toFixed(2) : (n / 1000).toFixed(3));
@@ -4196,6 +4327,11 @@ const ContactPlot = (() => {
     if (local) localHeader();
   }
   function clear() {
+    if (bound) {
+      show("originDetails", false);
+      $("originDetails").open = false;
+      empty("originFields");
+    }
     ++gen;
     worker?.terminate();
     worker = null;
@@ -4208,6 +4344,7 @@ const ContactPlot = (() => {
   }
   function fail(text) {
     clear();
+    if (bound) msg("originSummary", "未完成本机复算，请核对下方提示。");
     notice(text);
   }
   function send(d, transfer = []) {
@@ -4238,7 +4375,9 @@ const ContactPlot = (() => {
     worker.onmessage = (e) => {
       if (tag === gen) receive(e.data);
     };
-    send({ type: "begin", bytes, net, config, run }, [bytes]);
+    const request = { type: "begin", bytes, net, config, run };
+    if (bound) request.capture = stock.capture ?? null;
+    send(request, [bytes]);
   }
   function setHash(key) {
     try {
@@ -4256,10 +4395,16 @@ const ContactPlot = (() => {
     show("feedback", !v);
   }
   function localHeader() {
+    if (bound) {
+      msg("headline", "本机工程 · 落针余量");
+      msg("intro", "先完成工程副本与内置制版图的核对，再选网络。");
+      return;
+    }
     msg("headline", "检查自己的裸板");
     msg("intro", "读入的网名、图形和记录不进入链接。切换时会清空这份数据。");
   }
   function sample(key) {
+    if (bound) return;
     const x = Object.hasOwn(examples, key) ? examples[key] : examples.bat;
     clear();
     scene = x === examples.bat ? "bat" : key;
@@ -4271,10 +4416,11 @@ const ContactPlot = (() => {
     const bytes = Uint8Array.from(atob(stock[x.key]), (c) => c.charCodeAt(0)).buffer;
     launch(bytes, x.net, initial(x.d, x.fault), true);
   }
-  for (const [key, info] of Object.entries(examples)) {
-    const b = button($("samples"), info.label, () => promptReset(() => sample(key)));
-    b.dataset.lesson = key;
-  }
+  if (!bound)
+    for (const [key, info] of Object.entries(examples)) {
+      const b = button($("samples"), info.label, () => promptReset(() => sample(key)));
+      b.dataset.lesson = key;
+    }
   $("personal").onclick = () =>
     promptReset(() => {
       if (local) return sample(scene);
@@ -4295,6 +4441,7 @@ const ContactPlot = (() => {
     if (!busy) notice();
   };
   $("open").onclick = () => {
+    if (bound) return;
     const file = $("file").files[0];
     if (!file || busy) return;
     promptReset(async () => {
@@ -4371,6 +4518,7 @@ const ContactPlot = (() => {
     $(id).onclick = () => send({ type: "step", value, index: state.route.index });
   function receive(d) {
     if (d.type === "catalog") {
+      if (bound) originInfo(stock.capture);
       for (const k of d.nets) {
         const opt = new Option(
           k.name + " · " + k.count + " 点" + (k.stop ? "（" + k.stop + "）" : ""),
@@ -4384,6 +4532,8 @@ const ContactPlot = (() => {
     }
     wait(false);
     if (d.type === "error") {
+      if (bound && !$("net").options.length)
+        msg("originSummary", "本机核对未通过。请核对下方提示。");
       if (d.reset) clearView();
       if (!state) $("mode").disabled = true;
       sync();
@@ -4418,7 +4568,10 @@ const ContactPlot = (() => {
     sync();
     const demo = examples[scene];
     const original = !local && state.net === demo.net;
-    if (original && state.config.fault === demo.fault) {
+    if (bound) {
+      msg("headline", state.net + " · 落针余量");
+      msg("intro", "选一个网络，手录通断或切换到单处开路模拟。读数只在当前页面内保留。");
+    } else if (original && state.config.fault === demo.fault) {
       msg("headline", demo.head);
       msg("intro", demo.intro);
     } else {
@@ -4856,6 +5009,17 @@ const ContactPlot = (() => {
       remaining: route.remaining,
       conflicts: route.conflict,
     };
+    if (bound) {
+      const { project, route, archive, packet, editor, isolated } = stock.capture;
+      doc.capture = {
+        editor,
+        project_sha256: project,
+        route_sha256: route,
+        archive_sha256: archive,
+        packet_sha256: packet,
+        isolated,
+      };
+    }
     const a = document.createElement("a");
     const url = URL.createObjectURL(
       new Blob([JSON.stringify(doc, null, 2) + "\n"], { type: "application/json" }),
@@ -4874,9 +5038,62 @@ const ContactPlot = (() => {
     empty("intro");
   });
   addEventListener("pageshow", (e) => {
-    if (e.persisted) sample(scene);
+    if (e.persisted) openPage();
   });
-  sample(location.hash.slice(1));
+  function originInfo(meta) {
+    const { counts: c, times: t } = meta;
+    const tone =
+      new Set(Object.values(t)).size > 1 ? "图层跨秒写入，已核对各自时刻。" : "五层导出时刻相同。";
+    msg(
+      "originSummary",
+      c.terminals +
+        " 个端点，" +
+        c.pairs +
+        " 对通断相符，" +
+        meta.masks +
+        " 处开窗已配准。" +
+        tone +
+        (meta.isolated ? " 已按指定假设隔离 " + meta.isolated + " 个未命名端点。" : ""),
+    );
+    const box = $("originFields");
+    box.replaceChildren();
+    for (const [label, value] of [
+      ["EDA 专业版", meta.editor],
+      ["两档复算网格", meta.grid_um.join(" / ") + " µm"],
+      ["顶层铜", t.top],
+      ["底层铜", t.bottom],
+      ["顶面阻焊", t.topMask],
+      ["底面阻焊", t.bottomMask],
+      ["板框", t.outline],
+      ["工程 SHA-256", meta.project],
+      ["路由 SHA-256", meta.route],
+      ["原生 ZIP SHA-256", meta.archive],
+      ["内置子集 SHA-256", meta.packet],
+    ]) {
+      const dt = document.createElement("dt"),
+        dd = document.createElement("dd");
+      dt.textContent = label;
+      dd.textContent = value;
+      box.append(dt, dd);
+    }
+    show("originDetails", true);
+  }
+  function openPage() {
+    if (!bound) return sample(location.hash.slice(1));
+    clear();
+    privateView(true);
+    localHeader();
+    msg("originSummary", "已取得本机工程副本数据，正在独立核对内置图层。");
+    try {
+      if (!stock.capture || typeof stock.packet !== "string")
+        return fail("缺少原生工程的内置复算数据。");
+      const bytes = Uint8Array.from(atob(stock.packet), (c) => c.charCodeAt(0)).buffer;
+      launch(bytes, null, initial(), false);
+    } catch {
+      fail("无法读取内置制版包，请从本地工程重新生成。");
+    }
+  }
+  openPage();
 })();
 </script>
 </body>

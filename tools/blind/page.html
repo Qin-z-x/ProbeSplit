@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#123f38">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src <!--scripts-->; style-src <!--styles-->; img-src data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>走线断了，还是过孔断了？｜断点罗盘 · 裸板盲测</title>
+  <meta property="og:title" content="六对都量完了。第七笔，量哪儿？">
+  <meta property="og:description" content="打开一道双层裸板盲测。亲自选两个点，再揭晓两张等比例制版图。">
+  <meta property="og:image" content="https://qin-z-x.github.io/ProbeSplit/blind-plate.png">
+  <meta property="og:image:alt" content="A、B 导通，C、D 导通，四个跨面组合都断。能区分三段走线和一个过孔吗？">
+  <meta property="og:image:width" content="1440">
+  <meta property="og:image:height" content="752">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="description" content="选两个焊盘，读一次通断。用 44 份嘉立创 EDA 专业版样板对照测点位置、断口与过孔。内置制版数据，可断网复算。">
+  <style><!--style--></style>
+</head>
+<body>
+<header>
+  <nav class="wrap" aria-label="项目导航">
+    <a class="brand" href="https://qin-z-x.github.io/ProbeSplit/" target="_blank" rel="noopener noreferrer">
+      <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true">
+        <rect width="32" height="32" rx="8" fill="#124c40"/>
+        <path d="M8 23V11h5m5 0h6v10h-6" fill="none" stroke="#d4ee90" stroke-width="2.7"/>
+        <circle cx="8" cy="23" r="3.1" fill="#fffdf2"/><circle cx="18" cy="21" r="3.1" fill="#ebbd6d"/>
+      </svg>
+      <span>ProbeSplit</span><small>断点罗盘</small>
+    </a>
+    <div class="links">
+      <a href="#design">怎么加点</a>
+      <a class="wide" href="#repeat">记反一笔</a>
+      <a href="https://qin-z-x.github.io/ProbeSplit/contact.html#bat" target="_blank" rel="noopener noreferrer">试自己的板 ↗</a>
+    </div>
+  </nav>
+</header>
+<main class="wrap">
+  <div class="intro">
+    <div>
+      <p class="over">SPLITLAB　/　裸板盲测</p>
+      <h1>走线断了，还是过孔断了？</h1>
+      <p>在图上选两个点，或照建议量一笔。证据够了，再给出判断。</p>
+    </div>
+    <button type="button" id="another" class="secondary" disabled>
+      <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2 7M20 4v7h-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>换一题
+    </button>
+  </div>
+  <div id="loading" role="status">正在读取 44 份内置制版数据，核对文件并计算通断…</div>
+  <noscript>请启用 JavaScript 在本机读取制版图。本页不向服务器发送测量记录。</noscript>
+  <div id="lab" hidden>
+    <section class="station" aria-label="盲测工作台" id="trial">
+      <div class="work">
+        <div class="tools">
+          <h2>LINK <span id="trialName"></span></h2>
+          <label>接触面
+            <select id="mode">
+              <option value="both">允许跨面</option>
+            <option value="top">只测顶面</option>
+              <option value="same">每笔限同面</option>
+              <option value="bottom">只测底面</option>
+            </select>
+          </label>
+        </div>
+        <div class="pcb" id="pcb" role="group" aria-label="选择两个焊盘读通断">
+          <svg viewBox="0 0 620 336" class="drawing" aria-hidden="true">
+            <defs>
+              <pattern id="grid" patternUnits="userSpaceOnUse" width="20" height="20">
+                <circle cx="10" cy="10" r="1.1" fill="#fff" opacity=".14"/>
+              </pattern>
+              <pattern id="plate" patternUnits="userSpaceOnUse" width="8" height="8">
+                <path d="M0 8 8 0" stroke="#fff" stroke-width="1" opacity=".08"/>
+              </pattern>
+            </defs>
+            <rect x="1" y="1" width="618" height="334" fill="url(#grid)"/>
+            <g class="frame">
+              <path d="M25 46V24h23m524 0h23v22M25 290v22h23m524 0h23v-22"/>
+              <circle cx="104" cy="76" r="3"/><circle cx="104" cy="260" r="3"/>
+            </g>
+            <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+              <path class="trace-base" d="M68 65V271M68 182H450"/>
+              <path class="trace" d="M68 65V271M68 182H450"/>
+              <g id="spurTrace">
+                <path class="trace-base" d="M450 182V65"/>
+                <path class="trace" d="M450 182V65"/>
+              </g>
+              <path class="back-base" d="M450 182H552M552 65V271"/>
+              <path class="back" d="M450 182H552M552 65V271"/>
+            </g>
+            <g class="faultMarks">
+              <g id="markL"><path d="M134 165v34"/><text x="134" y="230">L</text></g>
+              <g id="markM"><path d="M267 165v34"/><text x="267" y="230">M</text></g>
+              <g id="markR"><path d="M392 165v34"/><text x="392" y="230">R</text></g>
+              <g id="markS"><path d="M433 124h34"/><text x="405" y="132">S</text></g>
+              <g id="markV"><circle cx="450" cy="182" r="16" fill="#d4a351" stroke="#f6dd9a" stroke-width="2"/>
+                <circle cx="450" cy="182" r="7.7" fill="#0a2825"/><text x="450" y="230">V</text>
+              </g>
+            </g>
+            <g class="silk"><path d="M166 80h46m10 0h18m10 0h6"/>
+              <text x="166" y="60">LINK</text>
+              <text x="165" y="285">PS / 02</text>
+              <path d="M276 276h66m8 0h6m8 0h6"/>
+            </g>
+          </svg>
+          <div id="pads"></div>
+        </div>
+        <div class="legend"><span><i></i>顶面</span><span><i class="under"></i>底面投影</span><span><i class="tick"></i>候选位置</span><span>示意图，间距放大</span></div>
+        <div class="strip"><button type="button" id="old">量原来的六对</button><button type="button" id="undo">撤销</button><button type="button" id="reset">重来</button>
+          <button type="button" id="share">复制本题</button>
+        </div>
+      </div>
+      <div class="console">
+        <div class="counter"><h2>表笔记录</h2><span class="number" id="count"></span></div>
+        <div id="live" class="live" role="status" aria-atomic="true"></div>
+        <button id="next" class="primary action" type="button"></button>
+        <div class="readbar" id="log" aria-label="已测焊盘对"></div>
+        <div class="divider"></div>
+        <div class="counter"><h2 id="task"></h2><button type="button" class="quiet" id="give">直接看铜图</button></div>
+        <div class="hypotheses" id="choices" role="group" aria-label="点击一种解释核对判断"></div>
+        <button type="button" class="secondary indistinct" id="unsure">证据不足，还分不开</button>
+        <p class="notice" id="notice" role="status" aria-live="polite"></p>
+        <div id="copyBox" hidden><label for="copyText">长按或选中复制公开样板链接</label><input id="copyText" type="text" readonly></div>
+      </div>
+    </section>
+    <p class="method" id="method"></p>
+    <section class="reveal" id="proof" aria-labelledby="verdict" hidden>
+      <div class="bar">
+        <div><p class="over" id="reason"></p><h2 id="verdict" tabindex="-1"></h2></div>
+        <button type="button" id="again" class="secondary">再来一块</button>
+      </div>
+      <p id="explain"></p>
+      <div class="crops">
+        <figure><figcaption id="beforeName"></figcaption><div id="beforeImage" class="copper"></div></figure>
+        <figure><figcaption id="afterName"></figcaption><div id="afterImage" class="copper"></div></figure>
+      </div>
+      <p id="difference"></p>
+      <p id="replay"></p>
+      <section class="kept" id="kept" aria-labelledby="keptTitle" hidden>
+        <h3 id="keptTitle"></h3>
+        <p id="whatStayed"></p>
+        <div id="witnesses" class="strip"></div>
+        <p id="whatReturns" aria-live="polite"></p>
+        <div class="strip">
+          <button type="button" id="keepOnly">只重放这几笔</button>
+          <a id="challenge" target="_blank" rel="noopener noreferrer">从同一道题空表开始 ↗</a>
+          <a id="feedback" target="_blank" rel="noopener noreferrer">这步有问题？反馈到 GitHub ↗</a>
+        </div>
+        <small>以上是看完读数后的复核。选点前并不知道答案。反馈链接只带公开题号、板面和顺序，打开后由你决定是否公开发出。</small>
+      </section>
+      <div class="strip">
+        <button type="button" id="watch">按建议重放</button>
+        <button type="button" id="getFile">下载本题制版图</button>
+        <a href="#design">换测试点看差别 ↓</a>
+      </div>
+      <p class="fine">下载内容是用于复核的制版文件子集，含有意改动的故障样板。勿直接下单。</p>
+    </section>
+    <section id="design" class="chapter">
+      <div class="bar"><div><p class="over">01　/　改版对照</p><h2>下一版，测点留在哪儿？</h2></div>
+        <label>比较条件
+          <select id="scope">
+            <option value="both">允许跨面</option><option value="top">只测顶面</option>
+            <option value="same">每笔限同面</option><option value="bottom">只测底面</option>
+          </select>
+        </label>
+      </div>
+      <p>E、F 落在主干上。G 从过孔顶面引出一条短线。每种布局都拿完好、左段、中段、右段和移除过孔这五块板比较。</p>
+      <div class="matrix">
+        <table>
+          <caption class="sr">八种测点布局下五个共同条件的可分组与测量代价</caption>
+          <thead><tr><th scope="col">加点</th><th scope="col">可分组</th><th scope="col">仍分不开</th><th scope="col">固定<span class="wide">笔数</span></th><th scope="col">看结果<span class="wide">再选</span><br>最坏笔数</th></tr></thead>
+          <tbody id="compare"></tbody>
+        </table>
+        <aside>
+          <p class="over" id="sheetTitle"></p>
+          <h3 id="sheet"></h3>
+          <p id="why"></p><p id="sixth"></p>
+          <button type="button" class="primary" id="tryLayout"></button>
+          <button type="button" class="quiet" id="sameBoard" hidden>换这版重读同一题</button>
+        </aside>
+      </div>
+      <p class="fine">点选表格第一列查看测量对。笔数指达到该布局可分的极限。只能分一组时，没有读数能进一步区分。带 G 的四块断支线板另计。</p>
+    </section>
+    <section id="repeat" class="chapter">
+      <p class="over">02　/　记录复核</p>
+      <h2>把一笔记反，会认错板吗？</h2>
+      <p>拿三个点全加的完好版做练习。每对只量一次，点任意一格把它记成断。换一张测量单，看程序能否察觉或纠正。</p>
+      <div class="repeat">
+        <div>
+          <div id="purpose" role="group" aria-label="测量单用途">
+            <button type="button" data-level="1">只分组</button>
+            <button type="button" data-level="2">检出一处</button>
+            <button type="button" data-level="3">纠正一处</button>
+          </div>
+          <div id="bits" role="group" aria-label="切换一笔记录"></div>
+          <p id="error" role="status"></p>
+        </div>
+        <div><h3>再试试 G 一直没接触好</h3>
+          <p id="stuckText"></p>
+          <button id="stuck" class="secondary" type="button">让涉及 G 的读数都变成断</button>
+        </div>
+      </div>
+    </section>
+    <details class="chapter" id="source">
+      <summary>这些读数从哪来？</summary>
+      <p id="audit"></p>
+      <p>每个字母对应飞针表里的一个焊盘。A、B 在顶面，C、D 在底面，分别为 A2_1、B2_1、C2_1、D2_1。E、F、G 分别对应 TPJLC_PS1、PS2、PS3。图中底层线向右错开，实际与 V 在同一横坐标。揭晓后的两张铜图用制版坐标等比例绘制。</p>
+      <p>只模拟这块双层裸板上的完好、指定位置完全断开或移除一个过孔。一次只改一处。电阻、裂纹、探针压力、真实装配与间歇接触均未验证。误读演练单独改变记录，不另算原生样板。</p>
+      <p>自适应建议先求最少的最坏笔数。并列时，让每种条件各出现一次，先比总笔数，再比需要两面同时下针的总次数。固定测量单依次比较笔数、跨面数与使用的焊盘数。仍相同按字母顺序选。</p>
+      <p>揭晓时只看你实际选过的焊盘对。能留下完全相同候选集合的最短记录可能有多份，优先保留跨面次数少的一份，再优先保留较早的步骤。删去一笔时其余保留项不动。误读演练单独计算。</p>
+      <p><a href="https://github.com/Qin-z-x/ProbeSplit/blob/main/plan/blind.md" target="_blank" rel="noopener noreferrer">复算步骤与适用范围 ↗</a>　<a href="https://github.com/Qin-z-x/ProbeSplit/tree/main/examples/blind" target="_blank" rel="noopener noreferrer">样本与来源摘要 ↗</a></p>
+    </details>
+  </div>
+</main>
+<footer class="wrap">
+  <p>断点罗盘 · ProbeSplit　/　AI 辅助开发，制版文件复算，未做实物电测。</p>
+  <div><a href="https://github.com/Qin-z-x/ProbeSplit/issues/new?template=blind.md" target="_blank" rel="noopener noreferrer">反馈一道公开样题 ↗</a>
+  <a href="https://github.com/Qin-z-x/ProbeSplit/releases/latest/download/ProbeSplit-blind.html" target="_blank" rel="noopener noreferrer">下载离线页 ↗</a>
+  <a href="https://github.com/Qin-z-x/ProbeSplit" target="_blank" rel="noopener noreferrer">源代码 ↗</a></div>
+</footer>
+<script><!--logic--></script>
+<script><!--samples--></script>
+<script><!--view--></script>
+</body>
+</html>

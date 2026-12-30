@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "probesplit"
-version = "0.14.0"
+version = "0.15.0"
 description = "Offline netlist and Gerber comparison, open-circuit diagnosis and test-point planning for JLCEDA Pro"
 readme = "README.md"
 requires-python = ">=3.11"

@@ -254,6 +254,28 @@ def inspect_board(source, cli=None):
     return destination / "index.html"
 
 
+def project_contact(source, cli):
+    from probesplit.bench import generate
+    from probesplit.desktop import Request
+
+    def ask(labels):
+        print("  这些焊盘没有网名", "、".join(labels))
+        print("  请对照原理图。选择 N 将停止生成，不确定时请直接回车。")
+        return input("  确认以上焊盘都应各自独立？ [y/N] ").strip().lower() == "y"
+
+    regular(source)
+    out = LOCAL / "reports"
+    out.mkdir(exist_ok=True)
+    regular(out, True)
+    dest = Request(source, out, cli).destination()
+    page = dest / "contact.html"
+    print("  正在打开工程副本、导出并核对制版数据，请稍候。", flush=True)
+    receipt = generate(source, page, cli, dest / "work", confirm_unnamed=ask)
+    print(f"  已核对 {receipt['counts']['pairs']} 对端点、{receipt['masks']} 处开窗")
+    print("  仅做文件复算。页面含板图与网名，请勿公开。")
+    return page
+
+
 def compare_files(source, archive, *, isolate_unnamed=False, pitch_um=10):
     """Compare a saved design with a separate native manufacturing export."""
     from probesplit.audit import audit, summary
@@ -416,16 +438,16 @@ def menu():
   9   试试两支表笔的测法       10   用自己的快照规划测量
   11  九个焊盘最少测几笔       12   用自己的快照核对整板端点
   13  浏览器本机自查制版 ZIP     14   只测八对，换掉最近的一对？
-  15  直接用制版 ZIP 查开路
-  16  落针余量 · 焊盘、阻焊与孔边
+  15  直接用制版 ZIP 查开路      16   落针余量 · 焊盘、阻焊与孔边
+  17  从原生工程生成本机落针页    18   四种断法，六笔读数都一样
   0   退出
 """)
     while True:
-        action = input("  请选择 0–16，回车默认 1   ").strip() or "1"
+        action = input("  请选择 0–18，回车默认 1   ").strip() or "1"
         if action == "0":
             return
         try:
-            if action in ("5", "6", "7", "9", "11", "13", "14", "15", "16"):
+            if action in ("5", "6", "7", "9", "11", "13", "14", "15", "16", "18"):
                 leaf = {
                     "5": "index.html",
                     "6": "practice.html",
@@ -436,6 +458,7 @@ def menu():
                     "14": "eight.html",
                     "15": "open.html",
                     "16": "contact.html",
+                    "18": "blind.html",
                 }[action]
                 os.startfile(ROOT / "docs" / leaf)
                 continue
@@ -452,6 +475,11 @@ def menu():
                         "*.eprj3;*.json",
                         ROOT / "examples",
                     )
+                elif action == "17":
+                    source = choose("选择已保存并关闭的嘉立创工程", "*.eprj3", ROOT / "examples")
+                    if source is not None and source.suffix.lower() != ".eprj3":
+                        print("  本机落针页只接受 .eprj3 工程索引")
+                        continue
                 elif action in ("1", "2", "4"):
                     leaf = {
                         "1": "splitlab.json",
@@ -460,7 +488,7 @@ def menu():
                     }[action]
                     source = ROOT / "examples" / leaf
                 else:
-                    print("  请输入数字 0 到 16")
+                    print("  请输入数字 0 到 18")
                     continue
                 if source is None:
                     continue
@@ -469,7 +497,9 @@ def menu():
                     cli = local_cli()
                     if not cli:
                         continue
-                path = inspect_board(source, cli)
+                path = (
+                    project_contact(source, cli) if action == "17" else inspect_board(source, cli)
+                )
             print("  本地报告", path)
             if input("  回车打开报告，输入 N 留在菜单   ").strip().lower() != "n":
                 os.startfile(path)

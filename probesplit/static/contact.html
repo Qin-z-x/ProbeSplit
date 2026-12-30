@@ -6,11 +6,11 @@
   <meta name="theme-color" content="#0a282e">
   <meta name="referrer" content="no-referrer">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src <!--scripts-->; worker-src blob:; style-src <!--styles-->; img-src data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
-  <title>两笔都通，能判好板吗？落针余量 · 断点罗盘</title>
+  <title><!--title--></title>
   <meta name="description" content="导入嘉立创 EDA 专业版双层制版 ZIP，逐面核对焊盘、阻焊开窗和孔边。改变接触直径与偏移，观察哪些原本能分开的开路会混在一起。只在浏览器内计算。">
   <style><!--contact.css--></style>
 </head>
-<body>
+<body class="<!--screen-->">
 <header>
   <div class="wrap nav">
     <a class="brand" href="https://qin-z-x.github.io/ProbeSplit/" target="_blank" rel="noopener noreferrer">
@@ -24,6 +24,14 @@
   </div>
 </header>
 <main class="wrap">
+  <section id="capture" aria-label="工程副本核对记录">
+    <div class="line"><strong>工程直出 · 仅供本机使用</strong><span>文件内含板图、网名和坐标，请勿公开。</span></div>
+    <p id="originSummary">等待浏览器独立复算。</p>
+    <details id="originDetails" hidden><summary>查看各层时间与文件摘要</summary>
+      <p>原理图、PCB、路由数据和制版 ZIP 取自同一份独立工程副本。先对照设计与铜图，再用本页内置图层复算通断。不同图层可能跨秒写入。摘要用于核对文件一致性，不能证明文件的作者或实物合格。</p>
+      <dl id="originFields"></dl>
+    </details>
+  </section>
   <div id="samples" class="bar" role="group" aria-label="公开样板"></div>
   <section id="local" hidden>
     <h2>只用核对过的正常原版</h2>
@@ -36,7 +44,7 @@
     <div id="pending" role="status" aria-live="polite"></div>
   </section>
   <section class="hero">
-    <div><h1 id="headline">两笔都通，能判好板吗？</h1><p id="intro">用同一块 555 样板，换一个接触直径。</p></div>
+    <div><h1 id="headline"><!--headline--></h1><p id="intro"><!--intro--></p></div>
     <div id="selects" class="line" hidden>
       <label for="net">网络<select id="net"></select></label>
       <label for="mode">接触板面<select id="mode"><option value="both">允许跨面</option><option value="same">两笔尖同面</option><option value="top">只用顶层</option><option value="bottom">只用底层</option></select></label>

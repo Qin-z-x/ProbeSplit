@@ -36,19 +36,24 @@ def rectangular_bounds(mark: Mark):
 class Grid:
     """Pixel centres are sampled at a fixed mm lattice, never snapped to artwork."""
 
-    def __init__(self, cam: Artwork, pitch_um: int):
+    @staticmethod
+    def bounds(cam: Artwork, pitch_um: int):
+        """Size a grid before allocating any arrays. Never loosen the pixel budget."""
         require(type(pitch_um) is int and 10 <= pitch_um <= 40, "复算间距须为 10–40 整数微米")
-        self.pitch = pitch_um / 1000
+        pitch = pitch_um / 1000
         bbox = [rectangular_bounds(m) for group in (*cam.layers.values(), cam.holes) for m in group]
-        self.low = [math.floor(min(a[k] for a, _ in bbox) / self.pitch) - 4 for k in (0, 1)]
-        w, h = [
-            math.ceil(max(b[k] for _, b in bbox) / self.pitch) + 5 - self.low[k] for k in (0, 1)
-        ]
-        require(
-            h * w <= 28_000_000 and 10 <= min(w, h) <= max(w, h) <= 16000,
-            "制造图栅格过大或几何异常，尝试增大 --pitch-um",
-        )
-        self.shape = h, w
+        require(bbox, "没有可核对的制造图元")
+        low = [math.floor(min(a[k] for a, _ in bbox) / pitch) - 4 for k in (0, 1)]
+        w, h = [math.ceil(max(b[k] for _, b in bbox) / pitch) + 5 - low[k] for k in (0, 1)]
+        if h * w <= 28_000_000 and 10 <= min(w, h) <= max(w, h) <= 16000:
+            return low, (h, w)
+        return None
+
+    def __init__(self, cam: Artwork, pitch_um: int):
+        bounds = self.bounds(cam, pitch_um)
+        require(bounds is not None, "制造图栅格过大或几何异常，尝试增大 --pitch-um")
+        self.low, self.shape = bounds
+        self.pitch = pitch_um / 1000
         self.metal = {}
         self.visits = 0
         for side, marks in cam.layers.items():
