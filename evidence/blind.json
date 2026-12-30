@@ -1,0 +1,4251 @@
+{
+  "schema": "splitlab.blind/1",
+  "counts": {
+    "boards": 44,
+    "file_members": 424,
+    "pins": 464,
+    "tests": 68,
+    "pairs": 2231,
+    "link_pairs": 571,
+    "gaps": 28,
+    "drc_clean": 8,
+    "ratlines": 36,
+    "matched_control_pairs": 1260,
+    "spur_control_pairs": 144
+  },
+  "layouts": {
+    "": {
+      "OK": {
+        "sample": "B01",
+        "read": {
+          "AB": 1,
+          "AC": 1,
+          "AD": 1,
+          "BC": 1,
+          "BD": 1,
+          "CD": 1
+        },
+        "radius_floor_um": 711
+      },
+      "L": {
+        "sample": "B02",
+        "read": {
+          "AB": 1,
+          "AC": 0,
+          "AD": 0,
+          "BC": 0,
+          "BD": 0,
+          "CD": 1
+        },
+        "radius_floor_um": 711
+      },
+      "M": {
+        "sample": "B03",
+        "read": {
+          "AB": 1,
+          "AC": 0,
+          "AD": 0,
+          "BC": 0,
+          "BD": 0,
+          "CD": 1
+        },
+        "radius_floor_um": 711
+      },
+      "R": {
+        "sample": "B04",
+        "read": {
+          "AB": 1,
+          "AC": 0,
+          "AD": 0,
+          "BC": 0,
+          "BD": 0,
+          "CD": 1
+        },
+        "radius_floor_um": 711
+      },
+      "V": {
+        "sample": "B05",
+        "read": {
+          "AB": 1,
+          "AC": 0,
+          "AD": 0,
+          "BC": 0,
+          "BD": 0,
+          "CD": 1
+        },
+        "radius_floor_um": 711
+      }
+    },
+    "E": {
+      "OK": {
+        "sample": "B06",
+        "read": {
+          "AB": 1,
+          "AC": 1,
+          "AD": 1,
+          "AE": 1,
+          "BC": 1,
+          "BD": 1,
+          "BE": 1,
+          "CD": 1,
+          "CE": 1,
+          "DE": 1
+        },
+        "radius_floor_um": 399
+      },
+      "L": {
+        "sample": "B07",
+        "read": {
+          "AB": 1,
+          "AC": 0,
+          "AD": 0,
+          "AE": 0,
+          "BC": 0,
+          "BD": 0,
+          "BE": 0,
+          "CD": 1,
+          "CE": 1,
+          "DE": 1
+        },
+        "radius_floor_um": 399
+      },
+      "M": {
+        "sample": "B08",
+        "read": {
+          "AB": 1,
+          "AC": 0,
+          "AD": 0,
+          "AE": 1,
+          "BC": 0,
+          "BD": 0,
+          "BE": 1,
+          "CD": 1,
+          "CE": 0,
+          "DE": 0
+        },
+        "radius_floor_um": 399
+      },
+      "R": {
+        "sample": "B09",
+        "read": {
+          "AB": 1,
+          "AC": 0,
+          "AD": 0,
+          "AE": 1,
+          "BC": 0,
+          "BD": 0,
+          "BE": 1,
+          "CD": 1,
+          "CE": 0,
+          "DE": 0
+        },
+        "radius_floor_um": 399
+      },
+      "V": {
+        "sample": "B10",
+        "read": {
+          "AB": 1,
+          "AC": 0,
+          "AD": 0,
+          "AE": 1,
+          "BC": 0,
+          "BD": 0,
+          "BE": 1,
+          "CD": 1,
+          "CE": 0,
+          "DE": 0
+        },
+        "radius_floor_um": 399
+      }
+    },
+    "F": {
+      "OK": {
+        "sample": "B11",
+        "read": {
+          "AB": 1,
+          "AC": 1,
+          "AD": 1,
+          "AF": 1,
+          "BC": 1,
+          "BD": 1,
+          "BF": 1,
+          "CD": 1,
+          "CF": 1,
+          "DF": 1
+        },
+        "radius_floor_um": 400
+      },
+      "L": {
+        "sample": "B12",
+        "read": {
+          "AB": 1,
+          "AC": 0,
+          "AD": 0,
+          "AF": 0,
+          "BC": 0,
+          "BD": 0,
+          "BF": 0,
+          "CD": 1,
+          "CF": 1,
+          "DF": 1
+        },
+        "radius_floor_um": 400
+      },
+      "M": {
+        "sample": "B13",
+        "read": {
+          "AB": 1,
+          "AC": 0,
+          "AD": 0,
+          "AF": 0,
+          "BC": 0,
+          "BD": 0,
+          "BF": 0,
+          "CD": 1,
+          "CF": 1,
+          "DF": 1
+        },
+        "radius_floor_um": 400
+      },
+      "R": {
+        "sample": "B14",
+        "read": {
+          "AB": 1,
+          "AC": 0,
+          "AD": 0,
+          "AF": 1,
+          "BC": 0,
+          "BD": 0,
+          "BF": 1,
+          "CD": 1,
+          "CF": 0,
+          "DF": 0
+        },
+        "radius_floor_um": 400
+      },
+      "V": {
+        "sample": "B15",
+        "read": {
+          "AB": 1,
+          "AC": 0,
+          "AD": 0,
+          "AF": 1,
+          "BC": 0,
+          "BD": 0,
+          "BF": 1,
+          "CD": 1,
+          "CF": 0,
+          "DF": 0
+        },
+        "radius_floor_um": 400
+      }
+    },
+    "G": {
+      "OK": {
+        "sample": "B16",
+        "read": {
+          "AB": 1,
+          "AC": 1,
+          "AD": 1,
+          "AG": 1,
+          "BC": 1,
+          "BD": 1,
+          "BG": 1,
+          "CD": 1,
+          "CG": 1,
+          "DG": 1
+        },
+        "radius_floor_um": 400
+      },
+      "L": {
+        "sample": "B17",
+        "read": {
+          "AB": 1,
+          "AC": 0,
+          "AD": 0,
+          "AG": 0,
+          "BC": 0,
+          "BD": 0,
+          "BG": 0,
+          "CD": 1,
+          "CG": 1,
+          "DG": 1
+        },
+        "radius_floor_um": 400
+      },
+      "M": {
+        "sample": "B18",
+        "read": {
+          "AB": 1,
+          "AC": 0,
+          "AD": 0,
+          "AG": 0,
+          "BC": 0,
+          "BD": 0,
+          "BG": 0,
+          "CD": 1,
+          "CG": 1,
+          "DG": 1
+        },
+        "radius_floor_um": 400
+      },
+      "R": {
+        "sample": "B19",
+        "read": {
+          "AB": 1,
+          "AC": 0,
+          "AD": 0,
+          "AG": 0,
+          "BC": 0,
+          "BD": 0,
+          "BG": 0,
+          "CD": 1,
+          "CG": 1,
+          "DG": 1
+        },
+        "radius_floor_um": 400
+      },
+      "V": {
+        "sample": "B20",
+        "read": {
+          "AB": 1,
+          "AC": 0,
+          "AD": 0,
+          "AG": 1,
+          "BC": 0,
+          "BD": 0,
+          "BG": 1,
+          "CD": 1,
+          "CG": 0,
+          "DG": 0
+        },
+        "radius_floor_um": 400
+      },
+      "S": {
+        "sample": "B41",
+        "read": {
+          "AB": 1,
+          "AC": 1,
+          "AD": 1,
+          "AG": 0,
+          "BC": 1,
+          "BD": 1,
+          "BG": 0,
+          "CD": 1,
+          "CG": 0,
+          "DG": 0
+        },
+        "radius_floor_um": 400
+      }
+    },
+    "EF": {
+      "OK": {
+        "sample": "B21",
+        "read": {
+          "AB": 1,
+          "AC": 1,
+          "AD": 1,
+          "AE": 1,
+          "AF": 1,
+          "BC": 1,
+          "BD": 1,
+          "BE": 1,
+          "BF": 1,
+          "CD": 1,
+          "CE": 1,
+          "CF": 1,
+          "DE": 1,
+          "DF": 1,
+          "EF": 1
+        },
+        "radius_floor_um": 399
+      },
+      "L": {
+        "sample": "B22",
+        "read": {
+          "AB": 1,
+          "AC": 0,
+          "AD": 0,
+          "AE": 0,
+          "AF": 0,
+          "BC": 0,
+          "BD": 0,
+          "BE": 0,
+          "BF": 0,
+          "CD": 1,
+          "CE": 1,
+          "CF": 1,
+          "DE": 1,
+          "DF": 1,
+          "EF": 1
+        },
+        "radius_floor_um": 399
+      },
+      "M": {
+        "sample": "B23",
+        "read": {
+          "AB": 1,
+          "AC": 0,
+          "AD": 0,
+          "AE": 1,
+          "AF": 0,
+          "BC": 0,
+          "BD": 0,
+          "BE": 1,
+          "BF": 0,
+          "CD": 1,
+          "CE": 0,
+          "CF": 1,
+          "DE": 0,
+          "DF": 1,
+          "EF": 0
+        },
+        "radius_floor_um": 399
+      },
+      "R": {
+        "sample": "B24",
+        "read": {
+          "AB": 1,
+          "AC": 0,
+          "AD": 0,
+          "AE": 1,
+          "AF": 1,
+          "BC": 0,
+          "BD": 0,
+          "BE": 1,
+          "BF": 1,
+          "CD": 1,
+          "CE": 0,
+          "CF": 0,
+          "DE": 0,
+          "DF": 0,
+          "EF": 1
+        },
+        "radius_floor_um": 399
+      },
+      "V": {
+        "sample": "B25",
+        "read": {
+          "AB": 1,
+          "AC": 0,
+          "AD": 0,
+          "AE": 1,
+          "AF": 1,
+          "BC": 0,
+          "BD": 0,
+          "BE": 1,
+          "BF": 1,
+          "CD": 1,
+          "CE": 0,
+          "CF": 0,
+          "DE": 0,
+          "DF": 0,
+          "EF": 1
+        },
+        "radius_floor_um": 399
+      }
+    },
+    "EG": {
+      "OK": {
+        "sample": "B26",
+        "read": {
+          "AB": 1,
+          "AC": 1,
+          "AD": 1,
+          "AE": 1,
+          "AG": 1,
+          "BC": 1,
+          "BD": 1,
+          "BE": 1,
+          "BG": 1,
+          "CD": 1,
+          "CE": 1,
+          "CG": 1,
+          "DE": 1,
+          "DG": 1,
+          "EG": 1
+        },
+        "radius_floor_um": 399
+      },
+      "L": {
+        "sample": "B27",
+        "read": {
+          "AB": 1,
+          "AC": 0,
+          "AD": 0,
+          "AE": 0,
+          "AG": 0,
+          "BC": 0,
+          "BD": 0,
+          "BE": 0,
+          "BG": 0,
+          "CD": 1,
+          "CE": 1,
+          "CG": 1,
+          "DE": 1,
+          "DG": 1,
+          "EG": 1
+        },
+        "radius_floor_um": 399
+      },
+      "M": {
+        "sample": "B28",
+        "read": {
+          "AB": 1,
+          "AC": 0,
+          "AD": 0,
+          "AE": 1,
+          "AG": 0,
+          "BC": 0,
+          "BD": 0,
+          "BE": 1,
+          "BG": 0,
+          "CD": 1,
+          "CE": 0,
+          "CG": 1,
+          "DE": 0,
+          "DG": 1,
+          "EG": 0
+        },
+        "radius_floor_um": 399
+      },
+      "R": {
+        "sample": "B29",
+        "read": {
+          "AB": 1,
+          "AC": 0,
+          "AD": 0,
+          "AE": 1,
+          "AG": 0,
+          "BC": 0,
+          "BD": 0,
+          "BE": 1,
+          "BG": 0,
+          "CD": 1,
+          "CE": 0,
+          "CG": 1,
+          "DE": 0,
+          "DG": 1,
+          "EG": 0
+        },
+        "radius_floor_um": 399
+      },
+      "V": {
+        "sample": "B30",
+        "read": {
+          "AB": 1,
+          "AC": 0,
+          "AD": 0,
+          "AE": 1,
+          "AG": 1,
+          "BC": 0,
+          "BD": 0,
+          "BE": 1,
+          "BG": 1,
+          "CD": 1,
+          "CE": 0,
+          "CG": 0,
+          "DE": 0,
+          "DG": 0,
+          "EG": 1
+        },
+        "radius_floor_um": 399
+      },
+      "S": {
+        "sample": "B42",
+        "read": {
+          "AB": 1,
+          "AC": 1,
+          "AD": 1,
+          "AE": 1,
+          "AG": 0,
+          "BC": 1,
+          "BD": 1,
+          "BE": 1,
+          "BG": 0,
+          "CD": 1,
+          "CE": 1,
+          "CG": 0,
+          "DE": 1,
+          "DG": 0,
+          "EG": 0
+        },
+        "radius_floor_um": 399
+      }
+    },
+    "FG": {
+      "OK": {
+        "sample": "B31",
+        "read": {
+          "AB": 1,
+          "AC": 1,
+          "AD": 1,
+          "AF": 1,
+          "AG": 1,
+          "BC": 1,
+          "BD": 1,
+          "BF": 1,
+          "BG": 1,
+          "CD": 1,
+          "CF": 1,
+          "CG": 1,
+          "DF": 1,
+          "DG": 1,
+          "FG": 1
+        },
+        "radius_floor_um": 400
+      },
+      "L": {
+        "sample": "B32",
+        "read": {
+          "AB": 1,
+          "AC": 0,
+          "AD": 0,
+          "AF": 0,
+          "AG": 0,
+          "BC": 0,
+          "BD": 0,
+          "BF": 0,
+          "BG": 0,
+          "CD": 1,
+          "CF": 1,
+          "CG": 1,
+          "DF": 1,
+          "DG": 1,
+          "FG": 1
+        },
+        "radius_floor_um": 400
+      },
+      "M": {
+        "sample": "B33",
+        "read": {
+          "AB": 1,
+          "AC": 0,
+          "AD": 0,
+          "AF": 0,
+          "AG": 0,
+          "BC": 0,
+          "BD": 0,
+          "BF": 0,
+          "BG": 0,
+          "CD": 1,
+          "CF": 1,
+          "CG": 1,
+          "DF": 1,
+          "DG": 1,
+          "FG": 1
+        },
+        "radius_floor_um": 400
+      },
+      "R": {
+        "sample": "B34",
+        "read": {
+          "AB": 1,
+          "AC": 0,
+          "AD": 0,
+          "AF": 1,
+          "AG": 0,
+          "BC": 0,
+          "BD": 0,
+          "BF": 1,
+          "BG": 0,
+          "CD": 1,
+          "CF": 0,
+          "CG": 1,
+          "DF": 0,
+          "DG": 1,
+          "FG": 0
+        },
+        "radius_floor_um": 400
+      },
+      "V": {
+        "sample": "B35",
+        "read": {
+          "AB": 1,
+          "AC": 0,
+          "AD": 0,
+          "AF": 1,
+          "AG": 1,
+          "BC": 0,
+          "BD": 0,
+          "BF": 1,
+          "BG": 1,
+          "CD": 1,
+          "CF": 0,
+          "CG": 0,
+          "DF": 0,
+          "DG": 0,
+          "FG": 1
+        },
+        "radius_floor_um": 400
+      },
+      "S": {
+        "sample": "B43",
+        "read": {
+          "AB": 1,
+          "AC": 1,
+          "AD": 1,
+          "AF": 1,
+          "AG": 0,
+          "BC": 1,
+          "BD": 1,
+          "BF": 1,
+          "BG": 0,
+          "CD": 1,
+          "CF": 1,
+          "CG": 0,
+          "DF": 1,
+          "DG": 0,
+          "FG": 0
+        },
+        "radius_floor_um": 400
+      }
+    },
+    "EFG": {
+      "OK": {
+        "sample": "B36",
+        "read": {
+          "AB": 1,
+          "AC": 1,
+          "AD": 1,
+          "AE": 1,
+          "AF": 1,
+          "AG": 1,
+          "BC": 1,
+          "BD": 1,
+          "BE": 1,
+          "BF": 1,
+          "BG": 1,
+          "CD": 1,
+          "CE": 1,
+          "CF": 1,
+          "CG": 1,
+          "DE": 1,
+          "DF": 1,
+          "DG": 1,
+          "EF": 1,
+          "EG": 1,
+          "FG": 1
+        },
+        "radius_floor_um": 399
+      },
+      "L": {
+        "sample": "B37",
+        "read": {
+          "AB": 1,
+          "AC": 0,
+          "AD": 0,
+          "AE": 0,
+          "AF": 0,
+          "AG": 0,
+          "BC": 0,
+          "BD": 0,
+          "BE": 0,
+          "BF": 0,
+          "BG": 0,
+          "CD": 1,
+          "CE": 1,
+          "CF": 1,
+          "CG": 1,
+          "DE": 1,
+          "DF": 1,
+          "DG": 1,
+          "EF": 1,
+          "EG": 1,
+          "FG": 1
+        },
+        "radius_floor_um": 399
+      },
+      "M": {
+        "sample": "B38",
+        "read": {
+          "AB": 1,
+          "AC": 0,
+          "AD": 0,
+          "AE": 1,
+          "AF": 0,
+          "AG": 0,
+          "BC": 0,
+          "BD": 0,
+          "BE": 1,
+          "BF": 0,
+          "BG": 0,
+          "CD": 1,
+          "CE": 0,
+          "CF": 1,
+          "CG": 1,
+          "DE": 0,
+          "DF": 1,
+          "DG": 1,
+          "EF": 0,
+          "EG": 0,
+          "FG": 1
+        },
+        "radius_floor_um": 399
+      },
+      "R": {
+        "sample": "B39",
+        "read": {
+          "AB": 1,
+          "AC": 0,
+          "AD": 0,
+          "AE": 1,
+          "AF": 1,
+          "AG": 0,
+          "BC": 0,
+          "BD": 0,
+          "BE": 1,
+          "BF": 1,
+          "BG": 0,
+          "CD": 1,
+          "CE": 0,
+          "CF": 0,
+          "CG": 1,
+          "DE": 0,
+          "DF": 0,
+          "DG": 1,
+          "EF": 1,
+          "EG": 0,
+          "FG": 0
+        },
+        "radius_floor_um": 399
+      },
+      "V": {
+        "sample": "B40",
+        "read": {
+          "AB": 1,
+          "AC": 0,
+          "AD": 0,
+          "AE": 1,
+          "AF": 1,
+          "AG": 1,
+          "BC": 0,
+          "BD": 0,
+          "BE": 1,
+          "BF": 1,
+          "BG": 1,
+          "CD": 1,
+          "CE": 0,
+          "CF": 0,
+          "CG": 0,
+          "DE": 0,
+          "DF": 0,
+          "DG": 0,
+          "EF": 1,
+          "EG": 1,
+          "FG": 1
+        },
+        "radius_floor_um": 399
+      },
+      "S": {
+        "sample": "B44",
+        "read": {
+          "AB": 1,
+          "AC": 1,
+          "AD": 1,
+          "AE": 1,
+          "AF": 1,
+          "AG": 0,
+          "BC": 1,
+          "BD": 1,
+          "BE": 1,
+          "BF": 1,
+          "BG": 0,
+          "CD": 1,
+          "CE": 1,
+          "CF": 1,
+          "CG": 0,
+          "DE": 1,
+          "DF": 1,
+          "DG": 0,
+          "EF": 1,
+          "EG": 0,
+          "FG": 0
+        },
+        "radius_floor_um": 399
+      }
+    }
+  },
+  "cross_second": [
+    "B02",
+    "B03",
+    "B09",
+    "B13",
+    "B37",
+    "B41",
+    "B43"
+  ],
+  "strategies": {
+    "": {
+      "common": {
+        "both": {
+          "groups": [
+            [
+              "OK"
+            ],
+            [
+              "L",
+              "M",
+              "R",
+              "V"
+            ]
+          ],
+          "available": 6,
+          "fixed": [
+            "AC"
+          ],
+          "detect_one": [
+            "AC",
+            "AD"
+          ],
+          "correct_one": [
+            "AC",
+            "AD",
+            "BC"
+          ],
+          "tree": {
+            "left": [
+              "OK",
+              "L",
+              "M",
+              "R",
+              "V"
+            ],
+            "worst": 1,
+            "sum": 5,
+            "across": 5,
+            "pair": "AC",
+            "0": {
+              "left": [
+                "L",
+                "M",
+                "R",
+                "V"
+              ],
+              "worst": 0,
+              "sum": 0,
+              "across": 0
+            },
+            "1": {
+              "left": [
+                "OK"
+              ],
+              "worst": 0,
+              "sum": 0,
+              "across": 0
+            }
+          }
+        },
+        "same": {
+          "groups": [
+            [
+              "OK",
+              "L",
+              "M",
+              "R",
+              "V"
+            ]
+          ],
+          "available": 2,
+          "fixed": [],
+          "detect_one": [],
+          "correct_one": [],
+          "tree": {
+            "left": [
+              "OK",
+              "L",
+              "M",
+              "R",
+              "V"
+            ],
+            "worst": 0,
+            "sum": 0,
+            "across": 0
+          }
+        },
+        "top": {
+          "groups": [
+            [
+              "OK",
+              "L",
+              "M",
+              "R",
+              "V"
+            ]
+          ],
+          "available": 1,
+          "fixed": [],
+          "detect_one": [],
+          "correct_one": [],
+          "tree": {
+            "left": [
+              "OK",
+              "L",
+              "M",
+              "R",
+              "V"
+            ],
+            "worst": 0,
+            "sum": 0,
+            "across": 0
+          }
+        },
+        "bottom": {
+          "groups": [
+            [
+              "OK",
+              "L",
+              "M",
+              "R",
+              "V"
+            ]
+          ],
+          "available": 1,
+          "fixed": [],
+          "detect_one": [],
+          "correct_one": [],
+          "tree": {
+            "left": [
+              "OK",
+              "L",
+              "M",
+              "R",
+              "V"
+            ],
+            "worst": 0,
+            "sum": 0,
+            "across": 0
+          }
+        }
+      }
+    },
+    "E": {
+      "common": {
+        "both": {
+          "groups": [
+            [
+              "OK"
+            ],
+            [
+              "L"
+            ],
+            [
+              "M",
+              "R",
+              "V"
+            ]
+          ],
+          "available": 10,
+          "fixed": [
+            "AC",
+            "AE"
+          ],
+          "detect_one": [
+            "AC",
+            "AE",
+            "CE"
+          ],
+          "correct_one": [
+            "AC",
+            "AE",
+            "BC",
+            "BE",
+            "CE"
+          ],
+          "tree": {
+            "left": [
+              "OK",
+              "L",
+              "M",
+              "R",
+              "V"
+            ],
+            "worst": 2,
+            "sum": 7,
+            "across": 5,
+            "pair": "CE",
+            "0": {
+              "left": [
+                "M",
+                "R",
+                "V"
+              ],
+              "worst": 0,
+              "sum": 0,
+              "across": 0
+            },
+            "1": {
+              "left": [
+                "OK",
+                "L"
+              ],
+              "worst": 1,
+              "sum": 2,
+              "across": 0,
+              "pair": "AE",
+              "0": {
+                "left": [
+                  "L"
+                ],
+                "worst": 0,
+                "sum": 0,
+                "across": 0
+              },
+              "1": {
+                "left": [
+                  "OK"
+                ],
+                "worst": 0,
+                "sum": 0,
+                "across": 0
+              }
+            }
+          }
+        },
+        "same": {
+          "groups": [
+            [
+              "OK",
+              "M",
+              "R",
+              "V"
+            ],
+            [
+              "L"
+            ]
+          ],
+          "available": 4,
+          "fixed": [
+            "AE"
+          ],
+          "detect_one": [
+            "AE",
+            "BE"
+          ],
+          "correct_one": null,
+          "tree": {
+            "left": [
+              "OK",
+              "L",
+              "M",
+              "R",
+              "V"
+            ],
+            "worst": 1,
+            "sum": 5,
+            "across": 0,
+            "pair": "AE",
+            "0": {
+              "left": [
+                "L"
+              ],
+              "worst": 0,
+              "sum": 0,
+              "across": 0
+            },
+            "1": {
+              "left": [
+                "OK",
+                "M",
+                "R",
+                "V"
+              ],
+              "worst": 0,
+              "sum": 0,
+              "across": 0
+            }
+          }
+        },
+        "top": {
+          "groups": [
+            [
+              "OK",
+              "M",
+              "R",
+              "V"
+            ],
+            [
+              "L"
+            ]
+          ],
+          "available": 3,
+          "fixed": [
+            "AE"
+          ],
+          "detect_one": [
+            "AE",
+            "BE"
+          ],
+          "correct_one": null,
+          "tree": {
+            "left": [
+              "OK",
+              "L",
+              "M",
+              "R",
+              "V"
+            ],
+            "worst": 1,
+            "sum": 5,
+            "across": 0,
+            "pair": "AE",
+            "0": {
+              "left": [
+                "L"
+              ],
+              "worst": 0,
+              "sum": 0,
+              "across": 0
+            },
+            "1": {
+              "left": [
+                "OK",
+                "M",
+                "R",
+                "V"
+              ],
+              "worst": 0,
+              "sum": 0,
+              "across": 0
+            }
+          }
+        },
+        "bottom": {
+          "groups": [
+            [
+              "OK",
+              "L",
+              "M",
+              "R",
+              "V"
+            ]
+          ],
+          "available": 1,
+          "fixed": [],
+          "detect_one": [],
+          "correct_one": [],
+          "tree": {
+            "left": [
+              "OK",
+              "L",
+              "M",
+              "R",
+              "V"
+            ],
+            "worst": 0,
+            "sum": 0,
+            "across": 0
+          }
+        }
+      }
+    },
+    "F": {
+      "common": {
+        "both": {
+          "groups": [
+            [
+              "OK"
+            ],
+            [
+              "L",
+              "M"
+            ],
+            [
+              "R",
+              "V"
+            ]
+          ],
+          "available": 10,
+          "fixed": [
+            "AC",
+            "AF"
+          ],
+          "detect_one": [
+            "AC",
+            "AF",
+            "CF"
+          ],
+          "correct_one": [
+            "AC",
+            "AF",
+            "BC",
+            "BF",
+            "CF"
+          ],
+          "tree": {
+            "left": [
+              "OK",
+              "L",
+              "M",
+              "R",
+              "V"
+            ],
+            "worst": 2,
+            "sum": 8,
+            "across": 3,
+            "pair": "AF",
+            "0": {
+              "left": [
+                "L",
+                "M"
+              ],
+              "worst": 0,
+              "sum": 0,
+              "across": 0
+            },
+            "1": {
+              "left": [
+                "OK",
+                "R",
+                "V"
+              ],
+              "worst": 1,
+              "sum": 3,
+              "across": 3,
+              "pair": "AC",
+              "0": {
+                "left": [
+                  "R",
+                  "V"
+                ],
+                "worst": 0,
+                "sum": 0,
+                "across": 0
+              },
+              "1": {
+                "left": [
+                  "OK"
+                ],
+                "worst": 0,
+                "sum": 0,
+                "across": 0
+              }
+            }
+          }
+        },
+        "same": {
+          "groups": [
+            [
+              "OK",
+              "R",
+              "V"
+            ],
+            [
+              "L",
+              "M"
+            ]
+          ],
+          "available": 4,
+          "fixed": [
+            "AF"
+          ],
+          "detect_one": [
+            "AF",
+            "BF"
+          ],
+          "correct_one": null,
+          "tree": {
+            "left": [
+              "OK",
+              "L",
+              "M",
+              "R",
+              "V"
+            ],
+            "worst": 1,
+            "sum": 5,
+            "across": 0,
+            "pair": "AF",
+            "0": {
+              "left": [
+                "L",
+                "M"
+              ],
+              "worst": 0,
+              "sum": 0,
+              "across": 0
+            },
+            "1": {
+              "left": [
+                "OK",
+                "R",
+                "V"
+              ],
+              "worst": 0,
+              "sum": 0,
+              "across": 0
+            }
+          }
+        },
+        "top": {
+          "groups": [
+            [
+              "OK",
+              "R",
+              "V"
+            ],
+            [
+              "L",
+              "M"
+            ]
+          ],
+          "available": 3,
+          "fixed": [
+            "AF"
+          ],
+          "detect_one": [
+            "AF",
+            "BF"
+          ],
+          "correct_one": null,
+          "tree": {
+            "left": [
+              "OK",
+              "L",
+              "M",
+              "R",
+              "V"
+            ],
+            "worst": 1,
+            "sum": 5,
+            "across": 0,
+            "pair": "AF",
+            "0": {
+              "left": [
+                "L",
+                "M"
+              ],
+              "worst": 0,
+              "sum": 0,
+              "across": 0
+            },
+            "1": {
+              "left": [
+                "OK",
+                "R",
+                "V"
+              ],
+              "worst": 0,
+              "sum": 0,
+              "across": 0
+            }
+          }
+        },
+        "bottom": {
+          "groups": [
+            [
+              "OK",
+              "L",
+              "M",
+              "R",
+              "V"
+            ]
+          ],
+          "available": 1,
+          "fixed": [],
+          "detect_one": [],
+          "correct_one": [],
+          "tree": {
+            "left": [
+              "OK",
+              "L",
+              "M",
+              "R",
+              "V"
+            ],
+            "worst": 0,
+            "sum": 0,
+            "across": 0
+          }
+        }
+      }
+    },
+    "G": {
+      "common": {
+        "both": {
+          "groups": [
+            [
+              "OK"
+            ],
+            [
+              "L",
+              "M",
+              "R"
+            ],
+            [
+              "V"
+            ]
+          ],
+          "available": 10,
+          "fixed": [
+            "AC",
+            "AG"
+          ],
+          "detect_one": [
+            "AC",
+            "AG",
+            "CG"
+          ],
+          "correct_one": [
+            "AC",
+            "AG",
+            "BC",
+            "BG",
+            "CG"
+          ],
+          "tree": {
+            "left": [
+              "OK",
+              "L",
+              "M",
+              "R",
+              "V"
+            ],
+            "worst": 2,
+            "sum": 7,
+            "across": 2,
+            "pair": "AG",
+            "0": {
+              "left": [
+                "L",
+                "M",
+                "R"
+              ],
+              "worst": 0,
+              "sum": 0,
+              "across": 0
+            },
+            "1": {
+              "left": [
+                "OK",
+                "V"
+              ],
+              "worst": 1,
+              "sum": 2,
+              "across": 2,
+              "pair": "AC",
+              "0": {
+                "left": [
+                  "V"
+                ],
+                "worst": 0,
+                "sum": 0,
+                "across": 0
+              },
+              "1": {
+                "left": [
+                  "OK"
+                ],
+                "worst": 0,
+                "sum": 0,
+                "across": 0
+              }
+            }
+          }
+        },
+        "same": {
+          "groups": [
+            [
+              "OK",
+              "V"
+            ],
+            [
+              "L",
+              "M",
+              "R"
+            ]
+          ],
+          "available": 4,
+          "fixed": [
+            "AG"
+          ],
+          "detect_one": [
+            "AG",
+            "BG"
+          ],
+          "correct_one": null,
+          "tree": {
+            "left": [
+              "OK",
+              "L",
+              "M",
+              "R",
+              "V"
+            ],
+            "worst": 1,
+            "sum": 5,
+            "across": 0,
+            "pair": "AG",
+            "0": {
+              "left": [
+                "L",
+                "M",
+                "R"
+              ],
+              "worst": 0,
+              "sum": 0,
+              "across": 0
+            },
+            "1": {
+              "left": [
+                "OK",
+                "V"
+              ],
+              "worst": 0,
+              "sum": 0,
+              "across": 0
+            }
+          }
+        },
+        "top": {
+          "groups": [
+            [
+              "OK",
+              "V"
+            ],
+            [
+              "L",
+              "M",
+              "R"
+            ]
+          ],
+          "available": 3,
+          "fixed": [
+            "AG"
+          ],
+          "detect_one": [
+            "AG",
+            "BG"
+          ],
+          "correct_one": null,
+          "tree": {
+            "left": [
+              "OK",
+              "L",
+              "M",
+              "R",
+              "V"
+            ],
+            "worst": 1,
+            "sum": 5,
+            "across": 0,
+            "pair": "AG",
+            "0": {
+              "left": [
+                "L",
+                "M",
+                "R"
+              ],
+              "worst": 0,
+              "sum": 0,
+              "across": 0
+            },
+            "1": {
+              "left": [
+                "OK",
+                "V"
+              ],
+              "worst": 0,
+              "sum": 0,
+              "across": 0
+            }
+          }
+        },
+        "bottom": {
+          "groups": [
+            [
+              "OK",
+              "L",
+              "M",
+              "R",
+              "V"
+            ]
+          ],
+          "available": 1,
+          "fixed": [],
+          "detect_one": [],
+          "correct_one": [],
+          "tree": {
+            "left": [
+              "OK",
+              "L",
+              "M",
+              "R",
+              "V"
+            ],
+            "worst": 0,
+            "sum": 0,
+            "across": 0
+          }
+        }
+      },
+      "spur": {
+        "both": {
+          "groups": [
+            [
+              "OK"
+            ],
+            [
+              "L",
+              "M",
+              "R"
+            ],
+            [
+              "V"
+            ],
+            [
+              "S"
+            ]
+          ],
+          "available": 10,
+          "fixed": [
+            "AC",
+            "AG"
+          ],
+          "detect_one": [
+            "AC",
+            "AG",
+            "CG"
+          ],
+          "correct_one": [
+            "AC",
+            "AG",
+            "BC",
+            "BG",
+            "CG"
+          ],
+          "tree": {
+            "left": [
+              "OK",
+              "L",
+              "M",
+              "R",
+              "V",
+              "S"
+            ],
+            "worst": 2,
+            "sum": 12,
+            "across": 6,
+            "pair": "AC",
+            "0": {
+              "left": [
+                "L",
+                "M",
+                "R",
+                "V"
+              ],
+              "worst": 1,
+              "sum": 4,
+              "across": 0,
+              "pair": "AG",
+              "0": {
+                "left": [
+                  "L",
+                  "M",
+                  "R"
+                ],
+                "worst": 0,
+                "sum": 0,
+                "across": 0
+              },
+              "1": {
+                "left": [
+                  "V"
+                ],
+                "worst": 0,
+                "sum": 0,
+                "across": 0
+              }
+            },
+            "1": {
+              "left": [
+                "OK",
+                "S"
+              ],
+              "worst": 1,
+              "sum": 2,
+              "across": 0,
+              "pair": "AG",
+              "0": {
+                "left": [
+                  "S"
+                ],
+                "worst": 0,
+                "sum": 0,
+                "across": 0
+              },
+              "1": {
+                "left": [
+                  "OK"
+                ],
+                "worst": 0,
+                "sum": 0,
+                "across": 0
+              }
+            }
+          }
+        },
+        "same": {
+          "groups": [
+            [
+              "OK",
+              "V"
+            ],
+            [
+              "L",
+              "M",
+              "R",
+              "S"
+            ]
+          ],
+          "available": 4,
+          "fixed": [
+            "AG"
+          ],
+          "detect_one": [
+            "AG",
+            "BG"
+          ],
+          "correct_one": null,
+          "tree": {
+            "left": [
+              "OK",
+              "L",
+              "M",
+              "R",
+              "V",
+              "S"
+            ],
+            "worst": 1,
+            "sum": 6,
+            "across": 0,
+            "pair": "AG",
+            "0": {
+              "left": [
+                "L",
+                "M",
+                "R",
+                "S"
+              ],
+              "worst": 0,
+              "sum": 0,
+              "across": 0
+            },
+            "1": {
+              "left": [
+                "OK",
+                "V"
+              ],
+              "worst": 0,
+              "sum": 0,
+              "across": 0
+            }
+          }
+        },
+        "top": {
+          "groups": [
+            [
+              "OK",
+              "V"
+            ],
+            [
+              "L",
+              "M",
+              "R",
+              "S"
+            ]
+          ],
+          "available": 3,
+          "fixed": [
+            "AG"
+          ],
+          "detect_one": [
+            "AG",
+            "BG"
+          ],
+          "correct_one": null,
+          "tree": {
+            "left": [
+              "OK",
+              "L",
+              "M",
+              "R",
+              "V",
+              "S"
+            ],
+            "worst": 1,
+            "sum": 6,
+            "across": 0,
+            "pair": "AG",
+            "0": {
+              "left": [
+                "L",
+                "M",
+                "R",
+                "S"
+              ],
+              "worst": 0,
+              "sum": 0,
+              "across": 0
+            },
+            "1": {
+              "left": [
+                "OK",
+                "V"
+              ],
+              "worst": 0,
+              "sum": 0,
+              "across": 0
+            }
+          }
+        },
+        "bottom": {
+          "groups": [
+            [
+              "OK",
+              "L",
+              "M",
+              "R",
+              "V",
+              "S"
+            ]
+          ],
+          "available": 1,
+          "fixed": [],
+          "detect_one": [],
+          "correct_one": [],
+          "tree": {
+            "left": [
+              "OK",
+              "L",
+              "M",
+              "R",
+              "V",
+              "S"
+            ],
+            "worst": 0,
+            "sum": 0,
+            "across": 0
+          }
+        }
+      }
+    },
+    "EF": {
+      "common": {
+        "both": {
+          "groups": [
+            [
+              "OK"
+            ],
+            [
+              "L"
+            ],
+            [
+              "M"
+            ],
+            [
+              "R",
+              "V"
+            ]
+          ],
+          "available": 15,
+          "fixed": [
+            "AF",
+            "CE"
+          ],
+          "detect_one": [
+            "AC",
+            "AE",
+            "CF",
+            "EF"
+          ],
+          "correct_one": [
+            "AC",
+            "AE",
+            "AF",
+            "CE",
+            "CF",
+            "EF"
+          ],
+          "tree": {
+            "left": [
+              "OK",
+              "L",
+              "M",
+              "R",
+              "V"
+            ],
+            "worst": 2,
+            "sum": 10,
+            "across": 3,
+            "pair": "AF",
+            "0": {
+              "left": [
+                "L",
+                "M"
+              ],
+              "worst": 1,
+              "sum": 2,
+              "across": 0,
+              "pair": "AE",
+              "0": {
+                "left": [
+                  "L"
+                ],
+                "worst": 0,
+                "sum": 0,
+                "across": 0
+              },
+              "1": {
+                "left": [
+                  "M"
+                ],
+                "worst": 0,
+                "sum": 0,
+                "across": 0
+              }
+            },
+            "1": {
+              "left": [
+                "OK",
+                "R",
+                "V"
+              ],
+              "worst": 1,
+              "sum": 3,
+              "across": 3,
+              "pair": "AC",
+              "0": {
+                "left": [
+                  "R",
+                  "V"
+                ],
+                "worst": 0,
+                "sum": 0,
+                "across": 0
+              },
+              "1": {
+                "left": [
+                  "OK"
+                ],
+                "worst": 0,
+                "sum": 0,
+                "across": 0
+              }
+            }
+          }
+        },
+        "same": {
+          "groups": [
+            [
+              "OK",
+              "R",
+              "V"
+            ],
+            [
+              "L"
+            ],
+            [
+              "M"
+            ]
+          ],
+          "available": 7,
+          "fixed": [
+            "AE",
+            "AF"
+          ],
+          "detect_one": [
+            "AE",
+            "AF",
+            "EF"
+          ],
+          "correct_one": [
+            "AE",
+            "AF",
+            "BE",
+            "BF",
+            "EF"
+          ],
+          "tree": {
+            "left": [
+              "OK",
+              "L",
+              "M",
+              "R",
+              "V"
+            ],
+            "worst": 2,
+            "sum": 7,
+            "across": 0,
+            "pair": "AF",
+            "0": {
+              "left": [
+                "L",
+                "M"
+              ],
+              "worst": 1,
+              "sum": 2,
+              "across": 0,
+              "pair": "AE",
+              "0": {
+                "left": [
+                  "L"
+                ],
+                "worst": 0,
+                "sum": 0,
+                "across": 0
+              },
+              "1": {
+                "left": [
+                  "M"
+                ],
+                "worst": 0,
+                "sum": 0,
+                "across": 0
+              }
+            },
+            "1": {
+              "left": [
+                "OK",
+                "R",
+                "V"
+              ],
+              "worst": 0,
+              "sum": 0,
+              "across": 0
+            }
+          }
+        },
+        "top": {
+          "groups": [
+            [
+              "OK",
+              "R",
+              "V"
+            ],
+            [
+              "L"
+            ],
+            [
+              "M"
+            ]
+          ],
+          "available": 6,
+          "fixed": [
+            "AE",
+            "AF"
+          ],
+          "detect_one": [
+            "AE",
+            "AF",
+            "EF"
+          ],
+          "correct_one": [
+            "AE",
+            "AF",
+            "BE",
+            "BF",
+            "EF"
+          ],
+          "tree": {
+            "left": [
+              "OK",
+              "L",
+              "M",
+              "R",
+              "V"
+            ],
+            "worst": 2,
+            "sum": 7,
+            "across": 0,
+            "pair": "AF",
+            "0": {
+              "left": [
+                "L",
+                "M"
+              ],
+              "worst": 1,
+              "sum": 2,
+              "across": 0,
+              "pair": "AE",
+              "0": {
+                "left": [
+                  "L"
+                ],
+                "worst": 0,
+                "sum": 0,
+                "across": 0
+              },
+              "1": {
+                "left": [
+                  "M"
+                ],
+                "worst": 0,
+                "sum": 0,
+                "across": 0
+              }
+            },
+            "1": {
+              "left": [
+                "OK",
+                "R",
+                "V"
+              ],
+              "worst": 0,
+              "sum": 0,
+              "across": 0
+            }
+          }
+        },
+        "bottom": {
+          "groups": [
+            [
+              "OK",
+              "L",
+              "M",
+              "R",
+              "V"
+            ]
+          ],
+          "available": 1,
+          "fixed": [],
+          "detect_one": [],
+          "correct_one": [],
+          "tree": {
+            "left": [
+              "OK",
+              "L",
+              "M",
+              "R",
+              "V"
+            ],
+            "worst": 0,
+            "sum": 0,
+            "across": 0
+          }
+        }
+      }
+    },
+    "EG": {
+      "common": {
+        "both": {
+          "groups": [
+            [
+              "OK"
+            ],
+            [
+              "L"
+            ],
+            [
+              "M",
+              "R"
+            ],
+            [
+              "V"
+            ]
+          ],
+          "available": 15,
+          "fixed": [
+            "AG",
+            "CE"
+          ],
+          "detect_one": [
+            "AC",
+            "AE",
+            "CG",
+            "EG"
+          ],
+          "correct_one": [
+            "AC",
+            "AE",
+            "AG",
+            "CE",
+            "CG",
+            "EG"
+          ],
+          "tree": {
+            "left": [
+              "OK",
+              "L",
+              "M",
+              "R",
+              "V"
+            ],
+            "worst": 2,
+            "sum": 10,
+            "across": 2,
+            "pair": "AG",
+            "0": {
+              "left": [
+                "L",
+                "M",
+                "R"
+              ],
+              "worst": 1,
+              "sum": 3,
+              "across": 0,
+              "pair": "AE",
+              "0": {
+                "left": [
+                  "L"
+                ],
+                "worst": 0,
+                "sum": 0,
+                "across": 0
+              },
+              "1": {
+                "left": [
+                  "M",
+                  "R"
+                ],
+                "worst": 0,
+                "sum": 0,
+                "across": 0
+              }
+            },
+            "1": {
+              "left": [
+                "OK",
+                "V"
+              ],
+              "worst": 1,
+              "sum": 2,
+              "across": 2,
+              "pair": "AC",
+              "0": {
+                "left": [
+                  "V"
+                ],
+                "worst": 0,
+                "sum": 0,
+                "across": 0
+              },
+              "1": {
+                "left": [
+                  "OK"
+                ],
+                "worst": 0,
+                "sum": 0,
+                "across": 0
+              }
+            }
+          }
+        },
+        "same": {
+          "groups": [
+            [
+              "OK",
+              "V"
+            ],
+            [
+              "L"
+            ],
+            [
+              "M",
+              "R"
+            ]
+          ],
+          "available": 7,
+          "fixed": [
+            "AE",
+            "AG"
+          ],
+          "detect_one": [
+            "AE",
+            "AG",
+            "EG"
+          ],
+          "correct_one": [
+            "AE",
+            "AG",
+            "BE",
+            "BG",
+            "EG"
+          ],
+          "tree": {
+            "left": [
+              "OK",
+              "L",
+              "M",
+              "R",
+              "V"
+            ],
+            "worst": 2,
+            "sum": 8,
+            "across": 0,
+            "pair": "AG",
+            "0": {
+              "left": [
+                "L",
+                "M",
+                "R"
+              ],
+              "worst": 1,
+              "sum": 3,
+              "across": 0,
+              "pair": "AE",
+              "0": {
+                "left": [
+                  "L"
+                ],
+                "worst": 0,
+                "sum": 0,
+                "across": 0
+              },
+              "1": {
+                "left": [
+                  "M",
+                  "R"
+                ],
+                "worst": 0,
+                "sum": 0,
+                "across": 0
+              }
+            },
+            "1": {
+              "left": [
+                "OK",
+                "V"
+              ],
+              "worst": 0,
+              "sum": 0,
+              "across": 0
+            }
+          }
+        },
+        "top": {
+          "groups": [
+            [
+              "OK",
+              "V"
+            ],
+            [
+              "L"
+            ],
+            [
+              "M",
+              "R"
+            ]
+          ],
+          "available": 6,
+          "fixed": [
+            "AE",
+            "AG"
+          ],
+          "detect_one": [
+            "AE",
+            "AG",
+            "EG"
+          ],
+          "correct_one": [
+            "AE",
+            "AG",
+            "BE",
+            "BG",
+            "EG"
+          ],
+          "tree": {
+            "left": [
+              "OK",
+              "L",
+              "M",
+              "R",
+              "V"
+            ],
+            "worst": 2,
+            "sum": 8,
+            "across": 0,
+            "pair": "AG",
+            "0": {
+              "left": [
+                "L",
+                "M",
+                "R"
+              ],
+              "worst": 1,
+              "sum": 3,
+              "across": 0,
+              "pair": "AE",
+              "0": {
+                "left": [
+                  "L"
+                ],
+                "worst": 0,
+                "sum": 0,
+                "across": 0
+              },
+              "1": {
+                "left": [
+                  "M",
+                  "R"
+                ],
+                "worst": 0,
+                "sum": 0,
+                "across": 0
+              }
+            },
+            "1": {
+              "left": [
+                "OK",
+                "V"
+              ],
+              "worst": 0,
+              "sum": 0,
+              "across": 0
+            }
+          }
+        },
+        "bottom": {
+          "groups": [
+            [
+              "OK",
+              "L",
+              "M",
+              "R",
+              "V"
+            ]
+          ],
+          "available": 1,
+          "fixed": [],
+          "detect_one": [],
+          "correct_one": [],
+          "tree": {
+            "left": [
+              "OK",
+              "L",
+              "M",
+              "R",
+              "V"
+            ],
+            "worst": 0,
+            "sum": 0,
+            "across": 0
+          }
+        }
+      },
+      "spur": {
+        "both": {
+          "groups": [
+            [
+              "OK"
+            ],
+            [
+              "L"
+            ],
+            [
+              "M",
+              "R"
+            ],
+            [
+              "V"
+            ],
+            [
+              "S"
+            ]
+          ],
+          "available": 15,
+          "fixed": [
+            "AC",
+            "AE",
+            "AG"
+          ],
+          "detect_one": [
+            "AC",
+            "AE",
+            "CG",
+            "EG"
+          ],
+          "correct_one": [
+            "AC",
+            "AE",
+            "AG",
+            "CE",
+            "CG",
+            "EG"
+          ],
+          "tree": {
+            "left": [
+              "OK",
+              "L",
+              "M",
+              "R",
+              "V",
+              "S"
+            ],
+            "worst": 3,
+            "sum": 14,
+            "across": 5,
+            "pair": "EG",
+            "0": {
+              "left": [
+                "M",
+                "R",
+                "S"
+              ],
+              "worst": 1,
+              "sum": 3,
+              "across": 3,
+              "pair": "AC",
+              "0": {
+                "left": [
+                  "M",
+                  "R"
+                ],
+                "worst": 0,
+                "sum": 0,
+                "across": 0
+              },
+              "1": {
+                "left": [
+                  "S"
+                ],
+                "worst": 0,
+                "sum": 0,
+                "across": 0
+              }
+            },
+            "1": {
+              "left": [
+                "OK",
+                "L",
+                "V"
+              ],
+              "worst": 2,
+              "sum": 5,
+              "across": 2,
+              "pair": "AE",
+              "0": {
+                "left": [
+                  "L"
+                ],
+                "worst": 0,
+                "sum": 0,
+                "across": 0
+              },
+              "1": {
+                "left": [
+                  "OK",
+                  "V"
+                ],
+                "worst": 1,
+                "sum": 2,
+                "across": 2,
+                "pair": "AC",
+                "0": {
+                  "left": [
+                    "V"
+                  ],
+                  "worst": 0,
+                  "sum": 0,
+                  "across": 0
+                },
+                "1": {
+                  "left": [
+                    "OK"
+                  ],
+                  "worst": 0,
+                  "sum": 0,
+                  "across": 0
+                }
+              }
+            }
+          }
+        },
+        "same": {
+          "groups": [
+            [
+              "OK",
+              "V"
+            ],
+            [
+              "L"
+            ],
+            [
+              "M",
+              "R",
+              "S"
+            ]
+          ],
+          "available": 7,
+          "fixed": [
+            "AE",
+            "AG"
+          ],
+          "detect_one": [
+            "AE",
+            "AG",
+            "EG"
+          ],
+          "correct_one": [
+            "AE",
+            "AG",
+            "BE",
+            "BG",
+            "EG"
+          ],
+          "tree": {
+            "left": [
+              "OK",
+              "L",
+              "M",
+              "R",
+              "V",
+              "S"
+            ],
+            "worst": 2,
+            "sum": 9,
+            "across": 0,
+            "pair": "EG",
+            "0": {
+              "left": [
+                "M",
+                "R",
+                "S"
+              ],
+              "worst": 0,
+              "sum": 0,
+              "across": 0
+            },
+            "1": {
+              "left": [
+                "OK",
+                "L",
+                "V"
+              ],
+              "worst": 1,
+              "sum": 3,
+              "across": 0,
+              "pair": "AE",
+              "0": {
+                "left": [
+                  "L"
+                ],
+                "worst": 0,
+                "sum": 0,
+                "across": 0
+              },
+              "1": {
+                "left": [
+                  "OK",
+                  "V"
+                ],
+                "worst": 0,
+                "sum": 0,
+                "across": 0
+              }
+            }
+          }
+        },
+        "top": {
+          "groups": [
+            [
+              "OK",
+              "V"
+            ],
+            [
+              "L"
+            ],
+            [
+              "M",
+              "R",
+              "S"
+            ]
+          ],
+          "available": 6,
+          "fixed": [
+            "AE",
+            "AG"
+          ],
+          "detect_one": [
+            "AE",
+            "AG",
+            "EG"
+          ],
+          "correct_one": [
+            "AE",
+            "AG",
+            "BE",
+            "BG",
+            "EG"
+          ],
+          "tree": {
+            "left": [
+              "OK",
+              "L",
+              "M",
+              "R",
+              "V",
+              "S"
+            ],
+            "worst": 2,
+            "sum": 9,
+            "across": 0,
+            "pair": "EG",
+            "0": {
+              "left": [
+                "M",
+                "R",
+                "S"
+              ],
+              "worst": 0,
+              "sum": 0,
+              "across": 0
+            },
+            "1": {
+              "left": [
+                "OK",
+                "L",
+                "V"
+              ],
+              "worst": 1,
+              "sum": 3,
+              "across": 0,
+              "pair": "AE",
+              "0": {
+                "left": [
+                  "L"
+                ],
+                "worst": 0,
+                "sum": 0,
+                "across": 0
+              },
+              "1": {
+                "left": [
+                  "OK",
+                  "V"
+                ],
+                "worst": 0,
+                "sum": 0,
+                "across": 0
+              }
+            }
+          }
+        },
+        "bottom": {
+          "groups": [
+            [
+              "OK",
+              "L",
+              "M",
+              "R",
+              "V",
+              "S"
+            ]
+          ],
+          "available": 1,
+          "fixed": [],
+          "detect_one": [],
+          "correct_one": [],
+          "tree": {
+            "left": [
+              "OK",
+              "L",
+              "M",
+              "R",
+              "V",
+              "S"
+            ],
+            "worst": 0,
+            "sum": 0,
+            "across": 0
+          }
+        }
+      }
+    },
+    "FG": {
+      "common": {
+        "both": {
+          "groups": [
+            [
+              "OK"
+            ],
+            [
+              "L",
+              "M"
+            ],
+            [
+              "R"
+            ],
+            [
+              "V"
+            ]
+          ],
+          "available": 15,
+          "fixed": [
+            "AG",
+            "CF"
+          ],
+          "detect_one": [
+            "AC",
+            "AF",
+            "CG",
+            "FG"
+          ],
+          "correct_one": [
+            "AC",
+            "AF",
+            "AG",
+            "CF",
+            "CG",
+            "FG"
+          ],
+          "tree": {
+            "left": [
+              "OK",
+              "L",
+              "M",
+              "R",
+              "V"
+            ],
+            "worst": 2,
+            "sum": 10,
+            "across": 2,
+            "pair": "AG",
+            "0": {
+              "left": [
+                "L",
+                "M",
+                "R"
+              ],
+              "worst": 1,
+              "sum": 3,
+              "across": 0,
+              "pair": "AF",
+              "0": {
+                "left": [
+                  "L",
+                  "M"
+                ],
+                "worst": 0,
+                "sum": 0,
+                "across": 0
+              },
+              "1": {
+                "left": [
+                  "R"
+                ],
+                "worst": 0,
+                "sum": 0,
+                "across": 0
+              }
+            },
+            "1": {
+              "left": [
+                "OK",
+                "V"
+              ],
+              "worst": 1,
+              "sum": 2,
+              "across": 2,
+              "pair": "AC",
+              "0": {
+                "left": [
+                  "V"
+                ],
+                "worst": 0,
+                "sum": 0,
+                "across": 0
+              },
+              "1": {
+                "left": [
+                  "OK"
+                ],
+                "worst": 0,
+                "sum": 0,
+                "across": 0
+              }
+            }
+          }
+        },
+        "same": {
+          "groups": [
+            [
+              "OK",
+              "V"
+            ],
+            [
+              "L",
+              "M"
+            ],
+            [
+              "R"
+            ]
+          ],
+          "available": 7,
+          "fixed": [
+            "AF",
+            "AG"
+          ],
+          "detect_one": [
+            "AF",
+            "AG",
+            "FG"
+          ],
+          "correct_one": [
+            "AF",
+            "AG",
+            "BF",
+            "BG",
+            "FG"
+          ],
+          "tree": {
+            "left": [
+              "OK",
+              "L",
+              "M",
+              "R",
+              "V"
+            ],
+            "worst": 2,
+            "sum": 8,
+            "across": 0,
+            "pair": "AF",
+            "0": {
+              "left": [
+                "L",
+                "M"
+              ],
+              "worst": 0,
+              "sum": 0,
+              "across": 0
+            },
+            "1": {
+              "left": [
+                "OK",
+                "R",
+                "V"
+              ],
+              "worst": 1,
+              "sum": 3,
+              "across": 0,
+              "pair": "AG",
+              "0": {
+                "left": [
+                  "R"
+                ],
+                "worst": 0,
+                "sum": 0,
+                "across": 0
+              },
+              "1": {
+                "left": [
+                  "OK",
+                  "V"
+                ],
+                "worst": 0,
+                "sum": 0,
+                "across": 0
+              }
+            }
+          }
+        },
+        "top": {
+          "groups": [
+            [
+              "OK",
+              "V"
+            ],
+            [
+              "L",
+              "M"
+            ],
+            [
+              "R"
+            ]
+          ],
+          "available": 6,
+          "fixed": [
+            "AF",
+            "AG"
+          ],
+          "detect_one": [
+            "AF",
+            "AG",
+            "FG"
+          ],
+          "correct_one": [
+            "AF",
+            "AG",
+            "BF",
+            "BG",
+            "FG"
+          ],
+          "tree": {
+            "left": [
+              "OK",
+              "L",
+              "M",
+              "R",
+              "V"
+            ],
+            "worst": 2,
+            "sum": 8,
+            "across": 0,
+            "pair": "AF",
+            "0": {
+              "left": [
+                "L",
+                "M"
+              ],
+              "worst": 0,
+              "sum": 0,
+              "across": 0
+            },
+            "1": {
+              "left": [
+                "OK",
+                "R",
+                "V"
+              ],
+              "worst": 1,
+              "sum": 3,
+              "across": 0,
+              "pair": "AG",
+              "0": {
+                "left": [
+                  "R"
+                ],
+                "worst": 0,
+                "sum": 0,
+                "across": 0
+              },
+              "1": {
+                "left": [
+                  "OK",
+                  "V"
+                ],
+                "worst": 0,
+                "sum": 0,
+                "across": 0
+              }
+            }
+          }
+        },
+        "bottom": {
+          "groups": [
+            [
+              "OK",
+              "L",
+              "M",
+              "R",
+              "V"
+            ]
+          ],
+          "available": 1,
+          "fixed": [],
+          "detect_one": [],
+          "correct_one": [],
+          "tree": {
+            "left": [
+              "OK",
+              "L",
+              "M",
+              "R",
+              "V"
+            ],
+            "worst": 0,
+            "sum": 0,
+            "across": 0
+          }
+        }
+      },
+      "spur": {
+        "both": {
+          "groups": [
+            [
+              "OK"
+            ],
+            [
+              "L",
+              "M"
+            ],
+            [
+              "R"
+            ],
+            [
+              "V"
+            ],
+            [
+              "S"
+            ]
+          ],
+          "available": 15,
+          "fixed": [
+            "AC",
+            "AF",
+            "AG"
+          ],
+          "detect_one": [
+            "AC",
+            "AF",
+            "CG",
+            "FG"
+          ],
+          "correct_one": [
+            "AC",
+            "AF",
+            "AG",
+            "CF",
+            "CG",
+            "FG"
+          ],
+          "tree": {
+            "left": [
+              "OK",
+              "L",
+              "M",
+              "R",
+              "V",
+              "S"
+            ],
+            "worst": 3,
+            "sum": 14,
+            "across": 4,
+            "pair": "AF",
+            "0": {
+              "left": [
+                "L",
+                "M"
+              ],
+              "worst": 0,
+              "sum": 0,
+              "across": 0
+            },
+            "1": {
+              "left": [
+                "OK",
+                "R",
+                "V",
+                "S"
+              ],
+              "worst": 2,
+              "sum": 8,
+              "across": 4,
+              "pair": "AC",
+              "0": {
+                "left": [
+                  "R",
+                  "V"
+                ],
+                "worst": 1,
+                "sum": 2,
+                "across": 0,
+                "pair": "AG",
+                "0": {
+                  "left": [
+                    "R"
+                  ],
+                  "worst": 0,
+                  "sum": 0,
+                  "across": 0
+                },
+                "1": {
+                  "left": [
+                    "V"
+                  ],
+                  "worst": 0,
+                  "sum": 0,
+                  "across": 0
+                }
+              },
+              "1": {
+                "left": [
+                  "OK",
+                  "S"
+                ],
+                "worst": 1,
+                "sum": 2,
+                "across": 0,
+                "pair": "AG",
+                "0": {
+                  "left": [
+                    "S"
+                  ],
+                  "worst": 0,
+                  "sum": 0,
+                  "across": 0
+                },
+                "1": {
+                  "left": [
+                    "OK"
+                  ],
+                  "worst": 0,
+                  "sum": 0,
+                  "across": 0
+                }
+              }
+            }
+          }
+        },
+        "same": {
+          "groups": [
+            [
+              "OK",
+              "V"
+            ],
+            [
+              "L",
+              "M"
+            ],
+            [
+              "R",
+              "S"
+            ]
+          ],
+          "available": 7,
+          "fixed": [
+            "AF",
+            "AG"
+          ],
+          "detect_one": [
+            "AF",
+            "AG",
+            "FG"
+          ],
+          "correct_one": [
+            "AF",
+            "AG",
+            "BF",
+            "BG",
+            "FG"
+          ],
+          "tree": {
+            "left": [
+              "OK",
+              "L",
+              "M",
+              "R",
+              "V",
+              "S"
+            ],
+            "worst": 2,
+            "sum": 10,
+            "across": 0,
+            "pair": "AF",
+            "0": {
+              "left": [
+                "L",
+                "M"
+              ],
+              "worst": 0,
+              "sum": 0,
+              "across": 0
+            },
+            "1": {
+              "left": [
+                "OK",
+                "R",
+                "V",
+                "S"
+              ],
+              "worst": 1,
+              "sum": 4,
+              "across": 0,
+              "pair": "AG",
+              "0": {
+                "left": [
+                  "R",
+                  "S"
+                ],
+                "worst": 0,
+                "sum": 0,
+                "across": 0
+              },
+              "1": {
+                "left": [
+                  "OK",
+                  "V"
+                ],
+                "worst": 0,
+                "sum": 0,
+                "across": 0
+              }
+            }
+          }
+        },
+        "top": {
+          "groups": [
+            [
+              "OK",
+              "V"
+            ],
+            [
+              "L",
+              "M"
+            ],
+            [
+              "R",
+              "S"
+            ]
+          ],
+          "available": 6,
+          "fixed": [
+            "AF",
+            "AG"
+          ],
+          "detect_one": [
+            "AF",
+            "AG",
+            "FG"
+          ],
+          "correct_one": [
+            "AF",
+            "AG",
+            "BF",
+            "BG",
+            "FG"
+          ],
+          "tree": {
+            "left": [
+              "OK",
+              "L",
+              "M",
+              "R",
+              "V",
+              "S"
+            ],
+            "worst": 2,
+            "sum": 10,
+            "across": 0,
+            "pair": "AF",
+            "0": {
+              "left": [
+                "L",
+                "M"
+              ],
+              "worst": 0,
+              "sum": 0,
+              "across": 0
+            },
+            "1": {
+              "left": [
+                "OK",
+                "R",
+                "V",
+                "S"
+              ],
+              "worst": 1,
+              "sum": 4,
+              "across": 0,
+              "pair": "AG",
+              "0": {
+                "left": [
+                  "R",
+                  "S"
+                ],
+                "worst": 0,
+                "sum": 0,
+                "across": 0
+              },
+              "1": {
+                "left": [
+                  "OK",
+                  "V"
+                ],
+                "worst": 0,
+                "sum": 0,
+                "across": 0
+              }
+            }
+          }
+        },
+        "bottom": {
+          "groups": [
+            [
+              "OK",
+              "L",
+              "M",
+              "R",
+              "V",
+              "S"
+            ]
+          ],
+          "available": 1,
+          "fixed": [],
+          "detect_one": [],
+          "correct_one": [],
+          "tree": {
+            "left": [
+              "OK",
+              "L",
+              "M",
+              "R",
+              "V",
+              "S"
+            ],
+            "worst": 0,
+            "sum": 0,
+            "across": 0
+          }
+        }
+      }
+    },
+    "EFG": {
+      "common": {
+        "both": {
+          "groups": [
+            [
+              "OK"
+            ],
+            [
+              "L"
+            ],
+            [
+              "M"
+            ],
+            [
+              "R"
+            ],
+            [
+              "V"
+            ]
+          ],
+          "available": 21,
+          "fixed": [
+            "AC",
+            "AF",
+            "EG"
+          ],
+          "detect_one": [
+            "AC",
+            "AE",
+            "CF",
+            "EG",
+            "FG"
+          ],
+          "correct_one": [
+            "AC",
+            "AE",
+            "AF",
+            "AG",
+            "CE",
+            "CF",
+            "EG",
+            "FG"
+          ],
+          "tree": {
+            "left": [
+              "OK",
+              "L",
+              "M",
+              "R",
+              "V"
+            ],
+            "worst": 3,
+            "sum": 12,
+            "across": 2,
+            "pair": "AF",
+            "0": {
+              "left": [
+                "L",
+                "M"
+              ],
+              "worst": 1,
+              "sum": 2,
+              "across": 0,
+              "pair": "AE",
+              "0": {
+                "left": [
+                  "L"
+                ],
+                "worst": 0,
+                "sum": 0,
+                "across": 0
+              },
+              "1": {
+                "left": [
+                  "M"
+                ],
+                "worst": 0,
+                "sum": 0,
+                "across": 0
+              }
+            },
+            "1": {
+              "left": [
+                "OK",
+                "R",
+                "V"
+              ],
+              "worst": 2,
+              "sum": 5,
+              "across": 2,
+              "pair": "AG",
+              "0": {
+                "left": [
+                  "R"
+                ],
+                "worst": 0,
+                "sum": 0,
+                "across": 0
+              },
+              "1": {
+                "left": [
+                  "OK",
+                  "V"
+                ],
+                "worst": 1,
+                "sum": 2,
+                "across": 2,
+                "pair": "AC",
+                "0": {
+                  "left": [
+                    "V"
+                  ],
+                  "worst": 0,
+                  "sum": 0,
+                  "across": 0
+                },
+                "1": {
+                  "left": [
+                    "OK"
+                  ],
+                  "worst": 0,
+                  "sum": 0,
+                  "across": 0
+                }
+              }
+            }
+          }
+        },
+        "same": {
+          "groups": [
+            [
+              "OK",
+              "V"
+            ],
+            [
+              "L"
+            ],
+            [
+              "M"
+            ],
+            [
+              "R"
+            ]
+          ],
+          "available": 11,
+          "fixed": [
+            "AF",
+            "EG"
+          ],
+          "detect_one": [
+            "AE",
+            "AF",
+            "EG",
+            "FG"
+          ],
+          "correct_one": [
+            "AE",
+            "AF",
+            "AG",
+            "EF",
+            "EG",
+            "FG"
+          ],
+          "tree": {
+            "left": [
+              "OK",
+              "L",
+              "M",
+              "R",
+              "V"
+            ],
+            "worst": 2,
+            "sum": 10,
+            "across": 0,
+            "pair": "AF",
+            "0": {
+              "left": [
+                "L",
+                "M"
+              ],
+              "worst": 1,
+              "sum": 2,
+              "across": 0,
+              "pair": "AE",
+              "0": {
+                "left": [
+                  "L"
+                ],
+                "worst": 0,
+                "sum": 0,
+                "across": 0
+              },
+              "1": {
+                "left": [
+                  "M"
+                ],
+                "worst": 0,
+                "sum": 0,
+                "across": 0
+              }
+            },
+            "1": {
+              "left": [
+                "OK",
+                "R",
+                "V"
+              ],
+              "worst": 1,
+              "sum": 3,
+              "across": 0,
+              "pair": "AG",
+              "0": {
+                "left": [
+                  "R"
+                ],
+                "worst": 0,
+                "sum": 0,
+                "across": 0
+              },
+              "1": {
+                "left": [
+                  "OK",
+                  "V"
+                ],
+                "worst": 0,
+                "sum": 0,
+                "across": 0
+              }
+            }
+          }
+        },
+        "top": {
+          "groups": [
+            [
+              "OK",
+              "V"
+            ],
+            [
+              "L"
+            ],
+            [
+              "M"
+            ],
+            [
+              "R"
+            ]
+          ],
+          "available": 10,
+          "fixed": [
+            "AF",
+            "EG"
+          ],
+          "detect_one": [
+            "AE",
+            "AF",
+            "EG",
+            "FG"
+          ],
+          "correct_one": [
+            "AE",
+            "AF",
+            "AG",
+            "EF",
+            "EG",
+            "FG"
+          ],
+          "tree": {
+            "left": [
+              "OK",
+              "L",
+              "M",
+              "R",
+              "V"
+            ],
+            "worst": 2,
+            "sum": 10,
+            "across": 0,
+            "pair": "AF",
+            "0": {
+              "left": [
+                "L",
+                "M"
+              ],
+              "worst": 1,
+              "sum": 2,
+              "across": 0,
+              "pair": "AE",
+              "0": {
+                "left": [
+                  "L"
+                ],
+                "worst": 0,
+                "sum": 0,
+                "across": 0
+              },
+              "1": {
+                "left": [
+                  "M"
+                ],
+                "worst": 0,
+                "sum": 0,
+                "across": 0
+              }
+            },
+            "1": {
+              "left": [
+                "OK",
+                "R",
+                "V"
+              ],
+              "worst": 1,
+              "sum": 3,
+              "across": 0,
+              "pair": "AG",
+              "0": {
+                "left": [
+                  "R"
+                ],
+                "worst": 0,
+                "sum": 0,
+                "across": 0
+              },
+              "1": {
+                "left": [
+                  "OK",
+                  "V"
+                ],
+                "worst": 0,
+                "sum": 0,
+                "across": 0
+              }
+            }
+          }
+        },
+        "bottom": {
+          "groups": [
+            [
+              "OK",
+              "L",
+              "M",
+              "R",
+              "V"
+            ]
+          ],
+          "available": 1,
+          "fixed": [],
+          "detect_one": [],
+          "correct_one": [],
+          "tree": {
+            "left": [
+              "OK",
+              "L",
+              "M",
+              "R",
+              "V"
+            ],
+            "worst": 0,
+            "sum": 0,
+            "across": 0
+          }
+        }
+      },
+      "spur": {
+        "both": {
+          "groups": [
+            [
+              "OK"
+            ],
+            [
+              "L"
+            ],
+            [
+              "M"
+            ],
+            [
+              "R"
+            ],
+            [
+              "V"
+            ],
+            [
+              "S"
+            ]
+          ],
+          "available": 21,
+          "fixed": [
+            "AC",
+            "AF",
+            "EG"
+          ],
+          "detect_one": [
+            "AC",
+            "AE",
+            "CF",
+            "EG",
+            "FG"
+          ],
+          "correct_one": [
+            "AC",
+            "AE",
+            "AF",
+            "AG",
+            "CE",
+            "CF",
+            "EG",
+            "FG"
+          ],
+          "tree": {
+            "left": [
+              "OK",
+              "L",
+              "M",
+              "R",
+              "V",
+              "S"
+            ],
+            "worst": 3,
+            "sum": 16,
+            "across": 4,
+            "pair": "AF",
+            "0": {
+              "left": [
+                "L",
+                "M"
+              ],
+              "worst": 1,
+              "sum": 2,
+              "across": 0,
+              "pair": "AE",
+              "0": {
+                "left": [
+                  "L"
+                ],
+                "worst": 0,
+                "sum": 0,
+                "across": 0
+              },
+              "1": {
+                "left": [
+                  "M"
+                ],
+                "worst": 0,
+                "sum": 0,
+                "across": 0
+              }
+            },
+            "1": {
+              "left": [
+                "OK",
+                "R",
+                "V",
+                "S"
+              ],
+              "worst": 2,
+              "sum": 8,
+              "across": 4,
+              "pair": "AC",
+              "0": {
+                "left": [
+                  "R",
+                  "V"
+                ],
+                "worst": 1,
+                "sum": 2,
+                "across": 0,
+                "pair": "AG",
+                "0": {
+                  "left": [
+                    "R"
+                  ],
+                  "worst": 0,
+                  "sum": 0,
+                  "across": 0
+                },
+                "1": {
+                  "left": [
+                    "V"
+                  ],
+                  "worst": 0,
+                  "sum": 0,
+                  "across": 0
+                }
+              },
+              "1": {
+                "left": [
+                  "OK",
+                  "S"
+                ],
+                "worst": 1,
+                "sum": 2,
+                "across": 0,
+                "pair": "AG",
+                "0": {
+                  "left": [
+                    "S"
+                  ],
+                  "worst": 0,
+                  "sum": 0,
+                  "across": 0
+                },
+                "1": {
+                  "left": [
+                    "OK"
+                  ],
+                  "worst": 0,
+                  "sum": 0,
+                  "across": 0
+                }
+              }
+            }
+          }
+        },
+        "same": {
+          "groups": [
+            [
+              "OK",
+              "V"
+            ],
+            [
+              "L"
+            ],
+            [
+              "M"
+            ],
+            [
+              "R",
+              "S"
+            ]
+          ],
+          "available": 11,
+          "fixed": [
+            "AF",
+            "EG"
+          ],
+          "detect_one": [
+            "AE",
+            "AF",
+            "EG",
+            "FG"
+          ],
+          "correct_one": [
+            "AE",
+            "AF",
+            "AG",
+            "EF",
+            "EG",
+            "FG"
+          ],
+          "tree": {
+            "left": [
+              "OK",
+              "L",
+              "M",
+              "R",
+              "V",
+              "S"
+            ],
+            "worst": 2,
+            "sum": 12,
+            "across": 0,
+            "pair": "AF",
+            "0": {
+              "left": [
+                "L",
+                "M"
+              ],
+              "worst": 1,
+              "sum": 2,
+              "across": 0,
+              "pair": "AE",
+              "0": {
+                "left": [
+                  "L"
+                ],
+                "worst": 0,
+                "sum": 0,
+                "across": 0
+              },
+              "1": {
+                "left": [
+                  "M"
+                ],
+                "worst": 0,
+                "sum": 0,
+                "across": 0
+              }
+            },
+            "1": {
+              "left": [
+                "OK",
+                "R",
+                "V",
+                "S"
+              ],
+              "worst": 1,
+              "sum": 4,
+              "across": 0,
+              "pair": "AG",
+              "0": {
+                "left": [
+                  "R",
+                  "S"
+                ],
+                "worst": 0,
+                "sum": 0,
+                "across": 0
+              },
+              "1": {
+                "left": [
+                  "OK",
+                  "V"
+                ],
+                "worst": 0,
+                "sum": 0,
+                "across": 0
+              }
+            }
+          }
+        },
+        "top": {
+          "groups": [
+            [
+              "OK",
+              "V"
+            ],
+            [
+              "L"
+            ],
+            [
+              "M"
+            ],
+            [
+              "R",
+              "S"
+            ]
+          ],
+          "available": 10,
+          "fixed": [
+            "AF",
+            "EG"
+          ],
+          "detect_one": [
+            "AE",
+            "AF",
+            "EG",
+            "FG"
+          ],
+          "correct_one": [
+            "AE",
+            "AF",
+            "AG",
+            "EF",
+            "EG",
+            "FG"
+          ],
+          "tree": {
+            "left": [
+              "OK",
+              "L",
+              "M",
+              "R",
+              "V",
+              "S"
+            ],
+            "worst": 2,
+            "sum": 12,
+            "across": 0,
+            "pair": "AF",
+            "0": {
+              "left": [
+                "L",
+                "M"
+              ],
+              "worst": 1,
+              "sum": 2,
+              "across": 0,
+              "pair": "AE",
+              "0": {
+                "left": [
+                  "L"
+                ],
+                "worst": 0,
+                "sum": 0,
+                "across": 0
+              },
+              "1": {
+                "left": [
+                  "M"
+                ],
+                "worst": 0,
+                "sum": 0,
+                "across": 0
+              }
+            },
+            "1": {
+              "left": [
+                "OK",
+                "R",
+                "V",
+                "S"
+              ],
+              "worst": 1,
+              "sum": 4,
+              "across": 0,
+              "pair": "AG",
+              "0": {
+                "left": [
+                  "R",
+                  "S"
+                ],
+                "worst": 0,
+                "sum": 0,
+                "across": 0
+              },
+              "1": {
+                "left": [
+                  "OK",
+                  "V"
+                ],
+                "worst": 0,
+                "sum": 0,
+                "across": 0
+              }
+            }
+          }
+        },
+        "bottom": {
+          "groups": [
+            [
+              "OK",
+              "L",
+              "M",
+              "R",
+              "V",
+              "S"
+            ]
+          ],
+          "available": 1,
+          "fixed": [],
+          "detect_one": [],
+          "correct_one": [],
+          "tree": {
+            "left": [
+              "OK",
+              "L",
+              "M",
+              "R",
+              "V",
+              "S"
+            ],
+            "worst": 0,
+            "sum": 0,
+            "across": 0
+          }
+        }
+      }
+    }
+  },
+  "verification": {
+    "tables": 48,
+    "fixed_subsets": 861820,
+    "tree_paths": 256,
+    "guided_reads": 295,
+    "detected_flips": 570,
+    "corrected_flips": 772,
+    "stuck_examples": 4,
+    "stuck_comparisons": 61
+  }
+}
