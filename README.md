@@ -1,8 +1,35 @@
 # 断点罗盘 ProbeSplit
 
-给打样、来料复核和教学用的双层裸板开路诊断工具。读嘉立创 EDA 专业版工程或制版文件，标出表笔能落在哪里，按现有读数建议下一对焊盘。若所有可测点都分不开两处故障，保留这两种解释，再算改版时值得加哪个测试点。
+一块未装件的双层板，电源网络两头不通。沿线查过孔，还是先量另一对焊盘？[打开 BAT 样板](https://qin-z-x.github.io/ProbeSplit/#bat)，跟着图上的 ① 和 ② 量两笔。程序会告诉你还有几处解释得通，以及继续换表笔有没有用。
 
-**[两版各通 10 对，哪一对能认版？](https://qin-z-x.github.io/ProbeSplit/ipc.html#swap)　·　[从空表试一题](https://qin-z-x.github.io/ProbeSplit/blind.html#B39)　·　[用自己的制版 ZIP](https://qin-z-x.github.io/ProbeSplit/contact.html#bat)　·　[项目演示 2:27](https://qin-z-x.github.io/ProbeSplit/video.html)　·　[离线下载](https://github.com/Qin-z-x/ProbeSplit/releases)　·　[验收表](plan/acceptance.md)**
+[试量三例](https://qin-z-x.github.io/ProbeSplit/)　·　[用自己的制版 ZIP](https://qin-z-x.github.io/ProbeSplit/contact.html#bat)　·　[对照 IPC 网表](https://qin-z-x.github.io/ProbeSplit/ipc.html#swap)　·　[操作演示](https://qin-z-x.github.io/ProbeSplit/video.html)　·　[离线下载](https://github.com/Qin-z-x/ProbeSplit/releases)　·　[验收表](plan/acceptance.md)
+
+**在嘉立创 EDA 里直接用**　[下载本地扩展](https://qin-z-x.github.io/ProbeSplit/ProbeSplit.eext) · [查看源码、实机画面和复验步骤](extension/README.md)。专业版 4.1.148 的「高级 → 扩展管理器」导入后，打开 PCB，再选「高级 → 断点罗盘」。可从当前图选下一对焊盘，也能用存档 IPC 网表核对出图。全离线实测了读板和文件核对，扩展无需外部交互权限。
+
+## 三个可运行的测试案例
+
+**免安装试用**　点表里的案例，按「模拟一笔」依次读数。下载源码后也可以直接双击 `docs/index.html`。程序只在本机计算，不需要注册、模型密钥或嘉立创 EDA 账号。
+
+| 案例和命令 | 输入 | 预期结果与反例 |
+| --- | --- | --- |
+| [STAR · 三支路](https://qin-z-x.github.io/ProbeSplit/#star)　`python -m tools.three star` | A1.1–B1.1 断，A1.1–C1.1 通 | 右臂 T03，同时提醒复核 B1 接触。第二笔改成断，改查左臂 T01 和 A1 接触。 |
+| [BAT · 跨层供电](https://qin-z-x.github.io/ProbeSplit/#bat)　`python -m tools.three bat` | C2.1–J2.1 断，U1.3–JP1.1 断。切换到加点版，再量 C2.1–@PS1 | 主干 T 和过孔 V 在原板六对上相同。加点版第三笔断查 T，通查 V。点「加入裂纹假设 T2」，孔前裂纹和 V 在十对上仍相同。 |
+| [LOOP · 并联回路](https://qin-z-x.github.io/ProbeSplit/#loop)　`python -m tools.three loop` | A3.1–B3.1 通。撤销后输入断 | 通仍保留 OK、T01、T02 三种解释。断则报第 1 笔冲突，停止定位。 |
+
+**从几何重建**　下载并解压本仓库，在含 `pyproject.toml` 的根目录使用 Python 3.11 以上版本，建议先启用空虚拟环境。
+
+```bash
+python -m pip install .
+python -m tools.three
+```
+
+**复算网页数据**　装有 Node.js 20 以上版本时，运行 `node tools/three.cjs` 即可，零依赖。两条路径都应输出三行 `PASS` 和 `3/3 passed`，任一预期不符会以非零状态退出。追加 `--json` 可以比对九组输入、剩余候选和冲突行。[Python 源码](tools/three.py) · [网页复算](tools/three.cjs) · [原始样板](examples)
+
+只讨论断电、未装件、无外接通路的裸板。例子使用嘉立创 EDA 工程文件和模拟读数，未做实物电测。**唯一候选**表示在当前建模的故障中仅有一种解释，不能推断断口的精确坐标。开发与解说使用 AI 辅助，诊断无需联网。
+
+#嘉立创EDA AI生态热身赛
+
+## 六对都量完了，第七笔量哪儿？
 
 [![六对都量完了，第七笔量哪儿？A–B 和 C–D 通，其余四对断。点图重读 B39，选下一对。](docs/blind-plate.png)](https://qin-z-x.github.io/ProbeSplit/blind.html#B39.both.AB-AC-AD-BC-BD-CD)
 
@@ -47,8 +74,6 @@ B39 上量 A–C 得到断，F–G 也断，只有右段符合这两笔。删掉
 **试出不一样的结果？** 在盲测页点「复制本题」，[用一条公开样题链接指出分歧](https://github.com/Qin-z-x/ProbeSplit/issues/new?template=blind.md)。只要说清哪一笔和预期不同就能重放。请勿附上自己的工程、截图或个人信息。
 
 工具生态赛道 · [嘉立创 EDA AI 驱动硬件开发工具生态热身赛](https://oshwhub.com/activities/ai-hardware-tool-ecosystem) · [立项原文](plan/proposal.md) · [工程样板](examples/SplitLab) · [复验步骤](plan/verification.md)
-
-#嘉立创EDA AI生态热身赛
 
 <details>
 <summary>更多可直接试的例子 · 补测、缺铜、八对短接、九焊盘错接和工位测量</summary>
@@ -135,10 +160,10 @@ v0.9 比较的是端点分组。九笔表要求每笔准确，23 笔表允许整
 
 ## 用一分钟做一次反证
 
-1. 打开[诊断台](https://qin-z-x.github.io/ProbeSplit/)，选择 **BAT · 四点原板**。保持推荐探针，先后点两次**断**。如果不能联网，可下载本仓库后双击 `docs/index.html`。视频在 `docs/ProbeSplit.mp4`。
+1. 打开[自由诊断](https://qin-z-x.github.io/ProbeSplit/#case-0)，选择 **BAT · 四点原板**。保持推荐探针，先后点两次**断**。如果不能联网，可下载本仓库后双击 `docs/index.html`。视频在 `docs/ProbeSplit.mp4`。
 2. 只剩主干 T 和过孔 V。点**验证与说明**，两种假设的六位指纹都是 `100001`。换顺序或重复测量也无法分开。
 3. 点**测试点优化 → 带入原板读数**。在工程副本上增加 PS1 后，测 C2.1 与 @PS1，断指向 T，通指向 V。试着先给同一对录入断，再录入通。应提示复测第 3、4 条。撤销两次即可换一个结果。
-4. 选择 **BAT · 新增反例 T2**，点**运行**。现在多考虑一处位于 PS1 和过孔之间的裂纹，T2 与 V 又无法区分。七种假设分成七组的结论有明确的适用范围。
+4. 选择 **BAT · 新增反例 T2**，点**运行**。现在多考虑一处位于 PS1 和过孔之间的裂纹，T2 与 V 又无法区分。也可在[试量页](https://qin-z-x.github.io/ProbeSplit/#bat)把第三笔改成通，点「加入裂纹假设 T2」，看 V 和 T2 两列是否完全相同。
 
 以上是**软件模拟**，界面支持禁测、跳过、撤销、导入和导出。[更多操作和记录回放](plan/workbench.md)
 

@@ -1,15 +1,15 @@
 :root {
   color-scheme: light;
-  --ink: #112f30;
-  --quiet: #526965;
+  --ink: #17263c;
+  --quiet: #54647b;
   --faint: #7a8d87;
-  --line: #d6dfd9;
-  --paper: #fffefa;
-  --back: #f6f6f0;
+  --line: #d6dfea;
+  --paper: #ffffff;
+  --back: #f4f6fa;
   --accent: #cb4219;
   --hot: #ee5728;
-  --green: #066954;
-  --fog: #e5f3ed;
+  --green: #154eb9;
+  --fog: #e9f1ff;
   --warn: #914310;
   --mono: "Cascadia Mono", "SFMono-Regular", Consolas, "Liberation Mono", monospace;
 }
@@ -57,9 +57,9 @@ a {
 }
 button {
   background: var(--paper);
-  border: 1px solid #bccbc4;
+  border: 1px solid #b9c9de;
   padding: 0.62em 0.95em;
-  border-radius: 6px;
+  border-radius: 5px;
 }
 a {
   color: var(--green);
@@ -67,7 +67,7 @@ a {
 }
 button:hover:not(:disabled),
 select:hover:not(:disabled) {
-  background-color: #edf4f0;
+  background-color: #e3e9f1;
   border-color: #628479;
 }
 button:disabled {
@@ -88,9 +88,9 @@ p {
   color: var(--quiet);
 }
 h1 {
-  font-size: clamp(28px, 2.9vw, 43px);
+  font-size: clamp(22px, 2.2vw, 30px);
   font-weight: 760;
-  letter-spacing: -0.048em;
+  letter-spacing: -0.015em;
   line-height: 1.24;
 }
 h2 {
@@ -211,7 +211,7 @@ select {
   display: block;
   width: 100%;
   min-height: 38px;
-  border: 1px solid #cbd6cf;
+  border: 1px solid #b9c9de;
   border-radius: 5px;
   margin-top: 4px;
   background: var(--paper);
@@ -238,16 +238,16 @@ select {
 .station {
   display: grid;
   grid-template-columns: minmax(0, 1.83fr) minmax(360px, 1fr);
-  border-radius: 13px;
+  border-radius: 5px;
   background: var(--paper);
-  border: 1px solid #c6d3ca;
+  border: 1px solid #b9c9de;
   box-shadow: 0 4px 10px #0d353309;
 }
 .viewer {
   position: relative;
   min-height: 448px;
-  background: #0b2b2d;
-  color: #edf9ee;
+  background: #0f1d31;
+  color: #f3f6fb;
   border-radius: 12px 0 0 12px;
   overflow: hidden;
   display: flex;
@@ -259,7 +259,7 @@ select {
 }
 .viewerTitle {
   font: 600 14px var(--mono);
-  border-bottom: 1px solid #345451;
+  border-bottom: 1px solid #304866;
 }
 .viewerTitle > div:first-child {
   min-width: 0;
@@ -284,7 +284,7 @@ select {
   flex: none;
 }
 .viewModes button {
-  color: #b3cec6;
+  color: #b9c9de;
   border: 0;
   border-radius: 3px;
   background: none;
@@ -292,10 +292,10 @@ select {
   font: 600 13px/1.4 sans-serif;
 }
 .viewModes button:hover:not(:disabled) {
-  background: #305855;
+  background: #304866;
 }
 .viewModes button[aria-pressed="true"] {
-  background: #e2f1e9;
+  background: #e9f1ff;
   color: var(--ink);
 }
 .viewModes button[aria-pressed="true"]:hover {
@@ -325,8 +325,8 @@ select {
   fill: #f4ffe966;
 }
 .viewerFoot {
-  color: #b1c8c2;
-  border-top: 1px solid #345451;
+  color: #b9c9de;
+  border-top: 1px solid #304866;
   line-height: 1.5;
   font-size: 12px;
 }
@@ -489,7 +489,7 @@ select {
   background: #ab3611;
 }
 .operate .inverse:hover:not(:disabled) {
-  background: #214d49;
+  background: #1d344f;
 }
 .footlinks {
   margin-top: 10px;
@@ -522,7 +522,7 @@ select {
 #series,
 .community,
 .help {
-  border-top: 1px solid #bbccc0;
+  border-top: 1px solid #b9c9de;
   padding: 18px 0;
   min-width: 0;
 }
@@ -605,7 +605,7 @@ details p {
   color: var(--quiet);
 }
 .metric.active {
-  background: #dfefe6;
+  background: #e3e9f1;
   color: var(--green);
 }
 .metric span:first-child {
@@ -647,10 +647,10 @@ details p {
   overflow: hidden;
 }
 #spectrum i {
-  background: #16826e;
+  background: #1b51a1;
 }
 #spectrum i + i {
-  background: #a8b7ae;
+  background: #8197b4;
 }
 #spectrum i:last-child {
   background: #de5626;
@@ -1026,7 +1026,7 @@ footer {
     padding: 8px;
     font-size: 12px;
     font-weight: 500;
-    border: 1px solid #cad5ce;
+    border: 1px solid #b9c9de;
     color: var(--quiet);
   }
   #settingsToggle b {
@@ -1110,5 +1110,23 @@ footer {
   }
   .gridLower > section {
     break-inside: avoid;
+  }
+}
+
+@media screen {
+  body {
+    font-family:
+      "Segoe UI", "PingFang SC", "Microsoft YaHei UI", "Microsoft YaHei", system-ui, sans-serif;
+  }
+  header :is(.brand, .wordmark) > svg {
+    width: 33px;
+    height: 33px;
+    flex-shrink: 0;
+  }
+}
+
+@media screen {
+  header {
+    background: #fff;
   }
 }

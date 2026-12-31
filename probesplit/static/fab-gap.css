@@ -10,9 +10,9 @@
 #gapPending {
   margin: 15px 0;
   padding: 12px 14px;
-  background: #e4f1e9;
-  color: #104c41;
-  border-radius: 9px;
+  background: #e3e9f1;
+  color: #1d344f;
+  border-radius: 5px;
 }
 #gapNotice {
   background: #fbeddb;
@@ -51,7 +51,7 @@
 }
 #nearFace {
   font-size: 13px;
-  color: #c4ddd5;
+  color: #b9c9de;
 }
 .gapFigure .tools {
   padding-top: 9px;
@@ -82,8 +82,8 @@
   gap: 8px;
   padding: 6px 12px 6px 16px;
   min-height: 46px;
-  background: #153e40;
-  color: #cde4d8;
+  background: #1d344f;
+  color: #d4dce8;
   font-size: 14px;
   line-height: 1.4;
   font-weight: 600;
@@ -94,12 +94,12 @@
   font-size: 13px;
   white-space: nowrap;
   flex-shrink: 0;
-  background: #edfff4;
-  color: #094c3f;
+  background: #f3f6fb;
+  color: #1d344f;
 }
 .gapSignal.ok {
   background: #a7edc5;
-  color: #064a38;
+  color: #152539;
 }
 .gapSignal.miss {
   background: #ffd5aa;
@@ -134,7 +134,7 @@
   background: white;
   color: var(--ink);
   border-radius: 5px;
-  border: 1px solid #a8bdb2;
+  border: 1px solid #b9c9de;
   padding: 6px 2px 6px 6px;
   width: 86px;
   min-height: 33px;
@@ -176,14 +176,14 @@
   font-size: 14px;
 }
 .gapHead {
-  color: #537065;
+  color: #536681;
   border-bottom: 1px solid var(--line);
   padding-bottom: 8px;
   font-size: 13px;
 }
 .gapRows button {
   border: 0;
-  border-bottom: 1px solid #e4ebe4;
+  border-bottom: 1px solid #e3e9f1;
   border-radius: 0;
   background: transparent;
   min-height: 39px;
@@ -213,12 +213,12 @@
   min-width: 0;
 }
 .gapRows button[aria-pressed="true"] {
-  background: #d8f2e4;
-  color: #064938;
+  background: #e9f1ff;
+  color: #152539;
 }
 .gapRows button[aria-pressed="true"]:hover {
-  background: #ccebdc;
-  color: #064938;
+  background: #e9f1ff;
+  color: #152539;
 }
 .gapRows button:focus-visible {
   outline-offset: -2px;
@@ -233,9 +233,9 @@
   justify-content: space-between;
   gap: 20px;
   padding: 18px 20px;
-  border-radius: 14px;
-  background: #e3eee6;
-  border: 1px solid #cadace;
+  border-radius: 5px;
+  background: #e3e9f1;
+  border: 1px solid #d4dce8;
   margin-top: 16px;
 }
 #stress small {
@@ -249,7 +249,7 @@
 }
 #stressText {
   font-size: 14px;
-  color: #385852;
+  color: #304866;
   max-width: 54em;
 }
 #stress .buttons {
@@ -271,7 +271,7 @@
 }
 #gapAssumptions {
   font-weight: 650;
-  color: #173f37;
+  color: #1d344f;
 }
 .gapNotes button {
   font-size: 14px;

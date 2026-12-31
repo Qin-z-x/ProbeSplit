@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#123f38">
   <meta name="referrer" content="no-referrer">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-P8i1wGKTnnQdG+GcA0XaTtJtykgBV+csEx8VrPRwWVY=' 'sha256-C95VD+l8v7Iz+rfJQ/y9CH1eNm3TUah23i6ud0xcDIM=' 'sha256-waJBKiIf/pY7HNdsBqcokmV0ds2CjjoDFkJyQELs5eg='; style-src 'sha256-7VlJ8/vs6Rt2BPuwP0ICCMYbroOvwUR1AjvaGZkE2HI='; img-src data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-P8i1wGKTnnQdG+GcA0XaTtJtykgBV+csEx8VrPRwWVY=' 'sha256-C95VD+l8v7Iz+rfJQ/y9CH1eNm3TUah23i6ud0xcDIM=' 'sha256-waJBKiIf/pY7HNdsBqcokmV0ds2CjjoDFkJyQELs5eg='; style-src 'sha256-JQwUzjF11TCSldArhYXv0nUtWbLkcoLFsRBk8MEdmB8='; img-src data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
   <title>走线断了，还是过孔断了？｜断点罗盘 · 裸板盲测</title>
   <meta property="og:title" content="六对都量完了。第七笔，量哪儿？">
   <meta property="og:description" content="打开一道双层裸板盲测。亲自选两个点，再揭晓两张等比例制版图。">
@@ -20,14 +20,14 @@
 }
 :root {
   color-scheme: light;
-  --bg: #f6f6ef;
-  --paper: #fffefa;
-  --ink: #152f2b;
-  --sub: #526660;
-  --green: #0a5746;
-  --faint: #edf4e8;
-  --lime: #d9f39b;
-  --line: #d7ded5;
+  --bg: #f4f6fa;
+  --paper: #ffffff;
+  --ink: #17263c;
+  --sub: #54647b;
+  --green: #154eb9;
+  --faint: #e9f1ff;
+  --lime: #c1dafe;
+  --line: #d6dfea;
   --rust: #9c390f;
   --mono: "Cascadia Mono", "SFMono-Regular", Consolas, monospace;
   font-family: "Inter", "Segoe UI", "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif;
@@ -61,13 +61,13 @@ h3 {
   text-wrap: balance;
 }
 h1 {
-  font-size: clamp(28px, 3.28vw, 44px);
+  font-size: clamp(22px, 2.2vw, 30px);
   font-weight: 730;
-  letter-spacing: -0.035em;
+  letter-spacing: -0.015em;
   margin: 6px 0 9px;
 }
 h2 {
-  font-size: clamp(22px, 2.3vw, 31px);
+  font-size: clamp(17px, 1.55vw, 21px);
   letter-spacing: -0.028em;
 }
 h3 {
@@ -131,9 +131,9 @@ label {
 }
 select,
 input {
-  border: 1px solid #bfcac0;
+  border: 1px solid #b9c9de;
   background: var(--paper);
-  border-radius: 7px;
+  border-radius: 5px;
   padding: 6px 10px;
   min-height: 36px;
   font-weight: 540;
@@ -147,7 +147,7 @@ input {
   gap: 0.55em;
   min-height: 43px;
   padding: 9px 15px;
-  border-radius: 9px;
+  border-radius: 5px;
   transition: background 0.14s;
 }
 .primary {
@@ -156,12 +156,12 @@ input {
 }
 .secondary {
   background: var(--paper);
-  border: 1px solid #bcc9be;
+  border: 1px solid #b9c9de;
   color: var(--green);
 }
 @media (hover: hover) {
   .primary:enabled:hover {
-    background: #073f34;
+    background: #152539;
   }
   .secondary:enabled:hover,
   .hypotheses button:enabled:hover,
@@ -208,13 +208,13 @@ nav {
 .links a:hover,
 .brand:hover {
   text-decoration: none;
-  color: #076b4b;
+  color: #1b51a1;
 }
 .brand {
   gap: 9px;
   font-size: 20px;
   font-weight: 720;
-  letter-spacing: -0.035em;
+  letter-spacing: -0.015em;
 }
 .brand small {
   font-size: 14px;
@@ -246,15 +246,15 @@ noscript {
   padding: 40px 20px;
   background: var(--paper);
   border: 1px solid var(--line);
-  border-radius: 12px;
+  border-radius: 5px;
 }
 .station {
   display: grid;
   grid-template-columns: minmax(0, 1.64fr) minmax(330px, 1fr);
   align-items: stretch;
   background: var(--paper);
-  border: 1px solid #cbd5cc;
-  border-radius: 19px;
+  border: 1px solid #b9c9de;
+  border-radius: 5px;
   box-shadow: 0 5px 16px #26372c06;
 }
 #trial,
@@ -304,9 +304,9 @@ noscript {
   isolation: isolate;
   aspect-ratio: 620/336;
   width: 100%;
-  background: linear-gradient(128deg, #175045, #103c37 62%, #0a332f);
-  box-shadow: inset 0 0 0 1px #123630;
-  border-radius: 13px;
+  background: linear-gradient(128deg, #1d344f, #152539 62%, #0f1d31);
+  box-shadow: inset 0 0 0 1px #152539;
+  border-radius: 5px;
   overflow: hidden;
 }
 .drawing {
@@ -317,7 +317,7 @@ noscript {
 }
 .frame {
   fill: none;
-  stroke: #96be93;
+  stroke: #8197b4;
   stroke-width: 1.8;
   opacity: 0.58;
 }
@@ -331,7 +331,7 @@ noscript {
   stroke: #f2bb5b;
 }
 .back-base {
-  stroke: #1a596a;
+  stroke: #1b51a1;
 }
 .back {
   stroke-width: 11;
@@ -361,12 +361,12 @@ noscript {
   stroke-width: 10px;
 }
 .silk text {
-  fill: #c2d8be;
+  fill: #b9c9de;
   font: 600 18px var(--mono);
   letter-spacing: 4px;
 }
 .silk path {
-  stroke: #a5c9ac;
+  stroke: #b9c9de;
   stroke-width: 3;
   opacity: 0.62;
 }
@@ -380,8 +380,8 @@ noscript {
   border-radius: 50%;
   font: 730 clamp(17px, 1.8vw, 23px) var(--mono);
   background: var(--tone);
-  border: 3px solid #12483b;
-  color: #182c27;
+  border: 3px solid #1d344f;
+  color: #152539;
   box-shadow:
     0 0 0 1.5px var(--tone),
     inset 0 0 0 2px #fff6;
@@ -422,10 +422,10 @@ noscript {
 }
 .pad:disabled {
   opacity: 1;
-  --tone: #819893;
-  color: #274a43;
-  background: #9eb4aa;
-  box-shadow: 0 0 0 1px #94afa3;
+  --tone: #8197b4;
+  color: #1d344f;
+  background: #8197b4;
+  box-shadow: 0 0 0 1px #8197b4;
 }
 .pad.recommend:after,
 .pad[aria-pressed="true"]:after {
@@ -488,7 +488,7 @@ noscript {
 }
 .strip button {
   border: 1px solid var(--line);
-  border-radius: 7px;
+  border-radius: 5px;
   padding: 7px 12px;
   font-size: 14px;
   color: var(--green);
@@ -503,7 +503,7 @@ noscript {
   margin: 20px 0;
   padding: clamp(13px, 2.2vw, 24px);
   background: var(--faint);
-  border-radius: 12px;
+  border-radius: 5px;
 }
 .kept p,
 .kept h3 {
@@ -575,7 +575,7 @@ noscript {
 .action.alt {
   background: var(--faint);
   color: var(--green);
-  border: 1px solid #bfd2bb;
+  border: 1px solid #b9c9de;
 }
 .readbar {
   display: flex;
@@ -597,7 +597,7 @@ noscript {
   background: #fff0e5;
 }
 .readbar .closed {
-  background: #e5f1e9;
+  background: #e3e9f1;
 }
 .divider {
   border-top: 1px solid var(--line);
@@ -616,8 +616,8 @@ noscript {
   gap: 8px;
 }
 .hypotheses button {
-  border: 1px solid #bdcdc4;
-  border-radius: 7px;
+  border: 1px solid #b9c9de;
+  border-radius: 5px;
   font-size: 14px;
   min-height: 43px;
   display: flex;
@@ -630,8 +630,8 @@ noscript {
   color: var(--green);
 }
 .hypotheses .excluded {
-  border-color: #e2e7e3;
-  background: #f3f5f1;
+  border-color: #e3e9f1;
+  background: #f3f6fb;
   text-decoration: line-through;
   color: #75827b;
 }
@@ -674,7 +674,7 @@ noscript {
 .reveal {
   margin-top: 38px;
   padding-top: 32px;
-  border-top: 1px solid #c8d3c9;
+  border-top: 1px solid #b9c9de;
 }
 .chapter h2,
 .reveal h2 {
@@ -686,8 +686,8 @@ noscript {
 }
 .reveal {
   padding: 25px;
-  border-radius: 16px;
-  border: 1px solid #c8d5c8;
+  border-radius: 5px;
+  border: 1px solid #b9c9de;
   background: var(--paper);
 }
 .crops {
@@ -697,9 +697,9 @@ noscript {
   margin-top: 19px;
 }
 .copper {
-  background: #0c3933;
+  background: #152539;
   overflow: hidden;
-  border-radius: 10px;
+  border-radius: 5px;
   margin-top: 7px;
 }
 .copper svg {
@@ -708,7 +708,7 @@ noscript {
 }
 .copper text {
   font: 500 4px var(--mono);
-  fill: #eaf7e9;
+  fill: #e9f1ff;
 }
 figcaption {
   font-size: 14px;
@@ -727,7 +727,7 @@ table {
   text-align: left;
   background: var(--paper);
   border: 1px solid var(--line);
-  border-radius: 13px;
+  border-radius: 5px;
   overflow: hidden;
   font-variant-numeric: tabular-nums;
 }
@@ -742,22 +742,22 @@ thead th {
   font-weight: 620;
   color: var(--sub);
   line-height: 1.26;
-  background: #edf0e8;
+  background: #e3e9f1;
 }
 tr > :is(:nth-child(2), :nth-child(4), :nth-child(5)) {
   text-align: center;
 }
 th button {
   color: var(--green);
-  border: 1px solid #bfcfc2;
-  border-radius: 6px;
+  border: 1px solid #b9c9de;
+  border-radius: 5px;
   min-width: 59px;
   min-height: 33px;
   background: var(--paper);
   font-family: var(--mono);
 }
 tr.active {
-  background: #eef5df;
+  background: #e9f1ff;
 }
 tr.active th button {
   background: var(--green);
@@ -768,10 +768,10 @@ tbody tr:last-child > * {
   border-bottom: 0;
 }
 .matrix aside {
-  background: #133f39;
-  color: #f6fae9;
+  background: #152539;
+  color: #e9f1ff;
   padding: 25px;
-  border-radius: 13px;
+  border-radius: 5px;
 }
 .matrix aside .over,
 .matrix aside .quiet {
@@ -779,13 +779,13 @@ tbody tr:last-child > * {
 }
 .matrix aside .primary {
   background: var(--lime);
-  color: #183e30;
+  color: #1d344f;
   display: flex;
   margin-top: 24px;
   width: 100%;
 }
 .matrix aside .primary:enabled:hover {
-  background: #e6ffb9;
+  background: #e9f1ff;
 }
 .matrix aside .quiet {
   width: 100%;
@@ -798,7 +798,7 @@ tbody tr:last-child > * {
   line-height: 1.5;
 }
 .matrix aside p:not(.over) {
-  color: #e4eee0;
+  color: #e3e9f1;
   margin-top: 18px;
   font-size: 14px;
 }
@@ -808,7 +808,7 @@ tbody tr:last-child > * {
   grid-template-columns: 1.65fr minmax(310px, 1fr);
   gap: 0;
   background: var(--paper);
-  border-radius: 12px;
+  border-radius: 5px;
   border: 1px solid var(--line);
 }
 .repeat > div {
@@ -837,7 +837,7 @@ tbody tr:last-child > * {
   min-height: 38px;
   border: 1px solid var(--line);
   padding: 6px 13px;
-  border-radius: 7px;
+  border-radius: 5px;
 }
 #purpose button[aria-pressed="true"] {
   background: var(--ink);
@@ -849,11 +849,11 @@ tbody tr:last-child > * {
 }
 #bits button {
   font: 620 14px/1.4 var(--mono);
-  border-radius: 8px;
+  border-radius: 5px;
   min-width: 54px;
   padding: 7px 10px;
-  background: #e7f2e1;
-  border: 1px solid #cddfc8;
+  background: #e9f1ff;
+  border: 1px solid #d4dce8;
 }
 #bits button.open {
   background: #fff1e6;
@@ -1083,10 +1083,10 @@ footer.wrap {
     margin-bottom: 10px;
   }
   .station {
-    border-radius: 14px;
+    border-radius: 5px;
   }
   .pcb {
-    border-radius: 10px;
+    border-radius: 5px;
   }
   .pad {
     --size: clamp(35px, 9.5vw, 51px);
@@ -1289,16 +1289,29 @@ footer.wrap {
     border-color: Highlight;
   }
 }
+
+@media screen {
+  body {
+    font-family:
+      "Segoe UI", "PingFang SC", "Microsoft YaHei UI", "Microsoft YaHei", system-ui, sans-serif;
+  }
+  header :is(.brand, .wordmark) > svg {
+    width: 33px;
+    height: 33px;
+    flex-shrink: 0;
+  }
+}
 </style>
 </head>
 <body>
 <header>
   <nav class="wrap" aria-label="项目导航">
     <a class="brand" href="https://qin-z-x.github.io/ProbeSplit/" target="_blank" rel="noopener noreferrer">
-      <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true">
-        <rect width="32" height="32" rx="8" fill="#124c40"/>
-        <path d="M8 23V11h5m5 0h6v10h-6" fill="none" stroke="#d4ee90" stroke-width="2.7"/>
-        <circle cx="8" cy="23" r="3.1" fill="#fffdf2"/><circle cx="18" cy="21" r="3.1" fill="#ebbd6d"/>
+      <svg viewBox="0 0 36 36" width="33" height="33" aria-hidden="true">
+        <rect width="36" height="36" rx="8" fill="#1756ca"/>
+        <path d="M9 24V14l5-5h6m7 3v10l-5 5h-6" stroke="white" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        <circle cx="9" cy="25" r="3.4" fill="#ffcd62"/><circle cx="27" cy="11" r="3.4" fill="white"/>
+        <path d="M15 21l6-6" stroke="#ffcd62" stroke-width="2.7" stroke-linecap="round"/>
       </svg>
       <span>ProbeSplit</span><small>断点罗盘</small>
     </a>

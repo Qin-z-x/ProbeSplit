@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#0a282e">
   <meta name="referrer" content="no-referrer">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-vyHUiN5xW+l6I9S5t1o/EhDebClrQTSJaMMwOAmtLxw=' 'sha256-2L40Ha08zr/Fo57MfvLqLz2+VayraOEo1g/VBx1fIJw=' 'sha256-50HSuBqaKY/z7s/QIvMJktfR1SyfuL20hZWqusGU1js=' 'sha256-M4O6Ea39tR8d2So8uYpi3FwiptaCPyJ87vhSqdiRWyg=' 'sha256-jXm1WWDTmc7KPfcd90VlrdIV2PVTAcewNoyRI+YRbfE='; worker-src blob:; style-src 'sha256-SkQasji20CBWScgrSeHvE6Ze2T8pQ6gRuFyDGD8SZrg='; img-src data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-vyHUiN5xW+l6I9S5t1o/EhDebClrQTSJaMMwOAmtLxw=' 'sha256-2L40Ha08zr/Fo57MfvLqLz2+VayraOEo1g/VBx1fIJw=' 'sha256-50HSuBqaKY/z7s/QIvMJktfR1SyfuL20hZWqusGU1js=' 'sha256-M4O6Ea39tR8d2So8uYpi3FwiptaCPyJ87vhSqdiRWyg=' 'sha256-jXm1WWDTmc7KPfcd90VlrdIV2PVTAcewNoyRI+YRbfE='; worker-src blob:; style-src 'sha256-OiNz8isd2iu2ZZKFYKZPdBa+iHhmSy6qhoJOFvD1D34='; img-src data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
   <title>两笔都通，能判好板吗？落针余量 · 断点罗盘</title>
   <meta name="description" content="导入嘉立创 EDA 专业版双层制版 ZIP，逐面核对焊盘、阻焊开窗和孔边。按通断记录建议下一笔，核对接触问题与断线能否分开。支持在本机保存记录和逐笔复算续测。">
   <style>* {
@@ -16,7 +16,7 @@
   display: none;
 }
 #capture {
-  background: #eef5ed;
+  background: #e3e9f1;
   border-left: 4px solid var(--green);
   padding: 14px 19px;
   margin: 17px 0 10px;
@@ -65,13 +65,13 @@
 }
 :root {
   color-scheme: light;
-  --ink: #0d3337;
-  --green: #066456;
-  --soft: #4a6766;
-  --paper: #f4f5ed;
-  --border: #c9d4cb;
-  --dark: #0a282e;
-  --mint: #c6f27b;
+  --ink: #17263c;
+  --green: #154eb9;
+  --soft: #54647b;
+  --paper: #f4f6fa;
+  --border: #d6dfea;
+  --dark: #152539;
+  --mint: #bbd8ff;
   --warn: #973a17;
   --mono: ui-monospace, Consolas, Menlo, monospace;
 }
@@ -99,8 +99,8 @@ input,
 select {
   min-height: 42px;
   min-width: 0;
-  border: 1px solid #adc0b6;
-  border-radius: 8px;
+  border: 1px solid #b9c9de;
+  border-radius: 5px;
   background: #fff;
   padding: 7px 12px;
 }
@@ -111,7 +111,7 @@ summary {
 }
 button:hover:not(:disabled) {
   border-color: var(--green);
-  background: #e2efe2;
+  background: #e3e9f1;
   color: var(--ink);
 }
 button:disabled {
@@ -136,9 +136,9 @@ h3 {
   margin: 0;
 }
 h1 {
-  font-size: clamp(28px, 3.37vw, 44px);
+  font-size: clamp(22px, 2.2vw, 30px);
   line-height: 1.24;
-  letter-spacing: -0.04em;
+  letter-spacing: -0.015em;
 }
 h2 {
   font-size: 22px;
@@ -188,7 +188,7 @@ footer .wrap,
   align-items: center;
 }
 .nav {
-  min-height: 66px;
+  min-height: 58px;
   gap: 24px;
 }
 .brand {
@@ -204,7 +204,7 @@ footer .wrap,
 }
 .toolname {
   opacity: 0.8;
-  border-left: 1px solid #52736d;
+  border-left: 1px solid #536681;
   padding-left: 21px;
   font-size: 16px;
 }
@@ -234,8 +234,8 @@ footer .wrap,
 }
 .bar button[aria-pressed="true"] {
   color: var(--green);
-  border-color: #8bb9a8;
-  background: #e3f1de;
+  border-color: #8197b4;
+  background: #e9f1ff;
 }
 .hero,
 .layout {
@@ -304,7 +304,7 @@ footer .wrap,
   padding: 10px 14px;
   margin: 12px 0 18px;
   border: 1px solid #e0b99b;
-  border-radius: 8px;
+  border-radius: 5px;
   overflow-wrap: anywhere;
 }
 #notice.busy:not(:empty) {
@@ -317,7 +317,7 @@ footer .wrap,
   gap: 15px;
   background: white;
   border: 1px solid var(--border);
-  border-radius: 12px;
+  border-radius: 5px;
   align-items: end;
 }
 #quick {
@@ -351,7 +351,7 @@ button.dark {
   padding-inline: 10px;
 }
 #apply {
-  background: #f0f3ed;
+  background: #e3e9f1;
 }
 .need {
   margin-left: auto;
@@ -382,7 +382,7 @@ button.dark {
   align-items: start;
 }
 .instrument {
-  border-radius: 15px;
+  border-radius: 5px;
   overflow: hidden;
   background: var(--dark);
   color: white;
@@ -395,9 +395,9 @@ button.dark {
 }
 .face-line select,
 .switch button {
-  background: #153f42;
-  color: #f0f6e9;
-  border-color: #456665;
+  background: #1d344f;
+  color: #e9f1ff;
+  border-color: #536681;
   font-size: 15px;
   min-height: 38px;
 }
@@ -469,20 +469,20 @@ button.dark {
   background: #ff846c;
 }
 .legend span:nth-child(4):before {
-  background: #031318;
+  background: #0f1d31;
   border: 1px solid #639189;
 }
 .instrument p {
   padding: 1px 18px 11px;
   font-size: 14px;
-  color: #bad4ce;
+  color: #b9c9de;
   overflow-wrap: anywhere;
 }
 #coords {
   padding: 2px 18px 15px;
 }
 .margins {
-  border-top: 1px solid #365854;
+  border-top: 1px solid #304866;
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   padding: 12px 18px 5px;
@@ -490,7 +490,7 @@ button.dark {
 }
 .margins span {
   font-size: 13px;
-  color: #b6d5ca;
+  color: #b9c9de;
 }
 .margins strong {
   display: block;
@@ -515,7 +515,7 @@ button.dark {
 #readout {
   font-size: clamp(23px, 2.4vw, 32px);
   margin: 5px 0;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.015em;
 }
 #actionLine:not(:empty) {
   margin-top: 14px;
@@ -540,7 +540,7 @@ button.dark {
   overflow-wrap: anywhere;
 }
 #reviewPair button[aria-pressed="true"] {
-  background: #e2efe2;
+  background: #e3e9f1;
   border-color: var(--green);
 }
 #reviewOutcomes:not(:empty) {
@@ -552,7 +552,7 @@ button.dark {
   align-items: baseline;
   gap: 10px;
   padding: 6px 0;
-  border-top: 1px solid #e0e6de;
+  border-top: 1px solid #d4dce8;
 }
 .reviewRow b {
   font-family: var(--mono);
@@ -619,11 +619,11 @@ button.dark {
   text-align: left;
 }
 #bars button[aria-pressed="true"] {
-  background: #e2eddc;
-  color: #004c40;
+  background: #e3e9f1;
+  color: #152539;
 }
 #bars button:hover {
-  background: #e1e7dd;
+  background: #d4dce8;
 }
 #bars svg {
   width: 100%;
@@ -647,11 +647,11 @@ button.dark {
   text-align: left;
 }
 #pair button {
-  border-color: #80a997;
+  border-color: #8197b4;
   color: var(--green);
 }
 #pair button[aria-pressed="true"] {
-  background: #dcead5;
+  background: #d4dce8;
   color: var(--ink);
   border-color: var(--green);
 }
@@ -660,7 +660,7 @@ button.dark {
   padding: 23px 26px;
   background: white;
   border: 1px solid var(--border);
-  border-radius: 13px;
+  border-radius: 5px;
   overflow-wrap: anywhere;
 }
 .source {
@@ -680,7 +680,7 @@ button.dark {
 #sequence .line {
   padding: 10px 0;
   gap: 8px;
-  border-bottom: 1px solid #e0e6de;
+  border-bottom: 1px solid #d4dce8;
 }
 #sequence b {
   min-width: 40px;
@@ -704,7 +704,7 @@ button.dark {
 #restoreStatus:not(:empty) {
   margin: 12px 0;
   padding: 9px 12px;
-  background: #edf4ef;
+  background: #e3e9f1;
   font-weight: 620;
 }
 details {
@@ -775,7 +775,7 @@ footer span {
 dialog {
   color: var(--ink);
   border: 0;
-  border-radius: 14px;
+  border-radius: 5px;
   max-width: min(440px, 92vw);
   padding: 25px;
 }
@@ -1090,13 +1090,30 @@ dialog::backdrop {
     grid-template-columns: 1fr 1fr;
   }
 }
+
+@media screen {
+  body {
+    font-family:
+      "Segoe UI", "PingFang SC", "Microsoft YaHei UI", "Microsoft YaHei", system-ui, sans-serif;
+  }
+  header :is(.brand, .wordmark) > svg {
+    width: 33px;
+    height: 33px;
+    flex-shrink: 0;
+  }
+}
 </style>
 </head>
 <body class="demo">
 <header>
   <div class="wrap nav">
     <a class="brand" href="https://qin-z-x.github.io/ProbeSplit/" target="_blank" rel="noopener noreferrer">
-      <svg aria-hidden="true" width="40" height="32" viewBox="0 0 44 32" fill="none" stroke="#c6f27b" stroke-width="3.5"><path d="M9 23h6l14-14h6"/><circle cx="6" cy="23" r="3.4"/><circle cx="38" cy="9" r="3.4"/></svg>
+      <svg viewBox="0 0 36 36" width="33" height="33" aria-hidden="true">
+        <rect width="36" height="36" rx="8" fill="#1756ca"/>
+        <path d="M9 24V14l5-5h6m7 3v10l-5 5h-6" stroke="white" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        <circle cx="9" cy="25" r="3.4" fill="#ffcd62"/><circle cx="27" cy="11" r="3.4" fill="white"/>
+        <path d="M15 21l6-6" stroke="#ffcd62" stroke-width="2.7" stroke-linecap="round"/>
+      </svg>
       <span>断点罗盘<small>PROBESPLIT</small></span>
     </a>
     <span class="toolname">落针余量</span>
@@ -1227,7 +1244,7 @@ dialog::backdrop {
   </section>
 </main>
 <footer><div class="wrap">
-  <span>断点罗盘 v0.17.0　·　AI 辅助开发与验证</span>
+  <span>断点罗盘 v0.18.0　·　AI 辅助开发与验证</span>
   <a href="https://github.com/Qin-z-x/ProbeSplit/blob/main/plan/contact.md" target="_blank" rel="noopener noreferrer">复算方法</a>
   <a id="feedback" href="https://github.com/Qin-z-x/ProbeSplit/issues/new?template=contact.md" target="_blank" rel="noopener noreferrer">只反馈公开样板</a>
   <a href="https://oshwhub.com/activities/ai-hardware-tool-ecosystem" target="_blank" rel="noopener noreferrer">#嘉立创EDA AI生态热身赛</a>

@@ -161,6 +161,28 @@ EXTRA = (
     "examples/pulse-ground.json",
     "examples/practice.json",
     "tools/__init__.py",
+    "tools/three.py",
+    "tools/extension.py",
+    "tools/check_extension.py",
+    "tools/check_extension.cjs",
+    *(f"docs/eda-{k}.jpg" for k in ("menu", "open", "branch", "swap")),
+    "tests/test_extension.py",
+    *(
+        f"extension/{name}"
+        for name in (
+            "entry.js",
+            "host.js",
+            "core.js",
+            "job.js",
+            "ui.js",
+            "extension.json",
+            "window.html",
+            "window.css",
+            "logo.png",
+            "README.md",
+        )
+    ),
+    "tests/test_three.py",
     "tools/native_cases.py",
     "tools/native_sweep.py",
     "tools/native_cross.py",
@@ -190,7 +212,11 @@ SAMPLES = (
 )
 README = """# 断点罗盘 · 裸板复现包
 
-先打开 docs/ipc.html。把 B1–A2 换成 B1–C1，看存档网表和待查铜图各自预期。再标记 A2 和 B1，看看是否漏掉差异。复核方法见 plan/ipc.md。
+先打开 docs/index.html，按「模拟一笔」复现 STAR、BAT 和 LOOP。也可用 Node.js 20+ 运行 node tools/three.cjs，或用已安装依赖的 Python 运行 python -m tools.three。三例通过显示 3/3 passed。
+嘉立创 EDA 专业版用户可从「高级 → 扩展管理器」导入 docs/ProbeSplit.eext。详见 [扩展说明](extension/README.md)。
+运行 python -m tools.check_extension 可在本地校验安装包与适配逻辑，不会启动或安装 EDA。
+
+要认版，打开 docs/ipc.html。把 B1–A2 换成 B1–C1，看存档网表和待查铜图各自预期。再标记 A2 和 B1，看看是否漏掉差异。复核方法见 plan/ipc.md。
 
 也可打开 docs/blind.html。在 B39 量完旧点六对，再读 A–F 和 F–G。点击判断后，试删一笔，看哪些解释重新成立。这 44 份公开样板只用于文件复算。详见 plan/blind.md。
 已有专业版并想用自己的工程，可用 Windows 菜单 17。先保存、关闭可信的本地目录工程，确认允许在此环境打开。生成的本机页含板图，请保密。详见 plan/bench.md。
@@ -264,7 +290,9 @@ def snapshot():
             f"无法核对复现包文件 {name}",
         )
         raw = path.read_bytes()
-        if not name.startswith("examples/") and not name.endswith((".cmd", ".png")):
+        if not name.startswith("examples/") and not name.endswith(
+            (".cmd", ".png", ".eext", ".jpg")
+        ):
             raw = raw.replace(b"\r\n", b"\n")
         if name.endswith(".cmd"):
             raw = raw.replace(b"\r\n", b"\n").replace(b"\n", b"\r\n")

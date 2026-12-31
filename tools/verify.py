@@ -4,7 +4,9 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import json
 import shutil
+import subprocess
 import sys
 import unittest
 from pathlib import Path
@@ -16,6 +18,7 @@ from probesplit.report import render
 from tools import (
     blind_score,
     blind_web,
+    check_extension,
     check_practice,
     check_web,
     compare_exports,
@@ -37,6 +40,7 @@ from tools import (
     recheck_stencil,
     recheck_trials,
     sheet_web,
+    three,
     touch_score,
     zipopen_web,
 )
@@ -108,7 +112,7 @@ def metrics(bundle):
 
 def verify(require_web=False):
     def stage(i, title):
-        print(f"[{i}/18] {title}", flush=True)
+        print(f"[{i}/20] {title}", flush=True)
 
     require(not sys.flags.optimize, "请关闭 -O 优化再验收")
     stage(1, "单元测试、反例与输入保护")
@@ -221,8 +225,20 @@ def verify(require_web=False):
         web["ipc"] = ipc
     else:
         print("部分验收 · 仅重建 IPC 页，其余文件交叉核对和最小方案互验需要 Node.js")
+    stage(19, "从原始几何复算首页三例，逐笔对照网页版的九种结果")
+    trials = three.run()
+    if web is not None:
+        replay = subprocess.run(
+            ["node", "tools/three.cjs", "--json"], cwd=ROOT, stdout=subprocess.PIPE, check=True
+        )
+        require(json.loads(replay.stdout) == trials, "首页演示的测量对、读数或结果不同")
+        web["three"] = {k: len(v) for k, v in trials.items()}
+    stage(20, "逐文件核对本地扩展包，复算换网、阻焊变更和存档网表差异")
+    adapter = check_extension.replay(with_node=web is not None)
     return {
         "schema": "probesplit.verification/1",
+        "extension": adapter,
+        "examples": trials,
         "version": __version__,
         "method": "saved inputs and simulation",
         "physical_test": False,

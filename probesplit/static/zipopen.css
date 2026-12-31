@@ -1,7 +1,7 @@
 .swap {
   margin: 0 0 18px;
-  background: #fbfffb;
-  border-color: #abcab8;
+  background: #fbfcfe;
+  border-color: #b9c9de;
 }
 .swap a {
   font-size: 14px;
@@ -27,8 +27,8 @@
 }
 #trade > div {
   border: 1px solid var(--line);
-  border-radius: 9px;
-  background: #f4f6f3;
+  border-radius: 5px;
+  background: #f3f6fb;
   padding: 10px 14px;
 }
 #trade span,
@@ -40,8 +40,8 @@
   font-size: 18px;
 }
 #trade .better {
-  background: #e3f8eb;
-  color: #08593e;
+  background: #e9f1ff;
+  color: #1d344f;
 }
 #trade .more {
   background: #fff0e4;
@@ -62,14 +62,14 @@
   }
 }
 :root {
-  --paper: #f6f6ef;
-  --ink: #162f2e;
-  --green: #08664f;
-  --deep: #083f37;
-  --soft: #e0f3e9;
-  --muted: #526663;
-  --line: #d4dfd8;
-  --white: #fefffc;
+  --paper: #f4f6fa;
+  --ink: #17263c;
+  --green: #154eb9;
+  --deep: #152539;
+  --soft: #e9f1ff;
+  --muted: #54647b;
+  --line: #d6dfea;
+  --white: #ffffff;
   --rust: #994514;
   --amber: #ffc079;
   --sky: #89d6ff;
@@ -110,7 +110,7 @@ h3 {
   letter-spacing: -0.025em;
 }
 h1 {
-  font-size: clamp(27px, 3.2vw, 39px);
+  font-size: clamp(22px, 2.2vw, 30px);
   font-weight: 760;
   margin-top: 4px;
 }
@@ -139,9 +139,9 @@ select,
   line-height: 1.3;
   color: var(--deep);
   background: var(--white);
-  border: 1px solid #bdd0c6;
+  border: 1px solid #b9c9de;
   outline-offset: 3px;
-  border-radius: 9px;
+  border-radius: 5px;
   min-height: 38px;
   padding: 8px 14px;
   cursor: pointer;
@@ -162,8 +162,8 @@ button:hover,
 a.btn:hover,
 select:hover,
 ::file-selector-button:hover {
-  background: #eef6ee;
-  border-color: #75a196;
+  background: #e3e9f1;
+  border-color: #8197b4;
 }
 button:disabled,
 select:disabled {
@@ -245,7 +245,7 @@ label {
   margin: auto;
 }
 header {
-  background: #fffffb;
+  background: #ffffff;
   border-bottom: 1px solid var(--line);
 }
 .nav,
@@ -268,7 +268,7 @@ footer nav {
   gap: 12px;
 }
 .nav {
-  min-height: 70px;
+  min-height: 58px;
   gap: 25px;
 }
 .nav a {
@@ -325,7 +325,7 @@ footer nav {
   background: transparent;
 }
 #picks button:hover {
-  border-color: #b4cfc0;
+  border-color: #b9c9de;
 }
 #picks button[aria-pressed="true"] {
   background: var(--deep);
@@ -380,17 +380,17 @@ footer nav {
 dialog {
   background: var(--white);
   border: 1px solid var(--line);
-  border-radius: 18px;
+  border-radius: 5px;
   padding: 22px;
   box-shadow: 0 2px 3px #0a332e04;
 }
 .drawing {
-  background: #092c2c;
-  color: #e8faf2;
+  background: #0f1d31;
+  color: #e9f1ff;
   position: relative;
   padding: 0;
   overflow: hidden;
-  border: 1px solid #062828;
+  border: 1px solid #0f1d31;
   display: flex;
   flex-direction: column;
   isolation: isolate;
@@ -403,8 +403,8 @@ dialog {
   flex-wrap: wrap;
 }
 .strip {
-  border-bottom: 1px solid #264643;
-  background: #103632;
+  border-bottom: 1px solid #1d344f;
+  background: #152539;
   font-weight: 650;
   font-size: 14px;
 }
@@ -414,14 +414,14 @@ dialog {
   padding: 4px 10px;
   font-size: 13px;
   background: transparent;
-  color: #bcdbd1;
-  border-radius: 6px;
+  color: #b9c9de;
+  border-radius: 5px;
 }
 .strip button:hover,
 .strip button[aria-pressed="true"],
 #backMap {
-  background: #d6f1dd;
-  color: #154c41;
+  background: #e9f1ff;
+  color: #1d344f;
 }
 .views {
   display: flex;
@@ -449,7 +449,7 @@ dialog {
 }
 .key {
   font-size: 13px;
-  color: #d2e6de;
+  color: #d4dce8;
   gap: 16px;
   justify-content: flex-start;
   padding-top: 9px;
@@ -463,7 +463,7 @@ dialog {
 .key span:last-child {
   margin-left: auto;
   font: 12px/1.6 var(--code);
-  color: #a6c5bb;
+  color: #b9c9de;
 }
 .key i {
   display: inline-block;
@@ -486,10 +486,10 @@ dialog {
   background: #ff8e71;
 }
 .readout {
-  border-top: 1px solid #29504b;
+  border-top: 1px solid #304866;
   padding: 11px 19px 12px;
-  color: #c2e2d5;
-  background: #103632;
+  color: #e9f1ff;
+  background: #152539;
   font-size: 14px;
 }
 .ctrltop,
@@ -508,8 +508,8 @@ dialog {
 #totals {
   font: 600 13px/1.6 var(--code);
   color: var(--green);
-  background: #e1f2e9;
-  border-radius: 6px;
+  background: #e9f1ff;
+  border-radius: 5px;
   padding: 2px 8px;
 }
 .console {
@@ -542,10 +542,10 @@ dialog {
 }
 .pair label {
   display: block;
-  border: 1px solid #cfded5;
-  border-radius: 11px;
+  border: 1px solid #d4dce8;
+  border-radius: 5px;
   padding: 10px 12px;
-  background: #f8faf5;
+  background: #f3f6fb;
 }
 .pair > label > span {
   font-size: 13px;
@@ -631,7 +631,7 @@ dialog {
   align-items: center;
   gap: 8px;
   padding: 6px 1px;
-  border-bottom: 1px dashed #d6dfd6;
+  border-bottom: 1px dashed #d4dce8;
 }
 #history li:last-child {
   border-bottom: 0;
@@ -660,7 +660,7 @@ dialog {
   color: #72512f;
   background: #f4ecdd;
   border: 1px solid #eadbc1;
-  border-radius: 9px;
+  border-radius: 5px;
   padding: 9px 14px;
   margin: 12px 0 18px;
 }
@@ -707,8 +707,8 @@ dialog {
   padding: 6px 11px;
 }
 #chips .dim {
-  color: #69766f;
-  background: #eff2ef;
+  color: #536681;
+  background: #e3e9f1;
   text-decoration: line-through;
   border-color: transparent;
 }
@@ -759,13 +759,13 @@ details {
 #numbers > div,
 .linefacts > div {
   border: 1px solid var(--line);
-  border-radius: 10px;
+  border-radius: 5px;
   padding: 14px;
 }
 #numbers > div:last-child,
 .linefacts > div:first-child {
-  background: #e6f6ee;
-  border-color: #b7dcca;
+  background: #e9f1ff;
+  border-color: #b9c9de;
 }
 #numbers strong,
 .linefacts strong {
@@ -805,8 +805,8 @@ details {
 }
 #route p {
   font-family: var(--code);
-  background: #f3f6f1;
-  border-radius: 6px;
+  background: #f3f6fb;
+  border-radius: 5px;
   padding: 9px 12px;
 }
 #private .muted {
@@ -818,8 +818,8 @@ details {
   gap: 18px;
   padding: 18px;
   background: var(--white);
-  border: 1px dashed #8db3a0;
-  border-radius: 12px;
+  border: 1px dashed #8197b4;
+  border-radius: 5px;
 }
 .upload label {
   display: block;
@@ -1012,7 +1012,7 @@ dialog p {
   }
   .panel,
   .drawing {
-    border-radius: 13px;
+    border-radius: 5px;
   }
   #circuit {
     height: clamp(220px, 56vw, 330px);
@@ -1151,5 +1151,23 @@ dialog p {
   .cost #numbers > div {
     font-size: 12px;
     padding: 6px;
+  }
+}
+
+@media screen {
+  body {
+    font-family:
+      "Segoe UI", "PingFang SC", "Microsoft YaHei UI", "Microsoft YaHei", system-ui, sans-serif;
+  }
+  header :is(.brand, .wordmark) > svg {
+    width: 33px;
+    height: 33px;
+    flex-shrink: 0;
+  }
+}
+
+@media screen {
+  header {
+    background: #fff;
   }
 }

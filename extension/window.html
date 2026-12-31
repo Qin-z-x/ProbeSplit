@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; worker-src blob:; img-src data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>断点罗盘 · <!--title--></title>
+<style><!--sheet--></style>
+</head>
+<body data-kind="<!--kind-->">
+<header><b><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#1957ca"/><path d="M8 22V13l5-5h5m6 2v9l-5 5h-5" stroke="white" stroke-width="2.3" fill="none"/><circle cx="8" cy="22" r="3.1" fill="#ffcd62"/><circle cx="24" cy="10" r="3.1" fill="white"/><path d="M13 19l6-6" stroke="#ffcd62" stroke-width="2.5"/></svg>断点罗盘</b><span id="doc">尚未读取</span><span class="spacer"></span>
+<button id="reopen">重新读取</button><button id="openFile" hidden>选择制版 ZIP</button><input type="file" id="zip" accept=".zip" hidden><button id="help">说明</button></header>
+<div id="notice" role="status" aria-live="polite">请打开一块双层 PCB。</div>
+<main id="probe" hidden>
+  <div class="bar">
+   <label>网络 <select id="net" aria-label="网络"></select></label>
+   <label>落针面 <select id="mode"><option value="both">可跨面</option><option value="same">同一面</option><option value="top">仅顶层</option><option value="bottom">仅底层</option></select></label>
+   <label>接触直径 <input id="diameter" type="number" min="1" max="3000" value="200"> µm</label>
+   <label>偏移 <input id="offset" type="number" min="0" max="1000" value="50"> µm</label>
+   <button id="apply">重算</button>
+  </div>
+  <section class="layout">
+   <div class="chart">
+    <div class="row"><strong id="face"></strong><span class="spacer"></span><button id="whole" aria-pressed="true">板图</button><button id="lens" aria-pressed="false">看落点</button></div>
+    <svg id="map" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="当前 PCB 的焊盘与落点"></svg>
+    <div id="legend"></div>
+    <div id="padList"></div>
+   </div>
+   <div class="inspector">
+    <h1 id="task">下一笔</h1><div id="targets"></div>
+    <button id="locate" class="primary" hidden>在 PCB 上定位这一对</button>
+    <div id="actions" class="row"><button id="closed">通</button><button id="open">断</button><button id="skip">跳过</button></div>
+    <div id="results"></div>
+    <div class="row"><strong id="count"></strong><span class="spacer"></span><button id="undo">撤销一笔</button></div>
+    <div id="history"></div>
+   </div>
+  </section>
+</main>
+<main id="compare" hidden>
+  <section class="baseline">
+    <h1>这次的制版图，还是原来那版吗？</h1>
+    <p>打开当前 PCB，再选择从确认过的设计单独导出的 IPC-D-356A 网表。来自同一次出图的文件不能独立认版。</p>
+    <div class="row">
+      <button id="pick" class="primary">选择存档网表 .356a</button>
+      <input type="file" id="ipc" accept=".356a,.ipc,.d356" hidden>
+      <label><input id="isolate" type="checkbox"> 已核对每个 N/C 都应独立</label>
+    </div>
+  </section>
+  <div id="summary"></div>
+  <div id="proof"></div>
+</main>
+<section id="idle">
+<h1>打开 PCB 后开始</h1>
+<p>只读取当前文档。需要嘉立创 EDA 专业版的双层板、标准针表和可解析的铜图。不会保存工程或上传文件。</p>
+</section>
+<footer><span>断点罗盘 v<!--version--> · 文件复算 · AI 辅助开发</span><span>仅限断电、无装件、无外接通路的裸板</span></footer>
+<dialog id="info"><h1 id="infoTitle"></h1><div id="infoText"></div><div class="row"><span class="spacer"></span><button id="close">关闭</button><button id="continue" hidden>继续</button></div></dialog>
+<script id="logic" type="text/plain"><!--logic--></script>
+<script><!--ui--></script>
+</body></html>

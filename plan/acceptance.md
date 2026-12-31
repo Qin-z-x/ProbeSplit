@@ -1,5 +1,7 @@
 # 目标验收表
 
+**先复算三例**　[STAR](https://qin-z-x.github.io/ProbeSplit/#star) 检查支路定位与接触提醒，[BAT](https://qin-z-x.github.io/ProbeSplit/#bat) 对比改版前后并扩大故障集合，[LOOP](https://qin-z-x.github.io/ProbeSplit/#loop) 区分不可辨识与冲突。可从[源码根目录](../README.md#三个可运行的测试案例)执行 `node tools/three.cjs` 或安装后执行 `python -m tools.three`。九组结果及各自的模拟输入保存在[验收输出](../evidence/portable.json)的 `examples` 下。另有[客户端导入与两项菜单的实测步骤](../extension/README.md)。
+
 **A1、A7、A8 追加对照**　[两版各通 10 对](https://qin-z-x.github.io/ProbeSplit/ipc.html#swap)，但两版原理图和 PCB 都通过各自检查。用独立导出的 IPC 网表定位跨版差异，再用[四点分组](https://qin-z-x.github.io/ProbeSplit/ipc.html#fork)检查两组同样简短的复核方案。[方法](ipc.md)和[原始结果](../evidence/ipc.json)分列原厂文件与人工反例。该补充不改变原交件和测试范围。
 
 **加入接触解释后再看 A3 与 A4**　[三笔都断](https://qin-z-x.github.io/ProbeSplit/contact.html#fourth)与[换面仍断](https://qin-z-x.github.io/ProbeSplit/contact.html#touch)对照。前者的第四笔能分开两种解释，后者仍要保留 T04 和 J2 两面都没接触好的可能。续测须核对原文件，复算失败不能改动已有读数。见[验证范围](touch.md)。

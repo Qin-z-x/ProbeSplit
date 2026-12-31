@@ -1,0 +1,40 @@
+{
+  "name": "probesplit",
+  "uuid": "01a2ccfd2698723b8814739559bd35bc",
+  "displayName": "断点罗盘 ProbeSplit",
+  "description": "在 PCB 编辑器内从当前制版图选择落针点、记录裸板通断，或用已有 IPC-D-356A 文件核对出图。",
+  "version": "0.18.0",
+  "publisher": "ProbeSplit",
+  "engines": {
+    "eda": "^4.1.148"
+  },
+  "license": "MIT",
+  "categories": ["PCB"],
+  "keywords": ["PCB", "Gerber", "IPC-D-356A", "裸板", "开路", "落针"],
+  "images": {
+    "logo": "./images/logo.png"
+  },
+  "activationEvents": {},
+  "entry": "./dist/index",
+  "dependentExtensions": {},
+  "headerMenus": {
+    "pcb": [
+      {
+        "id": "probeSplitMenu",
+        "title": "断点罗盘",
+        "menuItems": [
+          {
+            "id": "probeSplitOpen",
+            "title": "从当前 PCB 选测点",
+            "registerFn": "openPanel"
+          },
+          {
+            "id": "probeSplitCompare",
+            "title": "用存档网表核对出图",
+            "registerFn": "openCompare"
+          }
+        ]
+      }
+    ]
+  }
+}

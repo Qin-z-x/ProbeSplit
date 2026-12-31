@@ -39,6 +39,10 @@ python -m tools.verify --require-web --out out/verification.json
 
 第 18 步重建[独立网表页](ipc.md)，核对 6 份 IPC、21 份原厂制版资料及 1 份人工改表对照。装有 Node.js 时另做 82 组配对、孔环几何复算与最小复核方案穷举，记录在 `web.ipc`。同一设计会配多份制造资料。
 
+第 19 步从原板几何与 PS1 改版重建[三个案例](../README.md#三个可运行的测试案例)。`examples` 含 STAR 三组、BAT 四组、LOOP 两组读数与候选。Node.js 从 `docs/index.html` 取得测量矩阵并验证推荐次序、候选、冲突和接触提醒，`web.three` 分例计数。额外检查向改版加入 T2 后，它和过孔失联的全部十个读数相同。T2 是替代解释，仍假定单处开路。
+
+第 20 步逐文件比对 [EDA 扩展](../extension/README.md)与发布包，记录摘要在 `extension`。自动测试用接口替身检查设计变动和 IPC 对照，不能代替打开原厂编辑器。原厂运行另有操作记录和图，未以模拟读数宣称实物检验。
+
 ## 统计口径
 
 全板对照新增一步，见[九焊盘实验](audit.md)。输出中的 cross_checks 记录原生样本与抽象分组枚举，web.cross 逐对核验网页与文件。端点对、数学划分、模型中的步骤使用各自的分母，不合并统计。第 7 步也会逐文件核对发行的九焊盘复现包。改动源码后可运行 `python -m tools.pack_lab out.zip` 制作新的复现包，核对差异后再更新 docs/ProbeSplit-lab.zip。

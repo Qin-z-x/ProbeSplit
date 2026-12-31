@@ -11,7 +11,9 @@
   const tabs = ["bench", "design", "evidence", "overview", "lab"];
   let lab;
   const options = (items) =>
-    items.map(([v, title]) => '<option value="' + esc(v) + '">' + esc(title) + "</option>").join("");
+    items
+      .map(([v, title]) => '<option value="' + esc(v) + '">' + esc(title) + "</option>")
+      .join("");
   let model,
     board,
     engine,
@@ -128,7 +130,9 @@
       return ["一条误读解释不了", "请重测 " + conflict + "。检查接触、板号或模型外故障。"];
     if (result.state === "unique" && current.recheck)
       return [
-        selected === "OK" ? "复核只剩无故障" : "复核只剩 " + selected + " · " + label(model, selected),
+        selected === "OK"
+          ? "复核只剩无故障"
+          : "复核只剩 " + selected + " · " + label(model, selected),
         result.exact.length
           ? "整轮至多一次误读的前提下，现有记录只支持这一种假设。"
           : "仅与第 " + result.exceptions[0].row + " 条不符。请重新落针确认，原记录已保留。",
@@ -362,7 +366,8 @@
       current.rows.some((r) => r.value === "skip" && r.pair.every((n) => pair.includes(n)));
     el("skip").title = "跳过此组合，不改变候选集合";
     el("simulate").disabled = active.length < 2;
-    el("disabled-count").textContent = current.blocked.length + " / " + model.matrix.terminals.length;
+    el("disabled-count").textContent =
+      current.blocked.length + " / " + model.matrix.terminals.length;
     el("blocks").innerHTML =
       model.matrix.terminals
         .map(
@@ -665,7 +670,7 @@
   // Buttons with data attributes also appear inside the two report views.
   document.addEventListener("click", (e) => {
     const target = e.target.closest("button");
-    if (!target || target.disabled) return;
+    if (!target || target.disabled || target.closest("#trial")) return;
     const ds = target.dataset;
     if (ds.tab) changeTab(ds.tab);
     if (ds.case !== undefined) loadCase(Number(ds.case), "bench");
@@ -854,7 +859,12 @@
     { passive: false },
   );
   map.onkeydown = (e) => {
-    const keys = { ArrowUp: [0, -24], ArrowDown: [0, 24], ArrowLeft: [-24, 0], ArrowRight: [24, 0] };
+    const keys = {
+      ArrowUp: [0, -24],
+      ArrowDown: [0, 24],
+      ArrowLeft: [-24, 0],
+      ArrowRight: [24, 0],
+    };
     if (Object.hasOwn(keys, e.key)) {
       e.preventDefault();
       view.pan = view.pan.map((x, i) => x + keys[e.key][i]);
@@ -866,19 +876,29 @@
   el("case").innerHTML = options(data.cases.map((c, i) => [i, c.title]));
   el("summary-nav").hidden = !data.inventory.length;
   el("lab-nav").hidden = !data.lab;
-  const initial = Number(location.hash.match(/^#case-(\d+)$/)?.[1]);
-  const hasCase = Number.isInteger(initial) && initial >= 0 && initial < data.cases.length;
-  loadCase(
-    hasCase ? initial : 0,
-    hasCase
-      ? "bench"
-      : data.lab && /^#lab(?:-[MP]\d\d)?$/.test(location.hash)
-        ? "lab"
-        : location.hash === "#overview" && data.inventory.length
-          ? "overview"
-          : data.initial,
-  );
-  new ResizeObserver(() => draw()).observe(map);
+  function routeBench() {
+    if (data.lab && el("trial") && !el("trial").hidden) return;
+    const initial = Number(location.hash.match(/^#(?:case|design)-(\d+)$/)?.[1]);
+    const hasCase = Number.isInteger(initial) && initial >= 0 && initial < data.cases.length;
+    loadCase(
+      hasCase ? initial : 0,
+      hasCase
+        ? location.hash.startsWith("#design-")
+          ? "design"
+          : "bench"
+        : data.lab && /^#lab(?:-[MP]\d\d)?$/.test(location.hash)
+          ? "lab"
+          : location.hash === "#overview" && data.inventory.length
+            ? "overview"
+            : data.initial,
+    );
+    if (data.lab) window.scrollTo(0, 0);
+  }
+  routeBench();
+  if (data.lab) window.addEventListener("hashchange", routeBench);
+  new ResizeObserver(() => {
+    if (model && map.clientWidth) draw();
+  }).observe(map);
   window.addEventListener("resize", () => {
     if (tab === "design") redrawMini();
   });

@@ -36,7 +36,9 @@ const BoardView = (() => {
       proposed = [],
     } = opts;
     const mini = node.id === "mini-board";
-    const uid = node.id === "lab-map" ? "lab" : mini ? "s" : "m";
+    const trial = node.id === "sample-map";
+    const vivid = trial && !opts.dim;
+    const uid = node.id === "lab-map" ? "lab" : mini ? "s" : trial ? "trial" : "m";
     const w = Math.max(250, node.clientWidth),
       h = Math.max(182, node.clientHeight);
     const pads = board.pads.filter((p) => p.net === model.net);
@@ -45,7 +47,13 @@ const BoardView = (() => {
       whole ? board.outline : [...pads.map((p) => p.xy), ...selected.flatMap((t) => [t.a, t.b])],
     );
     const px = whole ? 40 : w < 450 ? 88 : 168;
-    const py = whole ? 30 : uid === "lab" ? Math.min(140, Math.max(102, h * 0.44)) : h < 360 ? 94 : 126;
+    const py = whole
+      ? 30
+      : uid === "lab"
+        ? Math.min(140, Math.max(102, h * 0.44))
+        : h < 360
+          ? 94
+          : 126;
     const scale =
       Math.min((w - px) / Math.max(extent.w, 3), (h - py) / Math.max(extent.h, 3), 80) * zoom;
     const sign = flipped ? -1 : 1;
@@ -90,7 +98,7 @@ const BoardView = (() => {
       '<rect width="100%" height="100%" fill="url(#grid' +
       uid +
       ')"/>';
-    const onLayer = (l) => (l === 1 ? top : bottom);
+    const onLayer = (l) => (trial ? (l === 1 ? "#ff7261" : "#65b4ff") : l === 1 ? top : bottom);
     const maps = [false, true];
     for (const active of maps) {
       for (const z of [2, 1]) {
@@ -98,14 +106,27 @@ const BoardView = (() => {
         svg += '<g fill="none" stroke-linecap="round" stroke-linejoin="round">';
         for (const tr of board.traces) {
           if ((tr.net === model.net) !== active || tr.layer !== z) continue;
-          const color = active ? onLayer(z) : z === 1 ? "#31605a" : "#26505b";
+          const color = active
+            ? onLayer(z)
+            : trial
+              ? z === 1
+                ? vivid
+                  ? "#b14f50"
+                  : "#563f4c"
+                : vivid
+                  ? "#326499"
+                  : "#253f60"
+              : z === 1
+                ? "#31605a"
+                : "#26505b";
           const width = Math.max(active ? 3 : 1.2, tr.width * s);
           const d = path([tr.a, tr.b]);
           if (active)
             svg += '<path d="' + d + '" stroke="#071f20" stroke-width="' + (width + 2.6) + '"/>';
           svg += '<path d="' + d + '" stroke="' + color + '" stroke-width="' + width + '"/>';
           if (z === 2 && active && !layer)
-            svg += '<path d="' + d + '" stroke="#235d79" stroke-width="1.2" stroke-dasharray="3 5"/>';
+            svg +=
+              '<path d="' + d + '" stroke="#235d79" stroke-width="1.2" stroke-dasharray="3 5"/>';
         }
         svg += "</g>";
       }
@@ -119,9 +140,15 @@ const BoardView = (() => {
           ? p.layer === 12
             ? "#ffe2a1"
             : onLayer(p.layer)
-          : p.layer === 2
-            ? "#39616b"
-            : "#497369";
+          : trial
+            ? vivid
+              ? "#b79a70"
+              : p.layer === 2
+                ? "#375578"
+                : "#665965"
+            : p.layer === 2
+              ? "#39616b"
+              : "#497369";
         svg +=
           '<g transform="translate(' +
           x +
@@ -180,7 +207,7 @@ const BoardView = (() => {
           '" r="' +
           r +
           '" fill="' +
-          (active ? "#f7d39c" : "#5a8278") +
+          (active ? "#f7d39c" : trial ? "#636980" : "#5a8278") +
           '" stroke="#123233"/>' +
           '<circle cx="' +
           x +
@@ -206,7 +233,9 @@ const BoardView = (() => {
         y +
         ')" fill="none" stroke="#ff9a89" stroke-width="2.5">' +
         '<circle r="12" stroke="#241b1d" stroke-width="5"/><circle r="12"/>' +
-        (mark.kind === "gap" ? '<path d="M0 -22V-14M0 14V22"/>' : '<path d="M-4 -4L4 4M-4 4L4 -4"/>') +
+        (mark.kind === "gap"
+          ? '<path d="M0 -22V-14M0 14V22"/>'
+          : '<path d="M-4 -4L4 4M-4 4L4 -4"/>') +
         "</g>";
     }
     const chosen = model.sites.find((q) => q.key === focus);
@@ -220,10 +249,14 @@ const BoardView = (() => {
     }
     const obstacles = pads
       .filter((p) => visible(p.layer))
-      .map((p) => [...project(p.xy), Math.max(15, (Math.max(...p.shape.slice(1)) * scale) / 2 + 3)]);
+      .map((p) => [
+        ...project(p.xy),
+        Math.max(15, (Math.max(...p.shape.slice(1)) * scale) / 2 + 3),
+      ]);
     if (uid === "lab") {
       for (const mark of opts.missing || []) obstacles.push([...project(mark.xy), 23]);
-      for (const via of board.vias) if (via.net === model.net) obstacles.push([...project(via.xy), 13]);
+      for (const via of board.vias)
+        if (via.net === model.net) obstacles.push([...project(via.xy), 13]);
     }
     const faultLabels = [];
     for (const f of model.sites) {
@@ -461,7 +494,13 @@ const BoardView = (() => {
           (y - 9) +
           ' l18 18m-18 0l18 -18" stroke="#fff" stroke-width="3"/>';
       svg +=
-        '<circle cx="' + x + '" cy="' + y + '" r="' + Math.max(12, r - 4) + '" fill="transparent"/>';
+        '<circle cx="' +
+        x +
+        '" cy="' +
+        y +
+        '" r="' +
+        Math.max(12, r - 4) +
+        '" fill="transparent"/>';
       svg += badgeFor(anchor, p.label, off || (target && !showTip) ? 0 : i, !i);
       if (showTip && !off) {
         const [tx, ty] = anchor;
@@ -488,7 +527,9 @@ const BoardView = (() => {
       }
       svg += "</g>";
     }
-    for (const f of faultLabels.sort((a, b) => Number(b.name === focus) - Number(a.name === focus))) {
+    for (const f of faultLabels.sort(
+      (a, b) => Number(b.name === focus) - Number(a.name === focus),
+    )) {
       const [x, y] = f.xy;
       if (x < 0 || y < 0 || x > w || y > h) continue;
       const text = badgeFor(f.xy, f.name, 0, true, false, true);
@@ -520,6 +561,26 @@ const BoardView = (() => {
         (flipped ? "背面 · X 向左" : "正面 · X 向右") +
         (layer ? " · 单层" : " · 双层") +
         "</text>";
+    if (trial) {
+      // Palette changes only. Never substitute inside a net name, pad label or title.
+      const colors = {
+        "#09282b": "#081324",
+        "#123b3c": "#111f33",
+        "#90c8b8": "#6f91b9",
+        "#75c2b5": "#aec7ea",
+        "#729b89": "#a4b2c6",
+        "#0a282b": "#0a1729",
+        "#102b30": "#122036",
+        "#153b39": "#18263a",
+        "#bad8ce": "#c6d6ed",
+        "#9bc9c1": "#b7c9df",
+        "#071f20": "#0c182a",
+        "#5a8278": "#455470",
+      };
+      svg = svg.replace(/(stroke|fill)="(#[0-9a-f]{6})"/g, (token, attr, c) =>
+        colors[c] ? attr + '="' + colors[c] + '"' : token,
+      );
+    }
     node.innerHTML = svg + "</svg>";
     return {
       scale,

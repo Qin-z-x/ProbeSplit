@@ -1,11 +1,256 @@
 {
   "schema": "probesplit.verification/1",
-  "version": "0.17.0",
+  "extension": {
+    "eext_sha256": "c1143b12a11ef46b01c0fe62d94d208b9789860e4caa0386022bc862d0e76cd0",
+    "manual_readings": "simulated",
+    "editor": "test double",
+    "design_copper": {
+      "SplitLab": [
+        36,
+        0,
+        0
+      ],
+      "SplitLabNames": [
+        36,
+        0,
+        0
+      ],
+      "SplitLabSwap": [
+        36,
+        5,
+        5
+      ],
+      "SplitLabFork": [
+        36,
+        0,
+        4
+      ]
+    },
+    "mask_limit": [
+      6,
+      3
+    ],
+    "stale_rejected": true
+  },
+  "examples": {
+    "star": [
+      {
+        "readings": [
+          {
+            "pair": [
+              "A1.1",
+              "B1.1"
+            ],
+            "value": "open"
+          }
+        ],
+        "state": "continue",
+        "remaining": [
+          "T01",
+          "T03"
+        ],
+        "conflict": []
+      },
+      {
+        "readings": [
+          {
+            "pair": [
+              "A1.1",
+              "B1.1"
+            ],
+            "value": "open"
+          },
+          {
+            "pair": [
+              "A1.1",
+              "C1.1"
+            ],
+            "value": "closed"
+          }
+        ],
+        "state": "unique",
+        "remaining": [
+          "T03"
+        ],
+        "conflict": []
+      },
+      {
+        "readings": [
+          {
+            "pair": [
+              "A1.1",
+              "B1.1"
+            ],
+            "value": "open"
+          },
+          {
+            "pair": [
+              "A1.1",
+              "C1.1"
+            ],
+            "value": "open"
+          }
+        ],
+        "state": "unique",
+        "remaining": [
+          "T01"
+        ],
+        "conflict": []
+      }
+    ],
+    "bat": [
+      {
+        "readings": [
+          {
+            "pair": [
+              "C2.1",
+              "J2.1"
+            ],
+            "value": "open"
+          },
+          {
+            "pair": [
+              "U1.3",
+              "JP1.1"
+            ],
+            "value": "open"
+          }
+        ],
+        "state": "indistinguishable",
+        "remaining": [
+          "T",
+          "V"
+        ],
+        "conflict": []
+      },
+      {
+        "readings": [
+          {
+            "pair": [
+              "C2.1",
+              "J2.1"
+            ],
+            "value": "open"
+          },
+          {
+            "pair": [
+              "U1.3",
+              "JP1.1"
+            ],
+            "value": "open"
+          }
+        ],
+        "state": "continue",
+        "remaining": [
+          "T",
+          "V"
+        ],
+        "conflict": []
+      },
+      {
+        "readings": [
+          {
+            "pair": [
+              "C2.1",
+              "J2.1"
+            ],
+            "value": "open"
+          },
+          {
+            "pair": [
+              "U1.3",
+              "JP1.1"
+            ],
+            "value": "open"
+          },
+          {
+            "pair": [
+              "C2.1",
+              "@PS1"
+            ],
+            "value": "open"
+          }
+        ],
+        "state": "unique",
+        "remaining": [
+          "T"
+        ],
+        "conflict": []
+      },
+      {
+        "readings": [
+          {
+            "pair": [
+              "C2.1",
+              "J2.1"
+            ],
+            "value": "open"
+          },
+          {
+            "pair": [
+              "U1.3",
+              "JP1.1"
+            ],
+            "value": "open"
+          },
+          {
+            "pair": [
+              "C2.1",
+              "@PS1"
+            ],
+            "value": "closed"
+          }
+        ],
+        "state": "unique",
+        "remaining": [
+          "V"
+        ],
+        "conflict": []
+      }
+    ],
+    "loop": [
+      {
+        "readings": [
+          {
+            "pair": [
+              "A3.1",
+              "B3.1"
+            ],
+            "value": "closed"
+          }
+        ],
+        "state": "indistinguishable",
+        "remaining": [
+          "OK",
+          "T01",
+          "T02"
+        ],
+        "conflict": []
+      },
+      {
+        "readings": [
+          {
+            "pair": [
+              "A3.1",
+              "B3.1"
+            ],
+            "value": "open"
+          }
+        ],
+        "state": "conflict",
+        "remaining": [],
+        "conflict": [
+          1
+        ]
+      }
+    ]
+  },
+  "version": "0.18.0",
   "method": "saved inputs and simulation",
   "physical_test": false,
   "eda_reopened": false,
-  "unit_tests": 336,
-  "html_sha256_lf": "0cc2ec7cec5f07e92877a410b17d6655c94210ed3cf6f26c744acbba8c01cbf9",
+  "unit_tests": 344,
+  "html_sha256_lf": "34482fdbbd8e87aa07a332008b5bcd3105c4e609d979f983fd9ac76fbd75d11c",
   "manufacturing_bits": 29802,
   "recorded_native_omissions": [
     {
@@ -646,6 +891,11 @@
         },
         "rejections": 86
       }
+    },
+    "three": {
+      "star": 3,
+      "bat": 4,
+      "loop": 2
     }
   },
   "summary": {

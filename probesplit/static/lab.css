@@ -40,8 +40,8 @@
   flex: 0 0 302px;
 }
 #lab-shuffle {
-  border: 1px solid #98bab2;
-  color: #0b5c56;
+  border: 1px solid #8197b4;
+  color: #1d344f;
   white-space: nowrap;
   font-weight: 600;
   min-height: 42px;
@@ -61,7 +61,7 @@
 .lab-console,
 .lab-log,
 .lab-notes {
-  border-radius: 12px;
+  border-radius: 5px;
   border: 1px solid var(--line);
   background: white;
   overflow: hidden;
@@ -69,8 +69,8 @@
 }
 .lab-bar,
 .lab-legend {
-  background: #102f31;
-  color: #d5ebe5;
+  background: #152539;
+  color: #e9f1ff;
   padding: 8px 17px;
   min-height: 49px;
 }
@@ -83,12 +83,12 @@
 }
 #lab-locked {
   font-size: 12px;
-  color: #b6ccc6;
+  color: #b9c9de;
 }
 .lab-legend {
   min-height: 34px;
   font-size: 12px;
-  color: #bed4ce;
+  color: #b9c9de;
 }
 .lab-legend i {
   margin-right: 6px;
@@ -98,7 +98,7 @@
 }
 #lab-map {
   height: clamp(285px, 44vh, 532px);
-  background: #09282b;
+  background: #0f1d31;
   user-select: none;
 }
 #lab-map svg {
@@ -114,21 +114,21 @@
   display: flex;
   align-items: center;
   gap: 3px;
-  background: #0a2427;
+  background: #0f1d31;
   padding: 3px;
-  border-radius: 7px;
+  border-radius: 5px;
 }
 #lab-layers button {
-  color: #c3ddd9;
+  color: #b9c9de;
   font-size: 12px;
   padding: 5px 10px;
 }
 #lab-layers button:hover {
-  background: #2c5150;
+  background: #304866;
 }
 #lab-layers button[aria-pressed="true"] {
-  background: #d3ede4;
-  color: #123c38;
+  background: #e9f1ff;
+  color: #152539;
 }
 .lab-console {
   min-width: 0;
@@ -139,7 +139,7 @@
   padding: 20px 22px;
 }
 .lab-status {
-  background: #f8fcfa;
+  background: #fbfcfe;
   border-bottom: 1px solid var(--line);
 }
 .lab-status.warning {
@@ -169,10 +169,10 @@
 }
 .lab-keys span {
   border-radius: 5px;
-  border: 1px solid #b8d6cd;
-  background: #f1f8f5;
+  border: 1px solid #b9c9de;
+  background: #f3f6fb;
   font: 600 12px/1.45 var(--mono);
-  color: #115951;
+  color: #1d344f;
   padding: 4px 7px;
 }
 .lab-buttons {
@@ -221,10 +221,10 @@
 }
 .lab-gap {
   margin: 10px 0;
-  border-radius: 6px;
+  border-radius: 5px;
   overflow: hidden;
-  background: #102f31;
-  color: #d1ebe4;
+  background: #152539;
+  color: #e9f1ff;
 }
 .lab-gap figcaption {
   font: 12px/1.4 var(--sans);
@@ -263,7 +263,7 @@
   gap: 8px;
   align-items: center;
   padding: 8px 0 3px;
-  border-top: 1px solid #e5ecea;
+  border-top: 1px solid #e3e9f1;
   font: 14px/1.5 var(--mono);
 }
 .lab-log li + li {
@@ -284,11 +284,11 @@
 .lab-vector {
   margin: 10px 0;
   padding: 8px 10px;
-  background: #e8f4ef;
+  background: #e9f1ff;
   border-radius: 5px;
 }
 .lab-vector strong {
-  color: #114f4b;
+  color: #1d344f;
   font: 600 15px/1.5 var(--mono);
   letter-spacing: 0.1em;
 }

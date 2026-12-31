@@ -2,13 +2,13 @@
   box-sizing: border-box;
 }
 :root {
-  --ink: #102f32;
-  --night: #09282c;
-  --mid: #375e5a;
-  --green: #096858;
-  --mint: #86e9cb;
-  --rule: #c5d4ca;
-  --paper: #f6f5ef;
+  --ink: #17263c;
+  --night: #152539;
+  --mid: #304866;
+  --green: #154eb9;
+  --mint: #bbd8ff;
+  --rule: #d6dfea;
+  --paper: #f4f6fa;
   --mono: Consolas, "Courier New", monospace;
 }
 body {
@@ -43,9 +43,9 @@ button,
 select,
 input[type="number"],
 textarea {
-  border: 1px solid #abc3b8;
-  background: #fffefa;
-  border-radius: 8px;
+  border: 1px solid #b9c9de;
+  background: #ffffff;
+  border-radius: 5px;
   min-height: 42px;
   padding: 6px 14px;
   font-weight: 650;
@@ -57,7 +57,7 @@ button:disabled {
 button:not(:disabled):hover,
 select:hover {
   border-color: var(--green);
-  background: #e4f1e8;
+  background: #e3e9f1;
 }
 input[type="checkbox"] {
   accent-color: var(--green);
@@ -76,9 +76,9 @@ figure {
   margin: 0;
 }
 h1 {
-  font-size: clamp(31px, 3.1vw, 44px);
+  font-size: clamp(22px, 2.2vw, 30px);
   line-height: 1.25;
-  letter-spacing: -0.04em;
+  letter-spacing: -0.015em;
   margin: 4px 0 9px;
   overflow-wrap: anywhere;
 }
@@ -94,7 +94,7 @@ h2 {
 }
 header {
   background: var(--night);
-  color: #fffef2;
+  color: #ffffff;
 }
 .bar,
 .brand,
@@ -130,7 +130,7 @@ footer {
   row-gap: 3px;
 }
 .bar {
-  min-height: 64px;
+  min-height: 58px;
 }
 .brand {
   font-size: 19px;
@@ -147,7 +147,7 @@ footer {
 nav a,
 nav span {
   font-size: 15px;
-  color: #f3fbec;
+  color: #f3f6fb;
   text-decoration: none;
 }
 nav a:hover {
@@ -195,12 +195,12 @@ select {
 .switcher > div {
   display: flex;
   gap: 6px;
-  background: #e2e9e0;
+  background: #e3e9f1;
   padding: 4px;
-  border-radius: 11px;
+  border-radius: 5px;
 }
 .switcher button {
-  color: #365952;
+  color: #304866;
   border: 1px solid transparent;
   background: transparent;
   padding: 4px 19px;
@@ -228,11 +228,11 @@ footer {
 }
 .plot {
   overflow: hidden;
-  border-radius: 16px;
-  background: #092a2f;
-  color: #f7faed;
+  border-radius: 5px;
+  background: #0f1d31;
+  color: #f3f6fb;
   width: 100%;
-  box-shadow: 0 7px 16px -14px #0b2528;
+  box-shadow: 0 7px 16px -14px #0f1d31;
 }
 .toolbar,
 figcaption {
@@ -247,15 +247,15 @@ figcaption {
   font-size: 16px;
 }
 .toolbar button {
-  color: #e4f6e8;
-  border: 1px solid #45716b;
-  background: #123b3f;
+  color: #e9f1ff;
+  border: 1px solid #536681;
+  background: #152539;
   padding: 3px 9px;
   min-height: 35px;
   min-width: 37px;
 }
 .toolbar button:not(:disabled):hover {
-  background: #305353;
+  background: #304866;
   border-color: var(--mint);
 }
 #pcb {
@@ -288,7 +288,7 @@ figcaption {
 }
 figcaption {
   font-size: 14px;
-  color: #d2ebe1;
+  color: #e9f1ff;
 }
 .legend {
   display: flex;
@@ -310,7 +310,7 @@ figcaption {
 .instrument {
   background: #fffef9;
   border: 1px solid var(--rule);
-  border-radius: 16px;
+  border-radius: 5px;
   padding: 22px 25px;
   min-width: 0;
   overflow-wrap: anywhere;
@@ -327,7 +327,7 @@ figcaption {
 #gauge {
   height: 6px;
   border-radius: 4px;
-  background: #e0e7e0;
+  background: #e3e9f1;
   margin-top: 12px;
   overflow: hidden;
 }
@@ -351,7 +351,7 @@ figcaption {
   font-family: var(--mono);
 }
 #pair span {
-  color: #8da49e;
+  color: #8197b4;
   font-weight: 500;
 }
 #pair small {
@@ -376,12 +376,12 @@ figcaption {
   flex: 1 1 0;
 }
 button.primary {
-  color: #f7fcf1;
+  color: #f3f6fb;
   background: var(--green);
   border-color: var(--green);
 }
 button.primary:not(:disabled):hover {
-  background: #064c41;
+  background: #152539;
   color: white;
 }
 .invert {
@@ -410,7 +410,7 @@ button.primary:not(:disabled):hover {
   border-bottom: 1px solid transparent;
   border-radius: 0;
   font-size: 14px;
-  color: #32675d;
+  color: #304866;
 }
 #trial label {
   white-space: nowrap;
@@ -423,8 +423,8 @@ button.primary:not(:disabled):hover {
 }
 #result,
 #geo {
-  background: #e4f2e9;
-  border-radius: 10px;
+  background: #e9f1ff;
+  border-radius: 5px;
   padding: 15px 17px;
   margin-top: 15px;
 }
@@ -460,7 +460,7 @@ button.primary:not(:disabled):hover {
   color: #98390a;
 }
 #geo[data-kind="match"] {
-  background: #e4f2e9;
+  background: #e9f1ff;
   color: var(--ink);
 }
 #explain,
@@ -485,7 +485,7 @@ button.primary:not(:disabled):hover {
   background: #ffe2c8;
   color: #822319;
   padding: 13px;
-  border-radius: 7px;
+  border-radius: 5px;
 }
 .ledger {
   margin-top: 27px;
@@ -512,8 +512,8 @@ button.primary:not(:disabled):hover {
 }
 #groups > span {
   padding: 5px 10px;
-  background: #e5ebe0;
-  border-radius: 7px;
+  background: #e3e9f1;
+  border-radius: 5px;
   overflow-wrap: anywhere;
 }
 #groups .warn {
@@ -541,7 +541,7 @@ table {
   font-size: 15px;
 }
 thead {
-  background: #dce7dd;
+  background: #d4dce8;
   text-align: left;
   font-size: 14px;
 }
@@ -585,7 +585,7 @@ tbody tr:last-child {
   border-bottom: 1px solid var(--rule);
 }
 tbody tr.active {
-  background: #d2f0e4;
+  background: #e9f1ff;
   box-shadow: inset 4px 0 var(--green);
 }
 tbody tr.removed {
@@ -602,7 +602,7 @@ td.flag {
 }
 .limits {
   margin: 24px auto;
-  border-left: 4px solid #89ab9e;
+  border-left: 4px solid #8197b4;
   padding: 3px 0 3px 15px;
 }
 .limits p {
@@ -743,7 +743,7 @@ footer {
   }
   .plot,
   .instrument {
-    border-radius: 11px;
+    border-radius: 5px;
   }
   .instrument {
     padding: 13px;
@@ -971,5 +971,17 @@ footer {
   .limits {
     padding: 4px;
     margin-top: 12px;
+  }
+}
+
+@media screen {
+  body {
+    font-family:
+      "Segoe UI", "PingFang SC", "Microsoft YaHei UI", "Microsoft YaHei", system-ui, sans-serif;
+  }
+  header :is(.brand, .wordmark) > svg {
+    width: 33px;
+    height: 33px;
+    flex-shrink: 0;
   }
 }

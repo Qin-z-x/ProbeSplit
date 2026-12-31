@@ -2,14 +2,14 @@
   box-sizing: border-box;
 }
 :root {
-  --ink: #103436;
-  --muted: #506a63;
-  --main: #036346;
-  --deep: #0b2b30;
-  --paper: #f6f6ef;
-  --card: #fffefa;
-  --line: #c9d5cc;
-  --pale: #def3e4;
+  --ink: #17263c;
+  --muted: #54647b;
+  --main: #154eb9;
+  --deep: #152539;
+  --paper: #f4f6fa;
+  --card: #ffffff;
+  --line: #d6dfea;
+  --pale: #e9f1ff;
   --red: #a64121;
   --warm: #ffebdb;
   --mono: Consolas, "Liberation Mono", monospace;
@@ -35,7 +35,7 @@ figure {
   margin: 0;
 }
 h1 {
-  font-size: clamp(30px, 3.05vw, 48px);
+  font-size: clamp(22px, 2.2vw, 30px);
   letter-spacing: -0.026em;
   line-height: 1.22;
 }
@@ -57,8 +57,8 @@ button,
 select {
   font: inherit;
   color: inherit;
-  border: 1px solid #aec4b9;
-  border-radius: 8px;
+  border: 1px solid #b9c9de;
+  border-radius: 5px;
   background: var(--card);
   padding: 7px 12px;
   line-height: 1.4;
@@ -90,8 +90,8 @@ button[aria-pressed="true"],
 button:not(:disabled):hover,
 select:hover {
   border-color: var(--main);
-  background: #e6f6ea;
-  color: #154f3b;
+  background: #e9f1ff;
+  color: #1d344f;
 }
 button:active:not(:disabled) {
   transform: translateY(1px);
@@ -142,7 +142,7 @@ footer {
   gap: 12px;
 }
 .nav {
-  min-height: 74px;
+  min-height: 58px;
   gap: 21px;
 }
 .brand {
@@ -159,7 +159,7 @@ footer {
   letter-spacing: 0.18em;
 }
 .nav b {
-  border-left: 1px solid #bacdc3;
+  border-left: 1px solid #b9c9de;
   padding-left: 21px;
   font-size: 17px;
 }
@@ -177,7 +177,7 @@ nav button {
 #notice {
   background: var(--pale);
   padding: 24px;
-  border-radius: 15px;
+  border-radius: 5px;
   margin: 24px 0;
 }
 .loading h1 {
@@ -214,7 +214,7 @@ nav button {
 }
 .question h1 {
   font-size: clamp(36px, 4vw, 61px);
-  letter-spacing: -0.045em;
+  letter-spacing: -0.015em;
   line-height: 1.19;
   margin: 12px 0 16px;
 }
@@ -252,7 +252,7 @@ nav button {
   flex: 1;
 }
 .switchProposal svg {
-  color: #78928a;
+  color: #8197b4;
   flex-shrink: 0;
 }
 .switchProposal span,
@@ -275,7 +275,7 @@ nav button {
   min-height: 49px;
   font-size: 17px;
   border-color: #6e9481;
-  color: #0d503b;
+  color: #1d344f;
 }
 .answers button:not(:disabled):hover {
   color: white;
@@ -286,9 +286,9 @@ nav button {
 }
 figure {
   background: var(--deep);
-  border-radius: 18px;
+  border-radius: 5px;
   overflow: hidden;
-  color: #edf8f0;
+  color: #f3f6fb;
   box-shadow: 0 10px 25px #0a373618;
 }
 .topLine {
@@ -309,8 +309,8 @@ figure {
 }
 figure button {
   background: transparent;
-  border-color: #46746f;
-  color: #ecf7f2;
+  border-color: #536681;
+  color: #e9f1ff;
   min-height: 32px;
   font-size: 13px;
   padding: 5px 11px;
@@ -323,10 +323,10 @@ figure button[aria-pressed="true"] {
   font-weight: 730;
 }
 figure button:not(:disabled):hover {
-  background: #e3ffea;
+  background: #e9f1ff;
 }
 .diagram {
-  background: #0b2528;
+  background: #0f1d31;
 }
 #board,
 #abstract {
@@ -345,7 +345,7 @@ figure button:not(:disabled):hover {
   align-items: center;
   justify-content: center;
   gap: 19px;
-  background: #143c3d;
+  background: #152539;
   font: 700 30px var(--mono);
   color: #ffda79;
 }
@@ -353,20 +353,20 @@ figure button:not(:disabled):hover {
   color: #82dcff;
 }
 #abstract strong {
-  color: #eaf6e8;
+  color: #e9f1ff;
 }
 .legend {
   padding: 9px 18px 10px;
   font-size: 13px;
-  color: #bfdbce;
+  color: #b9c9de;
 }
 .legend button {
   flex-shrink: 0;
 }
 figcaption {
   padding: 15px 19px 19px;
-  background: #12393b;
-  border-top: 1px solid #41615e;
+  background: #152539;
+  border-top: 1px solid #304866;
 }
 figcaption strong {
   font-size: 17px;
@@ -374,7 +374,7 @@ figcaption strong {
 }
 figcaption p {
   font-size: 14px;
-  color: #c0ddd2;
+  color: #b9c9de;
   margin-top: 5px;
 }
 figcaption button {
@@ -407,7 +407,7 @@ figcaption button {
 .grade b {
   font-size: 46px;
   color: var(--main);
-  letter-spacing: -0.04em;
+  letter-spacing: -0.015em;
 }
 .grade small {
   font-weight: 540;
@@ -452,12 +452,12 @@ figcaption button {
   min-height: 35px;
   padding: 3px 1px;
   border-color: transparent;
-  background: #deebe1;
-  color: #154238;
+  background: #e3e9f1;
+  color: #1d344f;
 }
 .numbers .number.gain {
-  background: #b8ebce;
-  color: #034c36;
+  background: #e9f1ff;
+  color: #152539;
 }
 .numbers .number.loss {
   background: #fbc9aa;
@@ -468,8 +468,8 @@ figcaption button {
   color: #7a331a;
 }
 .numbers .number.uncertain {
-  background: repeating-linear-gradient(120deg, #e6eae5, #e6eae5 5px, #d4dfd8 5px, #d4dfd8 8px);
-  color: #344b49;
+  background: repeating-linear-gradient(120deg, #e3e9f1, #e3e9f1 5px, #d4dce8 5px, #d4dce8 8px);
+  color: #304866;
 }
 .numbers .number[aria-pressed="true"] {
   outline: 2px solid var(--deep);
@@ -489,7 +489,7 @@ figcaption button {
   padding: 17px 19px 16px;
   background: var(--card);
   border: 1px solid var(--line);
-  border-radius: 17px;
+  border-radius: 5px;
 }
 .preset {
   gap: 6px;
@@ -513,17 +513,17 @@ figcaption button {
   min-width: 0;
   text-align: left;
   padding: 8px 10px;
-  border-color: #d5dfd7;
+  border-color: #d4dce8;
   line-height: 1.25;
 }
 .slot span {
   font: 13px var(--mono);
-  color: #55746a;
+  color: #536681;
 }
 .slot strong {
   font: 700 14px/1.4 var(--mono);
   white-space: nowrap;
-  letter-spacing: -0.035em;
+  letter-spacing: -0.015em;
 }
 .slot small {
   margin: 0;
@@ -532,7 +532,7 @@ figcaption button {
   gap: 6px;
   align-items: center;
   font-size: 11px;
-  color: #5a756d;
+  color: #536681;
   font-weight: 500;
 }
 .slot small::before {
@@ -540,27 +540,27 @@ figcaption button {
   width: 7px;
   height: 7px;
   box-sizing: border-box;
-  border: 1px solid #83a095;
+  border: 1px solid #8197b4;
   border-radius: 50%;
 }
 .slot.lit small::before {
-  background: #078754;
-  border-color: #078754;
+  background: #1b51a1;
+  border-color: #1b51a1;
 }
 .slot.lit small {
-  color: #027549;
+  color: #1b51a1;
   font-weight: 700;
 }
 .slot[aria-pressed="true"] {
-  color: #113d30;
-  background: #e0f5e6;
-  border-color: #167255;
-  box-shadow: 0 0 0 1px #167255;
+  color: #152539;
+  background: #e9f1ff;
+  border-color: #1b51a1;
+  box-shadow: 0 0 0 1px #1b51a1;
 }
 .swapArea {
   padding: 11px 15px 13px;
-  background: #edf3ed;
-  border-radius: 10px;
+  background: #e3e9f1;
+  border-radius: 5px;
 }
 .swapArea label,
 .swapArea p {
@@ -580,7 +580,7 @@ figcaption button {
   background: var(--card);
   margin-top: 13px;
   padding: 11px 14px;
-  border-radius: 11px;
+  border-radius: 5px;
   border: 1px solid var(--line);
   font-size: 15px;
 }
@@ -633,7 +633,7 @@ figcaption button {
   font-size: 14px;
 }
 #preview {
-  color: #315e4f;
+  color: #304866;
   line-height: 1.52;
 }
 #pattern {
@@ -647,7 +647,7 @@ figcaption button {
   margin: 24px 0;
   padding: 22px 25px;
   border: 1px solid var(--line);
-  border-radius: 15px;
+  border-radius: 5px;
   background: var(--card);
 }
 .variants h2 {
@@ -673,7 +673,7 @@ figcaption button {
   align-items: flex-start;
   text-align: left;
   gap: 4px;
-  border-color: #cfddd3;
+  border-color: #d4dce8;
   padding: 13px;
   font-size: 14px;
 }
@@ -686,7 +686,7 @@ figcaption button {
   font-weight: 480;
 }
 .share {
-  background: #e5efe5;
+  background: #e3e9f1;
   grid-template-columns: 1fr auto;
 }
 .share p {
@@ -722,7 +722,7 @@ details {
 }
 summary {
   font-weight: 680;
-  color: #1e4d43;
+  color: #1d344f;
 }
 summary::marker {
   color: var(--main);
@@ -742,8 +742,8 @@ details a {
 }
 #curve div {
   padding: 10px 3px;
-  background: #e6efe5;
-  border-radius: 7px;
+  background: #e3e9f1;
+  border-radius: 5px;
   text-align: center;
 }
 #curve span {
@@ -1307,5 +1307,23 @@ footer div {
   }
   #abstract {
     font-size: 21px;
+  }
+}
+
+@media screen {
+  body {
+    font-family:
+      "Segoe UI", "PingFang SC", "Microsoft YaHei UI", "Microsoft YaHei", system-ui, sans-serif;
+  }
+  header :is(.brand, .wordmark) > svg {
+    width: 33px;
+    height: 33px;
+    flex-shrink: 0;
+  }
+}
+
+@media screen {
+  header {
+    background: #fff;
   }
 }

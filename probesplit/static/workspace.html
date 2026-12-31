@@ -1,0 +1,90 @@
+<div id="trial" hidden>
+  <header class="ps-head">
+    <a class="ps-logo" href="#bat" aria-label="断点罗盘，回到 BAT 样板">
+      <svg viewBox="0 0 36 36" width="33" height="33" aria-hidden="true">
+        <rect width="36" height="36" rx="8" fill="#1756ca"/>
+        <path d="M9 24V14l5-5h6m7 3v10l-5 5h-6" stroke="white" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        <circle cx="9" cy="25" r="3.4" fill="#ffcd62"/><circle cx="27" cy="11" r="3.4" fill="white"/>
+        <path d="M15 21l6-6" stroke="#ffcd62" stroke-width="2.7" stroke-linecap="round"/>
+      </svg>
+      <b>断点罗盘</b><span>ProbeSplit</span>
+    </a>
+    <span class="ps-divider"></span>
+    <a href="#bat" class="ps-active">试量样板</a>
+    <a id="ps-free" href="#case-0" title="在完整诊断台自行选择焊盘和读数">自由诊断</a>
+    <button id="ps-tools"><i data-icon="tools"></i>工具箱<i data-icon="down"></i></button>
+    <span class="ps-spring"></span>
+    <a class="ps-film" href="https://qin-z-x.github.io/ProbeSplit/video.html" title="联网查看演示视频" target="_blank" rel="noreferrer"><i data-icon="play"></i>演示</a>
+    <button id="ps-info" title="使用说明与键盘操作" aria-label="使用说明"><i data-icon="help"></i></button>
+    <a class="ps-start" href="contact.html#bat"><i data-icon="folder"></i><span>打开制版 ZIP</span></a>
+  </header>
+  <div class="ps-work">
+    <aside class="ps-index" aria-label="样板与测点">
+      <div class="ps-title"><i data-icon="files"></i><strong>样板工程</strong><span class="ps-spring"></span><span>3 个案例</span></div>
+      <div class="ps-projects" id="ps-projects"></div>
+      <section class="ps-list">
+        <div class="ps-title"><i data-icon="pin"></i><strong>测点</strong><span id="ps-count"></span><span class="ps-spring"></span><button id="ps-search" aria-label="查找测点" title="查找测点 /"><i data-icon="search"></i></button></div>
+        <div id="ps-find" hidden><input type="search" id="ps-filter" placeholder="位号或引脚名" aria-label="按位号或引脚查找" autocomplete="off" maxlength="32"></div>
+        <div class="ps-pad-list" id="ps-pads"></div>
+      </section>
+      <section class="ps-locator">
+        <div class="ps-title"><strong>全板位置</strong><span class="ps-spring"></span><span id="ps-size"></span></div>
+        <button id="ps-mini" title="点击全板缩略图移动视野" aria-label="在全板上定位"></button>
+      </section>
+    </aside>
+    <section class="ps-center" aria-label="铜层图">
+      <div class="ps-scroll-tabs" id="ps-tabs"></div>
+      <div class="ps-bar">
+        <div class="ps-group" role="group" aria-label="铜层可见性">
+          <button data-face="0" title="顶层与底层">双层</button>
+          <button data-face="1"><i class="ps-swatch"></i>顶层</button>
+          <button data-face="2"><i class="ps-swatch"></i>底层</button>
+        </div>
+        <span class="ps-spring"></span>
+        <button id="ps-dim" title="淡化无关网络" aria-label="淡化无关网络" aria-pressed="true"><i data-icon="contrast"></i></button>
+        <button id="ps-marks" title="显示或隐藏候选位置" aria-label="显示候选位置" aria-pressed="false"><i data-icon="target"></i></button>
+        <span class="ps-divider"></span>
+        <button id="ps-out" aria-label="缩小" title="缩小 (−)"><i data-icon="minus"></i></button>
+        <button id="ps-in" aria-label="放大" title="放大 (+)"><i data-icon="plus"></i></button>
+        <button id="ps-fit" aria-label="回到当前网络" title="回到当前网络 (0)"><i data-icon="fit"></i></button>
+        <button id="ps-whole" aria-label="查看全板" title="查看全板 (F)"><i data-icon="board"></i></button>
+      </div>
+      <div class="ps-canvas">
+        <div id="sample-map" tabindex="0" aria-label="电路板，可用方向键平移，加减号缩放，0 居中"></div>
+        <div id="ps-note" hidden role="status"></div>
+      </div>
+      <div class="ps-coords">
+        <span><span id="ps-net"></span><span id="ps-pos"></span></span>
+        <button id="ps-locate"><i data-icon="focus"></i><span id="ps-recenter">定位表笔</span></button>
+      </div>
+      <div class="ps-switch" id="ps-version" role="group" aria-label="对照两个设计版本">
+        <span>BAT 版本</span>
+        <div class="ps-group"><button data-revision="base">原板</button><button data-revision="new">增加 PS1</button></div>
+        <span id="ps-distinct"></span>
+      </div>
+    </section>
+    <aside class="ps-side" aria-label="模拟测量与诊断">
+      <div class="ps-title"><i data-icon="meter"></i><strong>模拟测量</strong><span class="ps-spring"></span><button id="ps-reset" title="从原板重新开始"><i data-icon="reset"></i>重置</button></div>
+      <div class="ps-scroll" id="ps-scroll">
+        <div id="ps-diagnosis" aria-live="polite" aria-atomic="true"></div>
+        <div class="ps-readings">
+          <div class="ps-row"><strong>读数记录</strong><span id="ps-total"></span><span class="ps-spring"></span><button id="ps-undo"><i data-icon="undo"></i>撤销</button></div>
+          <div id="ps-history"></div>
+        </div>
+        <div class="ps-possible">
+          <div class="ps-row"><strong>剩余候选</strong><span id="ps-rest"></span><span class="ps-spring"></span><button id="ps-why">看依据<i data-icon="next"></i></button></div>
+          <div id="ps-keys"></div>
+        </div>
+      </div>
+    </aside>
+  </div>
+  <div class="ps-footer"><i data-icon="shield"></i>仅限断电、未装件、无外接通路的双层裸板<span class="ps-desktop">　·　单处开路模型</span>
+    <span class="ps-spring"></span>
+    <span class="ps-desktop">工程文件复算，未做实物电测　·　AI 辅助开发</span>
+    <a href="https://github.com/Qin-z-x/ProbeSplit" target="_blank" rel="noreferrer" id="ps-code"></a>
+  </div>
+  <dialog id="ps-modal" aria-labelledby="ps-modal-title">
+    <div class="ps-row"><h2 id="ps-modal-title"></h2><span class="ps-spring"></span><button id="ps-close" title="关闭" aria-label="关闭"><i data-icon="close"></i></button></div>
+    <div id="ps-modal-body"></div>
+  </dialog>
+</div>

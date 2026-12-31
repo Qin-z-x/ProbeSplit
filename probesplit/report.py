@@ -118,8 +118,22 @@ def render(bundle: Bundle) -> str:
         if bundle.lab is not None
         else "",
     )
-    # Only the public sample has data for the missing-copper exercise.
-    for name, tag in (("lab.js", "script"), ("lab.css", "style")):
+    # Only the public sample links to other pages and knows our sample names.
+    page = page.replace(
+        "<!--home-link-->",
+        '<a class="back-to-trial" href="#bat">← 试量样板</a>' if bundle.lab is not None else "",
+    )
+    page = page.replace(
+        "<!--workspace.html-->",
+        (STATIC / "workspace.html").read_text("utf8") if bundle.lab is not None else "",
+    )
+    for name, tag in (
+        ("lab.js", "script"),
+        ("lab.css", "style"),
+        ("workspace.css", "style"),
+        ("trials.js", "script"),
+        ("workspace.js", "script"),
+    ):
         token = "<!--" + name + "-->"
         require(page.count(token) == 1, f"模板插槽错误 {name}")
         value = ""

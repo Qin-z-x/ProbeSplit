@@ -5,6 +5,7 @@ windows/runtime.lock.json -text
 *.webp binary
 *.mp4 binary
 *.zip binary
+*.eext binary
 examples/cam/** -text
 examples/omissions/** -text whitespace=-blank-at-eof
 examples/pairs/** -text whitespace=-blank-at-eof

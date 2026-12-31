@@ -11,13 +11,13 @@
   box-sizing: border-box;
 }
 :root {
-  --ink: #102f32;
-  --night: #09282c;
-  --mid: #375e5a;
-  --green: #096858;
-  --mint: #86e9cb;
-  --rule: #c5d4ca;
-  --paper: #f6f5ef;
+  --ink: #17263c;
+  --night: #152539;
+  --mid: #304866;
+  --green: #154eb9;
+  --mint: #bbd8ff;
+  --rule: #d6dfea;
+  --paper: #f4f6fa;
   --mono: Consolas, "Courier New", monospace;
 }
 body {
@@ -52,9 +52,9 @@ button,
 select,
 input[type="number"],
 textarea {
-  border: 1px solid #abc3b8;
-  background: #fffefa;
-  border-radius: 8px;
+  border: 1px solid #b9c9de;
+  background: #ffffff;
+  border-radius: 5px;
   min-height: 42px;
   padding: 6px 14px;
   font-weight: 650;
@@ -66,7 +66,7 @@ button:disabled {
 button:not(:disabled):hover,
 select:hover {
   border-color: var(--green);
-  background: #e4f1e8;
+  background: #e3e9f1;
 }
 input[type="checkbox"] {
   accent-color: var(--green);
@@ -85,9 +85,9 @@ figure {
   margin: 0;
 }
 h1 {
-  font-size: clamp(31px, 3.1vw, 44px);
+  font-size: clamp(22px, 2.2vw, 30px);
   line-height: 1.25;
-  letter-spacing: -0.04em;
+  letter-spacing: -0.015em;
   margin: 4px 0 9px;
   overflow-wrap: anywhere;
 }
@@ -103,7 +103,7 @@ h2 {
 }
 header {
   background: var(--night);
-  color: #fffef2;
+  color: #ffffff;
 }
 .bar,
 .brand,
@@ -139,7 +139,7 @@ footer {
   row-gap: 3px;
 }
 .bar {
-  min-height: 64px;
+  min-height: 58px;
 }
 .brand {
   font-size: 19px;
@@ -156,7 +156,7 @@ footer {
 nav a,
 nav span {
   font-size: 15px;
-  color: #f3fbec;
+  color: #f3f6fb;
   text-decoration: none;
 }
 nav a:hover {
@@ -204,12 +204,12 @@ select {
 .switcher > div {
   display: flex;
   gap: 6px;
-  background: #e2e9e0;
+  background: #e3e9f1;
   padding: 4px;
-  border-radius: 11px;
+  border-radius: 5px;
 }
 .switcher button {
-  color: #365952;
+  color: #304866;
   border: 1px solid transparent;
   background: transparent;
   padding: 4px 19px;
@@ -237,11 +237,11 @@ footer {
 }
 .plot {
   overflow: hidden;
-  border-radius: 16px;
-  background: #092a2f;
-  color: #f7faed;
+  border-radius: 5px;
+  background: #0f1d31;
+  color: #f3f6fb;
   width: 100%;
-  box-shadow: 0 7px 16px -14px #0b2528;
+  box-shadow: 0 7px 16px -14px #0f1d31;
 }
 .toolbar,
 figcaption {
@@ -256,15 +256,15 @@ figcaption {
   font-size: 16px;
 }
 .toolbar button {
-  color: #e4f6e8;
-  border: 1px solid #45716b;
-  background: #123b3f;
+  color: #e9f1ff;
+  border: 1px solid #536681;
+  background: #152539;
   padding: 3px 9px;
   min-height: 35px;
   min-width: 37px;
 }
 .toolbar button:not(:disabled):hover {
-  background: #305353;
+  background: #304866;
   border-color: var(--mint);
 }
 #pcb {
@@ -297,7 +297,7 @@ figcaption {
 }
 figcaption {
   font-size: 14px;
-  color: #d2ebe1;
+  color: #e9f1ff;
 }
 .legend {
   display: flex;
@@ -319,7 +319,7 @@ figcaption {
 .instrument {
   background: #fffef9;
   border: 1px solid var(--rule);
-  border-radius: 16px;
+  border-radius: 5px;
   padding: 22px 25px;
   min-width: 0;
   overflow-wrap: anywhere;
@@ -336,7 +336,7 @@ figcaption {
 #gauge {
   height: 6px;
   border-radius: 4px;
-  background: #e0e7e0;
+  background: #e3e9f1;
   margin-top: 12px;
   overflow: hidden;
 }
@@ -360,7 +360,7 @@ figcaption {
   font-family: var(--mono);
 }
 #pair span {
-  color: #8da49e;
+  color: #8197b4;
   font-weight: 500;
 }
 #pair small {
@@ -385,12 +385,12 @@ figcaption {
   flex: 1 1 0;
 }
 button.primary {
-  color: #f7fcf1;
+  color: #f3f6fb;
   background: var(--green);
   border-color: var(--green);
 }
 button.primary:not(:disabled):hover {
-  background: #064c41;
+  background: #152539;
   color: white;
 }
 .invert {
@@ -419,7 +419,7 @@ button.primary:not(:disabled):hover {
   border-bottom: 1px solid transparent;
   border-radius: 0;
   font-size: 14px;
-  color: #32675d;
+  color: #304866;
 }
 #trial label {
   white-space: nowrap;
@@ -432,8 +432,8 @@ button.primary:not(:disabled):hover {
 }
 #result,
 #geo {
-  background: #e4f2e9;
-  border-radius: 10px;
+  background: #e9f1ff;
+  border-radius: 5px;
   padding: 15px 17px;
   margin-top: 15px;
 }
@@ -469,7 +469,7 @@ button.primary:not(:disabled):hover {
   color: #98390a;
 }
 #geo[data-kind="match"] {
-  background: #e4f2e9;
+  background: #e9f1ff;
   color: var(--ink);
 }
 #explain,
@@ -494,7 +494,7 @@ button.primary:not(:disabled):hover {
   background: #ffe2c8;
   color: #822319;
   padding: 13px;
-  border-radius: 7px;
+  border-radius: 5px;
 }
 .ledger {
   margin-top: 27px;
@@ -521,8 +521,8 @@ button.primary:not(:disabled):hover {
 }
 #groups > span {
   padding: 5px 10px;
-  background: #e5ebe0;
-  border-radius: 7px;
+  background: #e3e9f1;
+  border-radius: 5px;
   overflow-wrap: anywhere;
 }
 #groups .warn {
@@ -550,7 +550,7 @@ table {
   font-size: 15px;
 }
 thead {
-  background: #dce7dd;
+  background: #d4dce8;
   text-align: left;
   font-size: 14px;
 }
@@ -594,7 +594,7 @@ tbody tr:last-child {
   border-bottom: 1px solid var(--rule);
 }
 tbody tr.active {
-  background: #d2f0e4;
+  background: #e9f1ff;
   box-shadow: inset 4px 0 var(--green);
 }
 tbody tr.removed {
@@ -611,7 +611,7 @@ td.flag {
 }
 .limits {
   margin: 24px auto;
-  border-left: 4px solid #89ab9e;
+  border-left: 4px solid #8197b4;
   padding: 3px 0 3px 15px;
 }
 .limits p {
@@ -752,7 +752,7 @@ footer {
   }
   .plot,
   .instrument {
-    border-radius: 11px;
+    border-radius: 5px;
   }
   .instrument {
     padding: 13px;
@@ -982,14 +982,28 @@ footer {
     margin-top: 12px;
   }
 }
+
+@media screen {
+  body {
+    font-family:
+      "Segoe UI", "PingFang SC", "Microsoft YaHei UI", "Microsoft YaHei", system-ui, sans-serif;
+  }
+  header :is(.brand, .wordmark) > svg {
+    width: 33px;
+    height: 33px;
+    flex-shrink: 0;
+  }
+}
 </style>
 </head>
 <body>
 <header><div class="wrap bar">
-  <div class="brand"><svg aria-hidden="true" width="36" height="36" viewBox="0 0 40 40">
-    <rect width="40" height="40" rx="10" fill="#7deaca"/>
-    <g fill="none" stroke="#0a2b2e" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 25l8-8h6m-5 8 9-8h4"/><circle cx="9" cy="25" r="2.3"/><circle cx="31" cy="17" r="2.3"/></g>
-  </svg><span>断点罗盘<small>PROBESPLIT</small></span></div>
+  <div class="brand"><svg viewBox="0 0 36 36" width="33" height="33" aria-hidden="true">
+        <rect width="36" height="36" rx="8" fill="#1756ca"/>
+        <path d="M9 24V14l5-5h6m7 3v10l-5 5h-6" stroke="white" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        <circle cx="9" cy="25" r="3.4" fill="#ffcd62"/><circle cx="27" cy="11" r="3.4" fill="white"/>
+        <path d="M15 21l6-6" stroke="#ffcd62" stroke-width="2.7" stroke-linecap="round"/>
+      </svg><span>断点罗盘<small>PROBESPLIT</small></span></div>
   <nav aria-label="项目导航"><a href="check.html#K04">看铜图</a><a href="index.html">诊断台</a></nav>
 </div></header>
 <main class="wrap">
@@ -1093,7 +1107,7 @@ footer {
 </section>
   <footer><span id="version"></span><span>AI 辅助开发　/　无实物电测结论</span></footer>
 </main>
-<script id="nettable" type="application/json">{"drawing":[[1,"line",33.782,26.67,33.782,16.51,0.3048],[1,"line",33.782,16.51,54.102,16.51,0.3048],[2,"line",54.102,26.67,54.102,16.51,0.3048],[1,"line",19.05,4.826,23.876,9.652,0.3048],[1,"line",19.05,14.478,23.876,9.652,0.3048],[1,"line",14.224,22.86,14.224,29.21,0.3048],[1,"line",4.572,9.652,9.398,4.826,0.3048],[2,"line",54.102,16.51,54.102,6.35,0.3048],[1,"line",9.398,4.826,19.05,4.826,0.3048],[1,"line",9.398,14.478,19.05,14.478,0.3048],[1,"line",33.782,16.51,33.782,6.35,0.3048],[1,"line",14.224,22.86,23.876,22.86,0.3048],[1,"line",4.572,22.86,14.224,22.86,0.3048],[1,"line",4.572,9.652,9.398,14.478,0.3048],[1,"C",4.572,22.86,1.4224,1.4224,0],[1,"C",33.782,26.67,1.4224,1.4224,0],[1,"C",4.572,9.652,1.4224,1.4224,0],[1,"C",23.876,22.86,1.4224,1.4224,0],[1,"C",33.782,6.35,1.4224,1.4224,0],[1,"C",23.876,9.652,1.4224,1.4224,0],[1,"C",14.224,29.21,1.4224,1.4224,0],[2,"C",54.102,26.67,1.4224,1.4224,0],[2,"C",54.102,6.35,1.4224,1.4224,0],[12,"C",54.102,16.51,0.6604,0.6604,0]],"entries":[{"files":{"K01":{"all_disagreements":0,"selected_disagreements":[],"status":"match","values":["closed","closed","closed","closed","closed","closed","open","open","open"],"verdict":"no_difference_found"},"K02":{"all_disagreements":3,"selected_disagreements":[3],"status":"different","values":["closed","closed","open","closed","closed","closed","open","open","open"],"verdict":"changed_connections"},"K03":{"all_disagreements":12,"selected_disagreements":[7],"status":"different","values":["closed","closed","closed","closed","closed","closed","closed","open","open"],"verdict":"changed_connections"},"K04":{"all_disagreements":6,"selected_disagreements":[3,7],"status":"different","values":["closed","closed","open","closed","closed","closed","closed","open","open"],"verdict":"changed_connections"},"K05":{"all_disagreements":0,"selected_disagreements":[],"status":"match","values":["closed","closed","closed","closed","closed","closed","open","open","open"],"verdict":"changed_copper"},"K06":{"all_disagreements":26,"selected_disagreements":[7,8,9],"status":"different","values":["closed","closed","closed","closed","closed","closed","closed","closed","closed"],"verdict":"changed_connections"},"K07":{"all_disagreements":0,"selected_disagreements":[],"status":"match","values":["closed","closed","closed","closed","closed","closed","open","open","open"],"verdict":"changed_copper"},"K08":{"all_disagreements":6,"selected_disagreements":[2,3,7],"status":"different","values":["closed","open","open","closed","closed","closed","closed","open","open"],"verdict":"changed_connections"}},"table":{"access":{"blocked":[],"hold":null,"min_diameter":0,"mode":"both"},"all_pairs":36,"blocked":null,"board_sha256":"e58ffe7aba1a9f63465e5ccbaba4084bc997be20de934d029446cead6db59df6","bound":{"between":3,"repeat_baseline":9,"total":9,"within":6},"errors":0,"expected":[true,true,true,true,true,true,false,false,false],"id":"4cd309d8629c481f19f715d822d07541ec6981ef2ba9d3cd080bcbf67187ae52","isolated":[],"name":"SplitLab","names":["STAR","LINK","LOOP"],"points":[{"face":1,"group":0,"label":"A1.1","radius":0.7062,"xy":[4.572,22.86]},{"face":1,"group":1,"label":"A2.1","radius":0.7062,"xy":[33.782,26.67]},{"face":1,"group":2,"label":"A3.1","radius":0.7062,"xy":[4.572,9.652]},{"face":1,"group":0,"label":"B1.1","radius":0.7062,"xy":[23.876,22.86]},{"face":1,"group":1,"label":"B2.1","radius":0.7062,"xy":[33.782,6.35]},{"face":1,"group":2,"label":"B3.1","radius":0.7062,"xy":[23.876,9.652]},{"face":1,"group":0,"label":"C1.1","radius":0.7062,"xy":[14.224,29.21]},{"face":2,"group":1,"label":"C2.1","radius":0.7062,"xy":[54.102,26.67]},{"face":2,"group":1,"label":"D2.1","radius":0.7062,"xy":[54.102,6.35]}],"schema":"probesplit.table/1","sets":[[0,3,6],[1,4,7,8],[2,5]],"tests":[[0,6],[3,6],[1,4],[4,8],[7,8],[2,5],[1,3],[0,2],[4,5]]}},{"files":{"K01":{"all_disagreements":0,"selected_disagreements":[],"status":"match","values":["closed","closed","closed","closed","closed","closed","closed","closed","closed","closed","open","open","open","closed","closed","closed","open","open","open","closed","open","open","open"],"verdict":"no_difference_found"},"K02":{"all_disagreements":3,"selected_disagreements":[4,7,8],"status":"different","values":["closed","closed","closed","open","closed","closed","open","open","closed","closed","open","open","open","closed","closed","closed","open","open","open","closed","open","open","open"],"verdict":"changed_connections"},"K03":{"all_disagreements":12,"selected_disagreements":[11,17,21],"status":"different","values":["closed","closed","closed","closed","closed","closed","closed","closed","closed","closed","closed","open","open","closed","closed","closed","closed","open","open","closed","closed","open","open"],"verdict":"changed_connections"},"K04":{"all_disagreements":6,"selected_disagreements":[4,7,8,11,21],"status":"different","values":["closed","closed","closed","open","closed","closed","open","open","closed","closed","closed","open","open","closed","closed","closed","open","open","open","closed","closed","open","open"],"verdict":"changed_connections"},"K05":{"all_disagreements":0,"selected_disagreements":[],"status":"match","values":["closed","closed","closed","closed","closed","closed","closed","closed","closed","closed","open","open","open","closed","closed","closed","open","open","open","closed","open","open","open"],"verdict":"changed_copper"},"K06":{"all_disagreements":26,"selected_disagreements":[11,12,13,17,18,19,21,22,23],"status":"different","values":["closed","closed","closed","closed","closed","closed","closed","closed","closed","closed","closed","closed","closed","closed","closed","closed","closed","closed","closed","closed","closed","closed","closed"],"verdict":"changed_connections"},"K07":{"all_disagreements":0,"selected_disagreements":[],"status":"match","values":["closed","closed","closed","closed","closed","closed","closed","closed","closed","closed","open","open","open","closed","closed","closed","open","open","open","closed","open","open","open"],"verdict":"changed_copper"},"K08":{"all_disagreements":6,"selected_disagreements":[2,3,4,7,8,11,15],"status":"different","values":["closed","open","open","open","closed","closed","open","open","closed","closed","closed","open","open","closed","open","closed","open","open","open","closed","open","open","open"],"verdict":"changed_connections"}},"table":{"access":{"blocked":[],"hold":null,"min_diameter":0,"mode":"both"},"all_pairs":36,"blocked":null,"board_sha256":"e58ffe7aba1a9f63465e5ccbaba4084bc997be20de934d029446cead6db59df6","bound":{"between":9,"repeat_baseline":27,"total":23,"within":14},"errors":1,"expected":[true,true,true,true,true,true,true,true,true,true,false,false,false,true,true,true,false,false,false,true,false,false,false],"id":"0888f56b0cb42912010e673006535268fdcaa583aa5bde6c50be01e53293ea66","isolated":[],"name":"SplitLab","names":["STAR","LINK","LOOP"],"points":[{"face":1,"group":0,"label":"A1.1","radius":0.7062,"xy":[4.572,22.86]},{"face":1,"group":1,"label":"A2.1","radius":0.7062,"xy":[33.782,26.67]},{"face":1,"group":2,"label":"A3.1","radius":0.7062,"xy":[4.572,9.652]},{"face":1,"group":0,"label":"B1.1","radius":0.7062,"xy":[23.876,22.86]},{"face":1,"group":1,"label":"B2.1","radius":0.7062,"xy":[33.782,6.35]},{"face":1,"group":2,"label":"B3.1","radius":0.7062,"xy":[23.876,9.652]},{"face":1,"group":0,"label":"C1.1","radius":0.7062,"xy":[14.224,29.21]},{"face":2,"group":1,"label":"C2.1","radius":0.7062,"xy":[54.102,26.67]},{"face":2,"group":1,"label":"D2.1","radius":0.7062,"xy":[54.102,6.35]}],"schema":"probesplit.table/1","sets":[[0,3,6],[1,4,7,8],[2,5]],"tests":[[0,6],[3,6],[0,3],[1,4],[4,8],[7,8],[1,7],[1,8],[4,7],[2,5],[1,3],[0,2],[4,5],[0,6],[3,6],[2,5],[3,4],[3,5],[1,5],[2,5],[1,6],[2,6],[2,4]]}},{"files":{},"table":{"access":{"blocked":[],"hold":null,"min_diameter":0,"mode":"same"},"all_pairs":36,"blocked":{"kind":"split","members":[1,4]},"board_sha256":"e58ffe7aba1a9f63465e5ccbaba4084bc997be20de934d029446cead6db59df6","bound":null,"errors":0,"expected":[],"id":"ed1d18041560778bb946010beaa1abf881b45e090b417de4efe4a5c0e532ebeb","isolated":[],"name":"SplitLab","names":["STAR","LINK","LOOP"],"points":[{"face":1,"group":0,"label":"A1.1","radius":0.7062,"xy":[4.572,22.86]},{"face":1,"group":1,"label":"A2.1","radius":0.7062,"xy":[33.782,26.67]},{"face":1,"group":2,"label":"A3.1","radius":0.7062,"xy":[4.572,9.652]},{"face":1,"group":0,"label":"B1.1","radius":0.7062,"xy":[23.876,22.86]},{"face":1,"group":1,"label":"B2.1","radius":0.7062,"xy":[33.782,6.35]},{"face":1,"group":2,"label":"B3.1","radius":0.7062,"xy":[23.876,9.652]},{"face":1,"group":0,"label":"C1.1","radius":0.7062,"xy":[14.224,29.21]},{"face":2,"group":1,"label":"C2.1","radius":0.7062,"xy":[54.102,26.67]},{"face":2,"group":1,"label":"D2.1","radius":0.7062,"xy":[54.102,6.35]}],"schema":"probesplit.table/1","sets":[[0,3,6],[1,4,7,8],[2,5]],"tests":[]}}],"holes":[[54.102,16.51,54.102,16.51,0.3048]],"initial":{},"outline":[[0,0],[0,33.020066040132086],[60.96012192024385,33.020066040132086],[60.96012192024385,0],[0,0]],"pads":[["A1.1",4.572,22.86,1],["A2.1",33.782,26.67,1],["A3.1",4.572,9.652,1],["B1.1",23.876,22.86,1],["B2.1",33.782,6.35,1],["B3.1",23.876,9.652,1],["C1.1",14.224,29.21,1],["C2.1",54.102,26.67,2],["D2.1",54.102,6.35,2]],"public":true,"schema":"probesplit.netcheck-page/1","share":"https://qin-z-x.github.io/ProbeSplit/netcheck.html","version":"0.17.0"}</script>
+<script id="nettable" type="application/json">{"drawing":[[1,"line",33.782,26.67,33.782,16.51,0.3048],[1,"line",33.782,16.51,54.102,16.51,0.3048],[2,"line",54.102,26.67,54.102,16.51,0.3048],[1,"line",19.05,4.826,23.876,9.652,0.3048],[1,"line",19.05,14.478,23.876,9.652,0.3048],[1,"line",14.224,22.86,14.224,29.21,0.3048],[1,"line",4.572,9.652,9.398,4.826,0.3048],[2,"line",54.102,16.51,54.102,6.35,0.3048],[1,"line",9.398,4.826,19.05,4.826,0.3048],[1,"line",9.398,14.478,19.05,14.478,0.3048],[1,"line",33.782,16.51,33.782,6.35,0.3048],[1,"line",14.224,22.86,23.876,22.86,0.3048],[1,"line",4.572,22.86,14.224,22.86,0.3048],[1,"line",4.572,9.652,9.398,14.478,0.3048],[1,"C",4.572,22.86,1.4224,1.4224,0],[1,"C",33.782,26.67,1.4224,1.4224,0],[1,"C",4.572,9.652,1.4224,1.4224,0],[1,"C",23.876,22.86,1.4224,1.4224,0],[1,"C",33.782,6.35,1.4224,1.4224,0],[1,"C",23.876,9.652,1.4224,1.4224,0],[1,"C",14.224,29.21,1.4224,1.4224,0],[2,"C",54.102,26.67,1.4224,1.4224,0],[2,"C",54.102,6.35,1.4224,1.4224,0],[12,"C",54.102,16.51,0.6604,0.6604,0]],"entries":[{"files":{"K01":{"all_disagreements":0,"selected_disagreements":[],"status":"match","values":["closed","closed","closed","closed","closed","closed","open","open","open"],"verdict":"no_difference_found"},"K02":{"all_disagreements":3,"selected_disagreements":[3],"status":"different","values":["closed","closed","open","closed","closed","closed","open","open","open"],"verdict":"changed_connections"},"K03":{"all_disagreements":12,"selected_disagreements":[7],"status":"different","values":["closed","closed","closed","closed","closed","closed","closed","open","open"],"verdict":"changed_connections"},"K04":{"all_disagreements":6,"selected_disagreements":[3,7],"status":"different","values":["closed","closed","open","closed","closed","closed","closed","open","open"],"verdict":"changed_connections"},"K05":{"all_disagreements":0,"selected_disagreements":[],"status":"match","values":["closed","closed","closed","closed","closed","closed","open","open","open"],"verdict":"changed_copper"},"K06":{"all_disagreements":26,"selected_disagreements":[7,8,9],"status":"different","values":["closed","closed","closed","closed","closed","closed","closed","closed","closed"],"verdict":"changed_connections"},"K07":{"all_disagreements":0,"selected_disagreements":[],"status":"match","values":["closed","closed","closed","closed","closed","closed","open","open","open"],"verdict":"changed_copper"},"K08":{"all_disagreements":6,"selected_disagreements":[2,3,7],"status":"different","values":["closed","open","open","closed","closed","closed","closed","open","open"],"verdict":"changed_connections"}},"table":{"access":{"blocked":[],"hold":null,"min_diameter":0,"mode":"both"},"all_pairs":36,"blocked":null,"board_sha256":"e58ffe7aba1a9f63465e5ccbaba4084bc997be20de934d029446cead6db59df6","bound":{"between":3,"repeat_baseline":9,"total":9,"within":6},"errors":0,"expected":[true,true,true,true,true,true,false,false,false],"id":"4cd309d8629c481f19f715d822d07541ec6981ef2ba9d3cd080bcbf67187ae52","isolated":[],"name":"SplitLab","names":["STAR","LINK","LOOP"],"points":[{"face":1,"group":0,"label":"A1.1","radius":0.7062,"xy":[4.572,22.86]},{"face":1,"group":1,"label":"A2.1","radius":0.7062,"xy":[33.782,26.67]},{"face":1,"group":2,"label":"A3.1","radius":0.7062,"xy":[4.572,9.652]},{"face":1,"group":0,"label":"B1.1","radius":0.7062,"xy":[23.876,22.86]},{"face":1,"group":1,"label":"B2.1","radius":0.7062,"xy":[33.782,6.35]},{"face":1,"group":2,"label":"B3.1","radius":0.7062,"xy":[23.876,9.652]},{"face":1,"group":0,"label":"C1.1","radius":0.7062,"xy":[14.224,29.21]},{"face":2,"group":1,"label":"C2.1","radius":0.7062,"xy":[54.102,26.67]},{"face":2,"group":1,"label":"D2.1","radius":0.7062,"xy":[54.102,6.35]}],"schema":"probesplit.table/1","sets":[[0,3,6],[1,4,7,8],[2,5]],"tests":[[0,6],[3,6],[1,4],[4,8],[7,8],[2,5],[1,3],[0,2],[4,5]]}},{"files":{"K01":{"all_disagreements":0,"selected_disagreements":[],"status":"match","values":["closed","closed","closed","closed","closed","closed","closed","closed","closed","closed","open","open","open","closed","closed","closed","open","open","open","closed","open","open","open"],"verdict":"no_difference_found"},"K02":{"all_disagreements":3,"selected_disagreements":[4,7,8],"status":"different","values":["closed","closed","closed","open","closed","closed","open","open","closed","closed","open","open","open","closed","closed","closed","open","open","open","closed","open","open","open"],"verdict":"changed_connections"},"K03":{"all_disagreements":12,"selected_disagreements":[11,17,21],"status":"different","values":["closed","closed","closed","closed","closed","closed","closed","closed","closed","closed","closed","open","open","closed","closed","closed","closed","open","open","closed","closed","open","open"],"verdict":"changed_connections"},"K04":{"all_disagreements":6,"selected_disagreements":[4,7,8,11,21],"status":"different","values":["closed","closed","closed","open","closed","closed","open","open","closed","closed","closed","open","open","closed","closed","closed","open","open","open","closed","closed","open","open"],"verdict":"changed_connections"},"K05":{"all_disagreements":0,"selected_disagreements":[],"status":"match","values":["closed","closed","closed","closed","closed","closed","closed","closed","closed","closed","open","open","open","closed","closed","closed","open","open","open","closed","open","open","open"],"verdict":"changed_copper"},"K06":{"all_disagreements":26,"selected_disagreements":[11,12,13,17,18,19,21,22,23],"status":"different","values":["closed","closed","closed","closed","closed","closed","closed","closed","closed","closed","closed","closed","closed","closed","closed","closed","closed","closed","closed","closed","closed","closed","closed"],"verdict":"changed_connections"},"K07":{"all_disagreements":0,"selected_disagreements":[],"status":"match","values":["closed","closed","closed","closed","closed","closed","closed","closed","closed","closed","open","open","open","closed","closed","closed","open","open","open","closed","open","open","open"],"verdict":"changed_copper"},"K08":{"all_disagreements":6,"selected_disagreements":[2,3,4,7,8,11,15],"status":"different","values":["closed","open","open","open","closed","closed","open","open","closed","closed","closed","open","open","closed","open","closed","open","open","open","closed","open","open","open"],"verdict":"changed_connections"}},"table":{"access":{"blocked":[],"hold":null,"min_diameter":0,"mode":"both"},"all_pairs":36,"blocked":null,"board_sha256":"e58ffe7aba1a9f63465e5ccbaba4084bc997be20de934d029446cead6db59df6","bound":{"between":9,"repeat_baseline":27,"total":23,"within":14},"errors":1,"expected":[true,true,true,true,true,true,true,true,true,true,false,false,false,true,true,true,false,false,false,true,false,false,false],"id":"0888f56b0cb42912010e673006535268fdcaa583aa5bde6c50be01e53293ea66","isolated":[],"name":"SplitLab","names":["STAR","LINK","LOOP"],"points":[{"face":1,"group":0,"label":"A1.1","radius":0.7062,"xy":[4.572,22.86]},{"face":1,"group":1,"label":"A2.1","radius":0.7062,"xy":[33.782,26.67]},{"face":1,"group":2,"label":"A3.1","radius":0.7062,"xy":[4.572,9.652]},{"face":1,"group":0,"label":"B1.1","radius":0.7062,"xy":[23.876,22.86]},{"face":1,"group":1,"label":"B2.1","radius":0.7062,"xy":[33.782,6.35]},{"face":1,"group":2,"label":"B3.1","radius":0.7062,"xy":[23.876,9.652]},{"face":1,"group":0,"label":"C1.1","radius":0.7062,"xy":[14.224,29.21]},{"face":2,"group":1,"label":"C2.1","radius":0.7062,"xy":[54.102,26.67]},{"face":2,"group":1,"label":"D2.1","radius":0.7062,"xy":[54.102,6.35]}],"schema":"probesplit.table/1","sets":[[0,3,6],[1,4,7,8],[2,5]],"tests":[[0,6],[3,6],[0,3],[1,4],[4,8],[7,8],[1,7],[1,8],[4,7],[2,5],[1,3],[0,2],[4,5],[0,6],[3,6],[2,5],[3,4],[3,5],[1,5],[2,5],[1,6],[2,6],[2,4]]}},{"files":{},"table":{"access":{"blocked":[],"hold":null,"min_diameter":0,"mode":"same"},"all_pairs":36,"blocked":{"kind":"split","members":[1,4]},"board_sha256":"e58ffe7aba1a9f63465e5ccbaba4084bc997be20de934d029446cead6db59df6","bound":null,"errors":0,"expected":[],"id":"ed1d18041560778bb946010beaa1abf881b45e090b417de4efe4a5c0e532ebeb","isolated":[],"name":"SplitLab","names":["STAR","LINK","LOOP"],"points":[{"face":1,"group":0,"label":"A1.1","radius":0.7062,"xy":[4.572,22.86]},{"face":1,"group":1,"label":"A2.1","radius":0.7062,"xy":[33.782,26.67]},{"face":1,"group":2,"label":"A3.1","radius":0.7062,"xy":[4.572,9.652]},{"face":1,"group":0,"label":"B1.1","radius":0.7062,"xy":[23.876,22.86]},{"face":1,"group":1,"label":"B2.1","radius":0.7062,"xy":[33.782,6.35]},{"face":1,"group":2,"label":"B3.1","radius":0.7062,"xy":[23.876,9.652]},{"face":1,"group":0,"label":"C1.1","radius":0.7062,"xy":[14.224,29.21]},{"face":2,"group":1,"label":"C2.1","radius":0.7062,"xy":[54.102,26.67]},{"face":2,"group":1,"label":"D2.1","radius":0.7062,"xy":[54.102,6.35]}],"schema":"probesplit.table/1","sets":[[0,3,6],[1,4,7,8],[2,5]],"tests":[]}}],"holes":[[54.102,16.51,54.102,16.51,0.3048]],"initial":{},"outline":[[0,0],[0,33.020066040132086],[60.96012192024385,33.020066040132086],[60.96012192024385,0],[0,0]],"pads":[["A1.1",4.572,22.86,1],["A2.1",33.782,26.67,1],["A3.1",4.572,9.652,1],["B1.1",23.876,22.86,1],["B2.1",33.782,6.35,1],["B3.1",23.876,9.652,1],["C1.1",14.224,29.21,1],["C2.1",54.102,26.67,2],["D2.1",54.102,6.35,2]],"public":true,"schema":"probesplit.netcheck-page/1","share":"https://qin-z-x.github.io/ProbeSplit/netcheck.html","version":"0.18.0"}</script>
 <script>/* Offline policy. Inputs are only observable columns, history and access rules.
    The hidden fault used in a training run is never passed to recommend(). */
 const ProbeEngine = (() => {
