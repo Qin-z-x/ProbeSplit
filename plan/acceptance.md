@@ -2,6 +2,8 @@
 
 **先复算三例**　[STAR](https://qin-z-x.github.io/ProbeSplit/#star) 检查支路定位与接触提醒，[BAT](https://qin-z-x.github.io/ProbeSplit/#bat) 对比改版前后并扩大故障集合，[LOOP](https://qin-z-x.github.io/ProbeSplit/#loop) 区分不可辨识与冲突。可从[源码根目录](../README.md#三个可运行的测试案例)执行 `node tools/three.cjs` 或安装后执行 `python -m tools.three`。九组结果及各自的模拟输入保存在[验收输出](../evidence/portable.json)的 `examples` 下。另有[客户端导入与两项菜单的实测步骤](../extension/README.md)。
 
+**从演示接着做**　[第二笔改动支路](https://qin-z-x.github.io/ProbeSplit/#demo-star) · [核对原板六对预测](https://qin-z-x.github.io/ProbeSplit/#demo-pairs) · [在加点版量第三笔](https://qin-z-x.github.io/ProbeSplit/#demo-ps1) · [增加孔前裂纹](https://qin-z-x.github.io/ProbeSplit/#demo-t2) · [把并联回路的通改成断](https://qin-z-x.github.io/ProbeSplit/#demo-loop)。入口只给出样板和模拟操作。候选、冲突和通断表由判定程序重新计算。断网时在源码的 `docs/video.html` 点对应章节，再点播放器下方的试量按钮。
+
 **A1、A7、A8 追加对照**　[两版各通 10 对](https://qin-z-x.github.io/ProbeSplit/ipc.html#swap)，但两版原理图和 PCB 都通过各自检查。用独立导出的 IPC 网表定位跨版差异，再用[四点分组](https://qin-z-x.github.io/ProbeSplit/ipc.html#fork)检查两组同样简短的复核方案。[方法](ipc.md)和[原始结果](../evidence/ipc.json)分列原厂文件与人工反例。该补充不改变原交件和测试范围。
 
 **加入接触解释后再看 A3 与 A4**　[三笔都断](https://qin-z-x.github.io/ProbeSplit/contact.html#fourth)与[换面仍断](https://qin-z-x.github.io/ProbeSplit/contact.html#touch)对照。前者的第四笔能分开两种解释，后者仍要保留 T04 和 J2 两面都没接触好的可能。续测须核对原文件，复算失败不能改动已有读数。见[验证范围](touch.md)。
@@ -21,7 +23,7 @@
 | A5 | 改版收益 | 以固定位置的七种假设比较。四端点分出六组，增设中间测点后预期能分出七组。增加更靠近过孔的裂纹时仍有盲区 | [BAT 改版](revision.md)可分假设对 20/21 → 21/21。加入 T2 后 27/28，V 与 T2 同组 |
 | A6 | 实际新增测试点 | 在副本中加入 TEST 焊盘，重开后核对网络、层、坐标、阻焊、原端点、DRC、飞线及输入完整性 | 原厂回读 [Pulse](../evidence/pulse-verified.json)、[SplitLab](../evidence/splitlab-verified.json) 与 [GND 三点](../evidence/pulse-ground-verified.json)。三组改版共 5 个 TEST，铜径 0.8 mm、开窗 0.9 mm、无锡膏覆盖。另保留[三点被拒的钢网](ground.md) |
 | A7 | 独立校验 | 逐故障重算连通性，与快速方法及手算对照。报告真值保留、错误唯一定位、最坏与平均步数及不利样例 | [逐项数据](../evidence/portable.json)。真值保留 2,442/2,442 步，错误唯一定位 0 次。[独立生产文件复算](cam.md) 29,802 位 |
-| A8 | 离线复现与交付 | CLI、离线板图与回放、工程样例、一键回归、中文说明、至少三个可执行用例、操作视频 | [在线试用](https://qin-z-x.github.io/ProbeSplit/)、[离线板图](../docs/index.html)、[原生工程](../examples/SplitLab)、[八组命令](../README.md)、[验收](verification.md)、[八章操作视频](https://qin-z-x.github.io/ProbeSplit/video.html) |
+| A8 | 离线复现与交付 | CLI、离线板图与回放、工程样例、一键回归、中文说明、至少三个可执行用例、操作视频 | [在线试用](https://qin-z-x.github.io/ProbeSplit/)、[离线板图](../docs/index.html)、[原生工程](../examples/SplitLab)、[三例输入与命令](../README.md#三个可运行的测试案例)、[验收](verification.md)、[九章操作演示](https://qin-z-x.github.io/ProbeSplit/video.html)、[哔哩哔哩公开播放](https://www.bilibili.com/video/BV1es2bzrEiA/) |
 
 **立项外追加测试**　A7 按三种测量顺序给出准确的模拟读数。[另一次主动注错](misreads.md)暴露了普通模式中错误的唯一定位。对同一记录开启复核后，504 条路径都在追加读数后回到原始可辨类别。这项扩展未计为新的立项目标。
 

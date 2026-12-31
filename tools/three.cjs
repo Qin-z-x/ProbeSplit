@@ -78,6 +78,8 @@ for (const name of args.length ? args : names) {
     assert.deepEqual(boundary.result.remaining, ["V", "T2"]);
     assert.equal(boundary.result.state, "indistinguishable");
     assert.equal(boundary.model.matrix.signature.T2, "1001001100");
+    assert.equal(trials.label(boundary.model, "T2"), "测点与过孔之间");
+    assert.equal(trials.label(model, "V"), "过孔失联");
   } else {
     assert.deepEqual(trials.lesson(data, engine, "demo-loop"), {
       key: name,

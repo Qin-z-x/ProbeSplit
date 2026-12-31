@@ -67,7 +67,7 @@
     noteTimer;
   const face = (p) => (p.layer === 12 ? "通孔" : p.layer === 2 ? "底层" : "顶层");
   const pad = (name) => board.pads.find((p) => p.net === trial.model.net && p.label === name);
-  const label = (k) => (k === "OK" ? "无开路" : trial.model.aliases[k] || k);
+  const label = (k) => ProbeTrials.label(trial.model, k);
   const reading = (v) => (v === "closed" ? "通" : "断");
   const mark = (v) => `<span class="ps-mark ps-${v}">${icon(v)}${reading(v)}</span>`;
   const formatPair = (pair) => pair.map(esc).join(" – ");
@@ -429,7 +429,7 @@
       .join("");
     show(
       boundary ? "过孔失联，还是孔前的走线断了？" : "逐对核对读数",
-      `${boundary ? "<p>保留本轮读数，把 PS1 到过孔之间的一处裂纹 T2 也列入候选。仍只假设一处开路，原试量记录不变。</p>" : ""}<p>${result.remaining.length ? "每列对应一种剩余解释。" : "当前读数与所有解释矛盾，下面显示全部假设。"}${keys.length === 1 ? "可逐行对照已记读数。" : separating ? `蓝底的 ${separating} 对测点能排除部分解释。` : `这 ${tests.length} 对测点的预测完全一样，没有一对能区分这些解释。`}破折号表示这对测点还没量。</p><div class="ps-matrix"><table><thead><tr><th>测点对</th><th>已记</th>${keys.map((k) => `<th>${esc(k)}</th>`).join("")}</tr></thead><tbody>${rows}</tbody></table></div><p>${keys.map((k) => `<code>${esc(k)}</code> ${esc(label(k))}`).join("　")}</p><p>${esc(board.name)} · ${esc(model.title)} · ${tests.length} 对可测端点。候选只反映已建模的位置，测量表不包含接触不良、短路或多处开路。</p>`,
+      `${boundary ? "<p>保留本轮读数，把 PS1 到过孔之间的一处裂纹 T2 也列入候选。仍只假设一处开路，原试量记录不变。</p>" : ""}<p>${result.remaining.length ? "每列对应一种剩余解释。" : "当前读数与所有解释矛盾，下面显示全部假设。"}${keys.length === 1 ? "可逐行对照已记读数。" : separating ? `蓝底的 ${separating} 对测点能排除部分解释。` : `这 ${tests.length} 对测点的预测完全一样，没有一对能区分这些解释。`}破折号表示这对测点还没量。</p><div class="ps-matrix"><table><thead><tr><th>测点对</th><th>已记</th>${keys.map((k) => `<th>${esc(k)}</th>`).join("")}</tr></thead><tbody>${rows}</tbody></table></div><p>${keys.map((k) => `<code>${esc(k)}</code> ${esc(ProbeTrials.label(model, k))}`).join("　")}</p><p>${esc(board.name)} · ${esc(model.title)} · ${tests.length} 对可测端点。候选只反映已建模的位置，测量表不包含接触不良、短路或多处开路。</p>`,
     );
   }
   const videoLink = root.querySelector(".ps-film");

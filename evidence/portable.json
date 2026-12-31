@@ -250,7 +250,7 @@
   "physical_test": false,
   "eda_reopened": false,
   "unit_tests": 344,
-  "html_sha256_lf": "e53547962a70c381d7b8442c0da1a5bc600bfb51b5fbb11b4bc322fabd417c2d",
+  "html_sha256_lf": "aeba86d6a8af32795692beb77258dc001c196ea904f04f894432c628d3a7daa6",
   "manufacturing_bits": 29802,
   "recorded_native_omissions": [
     {

@@ -80,6 +80,9 @@ const ProbeTrials = (() => {
     const revised = route === "demo-ps1" || route === "demo-t2";
     return { key, rows, revised };
   }
-  return { catalog, run, lesson };
+  function label(model, key) {
+    return key === "OK" ? "无开路" : model.aliases[key] || key;
+  }
+  return { catalog, run, lesson, label };
 })();
 if (typeof module !== "undefined") module.exports = ProbeTrials;
