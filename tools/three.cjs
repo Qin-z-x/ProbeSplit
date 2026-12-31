@@ -43,6 +43,12 @@ for (const name of args.length ? args : names) {
   all[name] = [];
   const first = read(name);
   if (name === "star") {
+    const story = trials.lesson(data, engine, "demo-star");
+    assert.deepEqual(story, { key: "star", rows: first, revised: false });
+    story.rows[0].value = "closed";
+    assert.deepEqual(trials.lesson(data, engine, "demo-star").rows, first);
+    for (const invalid of ["star", "demo-star-open", "__proto__", "demo-t2?via", ""])
+      assert.equal(trials.lesson(data, engine, invalid), null);
     check(first, "continue", ["T01", "T03"]);
     assert.deepEqual(run(name).contacts, []);
     assert.deepEqual(run(name, first).contacts, ["A1.1", "B1.1"]);
@@ -52,6 +58,14 @@ for (const name of args.length ? args : names) {
     check(read(name, first, true), "unique", ["T01"]);
   } else if (name === "bat") {
     const second = read(name, first);
+    const seed = (chapter) => trials.lesson(data, engine, "demo-" + chapter);
+    assert.deepEqual(seed("pairs"), { key: name, rows: second, revised: false });
+    assert.deepEqual(seed("ps1"), { key: name, rows: second, revised: true });
+    assert.deepEqual(seed("t2"), {
+      key: name,
+      rows: read(name, second, true, true),
+      revised: true,
+    });
     const { model } = run(name);
     for (const k of ["T", "V"]) assert.equal(model.matrix.signature[k], "100001");
     check(second, "indistinguishable", ["T", "V"]);
@@ -65,6 +79,11 @@ for (const name of args.length ? args : names) {
     assert.equal(boundary.result.state, "indistinguishable");
     assert.equal(boundary.model.matrix.signature.T2, "1001001100");
   } else {
+    assert.deepEqual(trials.lesson(data, engine, "demo-loop"), {
+      key: name,
+      rows: first,
+      revised: false,
+    });
     check(first, "indistinguishable", ["OK", "T01", "T02"]);
     assert.deepEqual(run(name, first).contacts, []);
     assert.deepEqual(run(name, read(name, [], true)).contacts, ["A3.1", "B3.1"]);

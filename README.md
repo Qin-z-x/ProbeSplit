@@ -2,7 +2,9 @@
 
 一块未装件的双层板，电源网络两头不通。沿线查过孔，还是先量另一对焊盘？[打开 BAT 样板](https://qin-z-x.github.io/ProbeSplit/#bat)，跟着图上的 ① 和 ② 量两笔。程序会告诉你还有几处解释得通，以及继续换表笔有没有用。
 
-[试量三例](https://qin-z-x.github.io/ProbeSplit/)　·　[用自己的制版 ZIP](https://qin-z-x.github.io/ProbeSplit/contact.html#bat)　·　[对照 IPC 网表](https://qin-z-x.github.io/ProbeSplit/ipc.html#swap)　·　[操作演示](https://qin-z-x.github.io/ProbeSplit/video.html)　·　[离线下载](https://github.com/Qin-z-x/ProbeSplit/releases)　·　[验收表](plan/acceptance.md)
+[试量三例](https://qin-z-x.github.io/ProbeSplit/)　·　[用自己的制版 ZIP](https://qin-z-x.github.io/ProbeSplit/contact.html#bat)　·　[对照 IPC 网表](https://qin-z-x.github.io/ProbeSplit/ipc.html#swap)　·　[2 分 10 秒演示](https://qin-z-x.github.io/ProbeSplit/video.html)　·　[离线下载](https://github.com/Qin-z-x/ProbeSplit/releases)　·　[验收表](plan/acceptance.md)
+
+**跟着视频试量**　[哔哩哔哩观看](https://www.bilibili.com/video/BV1es2bzrEiA/) · [按章节播放](https://qin-z-x.github.io/ProbeSplit/video.html)。也可以双击源码里的 `docs/video.html`。00:14 看 STAR 接触复测，00:36 看 BAT 两笔同为断，01:04 换到加点版，01:25 加入裂纹反例，01:33 看 LOOP 第一笔冲突。点播放器下方的按钮，即可接着演示试量。也能直接[对照原板六对读数](https://qin-z-x.github.io/ProbeSplit/#demo-pairs)、[自己量第三笔](https://qin-z-x.github.io/ProbeSplit/#demo-ps1)，或[核对加点后仍然分不开的十对](https://qin-z-x.github.io/ProbeSplit/#demo-t2)。这些入口只带入样板的模拟读数。可撤销、改读数或重置，普通样板的进度单独保留。
 
 **在嘉立创 EDA 里直接用**　[下载本地扩展](https://qin-z-x.github.io/ProbeSplit/ProbeSplit.eext) · [查看源码、实机画面和复验步骤](extension/README.md)。专业版 4.1.148 的「高级 → 扩展管理器」导入后，打开 PCB，再选「高级 → 断点罗盘」。可从当前图选下一对焊盘，也能用存档 IPC 网表核对出图。全离线实测了读板和文件核对，扩展无需外部交互权限。
 
@@ -152,9 +154,9 @@ v0.9 比较的是端点分组。九笔表要求每笔准确，23 笔表允许整
 <details>
 <summary>原版操作视频与训练题 · 新增测试点、误读、冲突和十六区练习板</summary>
 
-[![播放演示视频。用 Pulse555B 的 BAT 线路解释两种故障为何得到相同的读数。](docs/poster.jpg)](https://qin-z-x.github.io/ProbeSplit/video.html)
+[![播放演示视频。用 Pulse555B 的 BAT 线路解释两种故障为何得到相同的读数。](docs/poster.jpg)](https://qin-z-x.github.io/ProbeSplit/walkthrough.html)
 
-**[三次读数，找出一个反例 →](https://qin-z-x.github.io/ProbeSplit/#lab-M17)**　点三次“读取通断”，留意第二笔和第三笔之间的变化，再揭晓制造图。也可先看 [17 秒互动题《第三笔》](https://qin-z-x.github.io/ProbeSplit/video.html#third)。28 份样本取自嘉立创 EDA 逐份重新导出的工程副本。程序每次只接收所选一对的读数。读数来自文件几何复算，未做实物电测。
+**[三次读数，找出一个反例 →](https://qin-z-x.github.io/ProbeSplit/#lab-M17)**　点三次“读取通断”，留意第二笔和第三笔之间的变化，再揭晓制造图。也可先看 [17 秒互动题《第三笔》](https://qin-z-x.github.io/ProbeSplit/walkthrough.html#third)。28 份样本取自嘉立创 EDA 逐份重新导出的工程副本。程序每次只接收所选一对的读数。读数来自文件几何复算，未做实物电测。
 
 想把这些题放到工位上？打开[十六区练习板](https://qin-z-x.github.io/ProbeSplit/practice.html#z14)，在第 14 区读一笔，再看新增的 E 点。点“整板定位”可翻面找点，点“揭晓铜层”可核对断口。支持手工记录、打印定位卡与离线导出。[工程和检查方法](plan/practice.md)涵盖 76 个接触点、2,850 对组合，未制板或电测。
 
@@ -169,7 +171,7 @@ v0.9 比较的是端点分组。九笔表要求每笔准确，23 笔表允许整
 
 还想试更大的网络？切换到 **GND · 20 个原测点**，模拟 T25 后查看“测试点优化”。限定只能加在顶层，再放宽板面并增加预算。为什么最多能加四个却只选了三个？[核对三点收益和一次被拦下的钢网](plan/ground.md)
 
-本地双击 `docs/video.html` 可播放主视频、切换章节和回答《第三笔》。离线时可通过页面里的入口跳到本地实验。主视频使用 [v0.1.0 版](https://github.com/Qin-z-x/ProbeSplit/releases/tag/v0.1.0)的工程输入和统计，保留当时的 19 组案例。后续加入 GND 原板、底层三点改版和交互约束选择器，下面列出当前版本的复算结果。
+本地双击 `docs/walkthrough.html` 可播放原版主视频、切换章节和回答《第三笔》。离线时可通过页面里的入口跳到本地实验。主视频使用 [v0.1.0 版](https://github.com/Qin-z-x/ProbeSplit/releases/tag/v0.1.0)的工程输入和统计，保留当时的 19 组案例。后续加入 GND 原板、底层三点改版和交互约束选择器，下面列出当前版本的复算结果。
 
 ## 刻意记错第一笔，会发生什么
 

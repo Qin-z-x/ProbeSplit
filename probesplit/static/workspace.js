@@ -56,6 +56,7 @@
     pin: "",
   });
   let key,
+    slot,
     state,
     trial,
     board,
@@ -74,7 +75,8 @@
     root.querySelectorAll(selector).forEach((n) => n.setAttribute("aria-pressed", String(fn(n))));
   function startCase() {
     const hash = location.hash.slice(1);
-    const next = keyList.includes(hash) ? hash : hash === "" ? "bat" : null;
+    const lesson = ProbeTrials.lesson(data, ProbeEngine, hash);
+    const next = lesson?.key ?? (keyList.includes(hash) ? hash : hash === "" ? "bat" : null);
     const on = Boolean(next);
     if (modal.open) modal.close();
     root.hidden = !on;
@@ -84,8 +86,12 @@
       return;
     }
     key = next;
-    if (!states.has(key)) states.set(key, blank());
-    state = states.get(key);
+    // A chapter gets its own scratch space. Visiting one never overwrites a
+    // user's in-progress trial or another chapter's readings.
+    slot = lesson ? hash : key;
+    if (lesson) states.set(slot, { rows: lesson.rows, revised: lesson.revised, fromFilm: true });
+    if (!states.has(slot)) states.set(slot, blank());
+    state = states.get(slot);
     view = freshView();
     document.title = `${catalog[key].net} · ${catalog[key].title} · 断点罗盘`;
     $("ps-filter").value = "";
@@ -111,6 +117,8 @@
     $("ps-scroll").scrollTop = 0;
     window.scrollTo(0, 0);
     render();
+    if (hash === "demo-pairs") matrix();
+    if (hash === "demo-t2" && trial.boundary) matrix(true);
   }
   function note(message, reviewing = false) {
     root.querySelectorAll("[data-read]").forEach((button) => (button.disabled = reviewing));
@@ -352,6 +360,9 @@
       `可分辨的假设对　<b>${metrics.distinguished} / ${metrics.pairs}</b>`;
     attrs(".ps-switch [data-revision]", (n) => (n.dataset.revision === "new") === state.revised);
     $("ps-diagnosis").innerHTML = explanation();
+    $("ps-source").textContent = state.fromFilm
+      ? "演示 · 已带入 " + rows.length + " 笔模拟读数"
+      : "模拟测量";
     $("ps-undo").disabled = !rows.length;
     $("ps-total").textContent = rows.length;
     $("ps-rest").textContent = result.remaining.length + " / " + model.matrix.hypotheses.length;
@@ -375,6 +386,7 @@
     draw();
   }
   function afterInput() {
+    state.fromFilm = false;
     view = { ...freshView(), dim: view.dim };
     render();
     $("ps-scroll").scrollTop = 0;
@@ -452,7 +464,7 @@
   function help() {
     show(
       "怎样试量一块裸板",
-      `<h3>先试测，再做反例</h3><p>选 BAT，点两次「模拟一笔」。保留 T 和 V 后，点「看依据」核对六对读数。换到增加 PS1 的版本，量第三笔并把它改成通。STAR 和 LOOP 也能直接切换，每个案例单独保留本次的读数。</p><h3>定位与换层</h3><p>点测点名或候选可放大查看。鼠标滚轮或加减键缩放，拖动画布或按方向键平移。按 0 回到当前网络，F 查看全板。单层模式只隐藏另一层的图形，读数仍按双层计算。</p><h3>从自己的文件开始</h3><p>用右上角「打开制版 ZIP」检查图层和落针。要查原生工程，请按<a href="https://github.com/Qin-z-x/ProbeSplit#readme" target="_blank" rel="noreferrer">项目说明 ↗</a>在本机生成报告。样板网页不上传文件，刷新后清空试量记录。</p><h3>数据范围</h3><p>仅读取已支持的双层无源裸板几何，假设断电、无装件且无外部连接。测点名和坐标取自嘉立创 EDA 工程快照。示例为文件计算与模拟，未做实物电测。开发和演示使用 AI 辅助。</p>`,
+      `<h3>先试测，再做反例</h3><p>选 BAT，点两次「模拟一笔」。保留 T 和 V 后，点「看依据」核对六对读数。换到增加 PS1 的版本，量第三笔并把它改成通。STAR 和 LOOP 也能直接切换，每个案例单独保留本次的读数。从视频跳入时会标明带入的模拟读数，试量记录与普通样板分开。点重置可以从空表开始。</p><h3>定位与换层</h3><p>点测点名或候选可放大查看。鼠标滚轮或加减键缩放，拖动画布或按方向键平移。按 0 回到当前网络，F 查看全板。单层模式只隐藏另一层的图形，读数仍按双层计算。</p><h3>从自己的文件开始</h3><p>用右上角「打开制版 ZIP」检查图层和落针。要查原生工程，请按<a href="https://github.com/Qin-z-x/ProbeSplit#readme" target="_blank" rel="noreferrer">项目说明 ↗</a>在本机生成报告。样板网页不上传文件，刷新后清空试量记录。</p><h3>数据范围</h3><p>仅读取已支持的双层无源裸板几何，假设断电、无装件且无外部连接。测点名和坐标取自嘉立创 EDA 工程快照。示例为文件计算与模拟，未做实物电测。开发和演示使用 AI 辅助。</p>`,
     );
   }
 
@@ -536,8 +548,8 @@
           toggleSearch();
           break;
         case "ps-reset":
-          states.set(key, blank());
-          state = states.get(key);
+          states.set(slot, blank());
+          state = states.get(slot);
           afterInput();
           break;
         case "ps-undo":

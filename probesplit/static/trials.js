@@ -55,6 +55,31 @@ const ProbeTrials = (() => {
     }
     return { spec, model, index, result, pair, branches, sample, contacts, badge, boundary };
   }
-  return { catalog, run };
+  // Only these five chapters can initialize a public example. No URL supplies a
+  // measurement, candidate or board. Replay the actual policy on the original
+  // layout, then carry the two original measurements to the revision.
+  const chapters = new Map([
+    ["demo-star", ["star", 1]],
+    ["demo-pairs", ["bat", 2]],
+    ["demo-ps1", ["bat", 2]],
+    ["demo-t2", ["bat", 2]],
+    ["demo-loop", ["loop", 1]],
+  ]);
+  function lesson(data, solver, route) {
+    if (!chapters.has(route)) return null;
+    const [key, count] = chapters.get(route);
+    const rows = [];
+    function take(revised = false, flip = false) {
+      const { pair, sample } = run(data, solver, key, rows, revised);
+      if (!pair || !sample) throw Error("演示无法从样板重建");
+      const value = flip ? (sample === "open" ? "closed" : "open") : sample;
+      rows.push({ pair: [...pair], value });
+    }
+    for (let i = 0; i < count; i++) take();
+    if (route === "demo-t2") take(true, true);
+    const revised = route === "demo-ps1" || route === "demo-t2";
+    return { key, rows, revised };
+  }
+  return { catalog, run, lesson };
 })();
 if (typeof module !== "undefined") module.exports = ProbeTrials;

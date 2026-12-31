@@ -3,488 +3,465 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <meta name="theme-color" content="#09252a" />
+    <meta name="theme-color" content="#164fc0" />
     <meta
       name="description"
-      content="断点罗盘 ProbeSplit 裸板开路诊断与测试点优化工具。嘉立创 EDA 专业版真实工程与模拟通断演示。#嘉立创EDA AI生态热身赛"
+      content="来料复检时，四个焊盘六对都量完，为什么还分不清主干断线与过孔失联？嘉立创 EDA 工程演示、模拟通断和三组可运行案例。#嘉立创EDA AI生态热身赛"
     />
-    <meta property="og:title" content="断点罗盘 · 六对都测完了，断点在哪？" />
-    <meta property="og:image" content="https://qin-z-x.github.io/ProbeSplit/poster.jpg" />
-    <title>断点罗盘 ProbeSplit｜项目演示视频</title>
+    <meta property="og:title" content="六对都量完，断点在哪？｜断点罗盘 ProbeSplit" />
+    <meta property="og:image" content="https://qin-z-x.github.io/ProbeSplit/probe-demo.jpg" />
+    <title>裸板复检 · 三个案例的操作演示｜断点罗盘 ProbeSplit</title>
     <style>
       * {
         box-sizing: border-box;
       }
+      :root {
+        --ink: #182941;
+        --rule: #d8e0ea;
+        --quiet: #54637b;
+        --blue: #164fc0;
+        --code: "Cascadia Mono", "SFMono-Regular", Consolas, monospace;
+      }
       body {
         margin: 0;
-        background: #f2f5f2;
-        color: #102c30;
+        color: var(--ink);
         font:
-          16px/1.65 system-ui,
-          "Microsoft YaHei",
+          14px/1.6 "Segoe UI",
+          "PingFang SC",
+          "Microsoft Yahei",
+          system-ui,
           sans-serif;
-        text-rendering: optimizeLegibility;
-      }
-      :root {
-        --dark: #09252a;
-        --mint: #62ddc2;
-        --orange: #ffbc65;
-        --teal: #096353;
-        --slate: #486165;
-      }
-      button {
-        font: inherit;
-        cursor: pointer;
+        background: #f4f6fa;
       }
       a {
-        color: var(--teal);
-        text-underline-offset: 0.24em;
+        color: var(--blue);
+        text-decoration-thickness: 1px;
+        text-underline-offset: 4px;
       }
       a:hover {
-        color: #954218;
+        text-decoration: underline;
       }
-      :focus-visible {
-        outline: 3px solid #ffab38;
-        outline-offset: 4px;
-      }
-      .wrap {
-        width: min(1440px, 92vw);
-        margin: auto;
+      a:focus-visible,
+      button:focus-visible,
+      summary:focus-visible,
+      video:focus-visible {
+        outline: 3px solid #2683ed;
+        outline-offset: 2px;
       }
       header {
-        background: var(--dark);
-        color: #fff;
+        background: white;
+        border-bottom: 1px solid var(--rule);
       }
-      header .wrap,
       nav,
-      .brand,
+      main,
+      footer {
+        width: min(1380px, 94%);
+        margin: auto;
+      }
+      nav,
+      .logo,
+      header .links,
+      .status,
       .bar,
-      .media-info {
+      .chapter,
+      .below,
+      footer {
         display: flex;
         align-items: center;
-        gap: 22px;
-      }
-      header .wrap {
-        justify-content: space-between;
-        padding: 18px 0;
-      }
-      header a,
-      .brand:hover {
-        color: white;
-        text-decoration: none;
-      }
-      nav a:hover {
-        color: var(--orange);
-      }
-      .brand {
-        font-size: 20px;
-        line-height: 1.15;
-        font-weight: 800;
-        gap: 10px;
-        flex-shrink: 0;
-      }
-      .brand small {
-        display: block;
-        font:
-          10px/1.45 ui-monospace,
-          Consolas,
-          monospace;
-        letter-spacing: 2.55px;
-        color: #b8d8d4;
       }
       nav {
-        font-size: 15px;
+        height: 59px;
+        gap: 24px;
       }
-      nav a:last-child {
-        color: var(--dark);
-        background: var(--orange);
-        padding: 8px 16px;
-        border-radius: 7px;
-        font-weight: 650;
+      .logo {
+        gap: 9px;
+        color: var(--ink);
+        text-decoration: none;
+        white-space: nowrap;
       }
-      nav a:last-child:hover {
-        background: #ffdda7;
+      .logo span {
+        font-weight: 500;
+        color: #66758b;
+        font-size: 14px;
       }
-      .bar {
-        justify-content: space-between;
-        margin: 24px 0 17px;
-        align-items: baseline;
+      .logo b {
+        font-size: 17px;
+      }
+      header a {
+        color: #2c3d56;
+        text-decoration: none;
+        font-weight: 600;
+      }
+      header .links {
+        gap: 24px;
+        height: 100%;
+        margin-left: auto;
+      }
+      header a[aria-current] {
+        color: var(--blue);
+        line-height: 56px;
+        border-bottom: 3px solid;
       }
       h1,
       h2,
-      h3,
-      p {
+      p,
+      ol {
         margin: 0;
       }
       h1 {
-        font-size: clamp(22px, 2.25vw, 36px);
-        letter-spacing: -0.02em;
+        font-size: clamp(20px, 2vw, 29px);
+        letter-spacing: 0.01em;
         line-height: 1.35;
+        margin: 22px 0 15px;
       }
-      .bar span {
-        font:
-          15px/1.6 ui-monospace,
-          Consolas,
-          monospace;
-        color: var(--slate);
+      h2 {
+        font-size: 16px;
       }
-      .console {
+      h1 span {
+        display: inline-block;
+        max-width: 100%;
+      }
+      .content {
         display: grid;
-        grid-template-columns: minmax(0, 1fr) minmax(260px, 22%);
-        gap: 22px;
-        align-items: start;
+        grid-template-columns: minmax(0, 1fr) clamp(303px, 28vw, 365px);
+        background: white;
+        border: 1px solid #cad4e3;
       }
-      figure {
-        margin: 0;
+      .watch {
+        min-width: 0;
+        align-self: stretch;
+        display: flex;
+        flex-direction: column;
       }
       .screen {
-        background: #061a1f;
+        background: #0a1320;
+        display: grid;
+        align-items: center;
+        flex-grow: 1;
         position: relative;
-        border-radius: 12px;
-        overflow: hidden;
       }
       video {
         display: block;
         width: 100%;
-        height: auto;
         aspect-ratio: 16/9;
-        background: #061a1f;
-      }
-      .start {
-        position: absolute;
-        bottom: 14.1%;
-        left: 50%;
-        transform: translateX(-50%);
-        border: 1px solid #ffe5b3;
-        background: var(--orange);
-        color: #08262a;
-        font-weight: 700;
-        border-radius: 999px;
-        padding: 10px 22px;
-        box-shadow: 0 4px 22px #03181d66;
-        line-height: 1.4;
-      }
-      .start:hover {
-        background: #ffd394;
-      }
-      .media-info {
-        justify-content: space-between;
-        gap: 8px;
-        padding: 10px 1px;
-        color: var(--slate);
-        font-size: 14px;
-        flex-wrap: wrap;
-      }
-      .media-info a {
-        margin-left: 10px;
-        display: inline-block;
+        object-fit: contain;
+        max-height: 73vh;
       }
       #error {
-        color: #973c24;
-        margin-top: 8px;
+        padding: 12px;
+        color: #fff;
+      }
+      #error a {
+        color: #9ecdff;
+      }
+      .bar {
+        padding: 10px 18px;
+        justify-content: space-between;
+        gap: 8px;
+        border-bottom: 1px solid var(--rule);
+        background: #fafbfe;
+      }
+      .bar a {
+        text-decoration: none;
+        white-space: nowrap;
+      }
+      .bar a:hover {
+        text-decoration: underline;
+      }
+      .bar span {
+        color: var(--quiet);
+        font-family: var(--code);
+        font-size: 13px;
+      }
+      .status {
+        padding: 16px 18px;
+        gap: 16px;
+        justify-content: space-between;
+        min-height: 92px;
+      }
+      .status p {
+        color: var(--quiet);
+        line-height: 1.65;
+      }
+      .status b {
+        display: block;
+        font-size: 15px;
+        margin-bottom: 2px;
+      }
+      .action {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        background: var(--blue);
+        color: white;
+        border-radius: 4px;
+        padding: 10px 15px;
+        font-weight: 600;
+        white-space: nowrap;
+        text-decoration: none;
+      }
+      .action:after {
+        content: "→";
+        font: 18px var(--code);
+      }
+      .action:hover {
+        background: #113c96;
+        text-decoration: none;
       }
       aside {
-        background: #fff;
-        border: 1px solid #d7e2df;
-        border-radius: 12px;
-        padding: 12px 14px;
-      }
-      aside h2 {
-        font-size: 17px;
+        border-left: 1px solid var(--rule);
         display: flex;
-        align-items: baseline;
-        justify-content: space-between;
-        padding: 5px 9px 13px;
+        flex-direction: column;
+        min-width: 0;
       }
-      aside h2 small {
-        color: var(--slate);
-        font-size: 13px;
-        font-weight: 400;
+      aside .bar {
+        min-height: 48px;
       }
       ol {
-        margin: 0;
-        padding: 0;
+        display: flex;
+        flex-direction: column;
         list-style: none;
-      }
-      ol button {
-        width: 100%;
-        display: flex;
-        align-items: center;
-        gap: 16px;
-        text-align: left;
-        background: transparent;
-        color: #143136;
-        border: 0;
-        padding: clamp(10px, 1.07vw, 18px) 12px;
-        border-radius: 6px;
-        font-size: 15px;
-        line-height: 1.5;
-      }
-      ol li + li {
-        border-top: 1px solid #edf2f0;
-      }
-      ol button span {
-        color: #52696b;
-        font:
-          15px/1.5 Consolas,
-          monospace;
-        flex-shrink: 0;
-      }
-      ol button:hover {
-        background: #f3f6f4;
-      }
-      ol button[aria-current="true"] {
-        background: #dff2ea;
-        color: #005649;
-        font-weight: 650;
-      }
-      ol button[aria-current="true"] span {
-        color: #006456;
-      }
-      .copy {
-        margin: 22px auto 0;
-        border-top: 1px solid #ccdcd7;
-        padding: 28px 0 34px;
-        display: grid;
-        grid-template-columns: 1.5fr 1fr;
-        gap: clamp(20px, 6vw, 85px);
-      }
-      h2 {
-        font-size: 21px;
-      }
-      .copy p {
-        margin: 10px 0;
-        color: #29494c;
-        max-width: 50em;
-      }
-      .copy code {
-        font:
-          15px ui-monospace,
-          Consolas,
-          monospace;
-        font-weight: 600;
-      }
-      .copy .tag {
-        color: var(--teal);
-        font-weight: 650;
-      }
-      .resources a {
-        display: flex;
-        justify-content: space-between;
-        gap: 16px;
-        border-bottom: 1px solid #d5e3df;
-        padding: 12px 2px;
-        text-decoration: none;
-        font-weight: 600;
-      }
-      .resources a::after {
-        content: "↗";
-      }
-      #third {
-        border-top: 1px solid #cfddda;
-        padding: clamp(20px, 3vw, 40px) 0;
-        scroll-margin: 20px;
-      }
-      .third-grid {
-        display: grid;
-        grid-template-columns: minmax(0, 1.5fr) minmax(320px, 1fr);
-        gap: clamp(21px, 4vw, 65px);
-        align-items: center;
-      }
-      #third .scene {
-        display: block;
-        aspect-ratio: 16 / 9;
-        width: 100%;
-        height: auto;
-        border-radius: 12px;
-        background: #09252a;
-      }
-      #third [hidden] {
-        display: none;
-      }
-      #short-control {
-        padding: 7px 15px;
-        border: 0;
-        border-radius: 7px;
-        color: white;
-        background: var(--teal);
-        font-weight: 650;
-      }
-      #short-control:hover {
-        background: var(--dark);
-      }
-      #third figcaption {
-        justify-content: flex-start;
-      }
-      #third figcaption span:last-child {
-        margin-left: auto;
-      }
-      @media (max-width: 1060px) {
-        #third .method {
-          order: 3;
-          flex-basis: 100%;
-        }
-      }
-      #third .eyebrow {
-        color: var(--teal);
-        font-size: 14px;
-        font-weight: 700;
-        letter-spacing: 0.04em;
-      }
-      #third h2 {
-        font-size: clamp(22px, 2vw, 29px);
-        line-height: 1.4;
-        margin: 9px 0 16px;
-      }
-      #third p {
-        color: #29494c;
-        margin: 0 0 12px;
-      }
-      .predict {
-        display: flex;
-        gap: 12px;
-        margin: 20px 0 16px;
-        max-width: 420px;
-      }
-      .predict button,
-      #again {
-        border: 1px solid var(--teal);
-        color: var(--teal);
-        border-radius: 8px;
-        background: #fff;
-        padding: 11px 18px;
-        font-weight: 700;
+        padding: 0;
         flex: 1;
       }
-      .predict button:hover,
-      #again:hover {
-        background: var(--teal);
-        color: white;
-      }
-      #third .reason {
-        color: #8a3616;
-        font-size: 18px;
-        font-weight: 650;
-      }
-      .third-links {
+      li {
         display: flex;
-        flex-wrap: wrap;
-        gap: 8px 18px;
+        flex: 1;
+      }
+      li + li {
+        border-top: 1px solid #edf0f5;
+      }
+      .chapter {
+        width: 100%;
+        background: white;
+        text-align: left;
+        border: 0;
+        border-left: 3px solid transparent;
+        cursor: pointer;
+        gap: 14px;
+        color: inherit;
+        font: inherit;
+        padding: 9px 12px 9px 15px;
+        line-height: 1.35;
+        min-height: 48px;
+      }
+      .chapter:hover {
+        background: #f3f7ff;
+      }
+      .chapter strong {
+        font-weight: 600;
+      }
+      .chapter code {
+        font: 600 12px var(--code);
+        color: var(--quiet);
+        min-width: 4.75ch;
+      }
+      .chapter time {
+        font: 13px var(--code);
+        font-variant-numeric: tabular-nums;
+        color: var(--quiet);
+        margin-left: auto;
+      }
+      .chapter[aria-current] {
+        border-color: var(--blue);
+        background: #e9f1ff;
+        color: var(--blue);
+      }
+      .chapter[aria-current] code,
+      .chapter[aria-current] time {
+        color: inherit;
+      }
+      .chapter:focus-visible {
+        outline-offset: -3px;
+      }
+      .below {
+        background: #fff;
+        border: 1px solid var(--rule);
+        margin: 16px 0;
+        align-items: stretch;
+      }
+      .below section {
+        flex: 1;
+        min-width: 0;
+        padding: 19px 22px;
+      }
+      .below section + section {
+        border-left: 1px solid var(--rule);
+      }
+      .below p {
+        margin: 8px 0 0;
+      }
+      .below h2 {
+        margin-bottom: 5px;
+      }
+      .sample {
+        background: #f0f3f8;
+        display: block;
+        margin: 9px 0;
+        padding: 8px 12px;
+        color: #123b7a;
+        font: 14px/1.6 var(--code);
+        overflow-wrap: anywhere;
+        border-left: 3px solid #2c6dce;
+      }
+      section a {
+        display: inline-block;
+      }
+      details {
+        border-top: 1px solid var(--rule);
+        padding: 13px 0;
+      }
+      summary {
+        cursor: pointer;
+        color: var(--blue);
+        font-weight: 600;
+      }
+      details p {
         margin-top: 10px;
-        font-size: 15px;
-      }
-      .third-links a:first-child {
-        font-weight: 700;
-      }
-      @media (max-width: 880px) {
-        .third-grid {
-          grid-template-columns: 1fr;
-          gap: 12px;
-        }
-        #third h2 {
-          margin: 5px 0 10px;
-        }
-        .predict {
-          margin: 14px 0;
-        }
       }
       footer {
-        padding: 18px 0 36px;
-        color: var(--slate);
-        font-size: 14px;
-        border-top: 1px solid #cfddda;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 10px;
+        font-size: 13px;
+        color: var(--quiet);
+        padding: 10px 0 26px;
       }
-      @media (max-width: 1030px) {
-        .console {
-          grid-template-columns: 1fr;
-          gap: 5px;
+      footer a {
+        color: #334f77;
+      }
+      @media (max-width: 1030px) and (min-width: 921px) {
+        .chapter {
+          min-height: 42px;
+          gap: 9px;
+          padding-left: 10px;
+          font-size: 13px;
+        }
+        .status {
+          padding: 12px;
+          gap: 10px;
+        }
+        .action {
+          padding: 9px 10px;
+        }
+      }
+      @media (max-width: 920px) {
+        .content {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        aside {
+          border-left: 0;
+          border-top: 1px solid var(--rule);
         }
         ol {
           display: grid;
           grid-template-columns: 1fr 1fr;
-          column-gap: 12px;
         }
-        ol button {
-          padding: 10px;
-          font-size: 14px;
+        li:nth-child(even) {
+          border-left: 1px solid #edf0f5;
         }
-        .copy {
-          grid-template-columns: 1fr;
-          gap: 18px;
+        .chapter {
+          gap: 10px;
         }
-        .bar > span {
-          display: none;
+        .below {
+          display: block;
+        }
+        .below section + section {
+          border: 0;
+          border-top: 1px solid var(--rule);
         }
       }
-      @media (max-width: 600px) {
-        .wrap {
-          width: 93vw;
-        }
-        header .wrap {
-          padding: 12px 0;
+      @media (max-width: 700px) {
+        nav,
+        main,
+        footer {
+          width: calc(100% - 24px);
         }
         nav {
-          gap: 12px;
-          font-size: 14px;
+          height: 53px;
+          gap: 8px;
         }
-        nav a:last-child {
-          padding: 7px 10px;
+        nav .links {
+          gap: 17px;
+          font-size: 13px;
         }
-        .brand {
-          font-size: 17px;
-          gap: 6px;
+        header a[aria-current] {
+          line-height: 50px;
         }
-        .brand small {
-          letter-spacing: 1.7px;
+        .logo {
+          gap: 7px;
         }
-        .brand svg {
-          width: 29px;
+        .logo b {
+          font-size: 16px;
         }
-        .bar {
-          margin: 19px 0 13px;
+        .logo svg {
+          width: 28px;
+        }
+        .logo span {
+          display: none;
         }
         h1 {
-          font-size: 20px;
+          margin: 17px 2px 11px;
+          text-wrap: balance;
+          font-size: clamp(17px, 4.85vw, 21px);
         }
-        .start {
-          font-size: 14px;
-          padding: 7px 13px;
-          bottom: 32%;
-          left: 70%;
-          width: max-content;
+        .bar {
+          padding: 9px 12px;
         }
-        aside {
-          padding: 9px;
-        }
-        aside h2 {
-          padding: 5px;
-        }
-        ol {
-          column-gap: 4px;
-        }
-        ol button {
-          gap: 6px;
-          line-height: 1.4;
-          padding: 9px 5px;
-          font-size: 13px;
-          min-height: 51px;
-        }
-        ol button span {
+        .bar span {
           font-size: 12px;
         }
-        ol li:nth-child(2) {
-          border: 0;
+        ol {
+          grid-template-columns: minmax(0, 1fr);
         }
-        .media-info {
+        li:nth-child(even) {
+          border-left: 0;
+        }
+        .chapter {
+          min-height: 46px;
+          padding-inline: 12px;
+        }
+        .chapter code {
+          min-width: 5ch;
+        }
+        .status {
+          padding: 13px 14px;
+          gap: 10px;
+          align-items: flex-start;
+          flex-wrap: wrap;
+        }
+        .status p {
+          font-size: 14px;
+        }
+        .action {
+          justify-content: center;
+          padding: 9px 13px;
+          min-height: 42px;
+        }
+        .below {
+          margin: 12px 0;
+        }
+        .below section {
+          padding: 15px;
+        }
+      }
+      @media (max-width: 430px) {
+        nav .links {
+          gap: 11px;
+        }
+        nav .source {
+          display: none;
+        }
+        .action {
+          width: 100%;
+        }
+        .chapter {
+          gap: 8px;
           font-size: 13px;
         }
-        .media-info a {
-          margin: 0 10px 0 0;
-        }
-        .copy {
-          font-size: 15px;
-          margin-top: 18px;
-          padding-top: 19px;
+        .chapter code,
+        .chapter time {
+          font-size: 12px;
         }
       }
       @media (prefers-reduced-motion: reduce) {
@@ -496,313 +473,329 @@
   </head>
   <body>
     <header>
-      <div class="wrap">
-        <a class="brand" href="index.html" aria-label="断点罗盘诊断台">
-          <svg width="39" height="39" viewBox="0 0 40 40" aria-hidden="true">
-            <g
+      <nav aria-label="项目导航">
+        <a class="logo" href="index.html">
+          <svg viewBox="0 0 36 36" width="33" height="33" aria-hidden="true">
+            <rect width="36" height="36" rx="8" fill="#1756ca" />
+            <path
+              d="M9 24V14l5-5h6m7 3v10l-5 5h-6"
+              stroke="white"
+              stroke-width="2.5"
               fill="none"
-              stroke="currentColor"
-              stroke-width="2.6"
               stroke-linecap="round"
-              stroke-linejoin="round"
-            >
-              <path d="M20 3a17 17 0 1 0 17 17M20 3v4M3 20h4m13 13v-4m13-17h4" />
-              <path stroke="#ffb559" d="M12 26l6-6V10m5 11 6-6v-5" />
-              <circle stroke="#ffb559" cx="29" cy="7" r="2.6" />
-              <circle cx="11" cy="27" r="2.8" />
-            </g>
-          </svg>
-          <span>断点罗盘<small>PROBESPLIT</small></span>
-        </a>
-        <nav aria-label="项目导航">
-          <a href="https://github.com/Qin-z-x/ProbeSplit">GitHub</a><a href="index.html">自己试一遍</a>
-        </nav>
-      </div>
+            />
+            <circle cx="9" cy="25" r="3.4" fill="#ffcd62" />
+            <circle cx="27" cy="11" r="3.4" fill="white" />
+            <path d="M15 21l6-6" stroke="#ffcd62" stroke-width="2.7" stroke-linecap="round" /></svg
+          ><b>断点罗盘</b><span>ProbeSplit</span></a
+        >
+        <div class="links">
+          <a href="index.html">试量样板</a><a aria-current="page" href="video.html">操作演示</a
+          ><a class="source" href="https://github.com/Qin-z-x/ProbeSplit">GitHub ↗</a>
+        </div>
+      </nav>
     </header>
-    <main class="wrap">
-      <div class="bar">
-        <h1>裸板开路诊断与测试点优化工具</h1>
-        <span>项目演示　/　02:27　/　1080p</span>
-      </div>
-      <div class="console">
-        <figure>
+    <main>
+      <h1><span>四个焊盘都量完，</span><span>为什么还找不到断点？</span></h1>
+      <div class="content">
+        <div class="watch">
           <div class="screen">
             <video
-              id="video"
-              width="1920"
-              height="1080"
               controls
               playsinline
               preload="metadata"
-              poster="poster.jpg"
-              aria-label="断点罗盘 2 分 27 秒演示，内含简体中文字幕"
+              poster="probe-demo.jpg"
+              src="probe-demo.mp4"
+              aria-label="裸板来料复检，从选第一对焊盘到增加一个测点，含中文解说与画内字幕"
             >
-              <source src="ProbeSplit.mp4" type="video/mp4" />
-              <track src="chapters.vtt" kind="chapters" srclang="zh" label="演示章节" />
-              请打开下方 MP4 文件观看。
+              <track kind="captions" src="probe-demo.zh.vtt" srclang="zh" label="简体中文" />
+              <a href="probe-demo.mp4">下载演示视频</a>
             </video>
-            <button class="start" type="button" hidden>▶　播放演示</button>
+            <p id="error" role="status" hidden>
+              本地视频未能载入。可以<a href="https://www.bilibili.com/video/BV1es2bzrEiA/"
+                >在哔哩哔哩播放</a
+              >，也可以直接试量下面的样板。
+            </p>
           </div>
-          <p id="error" role="status" hidden>
-            浏览器暂未能播放。可以用下方 MP4 文件或仓库中的备用下载观看。
-          </p>
-          <figcaption class="media-info">
-            <span>ProbeSplit　·　工具生态赛道　·　中文解说与字幕</span
-            ><span
-              ><a href="ProbeSplit.mp4" download>下载 MP4</a
-              ><a href="captions.vtt" download>下载字幕</a></span
-            >
-          </figcaption>
-        </figure>
-        <aside aria-label="跳转播放">
-          <h2>演示章节 <small>点击直接播放</small></h2>
+          <div class="status">
+            <div>
+              <b id="section">四个焊盘，六对读数</b>
+              <p id="note">原板只有四处能下针。把这六对全部测完，能找到断点吗？</p>
+            </div>
+            <a class="action" href="index.html#bat">打开 BAT 原板</a>
+          </div>
+        </div>
+        <aside aria-label="视频章节">
+          <div class="bar">
+            <h2>按章节播放</h2>
+            <span>02:10 · 中文</span>
+          </div>
           <ol>
             <li>
-              <button type="button" data-at="0" aria-current="true"><span>00:00</span>六种测法</button>
+              <button
+                type="button"
+                class="chapter"
+                id="intro"
+                data-start="0.00"
+                data-dest="index.html#bat"
+                data-note="原板只有四处能下针。把这六对全部测完，能找到断点吗？"
+                data-link="打开 BAT 原板"
+              >
+                <code>引子</code><strong>四个焊盘，六对读数</strong
+                ><time datetime="PT0.00S">00:00</time>
+              </button>
             </li>
             <li>
-              <button type="button" data-at="18"><span>00:18</span>工程输入</button>
+              <button
+                type="button"
+                class="chapter"
+                id="star"
+                data-start="13.76"
+                data-dest="index.html#demo-star"
+                data-note="A1 到 B1 断，A1 到 C1 通。看右臂 T03，再试试 B1 没接触好时会怎样。"
+                data-link="试量第二笔"
+              >
+                <code>STAR</code><strong>换一个落点，先复测</strong
+                ><time datetime="PT13.76S">00:13</time>
+              </button>
             </li>
             <li>
-              <button type="button" data-at="31"><span>00:31</span>跟着表笔测两次</button>
+              <button
+                type="button"
+                class="chapter"
+                id="bat"
+                data-start="36.24"
+                data-dest="index.html#bat"
+                data-note="在四点原板上按两次「模拟一笔」。图上还留着主干走线 T 和过孔 V。"
+                data-link="试量 BAT"
+              >
+                <code>BAT</code><strong>两次断，还剩两处</strong
+                ><time datetime="PT36.24S">00:36</time>
+              </button>
             </li>
             <li>
-              <button type="button" data-at="49"><span>00:49</span>为什么换顺序没用</button>
+              <button
+                type="button"
+                class="chapter"
+                id="pairs"
+                data-start="49.36"
+                data-dest="index.html#demo-pairs"
+                data-note="展开六对通断表。T 和 V 的结果都是 100001，中间没有其他可接触的焊盘。"
+                data-link="对照六对读数"
+              >
+                <code>BAT</code><strong>两列为什么完全相同？</strong
+                ><time datetime="PT49.36S">00:49</time>
+              </button>
             </li>
             <li>
-              <button type="button" data-at="67"><span>01:07</span>改版与生产文件</button>
+              <button
+                type="button"
+                class="chapter"
+                id="ps1"
+                data-start="64.20"
+                data-dest="index.html#demo-ps1"
+                data-note="加点版已保留前两笔模拟读数，量 C2.1 与 @PS1。固定原来的七种假设，断查 T，通查 V。"
+                data-link="试试第三笔"
+              >
+                <code>PS1</code><strong>多留一个点，第三笔量哪儿？</strong
+                ><time datetime="PT64.20S">01:04</time>
+              </button>
             </li>
             <li>
-              <button type="button" data-at="86"><span>01:26</span>冲突与重测</button>
+              <button
+                type="button"
+                class="chapter"
+                id="t2"
+                data-start="85.48"
+                data-dest="index.html#demo-t2"
+                data-note="第三笔选「通」，再加入孔前裂纹 T2。十对全测也分不开 V 和 T2，仍有一对假设不可分。"
+                data-link="加入 T2 反例"
+              >
+                <code>T2</code><strong>点和孔之间也会断</strong
+                ><time datetime="PT85.48S">01:25</time>
+              </button>
             </li>
             <li>
-              <button type="button" data-at="104.3"><span>01:44</span>三个边界用例</button>
+              <button
+                type="button"
+                class="chapter"
+                id="loop"
+                data-start="92.72"
+                data-dest="index.html#demo-loop"
+                data-note="A3 与 B3 通，正常和两种单支路开路都可能。把读数改成断，先复核第 1 笔。"
+                data-link="把通改成断"
+              >
+                <code>LOOP</code><strong>并联回路，通了也得留疑</strong
+                ><time datetime="PT92.72S">01:32</time>
+              </button>
             </li>
             <li>
-              <button type="button" data-at="124.3"><span>02:04</span>独立验证与复现</button>
+              <button
+                type="button"
+                class="chapter"
+                id="ipc"
+                data-start="108.28"
+                data-dest="ipc.html#swap"
+                data-note="用存档网表对照另一版制版图。九个端点中有五对应通未通，五对意外连通。"
+                data-link="核对换线样例"
+              >
+                <code>IPC</code><strong>核对手里这份图的版本</strong
+                ><time datetime="PT108.28S">01:48</time>
+              </button>
+            </li>
+            <li>
+              <button
+                type="button"
+                class="chapter"
+                id="run"
+                data-start="119.28"
+                data-dest="#verify"
+                data-note="在源码根目录运行 node tools/three.cjs。无需安装额外的包，三例应全部显示 PASS。"
+                data-link="查看复算命令"
+              >
+                <code>复算</code><strong>三个例子，九组结果</strong
+                ><time datetime="PT119.28S">01:59</time>
+              </button>
             </li>
           </ol>
         </aside>
       </div>
-      <section class="copy" aria-label="项目演示视频简介">
-        <div>
-          <h2>六对都测完了，断点在哪？</h2>
+      <div class="below">
+        <section id="verify">
+          <h2>在自己电脑上复算</h2>
           <p>
-            小批量打样时，四个焊盘之间的六种通断组合可能仍然分不清走线开路和过孔失联。视频从嘉立创 EDA
-            专业版的练习板出发，演示两次选测、增加一个测试点、重开工程复查，以及读数矛盾时如何复测。
+            解压<a href="https://github.com/Qin-z-x/ProbeSplit">项目源码</a>，用 Node.js 20
+            或更新版本在根目录运行以下命令。
           </p>
+          <code class="sample">node tools/three.cjs</code>
           <p>
-            试用时，选择
-            <code>BAT · 四点原板</code
-            >，按推荐连续录入两次“断”。查看“测试点优化”，点“带入原板读数”，试试第三次结果为“通”和“断”时的差别。
-          </p>
-          <p>
-            画面使用实际操作截帧、工程导出与命令行输出。通断为模拟或手动录入，尚无实物测试。限断电、无元件、无外接通路的双层裸板，最多一处开路。代码与解说制作使用
-            AI 辅助，工具在本地运行，无需模型密钥。
-          </p>
-          <p>
-            视频保留
-            <a href="https://github.com/Qin-z-x/ProbeSplit/releases/tag/v0.1.0">v0.1.0 的 19 组模型</a
-            >。 新版增加了 GND 原板与三点改版，共 21 组。也可在 STAR 选择
-            OK，勾选“首笔故意记反”后运行，再打开“一次误读复核”。
-          </p>
-          <p class="tag">#嘉立创EDA AI生态热身赛</p>
-        </div>
-        <div class="resources">
-          <h2>复现和核对</h2>
-          <a href="index.html">打开交互诊断台</a>
-          <a href="six.html">43 秒看懂第七笔 · 哪两笔必须留给接班的同事？</a>
-          <a href="blind.html#B39.both.AB-AC-AD-BC-BD-CD">六对都量完了 · 你会把第七笔放在哪儿？</a>
-          <a href="arm.html">看 38 秒制版图复盘 · 第二笔换哪对能早一步？</a>
-          <a href="watch.html">看 35 秒短片 · 逐笔定格两支表笔的落点</a>
-          <a href="move.html#T13">工位测量 · 第二笔，哪支表笔不用挪？</a>
-          <a href="check.html">九焊盘挑战 · 同样 10 对导通，接法一样吗？</a>
-          <a href="netcheck.html">整板核对 · 少测一笔，会漏掉什么？</a>
-          <a href="ipc.html#swap">存档网表核对 · 两版各通 10 对，哪一对能认版？</a>
-          <a href="inspect.html#K04">制版包自查 · 浏览器直接打开自己的 ZIP</a>
-          <a href="open.html">直接用制版 ZIP 查开路 · 找到支路后，断口还有多远？</a>
-          <a href="contact.html#bat">两笔全通，换个接触直径，能再排除谁？</a>
-          <a href="contact.html#fourth">三笔都断，第四笔怎样排查接触不良？</a>
-          <a href="eight.html">八对挑战 · 舍掉最近的一对，会多漏几次？</a>
-          <a href="#third">看 17 秒短片，推断第三笔</a>
-          <a href="index.html#lab-M17">缺铜实验 · 三次读数后揭晓制造图</a>
-          <a href="practice.html#z14">十六区练习板 · 正反面找点与手工记录</a>
-          <a href="https://github.com/Qin-z-x/ProbeSplit/blob/main/plan/misreads.md"
-            >如果表笔接触不良，如何复测</a
-          >
-          <a href="https://github.com/Qin-z-x/ProbeSplit/blob/main/plan/ground.md"
-            >GND 三个底层点与一次钢网拒收</a
-          >
-          <a href="https://github.com/Qin-z-x/ProbeSplit#readme">安装、运行和测试案例</a>
-          <a href="https://github.com/Qin-z-x/ProbeSplit/blob/main/plan/acceptance.md"
-            >逐条核对立项目标</a
-          >
-          <a href="https://github.com/Qin-z-x/ProbeSplit/blob/main/plan/revision.md"
-            >测试点改版与制造记录</a
-          >
-          <a href="https://github.com/Qin-z-x/ProbeSplit/blob/main/plan/verification.md"
-            >用自己的电脑复跑验收</a
-          >
-        </div>
-      </section>
-      <section id="third" aria-labelledby="question">
-        <div class="third-grid">
-          <figure>
-            <video
-              class="scene"
-              id="prompt"
-              width="1920"
-              height="1080"
-              controls
-              playsinline
-              preload="none"
-              poster="third-poster.jpg"
-              aria-label="第三笔，17 秒互动题，含中文解说与字幕"
+            看到 STAR、BAT、LOOP 三行 PASS 和 <code>3/3 passed</code> 即可。加
+            <code>--json</code> 可查九组输入与输出。<a
+              href="https://github.com/Qin-z-x/ProbeSplit#三个可运行的测试案例"
+              >用 Python 从几何数据复算</a
             >
-              <source src="third.mp4" type="video/mp4" />
-              请下载下方短片观看。
-            </video>
-            <img
-              class="scene"
-              id="plot"
-              width="1440"
-              height="810"
-              src="third-answer.jpg"
-              alt="M17 导出图。左右两臂均已移除，三对端点都不通，超出了单开路模型。"
-              hidden
-            />
-            <figcaption class="media-info">
-              <button type="button" id="short-control" aria-controls="prompt" hidden>播放短片</button>
-              <span class="method">制造图重绘 · 文件复算，未做实物电测</span>
-              <span
-                ><a href="third.mp4" download>下载短片</a><a href="third.vtt" download>字幕</a></span
-              >
-            </figcaption>
-          </figure>
-          <div>
-            <div class="eyebrow">互动题　/　SplitLab · M17　/　00:17</div>
-            <h2 id="question">只剩一个答案，还要再测吗？</h2>
-            <div id="guess">
-              <p>
-                从左边的 A 出发，测右边的 B，再测上方的 C。两次都不通。若只断了一处，断点就只能在左臂。
-              </p>
-              <strong id="predict-title">按这个假设，B 与 C 应该怎样？</strong>
-              <div class="predict" role="group" aria-labelledby="predict-title">
-                <button type="button" id="closed">应该通</button>
-                <button type="button" id="open">应该断</button>
-              </div>
-              <p>选一个推断，核对第三笔和导出图。</p>
-            </div>
-            <div id="answer" hidden>
-              <p class="reason" id="reason" tabindex="-1"></p>
-              <p>
-                只有左臂断开时，B 与 C 仍相连。M17
-                的第三笔却是断，三笔读数一起推翻了最初的假设。对照导出图，左右两臂都已移除。
-              </p>
-              <p>遇到这种冲突，请先复测并核对工程。仅凭冲突本身无法断定有几处故障。</p>
-              <button type="button" id="again">重新推断</button>
-            </div>
-            <div class="third-links">
-              <a href="index.html#lab-M17">在实验台自己测三笔 →</a>
-              <a href="https://github.com/Qin-z-x/ProbeSplit/blob/main/plan/native-lab.md"
-                >文件和复算方法</a
-              >
-            </div>
-            <noscript
-              ><p><a href="third-answer.jpg">查看第三笔和导出图</a></p></noscript
+          </p>
+        </section>
+        <section>
+          <h2>在嘉立创 EDA 中试用</h2>
+          <p>
+            专业版 4.1.148 打开「高级 → 扩展管理器」，导入<a download href="ProbeSplit.eext"
+              >断点罗盘扩展</a
+            >。打开 PCB 副本，从「高级 → 断点罗盘」进入。<a
+              href="https://github.com/Qin-z-x/ProbeSplit/tree/main/extension"
+              >查看菜单实测和支持范围</a
             >
-          </div>
-        </div>
-      </section>
+          </p>
+          <p>
+            限断电、未装件、无外接通路的双层裸板。画面来自软件实操，通断为模拟输入和文件复算，未做实物电测。开发及配音使用
+            AI 辅助。
+          </p>
+        </section>
+      </div>
+      <details>
+        <summary>查看文字解说</summary>
+        <p>
+          <b>来料复检</b
+          >　一块裸板，电源线不通。四个焊盘，六对全量完，能找到断点吗？这块板上还真不能。我给做来料复检的工程师做了个断点罗盘。
+        </p>
+        <p>
+          <b>STAR</b>　先看个简单的。找到断点罗盘，选第一项。软件直接读图，没有做实物电测。先量 A1
+          和 B1，选「断」。四种可能，还剩两种。第一支表笔留在原地，另一支换到
+          C1，选「通」。现在模型里只剩右边这段。但如果 B1 没接触好，读数也一样。所以先换个落点复测。
+        </p>
+        <p>
+          <b>BAT</b
+          >　再看开头那块板。电源从顶层走到底层。网页里点两次「模拟」，两笔都断。还剩两个地方要查，一个是这条红线，一个是上面这个小孔。
+        </p>
+        <p>
+          <b>BAT</b
+          >　点开表格，左边一列，右边一列，六行，一行都没差。为什么？这两个位置中间，压根儿没地方下针。所以改版的时候，在这段铜线上给表笔留一个点。
+        </p>
+        <p>
+          <b>PS1</b
+          >　切到加点版，前两笔不变。这次从电容这头，量到新加的点。要是不通，就去查这条线。那要是通呢？这回得查这个小孔了。同一组假设，能分清的从二十对变成了二十一对。新点已写进工程副本，重新打开，复核连接，检查出图。
+        </p>
+        <p><b>T2</b>　要是线断在这个点和小孔之间呢？再看一遍，十对，还是一模一样。</p>
+        <p>
+          <b>LOOP</b
+          >　最后看一眼这个环。上下两条路并排走，上面断了，还能绕下面走。测到通，不能判好板。那改成断呢？这时单处断线就说不通了。工具会指出第一笔冲突，提醒你先复测。
+        </p>
+        <p>
+          <b>IPC</b
+          >　还有一种情况，手上的文件本来就拿错了版。把原来那份接线表跟这次的图对一遍。换了两处接线，十对焊盘跟着变了。
+        </p>
+        <p>
+          <b>复算</b
+          >　仓库里有三个例子，都可以自己跑。只看断电、没装元件的裸板。换你来改版，这个点，你会留在哪儿？
+        </p>
+      </details>
     </main>
-    <footer class="wrap">
-      断点罗盘 ProbeSplit　/　<a href="https://oshwhub.com/activities/ai-hardware-tool-ecosystem"
-        >嘉立创 EDA AI 驱动硬件开发工具生态热身赛</a
-      >
+    <footer>
+      <span>#嘉立创EDA AI生态热身赛</span
+      ><a href="https://www.bilibili.com/video/BV1es2bzrEiA/">哔哩哔哩 ↗</a
+      ><a href="probe-demo.mp4" download>下载 MP4 · 21 MB</a
+      ><a href="probe-demo.zh.vtt" download>中文字幕</a
+      ><a href="walkthrough.html#third">旧版互动题《第三笔》</a
+      ><a href="https://github.com/Qin-z-x/ProbeSplit/blob/main/plan/acceptance.md">八项验收记录</a>
     </footer>
     <script>
-      const player = document.querySelector("#video");
-      const launch = document.querySelector(".start");
-      const warn = document.querySelector("#error");
-      const chapters = Array.from(document.querySelectorAll("[data-at]"));
-      function mark() {
-        const i = chapters.reduce(
-          (active, b, j) => (Number(b.dataset.at) <= player.currentTime + 0.015 ? j : active),
-          0,
-        );
-        chapters.forEach((button, j) => button.setAttribute("aria-current", String(j === i)));
+      const video = document.querySelector("video"),
+        chapters = [...document.querySelectorAll(".chapter")];
+      const action = document.querySelector(".action"),
+        explanation = document.querySelector("#note"),
+        headline = document.querySelector("#section");
+      let active = -1;
+      function show(index) {
+        if (index === active || index < 0) return;
+        if (active >= 0) chapters[active].removeAttribute("aria-current");
+        const item = chapters[index];
+        item.setAttribute("aria-current", "step");
+        headline.textContent = item.querySelector("strong").textContent;
+        explanation.textContent = item.dataset.note;
+        action.textContent = item.dataset.link;
+        action.setAttribute("href", item.dataset.dest);
+        active = index;
       }
-      function fail() {
-        warn.hidden = false;
-        launch.hidden = true;
+      function check() {
+        const now = video.currentTime;
+        let index = 0;
+        while (index + 1 < chapters.length && +chapters[index + 1].dataset.start <= now + 0.001)
+          index++;
+        show(index);
       }
-      function playAt(seconds) {
-        if (typeof seconds === "number") player.currentTime = seconds;
-        player.play().catch((err) => {
-          if (err.name !== "AbortError") fail();
-        });
+      function seek(i, play) {
+        show(i);
+        video.currentTime = +chapters[i].dataset.start;
+        if (play) {
+          video.play().catch(() => {
+            if (video.error) failure();
+          });
+          if (video.getBoundingClientRect().top < 0) video.scrollIntoView({ block: "start" });
+        }
       }
-      launch.hidden = false;
-      launch.addEventListener("click", () => playAt());
-      player.addEventListener("playing", () => {
-        launch.hidden = true;
-        warn.hidden = true;
-      });
-      player.addEventListener("timeupdate", mark);
-      player.addEventListener("error", fail);
-      player.querySelector("source").addEventListener("error", fail);
-      const questionVideo = document.querySelector("#prompt");
-      const drawing = document.querySelector("#plot");
-      const answer = document.querySelector("#answer");
-      const reason = document.querySelector("#reason");
-      const guess = document.querySelector("#guess");
-      const shortControl = document.querySelector("#short-control");
-      shortControl.hidden = false;
-      shortControl.addEventListener("click", () => {
-        if (!questionVideo.paused) return questionVideo.pause();
-        questionVideo.play().catch((err) => {
-          if (err.name !== "AbortError") shortControl.textContent = "请下载短片观看";
-        });
-      });
-      player.addEventListener("play", () => questionVideo.pause());
-      questionVideo.addEventListener("play", () => {
-        player.pause();
-        shortControl.textContent = "暂停短片";
-      });
-      questionVideo.addEventListener("pause", () => {
-        shortControl.textContent = questionVideo.ended ? "重播短片" : "播放短片";
-      });
-      function showResult(visible) {
-        questionVideo.pause();
-        shortControl.hidden = questionVideo.hidden = guess.hidden = visible;
-        shortControl.textContent = "播放短片";
-        drawing.hidden = answer.hidden = !visible;
+      function fragment() {
+        if (location.hash === "#third") {
+          location.replace("walkthrough.html#third");
+          return;
+        }
+        const index = chapters.findIndex((item) => item.id === location.hash.slice(1));
+        if (index >= 0) {
+          seek(index, false);
+          video.scrollIntoView({ block: "center" });
+        }
       }
-      for (const id of ["closed", "open"]) {
-        document.getElementById(id).addEventListener("click", () => {
-          reason.textContent =
-            id === "closed"
-              ? "推断正确。按假设应该通，文件复算却是断。"
-              : "你选的“断”和文件相符，却和单开路假设冲突。";
-          showResult(true);
-          reason.focus({ preventScroll: true });
-          if (drawing.getBoundingClientRect().top < 0) drawing.scrollIntoView({ block: "start" });
-        });
+      function failure() {
+        document.querySelector("#error").hidden = false;
       }
-      document.querySelector("#again").addEventListener("click", () => {
-        showResult(false);
-        if (questionVideo.readyState) questionVideo.currentTime = 0;
-        document.getElementById("closed").focus({ preventScroll: true });
-        if (questionVideo.getBoundingClientRect().top < 0)
-          questionVideo.scrollIntoView({ block: "start" });
-      });
-      chapters.forEach((button) =>
-        button.addEventListener("click", () => {
-          playAt(Number(button.dataset.at));
-          const r = player.getBoundingClientRect();
-          if (r.top < 0 || r.bottom > window.innerHeight) player.scrollIntoView({ block: "center" });
-        }),
-      );
+      chapters.forEach((item, i) => item.addEventListener("click", () => seek(i, true)));
+      for (const name of ["timeupdate", "seeked", "ended"]) video.addEventListener(name, check);
+      video.addEventListener("error", failure);
+      if (video.error) failure();
+      window.addEventListener("hashchange", fragment);
+      window.addEventListener("pagehide", () => video.pause());
+      action.addEventListener("click", () => video.pause());
+      show(0);
+      fragment();
     </script>
   </body>
 </html>
